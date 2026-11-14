@@ -50,7 +50,7 @@
       "ruolo": "slot secondario",
       "contenuto": null,
       "uso": {
-        "eroi": 97,
+        "eroi": 98,
         "abilita_speciali": 0
       },
       "certezza": "dichiarato",
@@ -170,7 +170,7 @@
       "ruolo": "tutti i contenuti",
       "contenuto": null,
       "uso": {
-        "eroi": 301,
+        "eroi": 302,
         "abilita_speciali": 11
       },
       "certezza": "dichiarato",

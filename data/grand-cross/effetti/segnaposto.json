@@ -26,14 +26,14 @@
       ],
       "uso": {
         "descrizioni_client": 1010,
-        "ranghi_col_modello": 3718
+        "ranghi_col_modello": 3730
       },
       "certezza": "dichiarato",
       "prove": [
         "«{melee_val}» e' il nome del tag in minuscolo: compare in 1.010 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' percentuale 3.718",
+        "nei ranghi col modello il valore e' percentuale 3.730",
         "DBSkillCardBaseRow: il valore d'attacco della carta: atk_per_add ha il suffisso degli incrementi, come effect_value_add accanto a effect_value (UnitSkillCardData.ChangeText, modelli_client.py)",
-        "nei ranghi col modello melee_val sta in «equal to <V> of ...» 3.595 volte su 3.718"
+        "nei ranghi col modello melee_val sta in «equal to <V> of ...» 3.607 volte su 3.730"
       ]
     },
     "TARGET_VALUE": {
@@ -51,12 +51,12 @@
       ],
       "uso": {
         "descrizioni_client": 1132,
-        "ranghi_col_modello": 3906
+        "ranghi_col_modello": 3918
       },
       "certezza": "dichiarato",
       "prove": [
         "«{target_val}» e' il nome del tag in minuscolo: compare in 1.132 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' bersaglio 3.906",
+        "nei ranghi col modello il valore e' bersaglio 3.918",
         "DBSkillCardBaseRow: stesso nome della colonna (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -321,12 +321,12 @@
       ],
       "uso": {
         "descrizioni_client": 441,
-        "ranghi_col_modello": 1098
+        "ranghi_col_modello": 1100
       },
       "certezza": "dichiarato",
       "prove": [
         "«{turn_1_val}» e' il nome del tag in minuscolo: compare in 441 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' turni 1.098",
+        "nei ranghi col modello il valore e' turni 1.100",
         "DBSkillCardBuffRow: la N-esima riga di list_array_buff_id_list; buff_turn e' l'unica colonna di turni (effect_value_turn_add e' un incremento) (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },

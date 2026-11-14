@@ -16,7 +16,8 @@ const named = (it: string) => entries.filter((entry) => entry.label.it === it);
 
 describe("il filtro Effetto", () => {
   it("conta gli eroi come il client", () => {
-    expect(named("Annulla Atteggiamento").map((entry) => entry.heroes.length)).toEqual([95]);
+    // 96 dalla patch del 12/11: Cusack 1912502 annulla gli Atteggiamenti
+    expect(named("Annulla Atteggiamento").map((entry) => entry.heroes.length)).toEqual([96]);
     expect(named("Recisione").map((entry) => entry.heroes.length)).toEqual([43]);
   });
 

@@ -58,6 +58,24 @@ describe("il simulatore del primo turno", () => {
     }
   });
 
+  it("conta l'Unica di Cusack 1912502 (patch del 12/11, regole lette sulla 2.116.0)", () => {
+    // 701981: per ogni Demone in campo, a ogni Demone Attacco, Difesa e PS x(1 + 6% x n), poi PS x(1 + 10% x n).
+    // Tre Demoni (i due Cusack e Zeldris 1595001) e un Umano (Escanor 1475002): n = 3. Gli stessi numeri
+    // li da' simula.py (14/11): Escanor non prende niente.
+    const stats = { ATK: 10000, DEF: 10000, MAX_HP: 100000 };
+    const team = ["1912502", "1912501", "1595001", "1475002"];
+    const result = simulate(
+      { content: "pve", heroes: team.map((id) => ({ id, ultimate: 1, stats })), enemies: { count: 3 } },
+      SIMULATION_DATA,
+    );
+    const hero = (id: string) => result.heroes.find((h) => h.id === id)!;
+    expect(hero("1912502").firstTurn.DEF).toBeCloseTo(11800, 6);
+    expect(hero("1912502").firstTurn.MAX_HP).toBeCloseTo(153400, 6);
+    expect(hero("1595001").firstTurn.MAX_HP).toBeCloseTo(153400, 6);
+    expect(hero("1475002").firstTurn.MAX_HP).toBeCloseTo(100000, 6);
+    expect(hero("1912502").trace.some((t) => t.passive === 701981)).toBe(true);
+  });
+
   it("fa gli stessi conti di simula.py su tutti i casi, traccia compresa", () => {
     expect(fixture.cases.length).toBeGreaterThan(100);
     const wrong: string[] = [];

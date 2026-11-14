@@ -552,6 +552,7 @@ export const BIRTHDAYS: BirthdaysIndex = {
   "1910501": {"group":"108","dates":[[1,1]]},
   "1911501": {"group":"95","dates":[[8,13]]},
   "1912501": {"group":"98","dates":[[11,1]]},
+  "1912502": {"group":"98","dates":[[11,1]]},
   "1913501": {"group":"106","dates":[[3,13]]},
   "1913502": {"group":"106","dates":[[3,13]]},
   "1915501": {"group":"109","dates":[null]},

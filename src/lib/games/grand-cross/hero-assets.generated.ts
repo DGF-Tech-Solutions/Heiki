@@ -5,7 +5,7 @@
  *
  * Sono bandierine e non percorsi: il percorso lo costruisce heroSplashSrc, e
  * averlo in un posto solo evita che una cartella rinominata vada corretta in
- * 381 righe. Servono perche' le immagini non sono versionate: senza,
+ * 382 righe. Servono perche' le immagini non sono versionate: senza,
  * la scheda mostrerebbe un riquadro rotto a chi non ha lanciato l'importazione.
  */
 
@@ -284,6 +284,7 @@ export const HERO_ASSETS: Readonly<Record<string, HeroAssets>> = {
   "1910501": { splash: true, face: [53,23], top: 14, box: [8,12,75,89], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1911501": { splash: true, face: [58,19], top: 15, box: [23,15,92,84], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1912501": { splash: true, face: [46,17], top: 10, box: [7,6,88,97], skill: true, cutIn: true, cards: 2, ultimate: true },
+  "1912502": { splash: true, face: [49,36], top: 2, box: [8,0,90,100], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1913501": { splash: true, face: [46,35], top: 30, box: [22,1,97,99], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1913502": { splash: true, face: [64,21], top: 17, box: [3,17,99,87], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1915501": { splash: true, face: [48,22], top: 12, box: [21,11,82,99], skill: true, cutIn: true, cards: 2, ultimate: true },

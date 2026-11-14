@@ -2703,6 +2703,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "bannedHeroes": [
       "1898501",
       "1912501",
+      "1912502",
       "1893501",
       "1893502",
       "1893503",
@@ -2823,6 +2824,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "bannedHeroes": [
       "1898501",
       "1912501",
+      "1912502",
       "1893501",
       "1893502",
       "1893503",
@@ -2948,6 +2950,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "bannedHeroes": [
       "1898501",
       "1912501",
+      "1912502",
       "1893501",
       "1893502",
       "1893503",
@@ -3102,6 +3105,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "bannedHeroes": [
       "1898501",
       "1912501",
+      "1912502",
       "1893501",
       "1893502",
       "1893503",

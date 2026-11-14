@@ -26,7 +26,7 @@
       ],
       "ranghi_nel_client": 3,
       "chiave_7dshub": "skillsA",
-      "ranghi_nei_dati": 1143,
+      "ranghi_nei_dati": 1146,
       "certezza": "dichiarato",
       "prove": [],
       "campi_collegati": [
@@ -48,7 +48,7 @@
       ],
       "ranghi_nel_client": 3,
       "chiave_7dshub": "skillsB",
-      "ranghi_nei_dati": 1143,
+      "ranghi_nei_dati": 1146,
       "certezza": "dichiarato",
       "prove": [],
       "campi_collegati": [
@@ -73,7 +73,7 @@
       ],
       "ranghi_nel_client": 6,
       "chiave_7dshub": "skillsSpecial",
-      "ranghi_nei_dati": 2286,
+      "ranghi_nei_dati": 2292,
       "certezza": "dichiarato",
       "prove": []
     },
@@ -105,7 +105,7 @@
       ],
       "ranghi_nel_client": null,
       "chiave_7dshub": "passive",
-      "ranghi_nei_dati": 527,
+      "ranghi_nei_dati": 528,
       "certezza": "dichiarato",
       "prove": []
     },
@@ -154,9 +154,9 @@
       },
       "enum": "atk",
       "uso": {
-        "A": 881,
-        "ultimate": 1776,
-        "B": 499,
+        "A": 884,
+        "ultimate": 1782,
+        "B": 500,
         "coop": 216
       },
       "certezza": "dedotto",
@@ -221,7 +221,7 @@
         "ultimate": 354,
         "coop": 90,
         "A": 257,
-        "B": 260
+        "B": 262
       },
       "certezza": "dedotto",
       "prove": [
@@ -448,13 +448,13 @@
       "etichetta_da": null,
       "enum": "range",
       "uso": {
-        "A": 525,
-        "B": 891,
-        "ultimate": 1427
+        "A": 528,
+        "B": 894,
+        "ultimate": 1433
       },
       "certezza": "dichiarato",
       "prove": [
-        "ranghi con il bersaglio letto nel testo: global_enemy 1.377 (48%), single_enemy 994 (35%), global_ally 259 (9%), nessuno 196 (7%), single_ally 17 (1%)"
+        "ranghi con il bersaglio letto nel testo: global_enemy 1.383 (48%), single_enemy 1.000 (35%), global_ally 259 (9%), nessuno 196 (7%), single_ally 17 (1%)"
       ]
     }
   },
@@ -499,7 +499,7 @@
       ],
       "uso": {
         "A": 942,
-        "ultimate": 1038,
+        "ultimate": 1044,
         "coop": 210,
         "B": 287
       },
@@ -535,8 +535,8 @@
         "all enemies"
       ],
       "uso": {
-        "B": 546,
-        "A": 192,
+        "B": 549,
+        "A": 195,
         "ultimate": 1032,
         "coop": 96
       },

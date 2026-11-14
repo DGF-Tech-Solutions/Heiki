@@ -101,6 +101,7 @@ export const ENDGAME_HEROES: Readonly<Record<string, readonly EndgameHeroLink[]>
   "1908501": [{"mode":"death-match","kind":"excluded","passive":{"it":"Abbraccio dell'[b]Oceano[/b]","en":"Embrace of [b]Ocean[/b]"},"source":"unique"},{"mode":"death-match","kind":"excluded","passive":{"it":"Grazia dell'[b]Oceano[/b]","en":"Grace of [b]Ocean[/b]"},"source":"grace"},{"mode":"supreme-deity","kind":"banned"}],
   "1911501": [{"mode":"death-match","kind":"banned","target":{"key":"demon-origin","name":{"it":"Demone Originale","en":"Original Demon"}}}],
   "1912501": [{"mode":"death-match","kind":"banned","target":{"key":"demon-origin","name":{"it":"Demone Originale","en":"Original Demon"}}}],
+  "1912502": [{"mode":"death-match","kind":"banned","target":{"key":"demon-origin","name":{"it":"Demone Originale","en":"Original Demon"}}}],
   "1913502": [{"mode":"death-match","kind":"ai-team","target":{"key":"demon-indura-baruja","name":{"it":"Indura della Punizione","en":"Indura of Retribution"}}},{"mode":"death-match","kind":"only","passive":{"it":"Sovrano divino","en":"Divine Ruler"},"source":"unique"}],
   "1918501": [{"mode":"creature-nest","kind":"excluded","passive":{"it":"Una grossa pescata!","en":"Got a Whopper!"},"source":"unique"},{"mode":"creature-nest","kind":"excluded","passive":{"it":"Canna da pesca di Hymir","en":"Hymir's Fishing Rod"},"source":"relic"}],
   "1919501": [{"mode":"death-match","kind":"ai-team","target":{"key":"red-demon","name":{"it":"Demone rosso","en":"Red Demon"}}}],

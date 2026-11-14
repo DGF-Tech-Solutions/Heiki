@@ -4,8 +4,8 @@
  * GENERATO DA scripts/import-heroes.mts - NON MODIFICARE A MANO.
  * Si rigenera con `npm run eroi:import` dopo ogni aggiornamento del gioco.
  *
- * Le voci sono tuple e non oggetti perche' sono 381: una riga per eroe si
- * legge e si confronta in diff, 381 oggetti su otto righe l'uno no. Il tipo
+ * Le voci sono tuple e non oggetti perche' sono 382: una riga per eroe si
+ * legge e si confronta in diff, 382 oggetti su otto righe l'uno no. Il tipo
  * Row le tiene comunque controllate dal compilatore.
  *
  * L'ordine e' quello d'uscita nel GLOBALE, dal piu' recente: la data del
@@ -23,6 +23,7 @@ import type { HeroEntry } from "../types";
 type Row = readonly [string, string, string, string, string, string, string, string?, string?];
 
 const ROWS: readonly Row[] = [
+  ["1912502", "Cusack", "Highest-ranking Demon Cusack", "The Prince's Master", "UR", "SSR", "PS", "Cusack Demone di rango massimo", "Il maestro del principe"],
   ["2011501", "Joker", "Joker", "The Phantoms", "UR", "SSR", "Oscurita", "Joker", "I Fantasmi"],
   ["2013501", "Violet", "Violet", "The Phantoms", "UR", "SSR", "Forza", "Violet", "I Fantasmi"],
   ["2014501", "Queen", "Queen", "The Phantoms", "UR", "SSR", "Velocita", "Queen", "I Fantasmi"],

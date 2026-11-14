@@ -6,10 +6,10 @@
  * Sta in un file separato dal roster perche' ha un destinatario diverso: il
  * roster viaggia fino al browser per far funzionare i filtri, questi testi no.
  * Li legge solo la scheda del singolo eroe, che e' renderizzata sul server, e
- * tenerli qui evita di spedire 381 descrizioni a chi sta solo sfogliando
+ * tenerli qui evita di spedire 382 descrizioni a chi sta solo sfogliando
  * la griglia.
  *
- * Sono 381 eroi su 381: agli altri il gioco assegna i testi dal
+ * Sono 382 eroi su 382: agli altri il gioco assegna i testi dal
  * server, e nel client non ci sono.
  */
 
@@ -1919,6 +1919,13 @@ export const HERO_TEXTS: Readonly<Record<string, HeroText>> = {
     epithet: "[Frammento d'origine]",
     description: "Il Demone di rango più alto che ha insegnato a Zeldris l'arte della spada. Compie ogni sua azione con l'obiettivo di rendere a ogni costo Zeldris il Re Demone.",
     i18n: {"name":{"it":"Cusack Demone di rango massimo","en":"Highest-ranking Demon Cusack"},"title":{"it":"[Frammento di origine] Cusack Demone di rango massimo","en":"[Origin Fragment] Highest-ranking Demon Cusack"},"epithet":{"it":"[Frammento d'origine]","en":"[Origin Fragment]"},"description":{"it":"Il Demone di rango più alto che ha insegnato a Zeldris l'arte della spada. Compie ogni sua azione con l'obiettivo di rendere a ogni costo Zeldris il Re Demone.","en":"The highest-ranking Demon who taught Zeldris the art of the sword. His every action serves to forward the goal of making Zeldris the Demon King, at all costs."}},
+  },
+  "1912502": {
+    name: "Cusack Demone di rango massimo",
+    title: "[Il maestro del principe] Cusack Demone di rango massimo",
+    epithet: "[Il maestro del principe]",
+    description: "Uno dei Demoni di rango più alto. In passato è stato il maestro di Zeldris. Attualmente si dedica alla protezione di Zeldris e lavora instancabilmente affinché possa diventare il prossimo Re Demone.",
+    i18n: {"name":{"it":"Cusack Demone di rango massimo","en":"Highest-ranking Demon Cusack"},"title":{"it":"[Il maestro del principe] Cusack Demone di rango massimo","en":"[The Prince's Master] Highest-ranking Demon Cusack"},"epithet":{"it":"[Il maestro del principe]","en":"[The Prince's Master]"},"description":{"it":"Uno dei Demoni di rango più alto. In passato è stato il maestro di Zeldris. Attualmente si dedica alla protezione di Zeldris e lavora instancabilmente affinché possa diventare il prossimo Re Demone.","en":"One of the highest-ranking Demons. He served as Zeldris's teacher in the past. He currently devotes himself to protecting Zeldris and working tirelessly to make him the next Demon King."}},
   },
   "1913501": {
     name: "Dio del Sole Freyr",

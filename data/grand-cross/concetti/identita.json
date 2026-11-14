@@ -27,7 +27,7 @@
         "en": "etichette_manuali.json"
       },
       "enum": "DEMON",
-      "eroi": 46,
+      "eroi": 47,
       "forme_nel_testo_en": [
         "demon",
         "demons"
@@ -159,7 +159,7 @@
         "en": "UI_attribute_filter_green"
       },
       "enum": "GREEN",
-      "eroi": 118,
+      "eroi": 119,
       "certezza": "dichiarato",
       "prove": [],
       "colore_nel_client": "green",
@@ -475,7 +475,7 @@
       },
       "etichetta_da": "RatingType",
       "enum": "SSR",
-      "eroi_escono": 320,
+      "eroi_escono": 321,
       "eroi_arrivano": 0,
       "certezza": "dichiarato",
       "prove": []
@@ -488,7 +488,7 @@
       "etichetta_da": "RatingType",
       "enum": "UR",
       "eroi_escono": 19,
-      "eroi_arrivano": 348,
+      "eroi_arrivano": 349,
       "certezza": "dichiarato",
       "prove": []
     },

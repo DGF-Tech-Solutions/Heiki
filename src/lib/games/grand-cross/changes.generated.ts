@@ -11,8 +11,19 @@
 import type { ChangesIndex } from "../changes-types";
 
 export const CHANGES: ChangesIndex = {
-  patches: ["2026-09-23","2026-09-30","2026-10-08","2026-10-22","2026-10-29"],
+  patches: ["2026-09-23","2026-09-30","2026-10-08","2026-10-22","2026-10-29","2026-11-12"],
   comparisons: [
+  {
+    from: "2026-10-29",
+    to: "2026-11-12",
+    newHeroes: ["1912502"],
+    heroes: {
+      "1912501": [{"part":"stats","which":null,"field":"atk","kind":"cambiato","before":7840,"after":8335},{"part":"stats","which":null,"field":"fixedAtkPer","kind":"cambiato","before":84,"after":119},{"part":"stats","which":null,"field":"critPer","kind":"cambiato","before":76,"after":116},{"part":"stats","which":null,"field":"critAtkPer","kind":"cambiato","before":212,"after":242},{"part":"stats","which":null,"field":"def","kind":"cambiato","before":5682,"after":6177},{"part":"stats","which":null,"field":"fixedDefPer","kind":"cambiato","before":52.5,"after":92.5},{"part":"stats","which":null,"field":"critResPer","kind":"cambiato","before":90,"after":120},{"part":"stats","which":null,"field":"critDefPer","kind":"cambiato","before":75.5,"after":135.5},{"part":"stats","which":null,"field":"hp","kind":"cambiato","before":108058,"after":110830},{"part":"costume","which":3314404,"field":"name","kind":"aggiunto","before":null,"after":{"it":"Armatura oscura dell'origine","en":"Dark Armor of the Origin"}},{"part":"costume","which":3314403,"field":"name","kind":"aggiunto","before":null,"after":{"it":"Il maestro del principe","en":"The Prince's Master"}},{"part":"costume","which":873909,"field":"name","kind":"aggiunto","before":null,"after":{"it":"Guanti oscuri dell'origine","en":"Dark Gauntlets of the Origin"}}],
+    },
+    touchups: {},
+    other: [{"group":"altro","name":{"it":"Altro","en":"Other"},"added":96,"removed":57,"changed":11},{"group":"abilita","name":{"it":"Abilità","en":"Skills"},"added":45,"removed":4,"changed":37},{"group":"eroi","name":{"it":"Eroi","en":"Heroes"},"added":39,"removed":0,"changed":2},{"group":"costumi","name":{"it":"Costumi","en":"Costumes"},"added":3,"removed":0,"changed":20},{"group":"negozio","name":{"it":"Negozio ed evocazioni","en":"Shop and summons"},"added":7,"removed":1,"changed":4},{"group":"contenuti","name":{"it":"Contenuti e battaglie","en":"Content and battles"},"added":1,"removed":0,"changed":0}],
+    texts: {"added":72,"changed":0,"removed":0},
+  },
   {
     from: "2026-10-22",
     to: "2026-10-29",

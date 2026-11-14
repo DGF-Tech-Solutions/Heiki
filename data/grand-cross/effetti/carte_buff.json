@@ -2870,6 +2870,8 @@
     "199511.b1": {"carta": "199511", "posizione": 1, "id": 36024, "significato": [{"effetto": "statistiche", "verso": "riduzione", "statistiche": ["statistiche.crit_per"], "tassonomia": ["110"], "forme": ["pa04c31d5"]}]},
     "199512.b1": {"carta": "199512", "posizione": 1, "id": 36025, "significato": [{"effetto": "statistiche", "verso": "riduzione", "statistiche": ["statistiche.crit_per"], "tassonomia": ["110"], "forme": ["pa04c31d5"]}]},
     "199513.b1": {"carta": "199513", "posizione": 1, "id": 36026, "significato": [{"effetto": "statistiche", "verso": "riduzione", "statistiche": ["statistiche.crit_per"], "tassonomia": ["110"], "forme": ["pa04c31d5"]}]},
+    "199532.b1": {"carta": "199532", "posizione": 1, "id": 48742},
+    "199533.b1": {"carta": "199533", "posizione": 1, "id": 48741, "significato": [{"effetto": "voce", "tassonomia": ["040"], "forme": ["pf9b0480c"]}]},
     "199641.p4": {"carta": "199641", "proposizione": 4, "valore": 50, "testi": {"valore": "+50%"}, "fonti": {"valore": "lettura:pf238c564"}, "significato": [{"effetto": "danni_inflitti", "forme": ["pf238c564"]}]},
     "199642.p4": {"carta": "199642", "proposizione": 4, "valore": 50, "testi": {"valore": "+50%"}, "fonti": {"valore": "lettura:pf238c564"}, "significato": [{"effetto": "danni_inflitti", "forme": ["pf238c564"]}]},
     "199643.p4": {"carta": "199643", "proposizione": 4, "valore": 50, "testi": {"valore": "+50%"}, "fonti": {"valore": "lettura:pf238c564"}, "significato": [{"effetto": "danni_inflitti", "forme": ["pf238c564"]}]},
