@@ -11,7 +11,7 @@
  */
 
 import { NextResponse } from "next/server";
-import { gameGroups } from "@/lib/games/catalog";
+import { gameGroups, gameOffMenuPages } from "@/lib/games/catalog";
 import { getGameModule } from "@/lib/games/registry";
 import type { QuickIndex } from "@/lib/quick-search";
 
@@ -28,8 +28,9 @@ export function GET(request: Request) {
     hero.epithet,
     hero.group,
   ]);
-  const it = gameGroups(slug, "it").flatMap((group) => group.items);
-  const en = gameGroups(slug, "en").flatMap((group) => group.items);
+  // la barra e poi le pagine che non ci stanno (Cambiamenti e Guide, dal 18/11)
+  const it = [...gameGroups(slug, "it").flatMap((group) => group.items), ...gameOffMenuPages(slug, "it")];
+  const en = [...gameGroups(slug, "en").flatMap((group) => group.items), ...gameOffMenuPages(slug, "en")];
   // le pagine del gioco col percorso dentro il gioco; quelle del profilo (dal 25/10
   // fuori dal gioco, /profilo/<gioco>) con l'indirizzo intero: quick-search.tsx le
   // riconosce dalla barra iniziale di /profilo

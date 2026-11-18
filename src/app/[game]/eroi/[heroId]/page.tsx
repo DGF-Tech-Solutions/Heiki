@@ -194,6 +194,13 @@ const TESTI = testi({
  * voce in piu' di `tabs`, nel suo file.
  */
 
+/**
+ * Gli eroi che in testa alla scheda tengono l'illustrazione invece del cut-in. Merlin
+ * 1135502: nel file del gioco il cut-in ha un alone chiaro squadrato attorno alla figura,
+ * che sul nero si vede. Scelta dell'utente del 18/11: lei sola con l'illustrazione.
+ */
+const SENZA_CUTIN = new Set(["1135502"]);
+
 interface Props {
   params: Promise<{ game: string; heroId: string }>;
   /** `?scheda=statistiche`: la scheda da aprire, per i collegamenti da altre pagine */
@@ -583,7 +590,7 @@ export default async function HeroPage({ params, searchParams }: Props) {
               priority
               headingLevel="h1"
               art={stageArtOf(assets)}
-              cutInSrc={assets?.cutIn ? heroCutInSrc(game, hero.id) : undefined}
+              cutInSrc={assets?.cutIn && !SENZA_CUTIN.has(hero.id) ? heroCutInSrc(game, hero.id) : undefined}
               className="p5-corner"
             />
             {prev || next ? (

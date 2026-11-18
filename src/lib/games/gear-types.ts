@@ -57,7 +57,10 @@ export interface GearValue {
   readonly step: number;
 }
 
-/** Un effetto bonus: uno per risveglio del pezzo, del gruppo della sua parte. */
+/**
+ * Un effetto bonus, del gruppo della parte: ogni risveglio del pezzo ne tira uno
+ * fra `min` e `max`, e il pezzo mostra la somma dei tiri dello stesso effetto.
+ */
 export interface GearOption {
   readonly id: number;
   readonly group: number;

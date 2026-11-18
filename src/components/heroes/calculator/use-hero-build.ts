@@ -17,6 +17,9 @@ import { moveLegacyStorage } from "@/lib/legacy-storage";
  */
 
 const EVENT = "heiki:calcolatore";
+// Ancora 1 dopo il 18/11: gli effetti bonus a totale si salvano in `effects`, e le
+// configurazioni di prima, coi tiri singoli in `options`, parseBuild le riconosce
+// da quel nome e somma i tiri. Non serve una versione nuova per distinguerle.
 const VERSION = 1;
 const memory = new Map<string, string | null>();
 const fallbacks = new WeakMap<CalculatorData, HeroBuild>();

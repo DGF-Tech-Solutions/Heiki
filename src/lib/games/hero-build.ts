@@ -9,6 +9,7 @@ import {
   clampCostumes,
   clampPiece,
   costumeTotals,
+  effectsFromRolls,
   fateContribution,
   fateEffectAt,
   commonFatePercent,
@@ -247,16 +248,25 @@ export function parseBuild(raw: unknown, data: CalculatorData): HeroBuild {
     ? data.gear.parts.map((part, i) => {
         const piece = (raw.gear as unknown[])[i];
         if (!isRecord(piece)) return null;
+        const awakening = num(piece.awakening, 0);
+        const records = (list: unknown) => (Array.isArray(list) ? list.filter(isRecord) : []);
         return clampPiece(data.gear, part.part, {
           set: num(piece.set, 0),
           rating: num(piece.rating, 5),
           engraved: piece.engraved === true,
-          awakening: num(piece.awakening, 0),
+          awakening,
           plus: num(piece.plus, 0),
           roll: num(piece.roll, 0),
-          options: Array.isArray(piece.options)
-            ? piece.options.flatMap((o) => (isRecord(o) ? [{ id: num(o.id, 0), value: num(o.value, 0) }] : []))
-            : [],
+          // fino al 18/11 si salvavano i tiri singoli, uno per risveglio, in
+          // `options`: si sommano per effetto, e i numeri restano quelli di prima
+          effects: Array.isArray(piece.effects)
+            ? records(piece.effects).map((e) => ({ id: num(e.id, 0), total: num(e.total, 0) }))
+            : effectsFromRolls(
+                data.gear,
+                part.part,
+                awakening,
+                records(piece.options).map((o) => ({ id: num(o.id, 0), value: num(o.value, 0) })),
+              ),
         });
       })
     : base.gear;

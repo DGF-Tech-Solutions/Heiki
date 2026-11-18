@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
-import { gameGroups, listGames } from "@/lib/games/catalog";
+import { gameGroups, gameOffMenuPages, listGames } from "@/lib/games/catalog";
 import { getGameModule } from "@/lib/games/registry";
 import { databaseReachable, db } from "@/lib/db";
 import { LEGAL_DOCUMENTS } from "@/lib/legal/documents";
@@ -59,6 +59,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         if (item.path === "" || PERSONALI.has(item.path)) continue;
         entries.push({ url: `${root}${item.path}`, changeFrequency: "weekly", priority: 0.7 });
       }
+    }
+    // e quelle fuori dal menu, che Google deve trovare lo stesso (Cambiamenti, Guide: 18/11)
+    for (const item of gameOffMenuPages(game.slug)) {
+      entries.push({ url: `${root}${item.path}`, changeFrequency: "weekly", priority: 0.7 });
     }
 
     // le pagine di ogni eroe, boss, bestia, set e carta: sono quelle che si cercano

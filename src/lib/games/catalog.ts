@@ -404,3 +404,40 @@ export function gameGroups(slug: string, locale: Locale = "it"): GameSectionGrou
     items: group.items.filter((item) => item.needs === undefined || gameModule?.[item.needs]),
   })).filter((group) => group.items.length > 0);
 }
+
+/**
+ * Le pagine fuori dal menu: dal 06/11 Cambiamenti e Guide non sono nella barra (scelta
+ * dell'utente), e con la barra erano uscite anche da ricerca rapida e sitemap, che la
+ * leggono. Il 18/11 l'utente le ha rimesse in quelle due, non nel menu: stanno qui,
+ * coi nomi e le condizioni che avevano nella barra.
+ */
+const OFF_MENU: readonly SectionNames[] = [
+  {
+    path: "/cambiamenti",
+    label: { it: "Cambiamenti", en: "Changes" },
+    hint: {
+      it: "Cosa cambia negli eroi a ogni patch, dai dati del gioco",
+      en: "What changes for the heroes with every patch, from the game data",
+    },
+    needs: "changes",
+  },
+  {
+    path: "/guide",
+    label: { it: "Guide e rotazioni", en: "Guides and rotations" },
+    hint: {
+      it: "Con la patch in cui i numeri sono stati verificati",
+      en: "With the patch in which the numbers were verified",
+    },
+  },
+];
+
+/** Le pagine di UN gioco che non stanno nel menu, con la stessa regola di gameGroups. */
+export function gameOffMenuPages(slug: string, locale: Locale = "it"): GameSection[] {
+  const gameModule = getGameModule(slug);
+  return OFF_MENU.filter((item) => item.needs === undefined || gameModule?.[item.needs]).map((item) => ({
+    ...item,
+    href: `/${slug}${item.path}`,
+    label: item.label[locale],
+    hint: item.hint[locale],
+  }));
+}

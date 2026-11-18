@@ -113,7 +113,7 @@ export default async function Home() {
                   size="hero"
                   priority
                   headingLevel={Titolo}
-                  plate={{ kicker: t.ultimaUscita(heroName(newest, locale)), title: titolo }}
+                  plate={{ title: titolo, note: t.ultimaUscita(heroName(newest, locale)) }}
                   art={stageArtOf(gameModule?.heroAssets?.[newest.id])}
                 >
                   <span className="flex flex-wrap items-center gap-3">

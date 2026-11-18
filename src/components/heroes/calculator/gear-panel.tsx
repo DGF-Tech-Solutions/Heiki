@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { chipClass, cx, numeric } from "@/components/ui";
+import { IconClose, IconPlus } from "@/components/icons";
+import { buttonClass, buttonColors, chipClass, cx, numeric } from "@/components/ui";
 import type { GearIndex } from "@/lib/games/gear-types";
 import {
   GEAR_PRESETS,
   canEngrave,
   clampPiece,
+  effectRange,
   gearValue,
   mainOption,
   maxPiece,
@@ -16,6 +18,7 @@ import {
   presetOf,
   shownRating,
   type GearBuild,
+  type GearEffectTotal,
   type GearPiece,
   type GearTotals,
 } from "@/lib/games/gear";
@@ -41,9 +44,12 @@ const TESTI = testi({
     miglioramento: "Miglioramento",
     base: "Statistica di base",
     effetti: "Effetti bonus",
-    effettiNota: "uno per risveglio",
+    effettiNota: "copia il totale che il gioco mostra per il pezzo",
     nessunEffetto: "Gli effetti bonus arrivano coi risvegli del pezzo.",
     effetto: (n: number) => `Effetto bonus ${n}`,
+    totale: (n: number) => `Totale dell'effetto bonus ${n}`,
+    togliEffetto: (nome: string) => `Togli l'effetto ${nome}`,
+    aggiungiEffetto: "Aggiungi un effetto",
     togli: "Togli il pezzo",
     alMassimo: "Al massimo",
     metti: "Metti un pezzo di questo set:",
@@ -72,9 +78,12 @@ const TESTI = testi({
     miglioramento: "Enhancement",
     base: "Base stat",
     effetti: "Bonus Effects",
-    effettiNota: "one per awakening",
+    effettiNota: "copy the total the game shows for the piece",
     nessunEffetto: "Bonus Effects come with the piece's awakenings.",
     effetto: (n: number) => `Bonus Effect ${n}`,
+    totale: (n: number) => `Total of Bonus Effect ${n}`,
+    togliEffetto: (nome: string) => `Remove the ${nome} effect`,
+    aggiungiEffetto: "Add an effect",
     togli: "Remove the piece",
     alMassimo: "Max it out",
     metti: "Put on a piece of this set:",
@@ -307,12 +316,25 @@ function PieceEditor({
   const main = pieceMain(gear, part, piece);
   const options = optionsOf(gear, part);
   const change = (patch: Partial<GearPiece>) => onChange({ ...piece, ...patch });
+  const own = mainOption(gear, part);
   const setAwakening = (awakening: number) => {
-    // gli effetti che mancano arrivano come l'effetto della statistica del pezzo al massimo
-    const fill = mainOption(gear, part);
-    const next = piece.options.slice(0, awakening);
-    while (next.length < awakening) next.push({ id: fill.id, value: fill.max });
-    change({ awakening, options: next });
+    // Ogni risveglio in piu' porta un tiro, come prima: l'effetto della statistica
+    // del pezzo al massimo, sommato alla sua riga. Con meno risvegli clampPiece
+    // toglie le ultime righe e abbassa i totali oltre il nuovo massimo.
+    const added = Math.max(0, awakening - piece.awakening) * own.max;
+    if (added === 0) return change({ awakening });
+    const effects = piece.effects.some((e) => e.id === own.id)
+      ? piece.effects.map((e) => (e.id === own.id ? { id: e.id, total: e.total + added } : e))
+      : [...piece.effects, { id: own.id, total: added }];
+    change({ awakening, effects });
+  };
+  const used = new Set(piece.effects.map((e) => e.id));
+  const unused = options.filter((o) => !used.has(o.id));
+  const addEffect = () => {
+    // prima la statistica del pezzo, se manca; un tiro al massimo, e gli altri
+    // totali scendono se superano il nuovo massimo (clampPiece)
+    const next = unused.find((o) => o.id === own.id) ?? unused[0]!;
+    change({ effects: [...piece.effects, { id: next.id, total: next.max }] });
   };
   const setRating = (rating: number) => {
     // il tiro resta alla stessa posizione fra minimo e massimo della rarita' nuova
@@ -396,44 +418,81 @@ function PieceEditor({
           {t.effetti} <span className="text-[12px] text-ink-3">· {t.effettiNota}</span>
         </span>
         {piece.awakening === 0 ? <p className="m-0 text-[12px] text-ink-3">{t.nessunEffetto}</p> : null}
-        {piece.options.slice(0, piece.awakening).map((roll, i) => {
-          const option = options.find((o) => o.id === roll.id) ?? options[0]!;
-          const setOption = (next: { id: number; value: number }) =>
-            change({ options: piece.options.map((o, j) => (j === i ? next : o)) });
+        {piece.effects.map((effect, i) => {
+          const option = options.find((o) => o.id === effect.id) ?? options[0]!;
+          const rows = piece.effects.length;
+          const range = effectRange(option, piece.awakening, rows);
+          const name = inLingua(option.name, locale) ?? String(option.id);
+          const setEffect = (next: GearEffectTotal) =>
+            change({ effects: piece.effects.map((e, j) => (j === i ? next : e)) });
           return (
-            // una riga per effetto quando la scheda e' larga: cinque effetti in colonna erano alti 450px
-            <div key={i} className="grid items-center gap-x-3 gap-y-1 @lg:grid-cols-[minmax(0,210px)_minmax(0,1fr)]">
+            // Una riga per effetto quando la scheda e' larga. Stretta, la tendina
+            // sta sopra, e il numero col comando per togliere sotto: l'ordine e'
+            // quello della tastiera in tutte e due le misure.
+            <div
+              key={i}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 @lg:grid-cols-[minmax(0,210px)_minmax(0,1fr)_auto]"
+            >
               <select
                 aria-label={t.effetto(i + 1)}
                 value={option.id}
                 onChange={(event) => {
                   const next = options.find((o) => o.id === Number(event.target.value))!;
-                  // al cambio di effetto, il valore resta alla stessa altezza del suo intervallo
-                  const ratio = (roll.value - option.min) / (option.max - option.min || 1);
-                  setOption({ id: next.id, value: next.min + (next.max - next.min) * ratio });
+                  const to = effectRange(next, piece.awakening, rows);
+                  // al cambio di effetto, il totale resta alla stessa altezza del suo intervallo
+                  const ratio = (effect.total - range.min) / (range.max - range.min || 1);
+                  setEffect({ id: next.id, total: to.min + (to.max - to.min) * ratio });
                 }}
-                className="w-full min-w-0 border border-rule bg-paper px-2 py-1 text-ink"
+                className="col-span-2 w-full min-w-0 border border-rule bg-paper px-2 py-1 text-ink max-sm:min-h-11 @lg:col-span-1"
               >
-                {options.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {inLingua(o.name, locale)} ({formatStat(o.min, locale)}-{formatStat(o.max, locale)}%)
-                  </option>
-                ))}
+                {/* gli effetti gia' in un'altra riga no: il gioco li somma in una */}
+                {options
+                  .filter((o) => o.id === option.id || !used.has(o.id))
+                  .map((o) => {
+                    const r = effectRange(o, piece.awakening, rows);
+                    return (
+                      <option key={o.id} value={o.id}>
+                        {inLingua(o.name, locale)} ({formatStat(r.min, locale)}-{formatStat(r.max, locale)}%)
+                      </option>
+                    );
+                  })}
               </select>
-              <RangeField
-                id={`${id}-effetto-${i}`}
-                label={<span className="sr-only">{t.effetto(i + 1)}</span>}
-                min={option.min}
-                max={option.max}
-                step={gear.rules.optionStep}
-                value={roll.value}
-                suffix="%"
-                onChange={(value) => setOption({ id: option.id, value })}
-                after={roll.value >= option.max ? <span className="text-[12px] font-semibold text-gold">MAX</span> : null}
-              />
+              <div className="min-w-0">
+                <RangeField
+                  id={`${id}-effetto-${i}`}
+                  label={<span className="sr-only">{t.totale(i + 1)}</span>}
+                  min={range.min}
+                  max={range.max}
+                  step={gear.rules.optionStep}
+                  value={effect.total}
+                  suffix="%"
+                  onChange={(total) => setEffect({ id: option.id, total })}
+                  after={effect.total >= range.max ? <span className="text-[12px] font-semibold text-gold">MAX</span> : null}
+                />
+              </div>
+              <button
+                type="button"
+                aria-label={t.togliEffetto(name)}
+                title={t.togliEffetto(name)}
+                onClick={() => change({ effects: piece.effects.filter((_, j) => j !== i) })}
+                className={cx(
+                  "p5-cut grid h-8 w-8 shrink-0 cursor-pointer place-items-center max-sm:h-11 max-sm:w-11",
+                  buttonColors("ghost"),
+                )}
+              >
+                <IconClose size={16} />
+              </button>
             </div>
           );
         })}
+        {piece.effects.length < piece.awakening && unused.length > 0 ? (
+          <div>
+            <button type="button" onClick={addEffect} className={buttonClass("ghost", "sm", "max-sm:h-11")}>
+              <IconPlus size={14} />
+              {t.aggiungiEffetto}
+            </button>
+          </div>
+        ) : null}
       </div>
     </div>
   );

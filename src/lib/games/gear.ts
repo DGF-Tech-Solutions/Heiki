@@ -50,14 +50,29 @@ export interface GearPiece {
   readonly plus: number;
   /** il tiro della statistica principale, fra il minimo e il massimo della rarita' */
   readonly roll: number;
-  /** gli effetti bonus: uno per risveglio */
-  readonly options: readonly GearOptionRoll[];
+  /**
+   * gli effetti bonus, una riga per effetto col suo totale: quello che il gioco
+   * scrive sul pezzo («Attacco +13,9%»). Ogni risveglio aggiunge un tiro di un
+   * effetto del gruppo della parte, ma il gioco mostra solo la somma per
+   * effetto, e i tiri non si vedono (18/11). Un effetto al piu' una volta, al
+   * piu' tante righe quanti i risvegli.
+   */
+  readonly effects: readonly GearEffectTotal[];
 }
 
-export interface GearOptionRoll {
+export interface GearEffectTotal {
   /** l'effetto (DB_weapon_option.id) */
   readonly id: number;
-  /** in punti percentuali, a passi di 0,1 */
+  /** la somma dei suoi tiri, in punti percentuali, a passi di 0,1 */
+  readonly total: number;
+}
+
+/**
+ * Un tiro solo: la forma delle configurazioni salvate nel browser fino al 18/11,
+ * un tiro per risveglio. Si rilegge con `effectsFromRolls`.
+ */
+export interface GearOptionRoll {
+  readonly id: number;
   readonly value: number;
 }
 
@@ -119,36 +134,92 @@ export function pieceMain(index: GearIndex, part: number, piece: GearPiece, engr
   return piece.roll + upgrades * row.step;
 }
 
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, Number.isFinite(value) ? value : max));
+
+/** a passi di `rules.optionStep`, senza la coda della virgola mobile (2.3000000000000003) */
+function snapOption(index: GearIndex, value: number): number {
+  const step = index.rules.optionStep;
+  return Math.round(Math.round(value / step) * step * 1e4) / 1e4;
+}
+
+function clampAwakening(index: GearIndex, awakening: number): number {
+  return Math.round(clamp(awakening, 0, index.rules.awakenings));
+}
+
+/**
+ * Fra quanto e quanto puo' stare il totale di un effetto, su un pezzo con
+ * `awakening` risvegli e `rows` effetti diversi. Ogni risveglio aggiunge un tiro
+ * di un effetto, fra il suo min e il suo max. L'effetto ha almeno un tiro, quindi
+ * almeno `min`; e al piu' tutti i risvegli che restano dopo aver dato un tiro a
+ * ognuno degli altri effetti presenti, quindi (risvegli - righe + 1) x `max`: con
+ * cinque risvegli un effetto solo arriva a 15%, uno di due effetti a 12%.
+ */
+export function effectRange(option: GearOption, awakening: number, rows: number): { min: number; max: number } {
+  return { min: option.min, max: Math.max(1, awakening - rows + 1) * option.max };
+}
+
 /**
  * Un pezzo come lo permette il gioco: set e rarita' che esistono, risvegli e
  * «+N» fra 0 e 5, il tiro intero fra minimo e massimo, gli effetti bonus del
- * gruppo della parte e non piu' dei risvegli, coi valori a passi di 0,1, e
- * l'incisione solo se il pezzo e' al massimo. Serve a quello che arriva dal
- * browser (una configurazione salvata con dati vecchi) e dai comandi.
+ * gruppo della parte, ognuno una volta, non piu' righe dei risvegli (con meno
+ * risvegli si tolgono le ultime) e ogni totale dentro `effectRange` a passi di
+ * 0,1, e l'incisione solo se il pezzo e' al massimo. Serve a quello che arriva
+ * dal browser (una configurazione salvata con dati vecchi) e dai comandi.
  */
 export function clampPiece(index: GearIndex, part: number, piece: GearPiece): GearPiece | null {
   if (!index.sets.some((s) => s.id === piece.set)) return null;
   const ratings = index.rules.obtainableRatings;
   const rating = ratings.includes(piece.rating) ? piece.rating : ratings[ratings.length - 1]!;
-  const clamp = (value: number, min: number, max: number) =>
-    Math.min(max, Math.max(min, Number.isFinite(value) ? value : max));
-  const awakening = Math.round(clamp(piece.awakening, 0, index.rules.awakenings));
+  const awakening = clampAwakening(index, piece.awakening);
   const plus = Math.round(clamp(piece.plus, 0, index.rules.upgradesPerAwakening));
   const row = gearValue(index, part, rating);
   const roll = Math.round(clamp(piece.roll, row.min, row.max));
   const allowed = optionsOf(index, part);
-  const step = index.rules.optionStep;
-  const options = piece.options.slice(0, awakening).flatMap((roll) => {
-    const option = allowed.find((o) => o.id === roll.id);
-    if (!option) return [];
-    const snapped = Math.round(clamp(roll.value, option.min, option.max) / step) * step;
-    return [{ id: option.id, value: Math.round(snapped * 1e4) / 1e4 }];
+  const seen = new Set<number>();
+  const kept = piece.effects
+    .flatMap((effect) => {
+      const option = allowed.find((o) => o.id === effect.id);
+      if (!option || seen.has(option.id)) return [];
+      seen.add(option.id);
+      return [{ option, total: effect.total }];
+    })
+    .slice(0, awakening);
+  const effects = kept.map(({ option, total }) => {
+    const range = effectRange(option, awakening, kept.length);
+    return { id: option.id, total: snapOption(index, clamp(total, range.min, range.max)) };
   });
-  const next = { set: piece.set, rating, engraved: false, awakening, plus, roll, options };
+  const next = { set: piece.set, rating, engraved: false, awakening, plus, roll, effects };
   return { ...next, engraved: piece.engraved && canEngrave(index, next) };
 }
 
-/** Un pezzo al massimo: SSR inciso (UR), +5 coi cinque risvegli, tiro massimo, cinque volte l'effetto della sua statistica al massimo. */
+/**
+ * I tiri singoli delle configurazioni salvate fino al 18/11 (uno per risveglio)
+ * come righe a totale. Ogni tiro si sistema come allora (solo i primi
+ * `awakening`, solo gli effetti della parte, fra min e max a passi di 0,1), poi
+ * quelli dello stesso effetto si sommano: gearTotals li sommava gia' per parola
+ * chiave, quindi i numeri restano quelli di prima. E le righe stanno sempre nei
+ * limiti di clampPiece: c tiri valgono fra min e c x max, e ogni altro effetto
+ * presente ha almeno un tiro, quindi c <= risvegli - righe + 1.
+ */
+export function effectsFromRolls(
+  index: GearIndex,
+  part: number,
+  awakening: number,
+  rolls: readonly GearOptionRoll[],
+): GearEffectTotal[] {
+  const allowed = optionsOf(index, part);
+  const totals = new Map<number, number>();
+  for (const roll of rolls.slice(0, clampAwakening(index, awakening))) {
+    const option = allowed.find((o) => o.id === roll.id);
+    if (!option) continue;
+    const value = snapOption(index, clamp(roll.value, option.min, option.max));
+    totals.set(option.id, (totals.get(option.id) ?? 0) + value);
+  }
+  return [...totals].map(([id, total]) => ({ id, total: snapOption(index, total) }));
+}
+
+/** Un pezzo al massimo: SSR inciso (UR), +5 coi cinque risvegli, tiro massimo, l'effetto della sua statistica al massimo coi cinque risvegli (15%). */
 export function maxPiece(index: GearIndex, part: number, set: number): GearPiece {
   const rating = index.rules.obtainableRatings[index.rules.obtainableRatings.length - 1]!;
   const option = mainOption(index, part);
@@ -159,7 +230,7 @@ export function maxPiece(index: GearIndex, part: number, set: number): GearPiece
     awakening: index.rules.awakenings,
     plus: index.rules.upgradesPerAwakening,
     roll: gearValue(index, part, rating).max,
-    options: Array.from({ length: index.rules.awakenings }, () => ({ id: option.id, value: option.max })),
+    effects: [{ id: option.id, total: effectRange(option, index.rules.awakenings, 1).max }],
   };
 }
 
@@ -225,9 +296,11 @@ export function gearTotals(index: GearIndex, build: GearBuild, engraving = true)
     const part = index.parts[i];
     if (!part) return;
     flat[part.stat] += pieceMain(index, part.part, piece, engraving);
-    for (const roll of piece.options.slice(0, piece.awakening)) {
-      const option = index.options.find((o) => o.id === roll.id);
-      if (option) passive(option.stat, option.mode, roll.value);
+    // ogni riga e' una passiva col suo totale: lo stesso che sommare i suoi tiri,
+    // perche' le passive della stessa parola chiave si sommano
+    for (const effect of piece.effects.slice(0, piece.awakening)) {
+      const option = index.options.find((o) => o.id === effect.id);
+      if (option) passive(option.stat, option.mode, effect.total);
     }
     counts.set(piece.set, (counts.get(piece.set) ?? 0) + 1);
   });

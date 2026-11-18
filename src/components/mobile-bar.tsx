@@ -28,14 +28,15 @@ const TESTI = testi({
 export function MobileBar({ game, hasReleases }: { game: string; hasReleases: boolean }) {
   const t = TESTI[useLocale()];
   const pathname = usePathname();
-  // la voce attiva: icona piena e un filetto sopra (prima solo il colore
-  // del testo, che sul telefono al sole non si distingueva); premuta, affonda
+  // la voce attiva: il blocco bianco con l'icona piena, come «dove sei» nella barra
+  // laterale e nel menu (scelta dell'utente del 18/11; prima un filetto sopra, e prima
+  // ancora solo il colore del testo, che al sole non si distingueva); premuta, affonda
   const item =
-    "p5-press relative flex min-h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 border-0 bg-transparent font-display text-[11px] font-extrabold uppercase tracking-[0.04em] [font-variation-settings:'wdth'_85]";
+    "p5-press relative flex min-h-14 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5 border-0 font-display text-[11px] font-extrabold uppercase tracking-[0.04em] [font-variation-settings:'wdth'_85]";
   const here = (path: string) => pathname === `/${game}${path}` || pathname.startsWith(`/${game}${path}/`);
-  const blade = (
-    <span aria-hidden className="absolute inset-x-[22%] top-0 h-[3px] bg-brand" />
-  );
+  // il fondo sta solo qui e non in `item`: con `bg-transparent` anche li', sullo stesso
+  // elemento vinceva quello, e la voce attiva era nera su nero (18/11)
+  const look = (active: boolean) => (active ? "bg-select text-on-select" : "bg-transparent text-ink-2");
   const eroi = here("/eroi");
   const uscite = here("/uscite");
 
@@ -44,23 +45,21 @@ export function MobileBar({ game, hasReleases }: { game: string; hasReleases: bo
       aria-label={t.barra}
       className="fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-mark bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <Link href={`/${game}/eroi`} aria-current={eroi ? "page" : undefined} className={cx(item, eroi ? "text-ink" : "text-ink-2")}>
-        {eroi ? blade : null}
-        <IconHeroes size={21} weight={eroi ? "fill" : "bold"} className={eroi ? "text-brand-deep" : undefined} />
+      <Link href={`/${game}/eroi`} aria-current={eroi ? "page" : undefined} className={cx(item, look(eroi))}>
+        <IconHeroes size={21} weight={eroi ? "fill" : "bold"} />
         {t.eroi}
       </Link>
       {hasReleases ? (
-        <Link href={`/${game}/uscite`} aria-current={uscite ? "page" : undefined} className={cx(item, uscite ? "text-ink" : "text-ink-2")}>
-          {uscite ? blade : null}
-          <IconCalendar size={21} weight={uscite ? "fill" : "bold"} className={uscite ? "text-brand-deep" : undefined} />
+        <Link href={`/${game}/uscite`} aria-current={uscite ? "page" : undefined} className={cx(item, look(uscite))}>
+          <IconCalendar size={21} weight={uscite ? "fill" : "bold"} />
           {t.uscite}
         </Link>
       ) : null}
-      <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))} className={cx(item, "text-ink-2")}>
+      <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT))} className={cx(item, look(false))}>
         <IconSearch size={21} />
         {t.cerca}
       </button>
-      <button type="button" popoverTarget="menu-sezioni" className={cx(item, "text-ink-2")}>
+      <button type="button" popoverTarget="menu-sezioni" className={cx(item, look(false))}>
         <IconMenu size={21} />
         {t.menu}
       </button>

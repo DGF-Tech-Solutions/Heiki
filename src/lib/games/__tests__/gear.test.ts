@@ -22,6 +22,7 @@ import {
   costumeLevel,
   costumeMaxStep,
   costumeTotals,
+  effectsFromRolls,
   fateContribution,
   fateEffectAt,
   gearTotals,
@@ -46,7 +47,7 @@ const preset = (key: string) => GEAR_PRESETS.find((p) => p.key === key)!;
 describe("equipaggiamento: la statistica principale", () => {
   it("un pezzo SSR a +30 e' tiro + 30 miglioramenti; inciso prende la riga UR alla stessa posizione", () => {
     // il bracciale (parte 1) SSR va da 390 a 520, +24 a miglioramento; UR da 510 a 680, +32
-    const piece: GearPiece = { set: 1, rating: 5, engraved: false, awakening: 5, plus: 5, roll: 455, options: [] };
+    const piece: GearPiece = { set: 1, rating: 5, engraved: false, awakening: 5, plus: 5, roll: 455, effects: [] };
     expect(pieceMain(GEAR, 1, piece)).toBe(455 + 30 * 24);
     expect(pieceMain(GEAR, 1, { ...piece, engraved: true })).toBe(510 + 170 * 0.5 + 30 * 32);
     // lo stesso pezzo inciso addosso a un altro eroe vale come non inciso
@@ -59,29 +60,137 @@ describe("equipaggiamento: la statistica principale", () => {
     expect(massimi).toEqual([1640, 820, 16400, 840, 420, 8400]);
   });
 
-  it("si incide solo al massimo, e un pezzo sistemato non ha piu' effetti dei risvegli", () => {
+  it("si incide solo al massimo, e un pezzo sistemato ha solo effetti della sua parte", () => {
     const piece = maxPiece(GEAR, 1, 1);
     expect(canEngrave(GEAR, piece)).toBe(true);
     expect(canEngrave(GEAR, { ...piece, plus: 4 })).toBe(false);
     const clamped = clampPiece(GEAR, 1, { ...piece, awakening: 2, roll: 9999 })!;
     expect(clamped.engraved).toBe(false);
-    expect(clamped.options).toHaveLength(2);
     expect(clamped.roll).toBe(520);
     // un effetto di un altro gruppo (la Difesa% sta sulle parti di difesa) si toglie
     const difesa = mainOption(GEAR, 2);
-    expect(clampPiece(GEAR, 1, { ...piece, options: [{ id: difesa.id, value: 3 }] })!.options).toEqual([]);
-    // i valori vanno a passi di 0,1 dentro il loro intervallo
+    expect(clampPiece(GEAR, 1, { ...piece, effects: [{ id: difesa.id, total: 3 }] })!.effects).toEqual([]);
+    // i totali vanno a passi di 0,1
     const attacco = mainOption(GEAR, 1);
-    expect(clampPiece(GEAR, 1, { ...piece, options: [{ id: attacco.id, value: 2.349 }] })!.options[0]!.value).toBe(2.3);
+    expect(clampPiece(GEAR, 1, { ...piece, effects: [{ id: attacco.id, total: 13.949 }] })!.effects).toEqual([
+      { id: attacco.id, total: 13.9 },
+    ]);
     expect(clampPiece(GEAR, 1, { ...piece, set: 999 })).toBeNull();
+  });
+});
+
+describe("equipaggiamento: gli effetti bonus a totale", () => {
+  const option = (part: number, stat: string) =>
+    GEAR.options.find((o) => o.group === GEAR.parts[part - 1]!.group && o.stat === stat)!;
+  const attacco = option(1, "atk");
+  const critico = option(1, "critPer");
+  const danno = option(1, "critAtkPer");
+  const perforazione = option(1, "fixedAtkPer");
+  const base = maxPiece(GEAR, 1, 1);
+
+  it("di partenza una riga sola: l'effetto della statistica del pezzo, cinque risvegli al massimo", () => {
+    expect(base.effects).toEqual([{ id: attacco.id, total: 15 }]);
+    for (const part of GEAR.parts) {
+      const effects = maxPiece(GEAR, part.part, 1).effects;
+      expect(effects).toEqual([{ id: mainOption(GEAR, part.part).id, total: 15 }]);
+    }
+  });
+
+  it("il totale sta fra il minimo di un tiro e (risvegli - righe + 1) tiri al massimo", () => {
+    // da solo, cinque tiri: fino a 15%; sotto il minimo di un tiro risale
+    expect(clampPiece(GEAR, 1, { ...base, effects: [{ id: attacco.id, total: 99 }] })!.effects).toEqual([
+      { id: attacco.id, total: 15 },
+    ]);
+    expect(clampPiece(GEAR, 1, { ...base, effects: [{ id: attacco.id, total: 0.2 }] })!.effects).toEqual([
+      { id: attacco.id, total: attacco.min },
+    ]);
+    // con un secondo effetto, ognuno ha al piu' quattro tiri: Attacco 12%, Possibilita' critico 18%
+    const two = clampPiece(GEAR, 1, {
+      ...base,
+      effects: [
+        { id: attacco.id, total: 15 },
+        { id: critico.id, total: 20 },
+      ],
+    })!;
+    expect(two.effects).toEqual([
+      { id: attacco.id, total: 12 },
+      { id: critico.id, total: 18 },
+    ]);
+  });
+
+  it("non piu' righe dei risvegli, un effetto una volta sola; con meno risvegli si tolgono le ultime", () => {
+    const four = [
+      { id: attacco.id, total: 3 },
+      { id: critico.id, total: 4.5 },
+      { id: danno.id, total: 6 },
+      { id: perforazione.id, total: 6 },
+    ];
+    // il doppione si toglie, e con tre risvegli le righe in eccesso dall'ultima
+    const clamped = clampPiece(GEAR, 1, { ...base, awakening: 3, effects: [four[0]!, { id: attacco.id, total: 9 }, ...four.slice(1)] })!;
+    expect(clamped.effects.map((e) => e.id)).toEqual([attacco.id, critico.id, danno.id]);
+    // risvegli abbassati a due: restano due righe, un tiro ciascuna
+    const lowered = clampPiece(GEAR, 1, { ...base, awakening: 2, effects: [{ id: attacco.id, total: 9 }, four[1]!, four[2]!] })!;
+    expect(lowered.effects).toEqual([
+      { id: attacco.id, total: 3 },
+      { id: critico.id, total: 4.5 },
+    ]);
+    // un effetto solo: Attacco 9% (tre tiri) scende a 6% con due risvegli
+    expect(clampPiece(GEAR, 1, { ...base, awakening: 2, effects: [{ id: attacco.id, total: 9 }] })!.effects).toEqual([
+      { id: attacco.id, total: 6 },
+    ]);
+    expect(clampPiece(GEAR, 1, { ...base, awakening: 0, effects: four })!.effects).toEqual([]);
+  });
+
+  it("effetti di statistiche diverse sullo stesso pezzo: percentuali che moltiplicano e punti che si aggiungono", () => {
+    const piece = clampPiece(GEAR, 1, {
+      ...base,
+      effects: [
+        { id: attacco.id, total: 8.7 },
+        { id: critico.id, total: 4.2 },
+        { id: danno.id, total: 5.5 },
+      ],
+    })!;
+    expect(piece.effects).toEqual([
+      { id: attacco.id, total: 8.7 },
+      { id: critico.id, total: 4.2 },
+      { id: danno.id, total: 5.5 },
+    ]);
+    const totals = gearTotals(GEAR, [piece, null, null, null, null, null]);
+    expect(totals.percent.atk).toBeCloseTo(8.7, 9);
+    expect(totals.points.critPer).toBeCloseTo(4.2, 9);
+    expect(totals.points.critAtkPer).toBeCloseTo(5.5, 9);
+    const out = applyGear({ atk: 1000, critPer: 10, critAtkPer: 100 }, totals);
+    expect(out.atk).toBeCloseTo((1000 + pieceMain(GEAR, 1, piece)) * 1.087, 6);
+    expect(out.critPer).toBeCloseTo(14.2, 9);
+    expect(out.critAtkPer).toBeCloseTo(105.5, 9);
+  });
+
+  it("i tiri singoli di una configurazione vecchia si sommano per effetto, coi limiti di allora", () => {
+    const difesa = mainOption(GEAR, 2);
+    const rolls = [
+      { id: attacco.id, value: 2.349 },
+      { id: critico.id, value: 4.5 },
+      { id: difesa.id, value: 3 },
+      { id: attacco.id, value: 99 },
+      // oltre i quattro risvegli: non contava
+      { id: danno.id, value: 6 },
+    ];
+    // come prima: 2,3 (a passi di 0,1) + 3 (riportato al massimo di un tiro); la Difesa% non e' del braccialetto
+    expect(effectsFromRolls(GEAR, 1, 4, rolls)).toEqual([
+      { id: attacco.id, total: 5.3 },
+      { id: critico.id, total: 4.5 },
+    ]);
+    // i totali che ne escono passano da clampPiece senza cambiare
+    const piece = { ...base, awakening: 4, effects: effectsFromRolls(GEAR, 1, 4, rolls) };
+    expect(clampPiece(GEAR, 1, piece)!.effects).toEqual(piece.effects);
   });
 });
 
 describe("equipaggiamento: set e totali", () => {
   it("un set conta pezzi / pezzi del set volte: sei Muro di ferro sono Difesa +60%", () => {
-    const muro = GEAR.parts.map((p) => ({ ...maxPiece(GEAR, p.part, 7), options: [], awakening: 0, plus: 0, engraved: false }));
+    const muro = GEAR.parts.map((p) => ({ ...maxPiece(GEAR, p.part, 7), effects: [], awakening: 0, plus: 0, engraved: false }));
     expect(gearTotals(GEAR, muro).percent.def).toBe(60);
-    const carica = GEAR.parts.map((p) => ({ ...maxPiece(GEAR, p.part, 1), options: [], awakening: 0, plus: 0, engraved: false }));
+    const carica = GEAR.parts.map((p) => ({ ...maxPiece(GEAR, p.part, 1), effects: [], awakening: 0, plus: 0, engraved: false }));
     // sei pezzi di un set da quattro: una volta sola
     expect(gearTotals(GEAR, carica).percent.atk).toBe(20);
   });
@@ -101,11 +210,11 @@ describe("equipaggiamento: set e totali", () => {
     const build = presetBuild(GEAR, { four: 1, two: 7 }).map((piece, i) => {
       const part = i + 1;
       const pick = (stat: string) => GEAR.options.find((o) => o.group === GEAR.parts[i]!.group && o.stat === stat)!;
-      // anello: Danno critico; orecchini: Difesa critico; runa: Furto di vita (5 volte al massimo)
+      // anello: Danno critico; orecchini: Difesa critico; runa: Furto di vita (5 tiri al massimo)
       const stat = part === 4 ? "critAtkPer" : part === 5 ? "critDefPer" : part === 6 ? "hpStealPer" : null;
       if (!stat || !piece) return piece;
       const option = pick(stat);
-      return { ...piece, options: Array.from({ length: 5 }, () => ({ id: option.id, value: option.max })) };
+      return { ...piece, effects: [{ id: option.id, total: 5 * option.max }] };
     });
     const out = applyGear(max, gearTotals(GEAR, build));
     expect(shownValue("atk", out.atk!)).toBe(15054);

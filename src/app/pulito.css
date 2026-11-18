@@ -374,14 +374,18 @@ section.rounded-card {
 .p5-btn.barra-filtri[aria-expanded="true"] {
   background: var(--color-piastra);
 }
+/*
+ * I campi di ricerca e ordine: il bordo a 3:1 sul fondo (WCAG 1.4.11), il gettone
+ * `rule-strong`. Fino al 18/11 era `rule`, 1,46:1: si distingueva appena dal nero.
+ */
 .barra-ordine {
-  border-color: var(--color-rule);
+  border-color: var(--color-rule-strong);
   border-radius: 0;
   font-size: 14px;
 }
 .barra-ordine:hover {
   background: var(--color-piastra);
-  border-color: var(--color-rule);
+  border-color: var(--color-rule-strong);
 }
 .barra-ordine:focus {
   border-color: var(--color-ink-3);
@@ -396,7 +400,7 @@ section.rounded-card {
 input[type="search"].p5-cut {
   --color-plate: transparent;
   --color-on-plate: var(--color-ink);
-  box-shadow: inset 0 0 0 1px var(--color-rule);
+  box-shadow: inset 0 0 0 1px var(--color-rule-strong);
   font-weight: 400;
 }
 input[type="search"].p5-cut:focus {
@@ -422,7 +426,7 @@ header.sticky a[href="/"] {
 /* il campo della ricerca rapida */
 header.sticky button.p5-cut.bg-plate {
   background: none;
-  box-shadow: inset 0 0 0 1px var(--color-rule);
+  box-shadow: inset 0 0 0 1px var(--color-rule-strong);
   color: var(--color-ink-3);
   font-weight: 400;
   transition:

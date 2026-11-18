@@ -102,9 +102,11 @@ export function HeroStage({
   headingLevel?: "p" | "h1" | "h2";
   /**
    * La targa con altro che l'eroe: nella home il titolo della pagina sopra l'ultimo
-   * eroe uscito.
+   * eroe uscito. `kicker` sta sopra il titolo (il nome nel profilo), `note` sotto: dal
+   * 18/11 «Ultima uscita» in Home e nel menu del gioco va sotto, perche' un'etichetta
+   * sopra il titolo e' contro le regole del 24/10.
    */
-  plate?: { readonly kicker: string; readonly title: string };
+  plate?: { readonly kicker?: string; readonly title: string; readonly note?: string };
   art?: StageArt;
   /** il cut-in al posto dell'illustrazione: solo la testa della scheda */
   cutInSrc?: string;
@@ -112,7 +114,7 @@ export function HeroStage({
   tint?: string;
 }) {
   const name = plate?.title ?? heroName(hero, locale);
-  const epithet = plate?.kicker ?? heroEpithet(hero, locale);
+  const epithet = plate ? plate.kicker : heroEpithet(hero, locale);
   const tint = tintOverride ?? affinity?.color ?? "var(--color-brand)";
   const Heading = headingLevel;
   const splash = heroSplashSrc(game, hero.id);
@@ -152,8 +154,10 @@ export function HeroStage({
       ) : null}
 
       <div key={`${hero.id}-targa`} className="stage-plate absolute">
-        <p className="stage-epithet m-0">{epithet}</p>
+        {epithet ? <p className="stage-epithet m-0">{epithet}</p> : null}
         <Heading className="stage-name m-0">{name}</Heading>
+        {/* la riga sotto ha l'aspetto dell'epiteto: testo grigio, non un'etichetta */}
+        {plate?.note ? <p className="stage-epithet stage-note m-0">{plate.note}</p> : null}
         {badges && badges.length > 0 ? (
           <ul className="stage-badges m-0 flex list-none flex-wrap gap-1.5 p-0">
             {badges.map((badge) => (

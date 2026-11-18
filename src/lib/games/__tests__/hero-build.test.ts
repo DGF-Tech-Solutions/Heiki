@@ -84,8 +84,30 @@ describe("quello che si rilegge dal browser", () => {
     expect(parsed.superAwaken).toBe(0);
     expect(parsed.relic).toEqual(defaultBuild(data).relic);
     expect(parsed.gear[0]).toMatchObject({ rating: 5, awakening: 5, plus: 0, roll: 520, engraved: false });
-    expect(parsed.gear[0]!.options).toEqual([{ id: 1, value: 3 }]);
+    // un tiro vecchio (`options`) oltre il massimo: 3, come prima
+    expect(parsed.gear[0]!.effects).toEqual([{ id: 1, total: 3 }]);
     expect(parsed.gear[1]).toBeNull();
+    // le righe a totale (`effects`): doppioni ed effetti di altre parti via, il totale nei suoi limiti
+    const rows = parseBuild(
+      {
+        gear: [
+          {
+            set: 1,
+            rating: 5,
+            awakening: 3,
+            plus: 5,
+            roll: 520,
+            effects: [{ id: 1, total: 99 }, { id: 1, total: 2 }, { id: 5, total: 3 }, { id: 3, total: "x" }, "x"],
+          },
+        ],
+      },
+      data,
+    );
+    // Attacco e Possibilita' critico: due righe su tre risvegli, Attacco al piu' due tiri
+    expect(rows.gear[0]!.effects).toEqual([
+      { id: 1, total: 6 },
+      { id: 3, total: 1.5 },
+    ]);
     expect(parsed.costumes.body.every((c) => c === null)).toBe(true);
     // non si associa a se stesso
     expect(parsed.associate).toBeNull();
@@ -97,22 +119,32 @@ describe("quello che si rilegge dal browser", () => {
  * equipaggiato. Sei pezzi UR incisi (4 Vita, 2 Muro di ferro), 5 abiti, un'arma, 3
  * oggetti cosmetici, la Reliquia senza potenziamenti, Mossa finale al massimo, niente
  * Vero risveglio. Il gioco mostra la somma degli effetti bonus di un pezzo («Attacco
- * +13,9%»), non i singoli: qui sono divisi in cinque, ma conta la somma. I tiri non si
- * vedono: sono quelli che ridanno il numero del pezzo, e la posizione che ne esce e'
- * la barra del gioco (89,23%, 92,31%, 98%, 90%, 100%, 97,29%).
+ * +13,9%»), non i singoli, e dal 18/11 il calcolatore prende quella: una riga col
+ * totale. I tiri della statistica principale non si vedono: sono quelli che ridanno
+ * il numero del pezzo, e la posizione che ne esce e' la barra del gioco (89,23%,
+ * 92,31%, 98%, 90%, 100%, 97,29%).
  */
 describe("sul gioco: Gowther compromesso equipaggiato", () => {
   const data = dataOf("1116501")!;
-  const piece = (set: number, roll: number, optionId: number, values: number[]) => ({
-    set,
-    rating: 5,
-    engraved: true,
-    awakening: 5,
-    plus: 5,
-    roll,
-    options: values.map((value) => ({ id: optionId, value })),
-  });
+  /**
+   * set, tiro della principale, il totale dell'effetto come lo mostra il gioco, e i
+   * cinque tiri in cui lo divideva questa prova fino al 18/11 (la forma salvata di allora)
+   */
+  const PIECES: readonly (readonly [number, number, number, readonly number[]])[] = [
+    [2, 506, 13.9, [2.8, 2.8, 2.8, 2.8, 2.7]],
+    [2, 255, 13.9, [2.8, 2.8, 2.8, 2.8, 2.7]],
+    [2, 5174, 14.6, [3, 3, 3, 3, 2.6]],
+    [2, 273, 14.2, [2.9, 2.9, 2.8, 2.8, 2.8]],
+    [7, 140, 13.2, [2.7, 2.7, 2.6, 2.6, 2.6]],
+    [7, 2781, 14.1, [2.9, 2.8, 2.8, 2.8, 2.8]],
+  ];
   const option = (part: number) => mainOption(GEAR, part).id;
+  const pieceOf = (i: number) => ({ set: PIECES[i]![0], rating: 5, engraved: true, awakening: 5, plus: 5, roll: PIECES[i]![1] });
+  const gear = PIECES.map(([, , total], i) => ({ ...pieceOf(i), effects: [{ id: option(i + 1), total }] }));
+  const legacyGear = PIECES.map(([, , , rolls], i) => ({
+    ...pieceOf(i),
+    options: rolls.map((value) => ({ id: option(i + 1), value })),
+  }));
   const raw = {
     level: 100,
     awaken: 6,
@@ -126,18 +158,29 @@ describe("sul gioco: Gowther compromesso equipaggiato", () => {
       weapon: [{ id: "871201", step: 9999 }, null, null, null, null],
       head: [{ id: "4116005", step: 0 }, { id: "4116001", step: 76 }, { id: "4116008", step: 9999 }, null, null],
     },
-    gear: [
-      piece(2, 506, option(1), [2.8, 2.8, 2.8, 2.8, 2.7]),
-      piece(2, 255, option(2), [2.8, 2.8, 2.8, 2.8, 2.7]),
-      piece(2, 5174, option(3), [3, 3, 3, 3, 2.6]),
-      piece(2, 273, option(4), [2.9, 2.9, 2.8, 2.8, 2.8]),
-      piece(7, 140, option(5), [2.7, 2.7, 2.6, 2.6, 2.6]),
-      piece(7, 2781, option(6), [2.9, 2.8, 2.8, 2.8, 2.8]),
-    ],
+    gear,
     associate: null,
   };
   const build = parseBuild(raw, data);
   const result = computeBuild(data, build);
+  const game: Record<string, number> = {
+    atk: 11963,
+    def: 11968,
+    hp: 207273,
+    fixedAtkPer: 109.5,
+    fixedDefPer: 106,
+    hpRegenPer: 101,
+    critPer: 121,
+    critAtkPer: 237.5,
+    critResPer: 108,
+    critDefPer: 116,
+    hpRecoveryPer: 131.5,
+    hpStealPer: 14,
+  };
+
+  it("le righe a totale si rileggono come sono", () => {
+    expect(build.gear.map((p) => p!.effects)).toEqual(gear.map((p) => p.effects));
+  });
 
   it("il valore di ogni pezzo inciso, e quanto aggiunge l'incisione, sono quelli del gioco", () => {
     const shown = [1622, 813, 16366, 831, 420, 8376];
@@ -151,21 +194,14 @@ describe("sul gioco: Gowther compromesso equipaggiato", () => {
   });
 
   it("le dodici statistiche della scheda dell'eroe sono quelle del gioco", () => {
-    const game: Record<string, number> = {
-      atk: 11963,
-      def: 11968,
-      hp: 207273,
-      fixedAtkPer: 109.5,
-      fixedDefPer: 106,
-      hpRegenPer: 101,
-      critPer: 121,
-      critAtkPer: 237.5,
-      critResPer: 108,
-      critDefPer: 116,
-      hpRecoveryPer: 131.5,
-      hpStealPer: 14,
-    };
     for (const [key, value] of Object.entries(game)) expect(shownValue(key, result.withGear[key]!), key).toBe(value);
+  });
+
+  it("la stessa configurazione salvata prima del 18/11, coi tiri singoli, da' gli stessi numeri", () => {
+    const legacy = parseBuild({ ...raw, gear: legacyGear }, data);
+    expect(legacy.gear).toEqual(build.gear);
+    const out = computeBuild(data, legacy);
+    for (const [key, value] of Object.entries(game)) expect(shownValue(key, out.withGear[key]!), key).toBe(value);
   });
 
   it("la classe di combattimento e' quella del gioco, con e senza equipaggiamento", () => {

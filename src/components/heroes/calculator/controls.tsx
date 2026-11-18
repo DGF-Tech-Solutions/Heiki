@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { IconStar } from "@/components/icons";
 import { buttonClass, chipClass, cx, numeric, rankChipColors } from "@/components/ui";
 import { rem } from "@/lib/rem";
@@ -317,6 +317,10 @@ export function RangeField({
   suffix?: string;
   after?: ReactNode;
 }) {
+  // Quello che si sta scrivendo nella casella, finche' non e' un numero dentro
+  // l'intervallo: riportato subito al minimo, il primo «1» di «13,5» in un totale
+  // che parte da 1,5 diventava «1,5», e poi «1,54». Si sistema quando si esce.
+  const [draft, setDraft] = useState<string | null>(null);
   return (
     // Una riga che va a capo e non una griglia a tre colonne: con un'etichetta e
     // un seguito lunghi («Potenziamento», «UR · liv. 30») la colonna dello slider
@@ -342,12 +346,20 @@ export function RangeField({
           min={min}
           max={max}
           step={step}
-          value={value}
+          value={draft ?? value}
           // la casella del numero prende il nome dall'etichetta dello slider, anche
           // quando e' un elemento (gli «Effetto bonus», 10/10: erano senza nome)
           aria-labelledby={`${id}-etichetta`}
           onChange={(event) => {
-            if (event.target.value !== "") onChange(Number(event.target.value));
+            const text = event.target.value;
+            const next = Number(text);
+            setDraft(text);
+            if (text !== "" && next >= min && next <= max) onChange(next);
+          }}
+          onBlur={() => {
+            const next = Number(draft);
+            if (draft && Number.isFinite(next) && (next < min || next > max)) onChange(Math.min(max, Math.max(min, next)));
+            setDraft(null);
           }}
           className={cx(numeric, "w-[4.5rem] border border-rule bg-paper px-2 py-1 text-right text-ink")}
         />
