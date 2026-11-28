@@ -275,7 +275,7 @@ interface SourceReleaseUpdate {
   ritorni?: string;
   armi_ur?: string;
   reliquie?: string;
-  evoluzioni_lr?: { colori: string[]; nome: string; heroId?: string }[];
+  evoluzioni_lr?: { colori: string[]; nome: string; heroId?: string; dal_client?: boolean }[];
   eventi?: string[];
   guerra_cavalieri?: string;
   boss_cavalieri?: string;
@@ -296,7 +296,16 @@ interface SourceCalendar {
   globale?: SourceReleaseUpdate[];
   eroi: Record<
     string,
-    { gb?: string; jpkr?: string; festival?: boolean; gbLr?: string; jpkrLr?: string; stendardo?: string; patch?: string }
+    {
+      gb?: string;
+      jpkr?: string;
+      festival?: boolean;
+      gbLr?: string;
+      jpkrLr?: string;
+      stendardo?: string;
+      patch?: string;
+      lr_patch?: string;
+    }
   >;
 }
 
@@ -430,6 +439,9 @@ if (!calendarSource) {
     // la riga, e allora date_uscita.py non scrive piu' questi due campi
     if (dated?.stendardo) entry.banner = dated.stendardo;
     if (dated?.patch) entry.patch = dated.patch;
+    // lo stesso per l'evoluzione LR: la patch che ha portato la skin LR (Freyr 08/10,
+    // Elatte 19/11/2026), finche' il foglio non lega una sua evoluzione all'eroe
+    if (dated?.lr_patch) entry.lrPatch = dated.lr_patch;
     releaseHeroes[id] = entry;
   }
 
@@ -481,6 +493,7 @@ if (!calendarSource) {
         name: lr.nome,
         colors: lr.colori,
         ...(lr.heroId ? { heroId: lr.heroId } : {}),
+        ...(lr.dal_client ? { fromClient: true } : {}),
       }));
     }
     if (update.eventi?.length) out.events = update.eventi;
@@ -1898,6 +1911,8 @@ const VOLTI_A_MANO: Readonly<Record<string, readonly [number, number]>> = {
   "2004501": [31, 43],
   "2006501": [54, 33],
   "2012501": [47, 34],
+  // 26/11: il calcolo cadeva sulla punta di un'ala (45, 17); il viso e' piu' in basso a sinistra
+  "2018501": [31, 40],
 };
 
 /** erosione o dilatazione con un quadrato di lato 2r+1, in due passate */

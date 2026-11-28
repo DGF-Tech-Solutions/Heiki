@@ -178,6 +178,35 @@ describe("calendario di Grand Cross", () => {
   });
 
   /*
+   * L'evoluzione LR senza riga nel foglio ha la data della patch che ha portato la
+   * skin LR (date_lr_dalla_patch in date_uscita.py): Freyr 1913501 l'08/10/2026 ed
+   * Elatte 1725003 il 19/11. Va nei due calendari con la stessa data, segnata dal
+   * client, e solo li': un'evoluzione segnata dal client senza `lrPatch` sull'eroe
+   * direbbe una fonte che la scheda non dichiara.
+   */
+  it("l'evoluzione LR dalla patch ha la data, una voce segnata in tutti e due i calendari, e dice la sua fonte", () => {
+    const fromPatch = Object.entries(releases?.heroes ?? {}).filter(([, release]) => release.lrPatch);
+    expect(Object.fromEntries(fromPatch.map(([id, r]) => [id, r.lrPatch]))).toMatchObject({
+      "1913501": "2026-10-08",
+      "1725003": "2026-11-19",
+    });
+    for (const [id, release] of fromPatch) {
+      expect(release.lrGlobal, id).toBe(release.lrPatch);
+      expect(release.lrJp, id).toBeDefined();
+      for (const region of regions) {
+        const rows = schedule(region).filter((u) => u.lrEvolutions?.some((lr) => lr.heroId === id));
+        expect(rows.map((u) => u.date), `${region} ${id}`).toEqual([region === "global" ? release.lrGlobal : release.lrJp]);
+        expect(rows[0]?.lrEvolutions?.find((lr) => lr.heroId === id)?.fromClient, `${region} ${id}`).toBe(true);
+      }
+    }
+    for (const region of regions) {
+      for (const lr of schedule(region).flatMap((u) => (u.lrEvolutions ?? []).filter((e) => e.fromClient))) {
+        expect(releases?.heroes[lr.heroId ?? ""]?.lrPatch, lr.name).toBeDefined();
+      }
+    }
+  });
+
+  /*
    * Dall'allineamento il globale riprende le righe giapponesi, lo stesso giorno;
    * solo i rari aggiornamenti arrivati il mercoledi' prima (Odino) hanno una data
    * diversa, un giorno prima, e la tengono in `jpDate`. Se la pipeline cambiasse

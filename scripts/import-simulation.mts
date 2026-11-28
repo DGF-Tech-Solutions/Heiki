@@ -53,6 +53,8 @@ interface Source {
     dare_buff: SimNode[];
     cariche_primo_turno: SimNode[];
     togli_buff: SimNode[];
+    /** dal 28/11: le immunita' ai buff (IsPossibleAddBuff) */
+    immunita: SimNode[];
   };
 }
 
@@ -68,6 +70,10 @@ const source = JSON.parse(readFileSync(SOURCE_JSON, "utf8")) as Source;
 
 for (const key of ["eroi", "esclusive", "skin", "reliquie", "passive", "buff", "regole"] as const) {
   if (!source[key]) fail(`simulazione.json senza «${key}»: rilanciare python script\\simulazione_dati.py`);
+}
+// dal 28/11: senza le immunita' il motore darebbe buff che il gioco rifiuta (Elizabeth 2018501)
+if (!Array.isArray(source.regole.immunita)) {
+  fail(`simulazione.json senza «regole.immunita»: rilanciare python script\\simulazione_dati.py`);
 }
 
 /** Le parole in ordine: Object.entries rispetta l'inserimento solo se nessuna chiave sembra un intero. */
@@ -107,6 +113,7 @@ const data: SimData = {
     giveBuff: source.regole.dare_buff,
     charges: source.regole.cariche_primo_turno,
     removeBuff: source.regole.togli_buff,
+    immunity: source.regole.immunita,
   },
 };
 
@@ -148,6 +155,9 @@ const body = [
   "    ],",
   "    removeBuff: [",
   ...data.rules.removeBuff.map((v) => `      ${json(v)},`),
+  "    ],",
+  "    immunity: [",
+  ...data.rules.immunity.map((v) => `      ${json(v)},`),
   "    ],",
   "  },",
   "};",

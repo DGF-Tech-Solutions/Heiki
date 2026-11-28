@@ -76,6 +76,36 @@ describe("il simulatore del primo turno", () => {
     expect(hero("1912502").trace.some((t) => t.passive === 701981)).toBe(true);
   });
 
+  it("conta Elatte LR ed Elizabeth 2018501 (patch del 19 e del 26/11, regole lette sulla 2.118.0)", () => {
+    // Tre Dee in campo, Meliodas in panchina. 701991 di Elatte: Attacco, Difesa, PS x(1 + 5% x 3), poi PS
+    // x(1 + 10% x 3); 702003 di Elizabeth: tutte le statistiche x(1 + 5% x 3). 701992 di Elatte da' alle Dee
+    // 40210 (Difesa +40%), ma Elizabeth lo rifiuta: 702015 la rende immune a ogni buff che non sia il suo
+    // (IsPossibleAddBuff). Gli stessi numeri li da' simula.py (28/11).
+    const stats = { ATK: 10000, DEF: 10000, MAX_HP: 100000 };
+    const result = simulate(
+      {
+        content: "pve",
+        heroes: [
+          { id: "2018501", stats },
+          { id: "1725003", lr: true, stats },
+          { id: "1835001", stats },
+          { id: "1004001", bench: true, stats },
+        ],
+        enemies: { count: 3 },
+      },
+      SIMULATION_DATA,
+    );
+    const hero = (id: string) => result.heroes.find((h) => h.id === id)!;
+    expect(hero("2018501").firstTurn.ATK).toBeCloseTo(13225, 6);
+    expect(hero("2018501").firstTurn.DEF).toBeCloseTo(13225, 6);
+    expect(hero("2018501").firstTurn.MAX_HP).toBeCloseTo(171925, 6);
+    expect(hero("1835001").firstTurn.DEF).toBeCloseTo(18515, 6);
+    expect(hero("1725003").firstTurn.DEF).toBeCloseTo(18515, 6);
+    expect(hero("2018501").trace.some((t) => t.passive === 702003)).toBe(true);
+    expect(hero("2018501").trace.some((t) => t.buff === 40210)).toBe(false);
+    expect(hero("1835001").trace.some((t) => t.buff === 40210)).toBe(true);
+  });
+
   it("fa gli stessi conti di simula.py su tutti i casi, traccia compresa", () => {
     expect(fixture.cases.length).toBeGreaterThan(100);
     const wrong: string[] = [];

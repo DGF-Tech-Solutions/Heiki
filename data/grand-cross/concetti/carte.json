@@ -26,7 +26,7 @@
       ],
       "ranghi_nel_client": 3,
       "chiave_7dshub": "skillsA",
-      "ranghi_nei_dati": 1146,
+      "ranghi_nei_dati": 1149,
       "certezza": "dichiarato",
       "prove": [],
       "campi_collegati": [
@@ -48,7 +48,7 @@
       ],
       "ranghi_nel_client": 3,
       "chiave_7dshub": "skillsB",
-      "ranghi_nei_dati": 1146,
+      "ranghi_nei_dati": 1149,
       "certezza": "dichiarato",
       "prove": [],
       "campi_collegati": [
@@ -73,7 +73,7 @@
       ],
       "ranghi_nel_client": 6,
       "chiave_7dshub": "skillsSpecial",
-      "ranghi_nei_dati": 2292,
+      "ranghi_nei_dati": 2298,
       "certezza": "dichiarato",
       "prove": []
     },
@@ -105,7 +105,7 @@
       ],
       "ranghi_nel_client": null,
       "chiave_7dshub": "passive",
-      "ranghi_nei_dati": 529,
+      "ranghi_nei_dati": 532,
       "certezza": "dichiarato",
       "prove": []
     },
@@ -154,9 +154,9 @@
       },
       "enum": "atk",
       "uso": {
-        "A": 884,
-        "ultimate": 1782,
-        "B": 500,
+        "A": 887,
+        "ultimate": 1788,
+        "B": 505,
         "coop": 216
       },
       "certezza": "dedotto",
@@ -221,7 +221,7 @@
         "ultimate": 354,
         "coop": 90,
         "A": 257,
-        "B": 262
+        "B": 260
       },
       "certezza": "dedotto",
       "prove": [
@@ -429,14 +429,14 @@
       "etichetta_da": null,
       "enum": "melee",
       "uso": {
-        "A": 618,
+        "A": 621,
         "B": 252,
         "ultimate": 859,
         "coop": 336
       },
       "certezza": "dichiarato",
       "prove": [
-        "ranghi con il bersaglio letto nel testo: single_enemy 1.483 (72%), global_enemy 489 (24%), nessuno 75 (4%), global_ally 18 (1%)",
+        "ranghi con il bersaglio letto nel testo: single_enemy 1.486 (72%), global_enemy 489 (24%), nessuno 75 (4%), global_ally 18 (1%)",
         "il gioco nomina le abilita' «melee» in 3 nomi di effetto, es. DB_skill_buff_name_3551: «Evade Melee Skill»"
       ]
     },
@@ -449,12 +449,12 @@
       "enum": "range",
       "uso": {
         "A": 528,
-        "B": 894,
-        "ultimate": 1433
+        "B": 897,
+        "ultimate": 1439
       },
       "certezza": "dichiarato",
       "prove": [
-        "ranghi con il bersaglio letto nel testo: global_enemy 1.383 (48%), single_enemy 1.000 (35%), global_ally 259 (9%), nessuno 196 (7%), single_ally 17 (1%)"
+        "ranghi con il bersaglio letto nel testo: global_enemy 1.392 (49%), single_enemy 1.000 (35%), global_ally 259 (9%), nessuno 196 (7%), single_ally 17 (1%)"
       ]
     }
   },
@@ -498,7 +498,7 @@
         "one enemy"
       ],
       "uso": {
-        "A": 942,
+        "A": 945,
         "ultimate": 1044,
         "coop": 210,
         "B": 287
@@ -535,9 +535,9 @@
         "all enemies"
       ],
       "uso": {
-        "B": 549,
+        "B": 552,
         "A": 195,
-        "ultimate": 1032,
+        "ultimate": 1038,
         "coop": 96
       },
       "certezza": "dichiarato",

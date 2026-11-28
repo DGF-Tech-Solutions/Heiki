@@ -25,15 +25,15 @@
         "atk_per_add"
       ],
       "uso": {
-        "descrizioni_client": 1010,
-        "ranghi_col_modello": 3730
+        "descrizioni_client": 1016,
+        "ranghi_col_modello": 3742
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{melee_val}» e' il nome del tag in minuscolo: compare in 1.010 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' percentuale 3.730",
+        "«{melee_val}» e' il nome del tag in minuscolo: compare in 1.016 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' percentuale 3.742",
         "DBSkillCardBaseRow: il valore d'attacco della carta: atk_per_add ha il suffisso degli incrementi, come effect_value_add accanto a effect_value (UnitSkillCardData.ChangeText, modelli_client.py)",
-        "nei ranghi col modello melee_val sta in «equal to <V> of ...» 3.607 volte su 3.730"
+        "nei ranghi col modello melee_val sta in «equal to <V> of ...» 3.619 volte su 3.742"
       ]
     },
     "TARGET_VALUE": {
@@ -50,13 +50,13 @@
         "target"
       ],
       "uso": {
-        "descrizioni_client": 1132,
-        "ranghi_col_modello": 3918
+        "descrizioni_client": 1144,
+        "ranghi_col_modello": 3936
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{target_val}» e' il nome del tag in minuscolo: compare in 1.132 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' bersaglio 3.918",
+        "«{target_val}» e' il nome del tag in minuscolo: compare in 1.144 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' bersaglio 3.936",
         "DBSkillCardBaseRow: stesso nome della colonna (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -75,13 +75,13 @@
         "effect_value_add"
       ],
       "uso": {
-        "descrizioni_client": 283,
-        "ranghi_col_modello": 945
+        "descrizioni_client": 288,
+        "ranghi_col_modello": 957
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{opt_1_val}» e' il nome del tag in minuscolo: compare in 283 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' percentuale 703, intero 242",
+        "«{opt_1_val}» e' il nome del tag in minuscolo: compare in 288 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' percentuale 715, intero 242",
         "DBSkillCardOptionRow: la N-esima riga di list_array_option_id_list: effect_value + effect_value_add x (livello - 1), una cifra decimale (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -100,13 +100,13 @@
         "effect_value_add"
       ],
       "uso": {
-        "descrizioni_client": 55,
-        "ranghi_col_modello": 134
+        "descrizioni_client": 60,
+        "ranghi_col_modello": 149
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{opt_2_val}» e' il nome del tag in minuscolo: compare in 55 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' percentuale 87, intero 43, altro 4",
+        "«{opt_2_val}» e' il nome del tag in minuscolo: compare in 60 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' percentuale 102, intero 43, altro 4",
         "DBSkillCardOptionRow: la N-esima riga di list_array_option_id_list: effect_value + effect_value_add x (livello - 1), una cifra decimale (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -196,13 +196,13 @@
         "effect_value_add"
       ],
       "uso": {
-        "descrizioni_client": 340,
-        "ranghi_col_modello": 672
+        "descrizioni_client": 341,
+        "ranghi_col_modello": 675
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{buff_1_val}» e' il nome del tag in minuscolo: compare in 340 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' percentuale 645, intero 27",
+        "«{buff_1_val}» e' il nome del tag in minuscolo: compare in 341 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' percentuale 648, intero 27",
         "DBSkillCardBuffRow: la N-esima riga di list_array_buff_id_list: effect_value + effect_value_add x (livello - 1), per eccesso (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -320,13 +320,13 @@
         "buff_turn"
       ],
       "uso": {
-        "descrizioni_client": 441,
-        "ranghi_col_modello": 1100
+        "descrizioni_client": 442,
+        "ranghi_col_modello": 1103
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{turn_1_val}» e' il nome del tag in minuscolo: compare in 441 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' turni 1.100",
+        "«{turn_1_val}» e' il nome del tag in minuscolo: compare in 442 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' turni 1.103",
         "DBSkillCardBuffRow: la N-esima riga di list_array_buff_id_list; buff_turn e' l'unica colonna di turni (effect_value_turn_add e' un incremento) (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -896,13 +896,13 @@
         "buff_turn"
       ],
       "uso": {
-        "descrizioni_client": 26,
-        "ranghi_col_modello": 56
+        "descrizioni_client": 28,
+        "ranghi_col_modello": 61
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{buff_data_turn}» e' il nome del tag in minuscolo: compare in 26 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' intero 56",
+        "«{buff_data_turn}» e' il nome del tag in minuscolo: compare in 28 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' intero 61",
         "DBSkillCardBuffRow: la riga di buff con l'id scritto dentro il tag (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -920,13 +920,13 @@
         "effect_value"
       ],
       "uso": {
-        "descrizioni_client": 10,
-        "ranghi_col_modello": 15
+        "descrizioni_client": 23,
+        "ranghi_col_modello": 27
       },
       "certezza": "dichiarato",
       "prove": [
-        "«{buff_data_value}» e' il nome del tag in minuscolo: compare in 10 descrizioni di abilita' del client",
-        "nei ranghi col modello il valore e' intero 15",
+        "«{buff_data_value}» e' il nome del tag in minuscolo: compare in 23 descrizioni di abilita' del client",
+        "nei ranghi col modello il valore e' intero 27",
         "DBSkillCardBuffRow: la riga di buff con l'id scritto dentro il tag: effect_value (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },
@@ -937,18 +937,19 @@
       },
       "etichetta_da": null,
       "codice": 43,
-      "nel_testo": null,
+      "nel_testo": "buff_data_sub_value",
       "tabella": "DBSkillCardBuffRow",
       "colonna": "sub_value",
       "colonne_possibili": [
         "sub_value"
       ],
       "uso": {
-        "descrizioni_client": 0,
+        "descrizioni_client": 1,
         "ranghi_col_modello": 0
       },
       "certezza": "dichiarato",
       "prove": [
+        "«{buff_data_sub_value}» e' il nome del tag in minuscolo: compare in 1 descrizioni di abilita' del client",
         "DBSkillCardBuffRow: la riga di buff con l'id scritto dentro il tag (UnitSkillCardData.ChangeText, modelli_client.py)"
       ]
     },

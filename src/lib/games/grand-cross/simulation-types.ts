@@ -143,5 +143,10 @@ export interface SimData {
     readonly giveBuff: readonly SimNode[];
     readonly charges: readonly SimNode[];
     readonly removeBuff: readonly SimNode[];
+    /**
+     * regole_parole.json immunita (dal 28/11): le immunita' di chi riceve un buff, lette in
+     * BuffManager.IsPossibleAddBuff della 2.118.0 (Elizabeth 2018501, 1931501...)
+     */
+    readonly immunity: readonly SimNode[];
   };
 }

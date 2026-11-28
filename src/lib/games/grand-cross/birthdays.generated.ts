@@ -662,5 +662,6 @@ export const BIRTHDAYS: BirthdaysIndex = {
   "2015501": {"group":"179","dates":[[6,3]]},
   "2016501": {"group":"180","dates":[null]},
   "2017501": {"group":"181","dates":[[12,14]]},
+  "2018501": {"group":"31","dates":[null]},
  },
 };

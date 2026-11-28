@@ -5,7 +5,7 @@
  *
  * Sono bandierine e non percorsi: il percorso lo costruisce heroSplashSrc, e
  * averlo in un posto solo evita che una cartella rinominata vada corretta in
- * 382 righe. Servono perche' le immagini non sono versionate: senza,
+ * 383 righe. Servono perche' le immagini non sono versionate: senza,
  * la scheda mostrerebbe un riquadro rotto a chi non ha lanciato l'importazione.
  */
 
@@ -197,7 +197,7 @@ export const HERO_ASSETS: Readonly<Record<string, HeroAssets>> = {
   "1715003": { splash: true, face: [57,23], top: 17, box: [17,15,75,88], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1725001": { splash: true, face: [50,23], top: 14, box: [8,14,80,92], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1725002": { splash: true, face: [48,23], top: 13, box: [7,8,83,95], skill: true, cutIn: true, cards: 2, ultimate: true },
-  "1725003": { splash: true, face: [55,23], top: 14, box: [10,14,75,87], skill: true, cutIn: true, cards: 2, ultimate: true },
+  "1725003": { splash: true, face: [58,23], top: 14, box: [10,11,92,91], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1735001": { splash: true, face: [45,20], top: 13, box: [22,11,83,97], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1745001": { splash: true, face: [46,18], top: 10, box: [23,10,83,97], skill: true, cutIn: true, cards: 2, ultimate: true },
   "1755001": { splash: true, face: [48,17], top: 11, box: [12,10,78,91], skill: true, cutIn: true, cards: 2, ultimate: true },
@@ -394,4 +394,5 @@ export const HERO_ASSETS: Readonly<Record<string, HeroAssets>> = {
   "2015501": { splash: true, face: [52,28], top: 12, box: [24,12,72,90], skill: true, cutIn: true, cards: 2, ultimate: true },
   "2016501": { splash: true, face: [58,19], top: 10, box: [1,3,99,99], skill: true, cutIn: true, cards: 2, ultimate: true },
   "2017501": { splash: true, face: [48,24], top: 12, box: [33,0,68,93], skill: true, cutIn: true, cards: 2, ultimate: true },
+  "2018501": { splash: true, face: [31,40], top: 6, box: [3,1,98,100], skill: true, cutIn: true, cards: 2, ultimate: true },
 };

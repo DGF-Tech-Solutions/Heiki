@@ -609,6 +609,8 @@ export interface ReleaseLrEvolution {
   name: string;
   colors: readonly string[];
   heroId?: string;
+  /** la riga non viene dal foglio ma dal client: la patch che ha portato la skin LR */
+  fromClient?: true;
 }
 
 /**
@@ -691,6 +693,12 @@ export interface HeroRelease {
    * 29/10/2026, Freyja del 22/10): e' una deduzione, e sparisce come `banner`.
    */
   patch?: string;
+  /**
+   * Lo stesso per l'evoluzione LR: il giorno della patch che ha portato la skin LR
+   * (Freyr 08/10, Elatte 19/11/2026), quando il foglio non ha l'evoluzione. Allora
+   * `lrJp` e `lrGlobal` sono questa data; sparisce quando il foglio la aggiunge.
+   */
+  lrPatch?: string;
 }
 
 /**

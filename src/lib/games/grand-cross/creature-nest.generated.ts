@@ -4971,6 +4971,15 @@ export const CREATURE_NEST: CreatureNestIndex = {
      "heroes": [
       "1955501"
      ]
+    },
+    {
+     "name": {
+      "it": "Guanti incisi di Ymir",
+      "en": "Ymir's Engraved Gauntlets"
+     },
+     "heroes": [
+      "1975501"
+     ]
     }
    ],
    "heroesOnly": [
@@ -6620,6 +6629,17 @@ export const CREATURE_NEST: CreatureNestIndex = {
       "1929501",
       "1929502",
       "1929503"
+     ]
+    },
+    {
+     "name": {
+      "it": "Spada benedetta dei Ljosalfar",
+      "en": "Blessed Sword of the Ljosalfar"
+     },
+     "heroes": [
+      "1725001",
+      "1725002",
+      "1725003"
      ]
     }
    ],
@@ -20066,22 +20086,22 @@ export const CREATURE_NEST: CreatureNestIndex = {
   },
   "956775": {
    "name": {
-    "it": "Riduzione Velocità di recupero",
-    "en": "Recovery Rate Decrease"
+    "it": "Riduzione Velocità di recupero finale",
+    "en": "Final Recovery Rate Decrease"
    },
    "text": {
-    "it": "Applica [00D5FF]Riduzione Velocità di recupero del [FFAE00]50%[-][-] a tutti i nemici all'inizio del turno degli alleati. La [00D5FF]Riduzione Velocità di recupero[-] applicata durante il turno degli alleati viene rimossa all'inizio del turno del nemico.",
-    "en": "Applies [00D5FF][FFAE00]50%[-] Recovery Rate Decrease[-] on all enemies at the start of the allies' turn. [00D5FF]Recovery Rate Decrease[-] applied during the allies' turn is removed at the start of the enemy's turn."
+    "it": "Applica [00D5FF]Riduzione Velocità di recupero finale del [FFAE00]50%[-][-] a tutti i nemici all'inizio del turno degli alleati. La [00D5FF]Riduzione Velocità di recupero finale[-] applicata durante il turno degli alleati viene rimossa all'inizio del turno del nemico.",
+    "en": "Applies [00D5FF][FFAE00]50%[-] Final Recovery Rate Decrease[-] on all enemies at the start of the allies' turn. [00D5FF]Final Recovery Rate Decrease[-] applied during the allies' turn is removed at the start of the enemy's turn."
    }
   },
   "956776": {
    "name": {
-    "it": "Riduzione Velocità di recupero",
-    "en": "Recovery Rate Decrease"
+    "it": "Riduzione Velocità di recupero finale",
+    "en": "Final Recovery Rate Decrease"
    },
    "text": {
-    "it": "Applica [00D5FF]Riduzione Velocità di recupero del [FFAE00]100%[-][-] a tutti i nemici all'inizio del turno degli alleati. La [00D5FF]Riduzione Velocità di recupero[-] applicata durante il turno degli alleati viene rimossa all'inizio del turno del nemico.",
-    "en": "Applies [00D5FF][FFAE00]100%[-] Recovery Rate Decrease[-] on all enemies at the start of the allies' turn. [00D5FF]Recovery Rate Decrease[-] applied during the allies' turn is removed at the start of the enemy's turn."
+    "it": "Applica [00D5FF]Riduzione Velocità di recupero finale del [FFAE00]100%[-][-] a tutti i nemici all'inizio del turno degli alleati. La [00D5FF]Riduzione Velocità di recupero finale[-] applicata durante il turno degli alleati viene rimossa all'inizio del turno del nemico.",
+    "en": "Applies [00D5FF][FFAE00]100%[-] Final Recovery Rate Decrease[-] on all enemies at the start of the allies' turn. [00D5FF]Final Recovery Rate Decrease[-] applied during the allies' turn is removed at the start of the enemy's turn."
    }
   },
   "956777": {

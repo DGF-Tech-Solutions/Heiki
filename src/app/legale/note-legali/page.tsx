@@ -153,8 +153,11 @@ interface ReleaseFacts {
   launch: Readonly<Record<ReleaseRegion, number>>;
   /** eroi con una data (d'uscita o dell'evoluzione LR) senza una riga nel foglio: viene dall'archivio */
   archiveHeroes: number;
-  /** eroi appena usciti con la data dello stendardo di debutto del client, finche' il foglio non li aggiunge */
-  bannerHeroes: number;
+  /**
+   * eroi con una data presa dal gioco (lo stendardo di debutto, o la patch che ha
+   * portato l'eroe o la sua skin LR), finche' il foglio non li aggiunge
+   */
+  gameHeroes: number;
 }
 
 const TESTI = testi({
@@ -190,7 +193,10 @@ function pageFacts(): Facts {
 /**
  * Le regole sono quelle di import-heroes.mts: una data e' del foglio se l'eroe
  * ha la sua riga nel calendario (updateJp, updateGlobal) o la sua evoluzione
- * LR e' in una riga; se no viene dall'archivio, o dallo stendardo (banner).
+ * LR e' in una riga; se no viene dall'archivio, o dal gioco: lo stendardo
+ * (banner) o la patch (patch, lrPatch). Gli eroi datati dalla patch hanno anche
+ * loro una riga nel calendario, segnata «dal client»: per questo si guardano
+ * prima delle righe.
  */
 function releaseFacts(calendar: ReleaseCalendar): ReleaseFacts {
   const { schedules } = calendar;
@@ -205,10 +211,10 @@ function releaseFacts(calendar: ReleaseCalendar): ReleaseFacts {
   const lrJp = lrRows("jp");
   const lrGlobal = lrRows("global");
   let archiveHeroes = 0;
-  let bannerHeroes = 0;
+  let gameHeroes = 0;
   for (const [id, hero] of Object.entries(calendar.heroes)) {
-    if (hero.banner) {
-      bannerHeroes++;
+    if (hero.banner || hero.patch || hero.lrPatch) {
+      gameHeroes++;
       continue;
     }
     const offSheet =
@@ -223,7 +229,7 @@ function releaseFacts(calendar: ReleaseCalendar): ReleaseFacts {
     sync: calendar.sync ?? null,
     launch: { jp: launchOf("jp"), global: launchOf("global") },
     archiveHeroes,
-    bannerHeroes,
+    gameHeroes,
   };
 }
 
@@ -233,7 +239,7 @@ function allFromSheet(releases: ReleaseFacts): boolean {
     releases.launch.jp === 0 &&
     releases.launch.global === 0 &&
     releases.archiveHeroes === 0 &&
-    releases.bannerHeroes === 0
+    releases.gameHeroes === 0
   );
 }
 
@@ -498,10 +504,11 @@ function DocIt({ facts }: { facts: Facts }) {
                     vengono dall&apos;archivio di 7dshub.
                   </li>
                 ) : null}
-                {releases.bannerHeroes > 0 ? (
+                {releases.gameHeroes > 0 ? (
                   <li>
-                    Un eroe appena uscito, finché il foglio non lo aggiunge, ha la data del suo stendardo di debutto nel
-                    gioco, e la sua scheda lo dice (oggi succede a {heroCount(releases.bannerHeroes, "it")}).
+                    Un eroe appena uscito o appena arrivato a LR, finché il foglio non lo aggiunge, ha una data presa dal
+                    gioco (il suo stendardo di debutto, o la patch che l&apos;ha portato), e la sua scheda lo dice (oggi
+                    succede a {heroCount(releases.gameHeroes, "it")}).
                   </li>
                 ) : null}
               </ul>
@@ -821,10 +828,11 @@ function DocEn({ facts }: { facts: Facts }) {
                     {heroCount(releases.archiveHeroes, "en")}, come from the 7dshub archive.
                   </li>
                 ) : null}
-                {releases.bannerHeroes > 0 ? (
+                {releases.gameHeroes > 0 ? (
                   <li>
-                    A hero that has just come out has the date of its debut banner in the game until the spreadsheet
-                    adds it, and its page says so (today this applies to {heroCount(releases.bannerHeroes, "en")}).
+                    A hero that has just come out or just reached LR has a date taken from the game (its debut banner,
+                    or the patch that brought it) until the spreadsheet adds it, and its page says so (today this applies
+                    to {heroCount(releases.gameHeroes, "en")}).
                   </li>
                 ) : null}
               </ul>

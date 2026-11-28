@@ -75,6 +75,7 @@ const TESTI = testi({
     nessunEroe: "Nessun eroe nuovo",
     nessunBanner: "Nessun eroe nuovo, nessun banner",
     dalGioco: "Eroi e data presi dal gioco: il foglio non ha ancora questa riga",
+    lrDalGioco: "Evoluzione LR e data presi dal gioco (la patch che ha portato la skin LR): il foglio non la riporta ancora",
     armaUr: "Arma UR",
     reliquia: "Reliquia sacra",
     evoluzioneLr: "Evoluzione LR",
@@ -131,6 +132,7 @@ const TESTI = testi({
     nessunEroe: "No new heroes",
     nessunBanner: "No new heroes, no banner",
     dalGioco: "Heroes and date taken from the game: the spreadsheet doesn't have this row yet",
+    lrDalGioco: "LR evolution and date taken from the game (the patch that brought the LR skin): the spreadsheet doesn't list it yet",
     armaUr: "UR gear",
     reliquia: "Holy Relic",
     evoluzioneLr: "LR evolution",
@@ -306,11 +308,13 @@ export default async function ReleasesPage({ params, searchParams }: Props) {
                 launch ? t.giorno(count(daysBetween(launch, update.date))) : null,
               ].filter(Boolean);
               return (
+              // scroll-mt: sotto l'intestazione, la fila degli anni e la riga dell'anno, tutte ferme
+              // (finiscono a 153-160 px a 1440, 170-177 a 1920): con 112 px la data della riga restava coperta
               <li
                 key={update.date}
                 id={`u-${update.date}`}
                 className={cx(
-                  "grid scroll-mt-28 gap-x-5 border-b border-rule-2 target:bg-brand-soft/40 sm:grid-cols-[104px_minmax(0,1fr)]",
+                  "grid scroll-mt-[172px] gap-x-5 border-b border-rule-2 target:bg-brand-soft/40 sm:grid-cols-[104px_minmax(0,1fr)]",
                   empty ? "gap-y-1 py-2" : "gap-y-3 py-4",
                 )}
               >
@@ -607,12 +611,14 @@ function UpdateNotes({ update, view }: { update: ReleaseUpdate; view: HeroView }
   // altre l'ha gia' detta la colonna degli eroi.
   const note = update.heroes.length > 0 ? update.note : undefined;
   const fromGame = update.heroes.some((hero) => hero.fromClient);
+  const lrFromGame = update.lrEvolutions?.some((lr) => lr.fromClient) ?? false;
 
   if (!update.events?.length && rows.length === 0 && !note && !fromGame) return null;
 
   return (
     <div className="min-w-0 text-[13px]">
       {fromGame ? <p className="m-0 mb-2 text-ink-2">{t.dalGioco}</p> : null}
+      {lrFromGame ? <p className="m-0 mb-2 text-ink-2">{t.lrDalGioco}</p> : null}
       {note ? (
         <p lang="en" className="m-0 mb-2 text-ink-2">
           {note}

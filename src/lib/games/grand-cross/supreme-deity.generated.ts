@@ -168,8 +168,8 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
    },
    "ranks": [
     {
-     "it": "[00D5FF]Rimuove tutti i Debuff[-] dagli alleati e ripristina immediatamente per l'eroe PS pari al [FFAE00]50%[-] dei suoi PS massimi, poi concede effetti che aumentano i suoi PS massimi del [FFAE00]30%[-] e applica [00D5FF]Purificazione della santità[-].\\n[i][C0C0C0]※Purificazione della santità: quando il bersaglio viene curato oltre i PS massimi, aumenta la Barra Stigmate di una quantità pari al [FFAE00]200%[-] dei PS in eccesso.[-][/i]",
-     "en": "[00D5FF]Removes all debuffs[-] from allies and immediately restores HP to the hero equal to [FFAE00]50%[-] of their Max HP, then grants effects to increase their Max HP by [FFAE00]30%[-] and applies [00D5FF]Sanctity Purification[-].\\n[i][C0C0C0]※Sanctity Purification: When target is healed beyond Max HP, increases Stigmata Gauge equal to [FFAE00]200%[-] of the exceeded HP.[-][/i]"
+     "it": "[00D5FF]Rimuove i Debuff[-] dagli alleati e ripristina immediatamente i PS degli alleati per il [FFAE00]50%[-] dei loro PS massimi, poi concede effetti che aumentano i loro PS massimi del [FFAE00]30%[-] e applica [00D5FF]Immortalità[-] per 3 turni.",
+     "en": "[00D5FF]Removes debuffs[-] from allies and immediately restores allies' HP by [FFAE00]50%[-] of their Max HP, then grants effects to increase their Max HP by [FFAE00]30%[-] and applies [00D5FF]Immortality[-] for 3 turns."
     }
    ],
    "kind": null,
@@ -198,8 +198,8 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
    },
    "ranks": [
     {
-     "it": "[00D5FF]Aumenta i ranghi abilità[-] di tutti gli alleati, riempie le Barre Mossa finale di [FFAE00]2 sfere[-], poi concede a tutti gli alleati [00D5FF]Bonus Barra Stigmate[-].\\n[i][C0C0C0]※Bonus Barra Stigmate: [FFAE00]100%[-] in più nella Barra Stigmate caricando la Barra Stigmate in base ai danni inflitti ai nemici.[-][/i]",
-     "en": "[00D5FF]Increases skill ranks[-] of all allies, fills Ultimate Move Gauges by [FFAE00]2 orbs[-], then grants all allies [00D5FF]Stigmata Gauge Bonus[-].\\n[i][C0C0C0]※Stigmata Gauge Bonus: [FFAE00]100%[-] more in the Stigmata Gauge when gaining Stigmata Gauge based on damage dealt to enemies.[-][/i]"
+     "it": "[00D5FF]Aumenta i ranghi abilità[-] di tutti gli alleati, riempie le Barre Mossa finale di [FFAE00]2 sfere[-], poi aumenta le [00D5FF]statistiche relative all'Attacco di tutti gli alleati del [FFAE00]100%[-][-] per [FFAE00]2 turni[-].\\n[00D5FF](Non si accumula)[-]",
+     "en": "[00D5FF]Increases skill ranks[-] of all allies, fills Ultimate Move Gauges by [FFAE00]2 orbs[-], then increases all allies' [00D5FF]Attack-related stats by [FFAE00]100%[-][-] for [FFAE00]2 turns[-].\\n[00D5FF](Does not stack)[-]"
     }
    ],
    "kind": null,
@@ -295,16 +295,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
       "foes": [
        {
         "monster": "6000905",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 323,
          "def": 340,
          "hp": 3077
         },
         "estimate": {
-         "atk": 27054,
-         "def": 40715,
-         "hp": 3657630
+         "atk": 25633,
+         "def": 38505,
+         "hp": 3463779
         },
         "extraPassives": [
          "800001",
@@ -314,68 +314,68 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
         ]
        },
        {
-        "monster": "6000102",
-        "level": 180,
+        "monster": "6000105",
+        "level": 170,
         "multipliers": {
          "atk": 323,
          "def": 340,
          "hp": 3077
         },
         "estimate": {
-         "atk": 28789,
-         "def": 34629,
-         "hp": 3489318
+         "atk": 27271,
+         "def": 32759,
+         "hp": 3304698
         },
         "extraPassives": [
          "955975"
         ]
        },
        {
-        "monster": "6000102",
-        "level": 180,
+        "monster": "6000105",
+        "level": 170,
         "multipliers": {
          "atk": 323,
          "def": 340,
          "hp": 3077
         },
         "estimate": {
-         "atk": 28789,
-         "def": 34629,
-         "hp": 3489318
+         "atk": 27271,
+         "def": 32759,
+         "hp": 3304698
         },
         "extraPassives": [
          "955975"
         ]
        },
        {
-        "monster": "6000101",
-        "level": 180,
+        "monster": "6000104",
+        "level": 170,
         "multipliers": {
          "atk": 323,
          "def": 340,
          "hp": 3077
         },
         "estimate": {
-         "atk": 31777,
-         "def": 28407,
-         "hp": 3363776
+         "atk": 30097,
+         "def": 26877,
+         "hp": 3185310
         },
         "extraPassives": [
          "955975"
         ]
        },
        {
-        "monster": "6000103",
-        "level": 180,
+        "monster": "6000106",
+        "level": 170,
         "multipliers": {
          "atk": 323,
          "def": 340,
          "hp": 3077
         },
         "estimate": {
-         "atk": 39519,
-         "def": 25041,
-         "hp": 2898534
+         "atk": 37420,
+         "def": 23681,
+         "hp": 2744684
         },
         "extraPassives": [
          "955975"
@@ -410,16 +410,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
       "foes": [
        {
         "monster": "6000906",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 416,
          "def": 425,
          "hp": 3842
         },
         "estimate": {
-         "atk": 37078,
-         "def": 43286,
-         "hp": 4356828
+         "atk": 35123,
+         "def": 40949,
+         "hp": 4126308
         },
         "extraPassives": [
          "800001",
@@ -431,16 +431,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000009",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 416,
          "def": 425,
          "hp": 3842
         },
         "estimate": {
-         "atk": 50153,
-         "def": 32823,
-         "hp": 3760550
+         "atk": 47491,
+         "def": 31038,
+         "hp": 3560766
         },
         "extraPassives": [
          "955909"
@@ -448,50 +448,50 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000009",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 416,
          "def": 425,
          "hp": 3842
         },
         "estimate": {
-         "atk": 50153,
-         "def": 32823,
-         "hp": 3760550
+         "atk": 47491,
+         "def": 31038,
+         "hp": 3560766
         },
         "extraPassives": [
          "955910"
         ]
        },
        {
-        "monster": "6000101",
-        "level": 180,
+        "monster": "6000104",
+        "level": 170,
         "multipliers": {
          "atk": 416,
          "def": 425,
          "hp": 3842
         },
         "estimate": {
-         "atk": 40926,
-         "def": 35509,
-         "hp": 4200074
+         "atk": 38763,
+         "def": 33596,
+         "hp": 3977238
         },
         "extraPassives": [
          "955975"
         ]
        },
        {
-        "monster": "6000101",
-        "level": 180,
+        "monster": "6000104",
+        "level": 170,
         "multipliers": {
          "atk": 416,
          "def": 425,
          "hp": 3842
         },
         "estimate": {
-         "atk": 40926,
-         "def": 35509,
-         "hp": 4200074
+         "atk": 38763,
+         "def": 33596,
+         "hp": 3977238
         },
         "extraPassives": [
          "955975"
@@ -528,16 +528,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
       "foes": [
        {
         "monster": "6000006",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 468,
          "def": 442,
          "hp": 4360
         },
         "estimate": {
-         "atk": 46042,
-         "def": 36929,
-         "hp": 4766352
+         "atk": 43608,
+         "def": 34940,
+         "hp": 4513472
         },
         "extraPassives": [
          "800001",
@@ -547,58 +547,58 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000005",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 468,
          "def": 442,
          "hp": 4360
         },
         "estimate": {
-         "atk": 47764,
-         "def": 40885,
-         "hp": 4679588
+         "atk": 45237,
+         "def": 38675,
+         "hp": 4431068
         }
        },
        {
         "monster": "6000005",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 468,
          "def": 442,
          "hp": 4360
         },
         "estimate": {
-         "atk": 47764,
-         "def": 40885,
-         "hp": 4679588
+         "atk": 45237,
+         "def": 38675,
+         "hp": 4431068
         }
        },
        {
         "monster": "6000004",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 468,
          "def": 442,
          "hp": 4360
         },
         "estimate": {
-         "atk": 57260,
-         "def": 32553,
-         "hp": 4107120
+         "atk": 54218,
+         "def": 30785,
+         "hp": 3889120
         }
        },
        {
         "monster": "6000009",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 468,
          "def": 442,
          "hp": 4360
         },
         "estimate": {
-         "atk": 56422,
-         "def": 34136,
-         "hp": 4267568
+         "atk": 53427,
+         "def": 32279,
+         "hp": 4040848
         },
         "extraPassives": [
          "955909",
@@ -634,16 +634,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
       "foes": [
        {
         "monster": "6000007",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 510,
          "def": 408,
          "hp": 4106
         },
         "estimate": {
-         "atk": 42718,
-         "def": 48858,
-         "hp": 4880802
+         "atk": 40474,
+         "def": 46206,
+         "hp": 4622124
         },
         "extraPassives": [
          "800001",
@@ -654,16 +654,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000005",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 510,
          "def": 408,
          "hp": 4106
         },
         "estimate": {
-         "atk": 52051,
-         "def": 37740,
-         "hp": 4406970
+         "atk": 49297,
+         "def": 35700,
+         "hp": 4172928
         },
         "extraPassives": [
          "955939"
@@ -671,16 +671,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000005",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 510,
          "def": 408,
          "hp": 4106
         },
         "estimate": {
-         "atk": 52051,
-         "def": 37740,
-         "hp": 4406970
+         "atk": 49297,
+         "def": 35700,
+         "hp": 4172928
         },
         "extraPassives": [
          "955939"
@@ -688,16 +688,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000004",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 510,
          "def": 408,
          "hp": 4106
         },
         "estimate": {
-         "atk": 62398,
-         "def": 30049,
-         "hp": 3867852
+         "atk": 59084,
+         "def": 28417,
+         "hp": 3662552
         },
         "extraPassives": [
          "955939"
@@ -705,16 +705,16 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
        },
        {
         "monster": "6000004",
-        "level": 180,
+        "level": 170,
         "multipliers": {
          "atk": 510,
          "def": 408,
          "hp": 4106
         },
         "estimate": {
-         "atk": 62398,
-         "def": 30049,
-         "hp": 3867852
+         "atk": 59084,
+         "def": 28417,
+         "hp": 3662552
         },
         "extraPassives": [
          "955939"
@@ -805,7 +805,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          ]
         },
         {
-         "monster": "6000102",
+         "monster": "6000105",
          "level": 180,
          "multipliers": {
           "atk": 527,
@@ -819,7 +819,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          }
         },
         {
-         "monster": "6000102",
+         "monster": "6000105",
          "level": 180,
          "multipliers": {
           "atk": 527,
@@ -908,7 +908,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          ]
         },
         {
-         "monster": "6000103",
+         "monster": "6000106",
          "level": 180,
          "multipliers": {
           "atk": 536,
@@ -922,7 +922,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          }
         },
         {
-         "monster": "6000103",
+         "monster": "6000106",
          "level": 180,
          "multipliers": {
           "atk": 536,
@@ -1016,7 +1016,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          ]
         },
         {
-         "monster": "6000101",
+         "monster": "6000104",
          "level": 180,
          "multipliers": {
           "atk": 527,
@@ -1030,7 +1030,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          }
         },
         {
-         "monster": "6000101",
+         "monster": "6000104",
          "level": 180,
          "multipliers": {
           "atk": 527,
@@ -1113,7 +1113,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          }
         },
         {
-         "monster": "6000101",
+         "monster": "6000104",
          "level": 180,
          "multipliers": {
           "atk": 536,
@@ -1127,7 +1127,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
          }
         },
         {
-         "monster": "6000103",
+         "monster": "6000106",
          "level": 180,
          "multipliers": {
           "atk": 536,
@@ -5675,23 +5675,7 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
    }
   ]
  },
- "banned": [
-  "1815001",
-  "1815002",
-  "1897501",
-  "1897502",
-  "1835001",
-  "1908501",
-  "1845001",
-  "1845501",
-  "1845502",
-  "1930501",
-  "1975501",
-  "1585001",
-  "1585002",
-  "1585501",
-  "1585502"
- ],
+ "banned": [],
  "monsters": {
   "6000002": {
    "name": {
@@ -6999,6 +6983,195 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
    "passives": [
     "955977",
     "955986"
+   ],
+   "hiddenPassives": 1
+  },
+  "6000104": {
+   "name": {
+    "it": "Frammento della sostanza",
+    "en": "Substance Fragment"
+   },
+   "nameDeduced": true,
+   "description": null,
+   "race": 5,
+   "attribute": 2,
+   "icon": true,
+   "skills": [
+    {
+     "slot": "a",
+     "name": {
+      "it": "Sopraffazione",
+      "en": "Overwhelm"
+     },
+     "ranks": [
+      {
+       "it": "Infligge danni pari al [FFAE00]200%[-] dell'Attacco a [FFFFFF]tutti i nemici[-]. Applica [00D5FF]Sanguinamento[-] ai bersagli per [FFAE00]2 turno/i[-].\\n\\n[00D5FF]※Sanguinamento: danni aggiuntivi pari al [FFAE00]90%[-] dei danni inflitti alla fine di ogni turno.[-]\\n[00D5FF](Manca il bersaglio quando attacca nemici usando Provocazione)[-]",
+       "en": "Inflicts damage equal to [FFAE00]200%[-] of Attack on [FFFFFF]all enemies[-]. Makes target(s) [00D5FF]Bleed[-] for [FFAE00]2 turn(s)[-].\\n\\n[00D5FF]※Bleed: Additional damage equal to [FFAE00]90%[-] of damage dealt at the end of every turn.[-]\\n[00D5FF](Misses when attacking enemies using Taunt)[-]"
+      },
+      {
+       "it": "Infligge danni pari al [FFAE00]300%[-] dell'Attacco a [FFFFFF]tutti i nemici[-]. Applica [00D5FF]Sanguinamento[-] ai bersagli per [FFAE00]2 turno/i[-].\\n\\n[00D5FF]※Sanguinamento: danni aggiuntivi pari al [FFAE00]90%[-] dei danni inflitti alla fine di ogni turno.[-]\\n[00D5FF](Manca il bersaglio quando attacca nemici usando Provocazione)[-]",
+       "en": "Inflicts damage equal to [FFAE00]300%[-] of Attack on [FFFFFF]all enemies[-]. Makes target(s) [00D5FF]Bleed[-] for [FFAE00]2 turn(s)[-].\\n\\n[00D5FF]※Bleed: Additional damage equal to [FFAE00]90%[-] of damage dealt at the end of every turn.[-]\\n[00D5FF](Misses when attacking enemies using Taunt)[-]"
+      }
+     ],
+     "kind": "debuff_atk",
+     "icon": "icon_monster_debuff"
+    },
+    {
+     "slot": "b",
+     "name": {
+      "it": "Concentrazione",
+      "en": "Concentrate"
+     },
+     "ranks": [
+      {
+       "it": "Cura i PS di [FFFFFF]tutti gli alleati[-] del [00FF00]10%[-] dei PS massimi.",
+       "en": "Heals HP of [FFFFFF]all allies[-] by [00FF00]10%[-] of Max HP."
+      },
+      {
+       "it": "Cura i PS di [FFFFFF]tutti gli alleati[-] del [00FF00]15%[-] dei PS massimi.",
+       "en": "Heals HP of [FFFFFF]all allies[-] by [00FF00]15%[-] of Max HP."
+      },
+      {
+       "it": "Cura i PS di [FFFFFF]tutti gli alleati[-] del [00FF00]25%[-] dei PS massimi.",
+       "en": "Heals HP of [FFFFFF]all allies[-] by [00FF00]25%[-] of Max HP."
+      }
+     ],
+     "kind": "heal",
+     "icon": "icon_monster_buff"
+    }
+   ],
+   "draw": {
+    "a": 60,
+    "b": 40
+   },
+   "passives": [
+    "955978"
+   ],
+   "hiddenPassives": 1
+  },
+  "6000105": {
+   "name": {
+    "it": "Frammento della sostanza",
+    "en": "Substance Fragment"
+   },
+   "nameDeduced": true,
+   "description": null,
+   "race": 5,
+   "attribute": 3,
+   "icon": true,
+   "skills": [
+    {
+     "slot": "a",
+     "name": {
+      "it": "Rovina",
+      "en": "Ruin"
+     },
+     "ranks": [
+      {
+       "it": "Infligge danni [00D5FF]Rottura[-] pari a [FFAE00]100%[-] dell'Attacco a [FFFFFF]tutti i nemici[-].\\n\\n[00D5FF]※Rottura: x2 danni contro nemici con Buff.[-]",
+       "en": "Inflicts [00D5FF]Rupture[-] damage equal to [FFAE00]100%[-] of Attack on [FFFFFF]all enemies[-].\\n\\n[00D5FF]※Rupture: 2x damage against Buffed enemies.[-]"
+      },
+      {
+       "it": "Infligge danni [00D5FF]Rottura[-] pari a [FFAE00]150%[-] dell'Attacco a [FFFFFF]tutti i nemici[-].\\n\\n[00D5FF]※Rottura: x2 danni contro nemici con Buff.[-]",
+       "en": "Inflicts [00D5FF]Rupture[-] damage equal to [FFAE00]150%[-] of Attack on [FFFFFF]all enemies[-].\\n\\n[00D5FF]※Rupture: 2x damage against Buffed enemies.[-]"
+      }
+     ],
+     "kind": "atk",
+     "icon": "icon_monster_debuff_attack"
+    },
+    {
+     "slot": "b",
+     "name": {
+      "it": "Concentrazione",
+      "en": "Concentrate"
+     },
+     "ranks": [
+      {
+       "it": "Applica [FFAE00]1[-] effetto che aumenta i PS del [FFAE00]20%[-] per [FFAE00]2 turni[-] a tutti gli alleati.\\n[00D5FF](Può essere accumulato fino a 5 volte)[-]",
+       "en": "Applies [FFAE00]1[-] effect that increases HP by [FFAE00]20%[-] for [FFAE00]2 turns[-] on all allies.\\n[00D5FF](Can be stacked up to 5 times)[-]"
+      },
+      {
+       "it": "Applica [FFAE00]2[-] effetti che aumentano i PS del [FFAE00]20%[-] per [FFAE00]2 turni[-] a tutti gli alleati.\\n[00D5FF](Può essere accumulato fino a 5 volte)[-]",
+       "en": "Applies [FFAE00]2[-] effects that increase HP by [FFAE00]20%[-] for [FFAE00]2 turns[-] on all allies.\\n[00D5FF](Can be stacked up to 5 times)[-]"
+      },
+      {
+       "it": "Applica [FFAE00]3[-] effetti che aumentano i PS del [FFAE00]20%[-] per [FFAE00]2 turni[-] a tutti gli alleati.\\n[00D5FF](Può essere accumulato fino a 5 volte)[-]",
+       "en": "Applies [FFAE00]3[-] effects that increase HP by [FFAE00]20%[-] for [FFAE00]2 turns[-] on all allies.\\n[00D5FF](Can be stacked up to 5 times)[-]"
+      }
+     ],
+     "kind": "buff",
+     "icon": "icon_monster_buff"
+    }
+   ],
+   "draw": {
+    "a": 60,
+    "b": 40
+   },
+   "passives": [
+    "955976"
+   ],
+   "hiddenPassives": 1
+  },
+  "6000106": {
+   "name": {
+    "it": "Frammento della sostanza",
+    "en": "Substance Fragment"
+   },
+   "nameDeduced": true,
+   "description": null,
+   "race": 5,
+   "attribute": 1,
+   "icon": true,
+   "skills": [
+    {
+     "slot": "a",
+     "name": {
+      "it": "Aura gloriosa",
+      "en": "Glorious Aura"
+     },
+     "ranks": [
+      {
+       "it": "Applica [00D5FF]Colpo potente[-] a tutti gli alleati.\\n\\n[00D5FF]※Colpo potente: aumenta i danni inflitti con attacchi contro tutti del [FFAE00]100%[-].\\nViene rimosso dopo aver usato un attacco contro tutti.[-]",
+       "en": "Applies [00D5FF]Powerful Strike[-] on all allies.\\n\\n[00D5FF]※Powerful Strike: Increases damage dealt with all-target attacks by [FFAE00]100%[-]\\nRemoved after using an all-target attack.[-]"
+      },
+      {
+       "it": "Applica [00D5FF]Colpo potente[-] a tutti gli alleati.\\n\\n[00D5FF]※Colpo potente: aumenta i danni inflitti con attacchi contro tutti del [FFAE00]150%[-].\\nViene rimosso dopo aver usato un attacco contro tutti.[-]",
+       "en": "Applies [00D5FF]Powerful Strike[-] on all allies.\\n\\n[00D5FF]※Powerful Strike: Increases damage dealt with all-target attacks by [FFAE00]150%[-]\\nRemoved after using an all-target attack.[-]"
+      }
+     ],
+     "kind": "buff",
+     "icon": "icon_monster_buff"
+    },
+    {
+     "slot": "b",
+     "name": {
+      "it": "Dolore costante",
+      "en": "Seething Pain"
+     },
+     "ranks": [
+      {
+       "it": "Infligge danni [00D5FF]Amplificazione[-] pari al [FFAE00]100%[-] dell'Attacco a [FFFFFF]tutti i nemici[-].\\n\\n[00D5FF]※Amplificazione: danni inflitti +[FFAE00]30%[-] per Buff attivo su sé stesso.[-]",
+       "en": "Inflicts [00D5FF]Amplify[-] damage equal to [FFAE00]100%[-] of Attack on [FFFFFF]all enemies[-].\\n\\n[00D5FF]※Amplify: Damage dealt +[FFAE00]30%[-] per active Buff on self.[-]"
+      },
+      {
+       "it": "Infligge danni [00D5FF]Amplificazione[-] pari al [FFAE00]150%[-] dell'Attacco a [FFFFFF]tutti i nemici[-].\\n\\n[00D5FF]※Amplificazione: danni inflitti +[FFAE00]30%[-] per Buff attivo su sé stesso.[-]",
+       "en": "Inflicts [00D5FF]Amplify[-] damage equal to [FFAE00]150%[-] of Attack on [FFFFFF]all enemies[-].\\n\\n[00D5FF]※Amplify: Damage dealt +[FFAE00]30%[-] per active Buff on self.[-]"
+      },
+      {
+       "it": "Infligge danni [00D5FF]Amplificazione[-] pari al [FFAE00]250%[-] dell'Attacco a [FFFFFF]tutti i nemici[-].\\n\\n[00D5FF]※Amplificazione: danni inflitti +[FFAE00]30%[-] per Buff attivo su sé stesso.[-]",
+       "en": "Inflicts [00D5FF]Amplify[-] damage equal to [FFAE00]250%[-] of Attack on [FFFFFF]all enemies[-].\\n\\n[00D5FF]※Amplify: Damage dealt +[FFAE00]30%[-] per active Buff on self.[-]"
+      }
+     ],
+     "kind": "atk",
+     "icon": "icon_monster_strike"
+    }
+   ],
+   "draw": {
+    "a": 60,
+    "b": 40
+   },
+   "passives": [
+    "955977"
    ],
    "hiddenPassives": 1
   },
@@ -8790,15 +8963,15 @@ export const SUPREME_DEITY: SupremeDeityIndex = {
   },
   "1260154": {
    "name": {
-    "it": "Cassa Volere primordiale I",
-    "en": "Primordial Will Box I"
+    "it": "Cassa selezione Volere primordiale I",
+    "en": "Primordial Will Selection Box I"
    },
    "icon": true
   },
   "1260155": {
    "name": {
-    "it": "Cassa Volere primordiale II",
-    "en": "Primordial Will Box II"
+    "it": "Cassa selezione Volere primordiale II",
+    "en": "Primordial Will Selection Box II"
    },
    "icon": true
   },

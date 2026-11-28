@@ -4,8 +4,8 @@
  * GENERATO DA scripts/import-heroes.mts - NON MODIFICARE A MANO.
  * Si rigenera con `npm run eroi:import` dopo ogni aggiornamento del gioco.
  *
- * Le voci sono tuple e non oggetti perche' sono 382: una riga per eroe si
- * legge e si confronta in diff, 382 oggetti su otto righe l'uno no. Il tipo
+ * Le voci sono tuple e non oggetti perche' sono 383: una riga per eroe si
+ * legge e si confronta in diff, 383 oggetti su otto righe l'uno no. Il tipo
  * Row le tiene comunque controllate dal compilatore.
  *
  * L'ordine e' quello d'uscita nel GLOBALE, dal piu' recente: la data del
@@ -23,6 +23,7 @@ import type { HeroEntry } from "../types";
 type Row = readonly [string, string, string, string, string, string, string, string?, string?];
 
 const ROWS: readonly Row[] = [
+  ["2018501", "Elizabeth", "Bloody Ellie", "Bound Radiance", "UR", "UR", "Luce", "Ellie la Sanguinaria", "Splendore vincolato"],
   ["1912502", "Cusack", "Highest-ranking Demon Cusack", "The Prince's Master", "UR", "SSR", "PS", "Cusack Demone di rango massimo", "Il maestro del principe"],
   ["2011501", "Joker", "Joker", "The Phantoms", "UR", "SSR", "Oscurita", "Joker", "I Fantasmi"],
   ["2013501", "Violet", "Violet", "The Phantoms", "UR", "SSR", "Forza", "Violet", "I Fantasmi"],
@@ -132,7 +133,7 @@ const ROWS: readonly Row[] = [
   ["1945501", "Meliodas", "Demon King Meliodas", "Era's End", "UR", "UR", "Velocita", "Meliodas Re Demone", "Fine di un'era"],
   ["1931502", "Roxy", "Roxy of Madness", "Winter Whirlwind", "UR", "SSR", "Forza", "Roxy della Follia", "Vento invernale"],
   ["1944501", "Elizabeth", "Queen Elizabeth", "Brilliant Protection", "UR", "SSR", "Luce", "Regina Elizabeth", "Protezione sfavillante"],
-  ["1725003", "Ellatte", "Celestial Ellatte", "Pure Justice", "UR", "SSR", "PS", "Ellatte Celeste", "Giustizia pura"],
+  ["1725003", "Ellatte", "Celestial Ellatte", "Pure Justice", "LR", "SSR", "PS", "Ellatte Celeste", "Giustizia pura"],
   ["1876503", "Hawk", "Oslo & Hawk", "Maritime Troublemakers", "UR", "SSR", "PS", "Oslo & Hawk", "Combinaguai marittimi"],
   ["1939501", "Ainz Ooal Gown", "Ainz Ooal Gown", "Ruler of Nazarick", "UR", "SSR", "Velocita", "Ainz Ooal Gown", "Sovrano di Nazarick"],
   ["1940501", "Albedo", "Albedo", "Pure-White Devil", "UR", "SSR", "Velocita", "Albedo", "Diavolo bianco"],

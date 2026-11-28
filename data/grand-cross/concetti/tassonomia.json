@@ -1,5 +1,5 @@
 {
-  "descrizione": "La tassonomia con cui il client filtra gli effetti delle abilita': 330 voci con nome e descrizione, e i gruppi della ricerca.",
+  "descrizione": "La tassonomia con cui il client filtra gli effetti delle abilita': 336 voci con nome e descrizione, e i gruppi della ricerca.",
   "generato_da": "concetti.py, nella pipeline _7dsgc",
   "fonti": {
     "DB_skill_search_info": "le voci della ricerca: `tag` (l'id che le carte citano in list_array_skill_search_tag), `gruppo`, `ordine`",
@@ -9,7 +9,7 @@
   "note": {
     "certezza": "nome, descrizione, tag e gruppo sono del client: dichiarati. Dove un testo non si legge vale null",
     "codici": "il numero della chiave del nome (DB_skill_search_name_056 -> 056); per le collaborazioni col prefisso (ffx_266). Le voci senza `tag` hanno solo il testo",
-    "leggibili": "nomi leggibili: it 330, en 330 su 330"
+    "leggibili": "nomi leggibili: it 336, en 336 su 336"
   },
   "voci": {
     "001": {
@@ -2424,8 +2424,8 @@
         "en": "Smite"
       },
       "descrizione": {
-        "it": "x2 aumento Possibilità critico, x2 aumento Danno critico Danni aumentati ai nemici colpiti da Marchio vendicativo.",
-        "en": "2x Crit Chance Increase, 2x Crit Damage Increase. Increased damage to enemies affected by Mark of Retribution."
+        "it": "x2 aumento Possibilità critico, x3 aumento Danno critico. Danni aumentati ai nemici colpiti da Marchio vendicativo.",
+        "en": "2x Crit Chance Increase, 3x Crit Damage Increase. Increased damage to enemies affected by Mark of Retribution."
       },
       "rimanda_a": null,
       "tag": 191,
@@ -2438,8 +2438,8 @@
         "en": "Ripple"
       },
       "descrizione": {
-        "it": "x3 Aumento Perforazione. Ignora la Difesa del nemico, aumenta l'Attacco quando usa un'abilità e aumenta i danni inflitti per ogni Ondata punitiva sul nemico.",
-        "en": "3x Pierce Rate Increase. Ignores enemy Defense, increases Attack when using skills, and increases damage dealt for each Punishing Wave on the enemy."
+        "it": "x5 aumento Perforazione. Ignora la Difesa del nemico, aumenta l'Attacco quando usa un'abilità e aumenta i danni inflitti per ogni Ondata punitiva sul nemico.",
+        "en": "5x Pierce Rate Increase. Ignores enemy Defense, increases Attack when using skills, and increases damage dealt for each Punishing Wave on the enemy."
       },
       "rimanda_a": null,
       "tag": 192,
@@ -3428,6 +3428,93 @@
       "rimanda_a": null,
       "tag": 274,
       "gruppo": "02",
+      "ordine": 75
+    },
+    "333": {
+      "nome": {
+        "it": "Luce santa",
+        "en": "Sacred Light"
+      },
+      "descrizione": {
+        "it": "x5 aumento Perforazione. Aumenta i danni inflitti per ogni Buff sull'eroe.",
+        "en": "5x Pierce Rate Increase. Increases damage dealt for each Buff on the hero."
+      },
+      "rimanda_a": null,
+      "tag": 1068,
+      "gruppo": "01",
+      "ordine": 167,
+      "tag_bersaglio": 268
+    },
+    "335": {
+      "nome": {
+        "it": "Aumento Resistenza critico",
+        "en": "Crit Resistance Increase"
+      },
+      "descrizione": {
+        "it": "Aumento Resistenza critico",
+        "en": "Crit Resistance Increase"
+      },
+      "rimanda_a": null,
+      "tag": 373,
+      "gruppo": "03",
+      "ordine": 73
+    },
+    "336": {
+      "nome": {
+        "it": "Aumento Difesa critico",
+        "en": "Crit Defense Increase"
+      },
+      "descrizione": {
+        "it": "Aumento Difesa critico",
+        "en": "Crit Defense Increase"
+      },
+      "rimanda_a": null,
+      "tag": 374,
+      "gruppo": "03",
+      "ordine": 74
+    },
+    "337": {
+      "nome": {
+        "it": "Fonte di luce",
+        "en": "Light Source"
+      },
+      "descrizione": {
+        "it": "x3 aumento Possibilità critico, x3 aumento Danno critico, aumento danni inflitti ai nemici con \"Arca\", danni aggiuntivi pari a un porzione dei danni finali inflitti a tutti i nemici che partecipano alla battaglia.",
+        "en": "3x Crit Chance Increase, 3x Crit Damage Increase, damage dealt to enemies with \"Ark\" increase, additional damage equal to a portion of the final damage dealt to all enemies participating in battle."
+      },
+      "rimanda_a": null,
+      "tag": 1069,
+      "gruppo": "01",
+      "ordine": 168,
+      "tag_bersaglio": 269
+    },
+    "338": {
+      "nome": {
+        "it": "Onda di luce",
+        "en": "Light Wave"
+      },
+      "descrizione": {
+        "it": "x5 aumento Perforazione, aumenta l'Attacco dell'eroe prima di usare l'abilità, infligge danni aggiuntivi pari a una porzione dell'Attacco aumentato dell'eroe, aumento danni inflitti, l'utilizzo mentre l'eroe ha \"Manto della santa\" annulla l'Atteggiamento del nemico.",
+        "en": "5x Pierce Rate Increase, increases the hero's Attack before using the skill, deals additional damage equal to a portion of the hero's increased Attack, damage dealt increase, using while the hero has \"Saint's Coat\" cancels the enemy's Stance."
+      },
+      "rimanda_a": null,
+      "tag": 1070,
+      "gruppo": "01",
+      "ordine": 169,
+      "tag_bersaglio": 270
+    },
+    "339": {
+      "nome": {
+        "it": "Incantesimo: \"Arca\"",
+        "en": "Enchant: \"Ark\""
+      },
+      "descrizione": {
+        "it": "Gli alleati Dee ignorano i danni aumentati dagli effetti abilità dei nemici. L'eroe è immune a Buff e Debuff, esclusi quelli applicati dall'eroe.",
+        "en": "Goddess allies ignore damage increased from skill effects of enemies. The hero is immune to Buffs and Debuffs, excluding those applied by the hero."
+      },
+      "rimanda_a": null,
+      "tag": 375,
+      "gruppo": "03",
       "ordine": 75
     },
     "999": {
@@ -4830,6 +4917,9 @@
     "1065": "sat_329",
     "1066": "sat_331",
     "1067": "sat_332",
+    "1068": "333",
+    "1069": "337",
+    "1070": "338",
     "201": "030",
     "203": "032",
     "204": "033",
@@ -4975,6 +5065,9 @@
     "370": "318",
     "371": "sat_327",
     "372": "sat_330",
+    "373": "335",
+    "374": "336",
+    "375": "339",
     "401": "067",
     "402": "068",
     "403": "069",

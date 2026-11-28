@@ -79,6 +79,8 @@ const TESTI = testi({
     nelleUscite: "Nelle Uscite",
     dalloStendardo: "Data dello stendardo di debutto nel gioco: il foglio delle uscite non ha ancora la sua riga",
     dallaPatch: "Data della patch che ha portato l'eroe nel gioco: il foglio delle uscite non ha ancora la sua riga",
+    lrDallaPatch:
+      "L'evoluzione LR ha la data della patch che ha portato la skin LR nel gioco: il foglio delle uscite non la riporta ancora",
     dateTitolo: "Date",
     festival: "Festival",
     altIllustrazione: (eroe: string) => `Illustrazione di ${eroe}`,
@@ -135,6 +137,8 @@ const TESTI = testi({
     nelleUscite: "In Releases",
     dalloStendardo: "Date of its debut banner in the game: the releases spreadsheet doesn't have its row yet",
     dallaPatch: "Date of the patch that brought this hero into the game: the releases spreadsheet doesn't have its row yet",
+    lrDallaPatch:
+      "The LR evolution has the date of the patch that brought the LR skin into the game: the releases spreadsheet doesn't list it yet",
     dateTitolo: "Dates",
     festival: "Festival",
     altIllustrazione: (eroe: string) => `Illustration of ${eroe}`,
@@ -1133,6 +1137,7 @@ function HeroDates({
           {release.banner ? t.dalloStendardo : t.dallaPatch}
         </p>
       ) : null}
+      {release?.lrPatch ? <p className="m-0 mt-3 max-w-[48ch] text-[13px] text-ink-2">{t.lrDallaPatch}</p> : null}
     </div>
   );
 }

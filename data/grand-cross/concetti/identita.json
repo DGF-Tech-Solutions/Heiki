@@ -100,7 +100,7 @@
         "en": "etichette_manuali.json"
       },
       "enum": "GODDESS",
-      "eroi": 33,
+      "eroi": 34,
       "forme_nel_testo_en": [
         "goddess",
         "goddesses",
@@ -199,7 +199,7 @@
         "en": "UI_attribute_filter_yellow"
       },
       "enum": "YELLOW",
-      "eroi": 14,
+      "eroi": 15,
       "certezza": "dichiarato",
       "prove": [],
       "colore_nel_client": "yellow",
@@ -487,7 +487,7 @@
       },
       "etichetta_da": "RatingType",
       "enum": "UR",
-      "eroi_escono": 19,
+      "eroi_escono": 20,
       "eroi_arrivano": 349,
       "certezza": "dichiarato",
       "prove": []
@@ -500,7 +500,7 @@
       "etichetta_da": "RatingType",
       "enum": "LR",
       "eroi_escono": 0,
-      "eroi_arrivano": 33,
+      "eroi_arrivano": 34,
       "certezza": "dichiarato",
       "prove": []
     }

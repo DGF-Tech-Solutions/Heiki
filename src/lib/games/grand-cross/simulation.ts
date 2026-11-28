@@ -191,7 +191,7 @@ interface Voce {
   readonly node: SimNode;
   readonly keyword: string;
   /** il passo per la traccia: un numero in RefreshStatus */
-  readonly step: number | "buff" | "cariche";
+  readonly step: number | "buff" | "cariche" | "immunita";
 }
 
 interface Prepared {
@@ -211,6 +211,7 @@ interface Prepared {
   readonly giveBuff: readonly SimNode[];
   readonly charges: readonly SimNode[];
   readonly removeBuff: readonly SimNode[];
+  readonly immunity: readonly SimNode[];
 }
 
 const PREPARED = new WeakMap<SimData, Prepared>();
@@ -275,6 +276,7 @@ function prepare(data: SimData): Prepared {
     giveBuff: data.rules.giveBuff,
     charges: data.rules.charges,
     removeBuff: data.rules.removeBuff,
+    immunity: data.rules.immunity,
   };
   PREPARED.set(data, prepared);
   return prepared;
@@ -818,12 +820,32 @@ function runGiveBuff(raw: SimNode, self: Unit, st: State): void {
         // senza effetti a tempo: si salta chi dura un numero di turni (buff_turn > 0; -1 e' per sempre)
         if (typeof bid === "number" && bid >= 2 && st.data.buffs.has(bid) && (st.timed || buffTurns(st.data.buffs.get(bid)!) <= 0)) {
           for (const [u, b] of buffReceivers(node(get(raw, "a", { tipo: "riga" }), "a"), bid, ctx)) {
+            if (refused(u, b, st)) continue; // l'immunita' di chi riceve (IsPossibleAddBuff), prima del cumulo
             putBuff(u, { ...b, passive: pd.id, origin: pd.origin }); // la passiva che lo da': per la traccia
           }
         }
       }
     }
   }
+}
+
+/**
+ * rifiutato: BuffManager.IsPossibleAddBuff (2.118.0 0x5244098), solo le immunita' lette (regole «immunita»,
+ * dal 28/11). InternalAddBuff lo chiama sul BuffManager di chi riceve per ogni buff e debuff, prima del
+ * cumulo, qualunque sia la strada; una voce con presa «propria» vale solo se chi riceve ha la passiva
+ * accesa, e la prima che rifiuta decide. Un buff rifiutato all'inizio non torna quando l'immunita' finisce:
+ * resta fuori anche senza effetti a tempo.
+ */
+function refused(u: Unit, b: Buff, st: State): boolean {
+  for (const raw of st.data.immunity) {
+    const voce: Voce = { node: raw, keyword: String(get(raw, "parola")), step: "immunita" };
+    const [pd] = take(voce, u, st);
+    if (!pd) continue;
+    const ctx: Ctx = { st, self: u, pd, holder: u, giver: null, voce, incoming: b };
+    const conditions = list(get(raw, "condizioni", [])).every((c) => pred(node(c, "condizione"), ctx));
+    if (conditions && pred(node(get(raw, "rifiuta_se"), "rifiuta_se"), ctx)) return true;
+  }
+  return false;
 }
 
 /** destinatari: buff_target visto dal padrone, forzato, i bersagli forzati, o un bersaglio per volta */
@@ -904,6 +926,8 @@ interface Ctx {
   buffOrigin?: SimOrigin | null;
   u?: Unit;
   foundWord?: SimJson;
+  /** il buff che IsPossibleAddBuff sta guardando (immunita') */
+  incoming?: Buff;
 }
 
 /** prendi: (pd, portatore) o (null, null); la presa «nessuna» da' una PassiveData finta */
@@ -1034,10 +1058,15 @@ function buffTypes(t: SimJson): Set<SimJson> | null {
 
 /** buff_che_passano */
 function matchingBuffs(u: Unit, spec: SimNode, ctx: Ctx): Buff[] {
+  return buffsThatPass(u.buffs, spec, ctx);
+}
+
+/** i buff di una lista che hanno una delle parole, degli id e dei tipi (null = qualunque) */
+function buffsThatPass(buffs: readonly Buff[], spec: SimNode, ctx: Ctx): Buff[] {
   const words = get(spec, "parole") === null ? null : new Set(listOf(get(spec, "parole"), ctx).map((x) => key(x)));
   const ids = get(spec, "id") === null ? null : new Set(listOf(get(spec, "id"), ctx).map((x) => key(x)));
   const types = buffTypes(get(spec, "tipo"));
-  return u.buffs.filter(
+  return buffs.filter(
     (b) => (words === null || words.has(b.keyword)) && (ids === null || ids.has(b.id)) && (types === null || types.has(b.type)),
   );
 }
@@ -1273,6 +1302,10 @@ function pred(p: SimNode, ctx: Ctx): boolean {
     return isTaboo === get(p, "comandamento");
   }
   if (has(p, "ha_buff")) return matchingBuffs(need(), node(get(p, "ha_buff"), "ha_buff"), ctx).length >= 1;
+  if (has(p, "in_arrivo")) {
+    if (!ctx.incoming) throw new Error("simulazione: in_arrivo fuori da un'immunita'");
+    return buffsThatPass([ctx.incoming], node(get(p, "in_arrivo"), "in_arrivo"), ctx).length >= 1;
+  }
   if (has(p, "ha_parola")) {
     const w = get(p, "ha_parola");
     return ownPassive(need(), truthy(w) ? String(w) : ctx.voce.keyword) !== null;

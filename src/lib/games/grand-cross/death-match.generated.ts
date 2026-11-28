@@ -19,16 +19,16 @@ export const DEATH_MATCH: DeathMatchIndex = {
  },
  "rules": [
   {
-   "it": "1. Info Scontro finale\\nLo Scontro finale è una modalità di gioco in cui i giocatori devono scacciare i boss che invadono i villaggi.\\nI giocatori possono partecipare a battaglie a 2 giocatori in tempo reale.\\nInvita gli amici o i membri dell'Ordine dei cavalieri e giocate assieme.",
-   "en": "1. Death Match Info\\nDeath Match is a game mode in which players drive out bosses that invade villages.\\nPlayers can participate in real-time 2-player battles.\\nInvite friends or Knighthood members and play together."
+   "it": "1. Informazioni sugli Scontri finali\\nIn uno Scontro finale, devi respingere un Demone che ha invaso il villaggio.\\nPuoi giocare in tempo reale con altri giocatori oppure ricevere assistenza dall'IA.\\nLa Bestia demoniaca Bellmoth, il Demone originale e Indura della Punizione possono essere affrontati solo una volta al giorno.",
+   "en": "1. About Death Matches\\nIn a Death Match, you must repel a Demon that has invaded the village.\\nYou can play in real-time with other players, or receive assistance from AI.\\nDemonic Beast Bellmoth, Original Demon, and Indura of Retribution can only be challenged once per day."
   },
   {
-   "it": "2. Avvenimento degli Scontri finali\\nGli Scontri finali vengono sbloccati al Capitolo 5.\\nDopo che viene sbloccato lo Scontro finale, ogni Battaglia Boss dei capitoli completata aumenterà il Tasso scontro finale, con i Boss Scontro finale che arrivano nel villaggio al 100%.\\nNon puoi entrare nei villaggi dov'è apparso un Boss Scontro finale.",
-   "en": "2. Death Match Occurrence\\nDeath Match is unlocked during Chapter 5.\\nAfter Death Match is unlocked, each chapter's cleared Boss Battle increases the Death Match Rate, with the Death Match Boss appearing in the village at 100%.\\nYou may not enter villages where the Death Match Boss has appeared."
+   "it": "2. Combattimento nello Scontro finale\\nI Boss Scontro finale hanno abilità uniche.\\nUsa combinazioni diverse di eroi per sconfiggerli.\\nIl Boss riempie la sua Barra Mossa finale solo tramite l'utilizzo di abilità o gli effetti Abilità.",
+   "en": "2. Fighting in Death Match\\nDeath Match bosses each have unique abilities.\\nUse different combinations of heroes to defeat bosses.\\nThe boss fills its Ultimate Move Gauge only through skill use or skill effects."
   },
   {
-   "it": "3. Limite di tempo Scontro finale\\nIl limite di tempo per uno Scontro finale è di 60 minuti.\\nSe il Boss non viene sconfitto entro il tempo limite, lo Scontro finale verrà considerato come fallito.",
-   "en": "3. Death Match Time Limit\\nThe time limit for a Death Match is 60 minutes.\\nIf the boss is not defeated within the time limit, Death Match will result in failure."
+   "it": "3. Ricompense dello Scontro finale\\nIl leader del party che ha scoperto lo Scontro finale riceve una ricompensa esclusiva. C'è una maggiore probabilità di ottenere ricompense migliori vincendo e rimanendo in vita.\\nRespingere il Demone aumenta l'Amicizia villaggio per tutti i villaggi attualmente accessibili e conferisce un Buff sconto su tutti gli oggetti acquistati con l'Oro nei negozi dei villaggi accessibili.",
+   "en": "3. Death Match Rewards\\nThe party leader who found the Death Match is given an exclusive reward. There is an increased chance to acquire better rewards for winning while alive.\\nRepelling the Demon increases Village Friendship with all currently accessible villages and gives a discount buff on all items purchased with Gold in accessible village shops."
   },
   {
    "it": "4. Combattimento nello Scontro finale\\nOgni Boss Scontro finale ha abilità Uniche.\\nUsa combinazioni diverse di Eroi per sconfiggere i Boss.\\nIl boss riempie la sua Barra Mossa finale con l'uso delle abilità e i loro effetti.",
@@ -50,43 +50,43 @@ export const DEATH_MATCH: DeathMatchIndex = {
  "regions": {
   "1": {
    "name": {
-    "it": "Vanya",
-    "en": "Vanya"
+    "it": null,
+    "en": null
    },
    "chapter": 1
   },
   "2": {
    "name": {
-    "it": "Dalmally",
-    "en": "Dalmally"
+    "it": null,
+    "en": null
    },
    "chapter": 2
   },
   "3": {
    "name": {
-    "it": "Città postale Tala",
-    "en": "Post Town Tala"
+    "it": null,
+    "en": null
    },
    "chapter": 3
   },
   "4": {
    "name": {
-    "it": "Vaizel",
-    "en": "Vaizel"
+    "it": null,
+    "en": null
    },
    "chapter": 4
   },
   "5": {
    "name": {
-    "it": "Villaggio di Ordan",
-    "en": "Ordan Village"
+    "it": null,
+    "en": null
    },
    "chapter": 5
   },
   "6": {
    "name": {
-    "it": "Castello di Liones",
-    "en": "Liones Castle"
+    "it": null,
+    "en": null
    },
    "chapter": 6
   }
@@ -124,11 +124,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "543101",
-     "count": 4
+     "count": 12
     },
     {
      "id": "543101",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -189,11 +189,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1805002",
       "1944501",
       "1944502",
-      "1971501"
+      "1971501",
+      "2018501"
      ],
      "effect": {
-      "it": "Il [FFAE00]Demone rosso[-] appare quando avviene uno Scontro finale dopo aver portato a termine una Battaglia Boss.\\n[00D5FF](Avviene quando si soddisfa la condizione di sblocco del Demone rosso. Se esistono effetti doppi, solo l'effetto Costume dell'eroe all'estrema sinistra si attiva.)[-]",
-      "en": "[FFAE00]Red Demon[-] appears when a Death Match occurs after clearing a Boss Battle.\\n[00D5FF](Appears when Red Demon unlock condition is met. Only the costume effect of the leftmost hero activates if duplicate effects exist.)[-]"
+      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Profumo seducente[-] al completamento dello Scontro finale Demone rosso alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]1[-] [00D5FF]Alluring Perfume[-] upon clearing Red Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -206,8 +207,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1485002"
      ],
      "effect": {
-      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Profumo seducente[-] al completamento dello Scontro finale Demone rosso a livello di difficoltà [00D5FF]inferno[-].\\n[00D5FF](Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Acquire [FFAE00]1[-] [00D5FF]Alluring Perfume[-] upon clearing Red Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF](Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Acquisisci [FFAE00]6[-] [00D5FF]Profumi seducenti[-] al completamento dello Scontro finale Demone rosso alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]6[-] [00D5FF]Alluring Perfume[-] upon clearing Red Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -221,8 +222,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -289,7 +290,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510103",
-        "count": 1,
+        "count": 3,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 9,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 6,
         "weight": 500
        },
        {
@@ -298,33 +309,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 500
        },
        {
-        "id": "510102",
-        "count": 2,
-        "weight": 500
-       },
-       {
-        "id": "510102",
-        "count": 1,
-        "weight": 500
-       },
-       {
         "id": "900903",
-        "count": 2,
+        "count": 6,
         "weight": 1500
        },
        {
         "id": "900903",
-        "count": 1,
+        "count": 3,
         "weight": 1500
        },
        {
         "id": "543101",
-        "count": 2,
+        "count": 6,
         "weight": 2500
        },
        {
         "id": "543101",
-        "count": 1,
+        "count": 3,
         "weight": 2500
        }
       ]
@@ -334,12 +335,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941015",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543101",
-        "count": 1,
+        "count": 3,
         "weight": 4000
        }
       ]
@@ -407,7 +408,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510104",
-        "count": 1,
+        "count": 3,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 9,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 6,
         "weight": 300
        },
        {
@@ -416,33 +427,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 300
        },
        {
-        "id": "510103",
-        "count": 2,
-        "weight": 300
-       },
-       {
-        "id": "510103",
-        "count": 1,
-        "weight": 300
-       },
-       {
         "id": "900904",
-        "count": 2,
+        "count": 6,
         "weight": 1400
        },
        {
         "id": "900904",
-        "count": 1,
+        "count": 3,
         "weight": 1400
        },
        {
         "id": "543101",
-        "count": 2,
+        "count": 6,
         "weight": 3000
        },
        {
         "id": "543101",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -452,17 +453,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941016",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543101",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "543101",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -546,47 +547,47 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510105",
-        "count": 1,
-        "weight": 200
-       },
-       {
-        "id": "510104",
         "count": 3,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 2,
+        "count": 9,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 1,
+        "count": 6,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 3,
         "weight": 200
        },
        {
         "id": "543203",
-        "count": 1,
+        "count": 3,
         "weight": 200
        },
        {
         "id": "900905",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 1000
        },
        {
         "id": "543101",
-        "count": 3,
+        "count": 9,
         "weight": 3500
        },
        {
         "id": "543101",
-        "count": 2,
+        "count": 6,
         "weight": 3500
        }
       ]
@@ -596,17 +597,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543101",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "543101",
-        "count": 1,
+        "count": 3,
         "weight": 2000
        }
       ]
@@ -624,8 +625,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 24000,
      "power": 300000,
      "unlock": {
-      "it": "[Episodio 142] L'ultimo",
-      "en": "[Episode 142] The Last One"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": [
       1,
@@ -693,7 +694,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543203",
-        "count": 1,
+        "count": 3,
         "weight": 800
        },
        {
@@ -703,22 +704,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
         "weight": 600
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 550
        },
        {
         "id": "543101",
-        "count": 5,
+        "count": 15,
         "weight": 4000
        },
        {
         "id": "543101",
-        "count": 4,
+        "count": 12,
         "weight": 4000
        }
       ]
@@ -728,7 +729,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543203",
-        "count": 1,
+        "count": 3,
         "weight": 10000
        }
       ]
@@ -768,11 +769,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "543102",
-     "count": 4
+     "count": 12
     },
     {
      "id": "543102",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -827,8 +828,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1185003"
      ],
      "effect": {
-      "it": "Il [FFAE00]Demone grigio[-] appare quando avviene uno Scontro finale dopo aver portato a termine una Battaglia Boss.\\n[00D5FF](Avviene quando si soddisfa la condizione di sblocco del Demone grigio. Se esistono effetti doppi, solo l'effetto Costume dell'eroe all'estrema sinistra si attiva.)[-]",
-      "en": "[FFAE00]Gray Demon[-] appears when a Death Match occurs after clearing a Boss Battle.\\n[00D5FF](Appears when Gray Demon unlock condition is met. Only the costume effect of the leftmost hero activates if duplicate effects exist.)[-]"
+      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Tessuto splendido[-] al completamento dello Scontro finale Demone grigio alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]1[-] [00D5FF]Splendid Fabric[-] upon clearing Gray Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -841,8 +842,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1495002"
      ],
      "effect": {
-      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Tessuto splendido[-] al completamento dello Scontro finale Demone grigio a livello di difficoltà [00D5FF]inferno[-].\\n[00D5FF](Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Acquire [FFAE00]1[-] [00D5FF]Splendid Fabric[-] upon clearing Gray Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF](Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Acquisisci [FFAE00]6[-] [00D5FF]Tessuti splendidi[-] al completamento dello Scontro finale Demone grigio alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]6[-] [00D5FF]Splendid Fabric[-] upon clearing Gray Demon Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -856,8 +857,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -874,8 +875,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 8000,
      "power": 100000,
      "unlock": {
-      "it": "[Episodio 73-1] Nuovi alleati",
-      "en": "[Episode 73-1] New Allies"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -908,7 +909,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510103",
-        "count": 1,
+        "count": 3,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 9,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 6,
         "weight": 500
        },
        {
@@ -917,33 +928,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 500
        },
        {
-        "id": "510102",
-        "count": 2,
-        "weight": 500
-       },
-       {
-        "id": "510102",
-        "count": 1,
-        "weight": 500
-       },
-       {
         "id": "900903",
-        "count": 2,
+        "count": 6,
         "weight": 1500
        },
        {
         "id": "900903",
-        "count": 1,
+        "count": 3,
         "weight": 1500
        },
        {
         "id": "543102",
-        "count": 2,
+        "count": 6,
         "weight": 2500
        },
        {
         "id": "543102",
-        "count": 1,
+        "count": 3,
         "weight": 2500
        }
       ]
@@ -953,12 +954,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941015",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543102",
-        "count": 1,
+        "count": 3,
         "weight": 4000
        }
       ]
@@ -976,8 +977,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 12000,
      "power": 140000,
      "unlock": {
-      "it": "[Episodio 73-1] Nuovi alleati",
-      "en": "[Episode 73-1] New Allies"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -1026,7 +1027,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510104",
-        "count": 1,
+        "count": 3,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 9,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 6,
         "weight": 300
        },
        {
@@ -1035,33 +1046,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 300
        },
        {
-        "id": "510103",
-        "count": 2,
-        "weight": 300
-       },
-       {
-        "id": "510103",
-        "count": 1,
-        "weight": 300
-       },
-       {
         "id": "900904",
-        "count": 2,
+        "count": 6,
         "weight": 1400
        },
        {
         "id": "900904",
-        "count": 1,
+        "count": 3,
         "weight": 1400
        },
        {
         "id": "543102",
-        "count": 2,
+        "count": 6,
         "weight": 3000
        },
        {
         "id": "543102",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -1071,17 +1072,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941016",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543102",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "543102",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -1099,8 +1100,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 18000,
      "power": 180000,
      "unlock": {
-      "it": "[Episodio 73-1] Nuovi alleati",
-      "en": "[Episode 73-1] New Allies"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -1165,47 +1166,47 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510105",
-        "count": 1,
-        "weight": 200
-       },
-       {
-        "id": "510104",
         "count": 3,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 2,
+        "count": 9,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 1,
+        "count": 6,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 3,
         "weight": 200
        },
        {
         "id": "543202",
-        "count": 1,
+        "count": 3,
         "weight": 200
        },
        {
         "id": "900905",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 1000
        },
        {
         "id": "543102",
-        "count": 3,
+        "count": 9,
         "weight": 3500
        },
        {
         "id": "543102",
-        "count": 2,
+        "count": 6,
         "weight": 3500
        }
       ]
@@ -1215,17 +1216,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543102",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "543102",
-        "count": 1,
+        "count": 3,
         "weight": 2000
        }
       ]
@@ -1243,8 +1244,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 24000,
      "power": 300000,
      "unlock": {
-      "it": "[Episodio 142] L'ultimo",
-      "en": "[Episode 142] The Last One"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": [
       1,
@@ -1312,7 +1313,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543202",
-        "count": 1,
+        "count": 3,
         "weight": 800
        },
        {
@@ -1322,22 +1323,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
         "weight": 600
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 550
        },
        {
         "id": "543102",
-        "count": 5,
+        "count": 15,
         "weight": 4000
        },
        {
         "id": "543102",
-        "count": 4,
+        "count": 12,
         "weight": 4000
        }
       ]
@@ -1347,7 +1348,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543202",
-        "count": 1,
+        "count": 3,
         "weight": 10000
        }
       ]
@@ -1387,11 +1388,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "543103",
-     "count": 4
+     "count": 12
     },
     {
      "id": "543103",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -1458,8 +1459,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "2009501"
      ],
      "effect": {
-      "it": "La [FFAE00]Bestia demoniaca Howlex[-] appare quando avviene uno Scontro finale dopo aver portato a termine una Battaglia Boss.\\n\\n[00D5FF](Appare quando si soddisfano le condizioni di sblocco della Bestia demoniaca Howlex. Se esistono effetti doppi, solo l'effetto Costume dell'eroe all'estrema sinistra si attiva.)[-]",
-      "en": "[FFAE00]Demonic Beast Howlex[-] appears when a Death Match occurs after clearing a Boss Battle.\\n\\n[00D5FF](Appears when Demonic Beast Howlex unlock conditions are met. Only the costume effect of the leftmost hero activates if duplicate effects exist.)[-]"
+      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Componente brillante[-] al completamento dello Scontro finale Bestia demoniaca Howlex alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]1[-] [00D5FF]Brilliant Component[-] upon clearing Demonic Beast Howlex Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -1476,8 +1477,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1878503"
      ],
      "effect": {
-      "it": "Acquisisci [FFAE00]1[-] [00D5FF]Componente brillante[-] al completamento dello Scontro finale Bestia demoniaca Howlex a livello di difficoltà [00D5FF]inferno[-].\\n[00D5FF](Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Acquire [FFAE00]1[-] [00D5FF]Brilliant Component[-] upon clearing Demonic Beast Howlex Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF](Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Acquisisci [FFAE00]6[-] [00D5FF]Componenti brillanti[-] al completamento dello Scontro finale Bestia demoniaca Howlex alla difficoltà [00D5FF]Inferno[-].\\n[00D5FF]([FFAE00]1[-] volta per [FFAE00]1[-] giorno, gli effetti dei set costume identici condividono lo stesso limite)[-]",
+      "en": "Acquire [FFAE00]6[-] [00D5FF]Brilliant Component[-] upon clearing Demonic Beast Howlex Death Match on [00D5FF]Hell[-] difficulty.\\n[00D5FF]([FFAE00]1[-] time per [FFAE00]1[-] day, identical costume set effects share the same limit)[-]"
      }
     },
     {
@@ -1491,8 +1492,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -1509,8 +1510,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 8000,
      "power": 120000,
      "unlock": {
-      "it": "[Episodio 121] Derubati del potere",
-      "en": "[Episode 121] Robbed of Power"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -1559,7 +1560,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510103",
-        "count": 1,
+        "count": 3,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 9,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 6,
         "weight": 500
        },
        {
@@ -1568,33 +1579,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 500
        },
        {
-        "id": "510102",
-        "count": 2,
-        "weight": 500
-       },
-       {
-        "id": "510102",
-        "count": 1,
-        "weight": 500
-       },
-       {
         "id": "900903",
-        "count": 2,
+        "count": 6,
         "weight": 1500
        },
        {
         "id": "900903",
-        "count": 1,
+        "count": 3,
         "weight": 1500
        },
        {
         "id": "543103",
-        "count": 2,
+        "count": 6,
         "weight": 2500
        },
        {
         "id": "543103",
-        "count": 1,
+        "count": 3,
         "weight": 2500
        }
       ]
@@ -1604,12 +1605,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941015",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543103",
-        "count": 1,
+        "count": 3,
         "weight": 4000
        }
       ]
@@ -1627,8 +1628,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 12000,
      "power": 160000,
      "unlock": {
-      "it": "[Episodio 121] Derubati del potere",
-      "en": "[Episode 121] Robbed of Power"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -1677,7 +1678,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510104",
-        "count": 1,
+        "count": 3,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 9,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 6,
         "weight": 300
        },
        {
@@ -1686,33 +1697,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 300
        },
        {
-        "id": "510103",
-        "count": 2,
-        "weight": 300
-       },
-       {
-        "id": "510103",
-        "count": 1,
-        "weight": 300
-       },
-       {
         "id": "900904",
-        "count": 2,
+        "count": 6,
         "weight": 1400
        },
        {
         "id": "900904",
-        "count": 1,
+        "count": 3,
         "weight": 1400
        },
        {
         "id": "543103",
-        "count": 2,
+        "count": 6,
         "weight": 3000
        },
        {
         "id": "543103",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -1722,17 +1723,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941016",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543103",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "543103",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -1750,8 +1751,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 18000,
      "power": 200000,
      "unlock": {
-      "it": "[Episodio 121] Derubati del potere",
-      "en": "[Episode 121] Robbed of Power"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -1816,47 +1817,47 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510105",
-        "count": 1,
-        "weight": 200
-       },
-       {
-        "id": "510104",
         "count": 3,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 2,
+        "count": 9,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 1,
+        "count": 6,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 3,
         "weight": 200
        },
        {
         "id": "543201",
-        "count": 1,
+        "count": 3,
         "weight": 200
        },
        {
         "id": "900905",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 1000
        },
        {
         "id": "543103",
-        "count": 3,
+        "count": 9,
         "weight": 3500
        },
        {
         "id": "543103",
-        "count": 2,
+        "count": 6,
         "weight": 3500
        }
       ]
@@ -1866,17 +1867,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543103",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "543103",
-        "count": 1,
+        "count": 3,
         "weight": 2000
        }
       ]
@@ -1894,8 +1895,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 24000,
      "power": 300000,
      "unlock": {
-      "it": "[Episodio 142] L'ultimo",
-      "en": "[Episode 142] The Last One"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": [
       2,
@@ -1963,7 +1964,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543201",
-        "count": 1,
+        "count": 3,
         "weight": 800
        },
        {
@@ -1973,22 +1974,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
         "weight": 600
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 550
        },
        {
         "id": "543103",
-        "count": 5,
+        "count": 15,
         "weight": 4000
        },
        {
         "id": "543103",
-        "count": 4,
+        "count": 12,
         "weight": 4000
        }
       ]
@@ -1998,7 +1999,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "543201",
-        "count": 1,
+        "count": 3,
         "weight": 10000
        }
       ]
@@ -2035,11 +2036,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "543104",
-     "count": 4
+     "count": 12
     },
     {
      "id": "543104",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -2092,8 +2093,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -2110,8 +2111,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 8000,
      "power": 160000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -2155,7 +2156,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510103",
-        "count": 1,
+        "count": 3,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 9,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 6,
         "weight": 500
        },
        {
@@ -2164,33 +2175,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 500
        },
        {
-        "id": "510102",
-        "count": 2,
-        "weight": 500
-       },
-       {
-        "id": "510102",
-        "count": 1,
-        "weight": 500
-       },
-       {
         "id": "900903",
-        "count": 2,
+        "count": 6,
         "weight": 1500
        },
        {
         "id": "900903",
-        "count": 1,
+        "count": 3,
         "weight": 1500
        },
        {
         "id": "543104",
-        "count": 3,
+        "count": 9,
         "weight": 2500
        },
        {
         "id": "543104",
-        "count": 2,
+        "count": 6,
         "weight": 2500
        }
       ]
@@ -2200,12 +2201,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941015",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543104",
-        "count": 1,
+        "count": 3,
         "weight": 4000
        }
       ]
@@ -2223,8 +2224,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 12000,
      "power": 200000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -2268,7 +2269,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510104",
-        "count": 1,
+        "count": 3,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 9,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 6,
         "weight": 300
        },
        {
@@ -2277,33 +2288,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 300
        },
        {
-        "id": "510103",
-        "count": 2,
-        "weight": 300
-       },
-       {
-        "id": "510103",
-        "count": 1,
-        "weight": 300
-       },
-       {
         "id": "900904",
-        "count": 2,
+        "count": 6,
         "weight": 1400
        },
        {
         "id": "900904",
-        "count": 1,
+        "count": 3,
         "weight": 1400
        },
        {
         "id": "543104",
-        "count": 3,
+        "count": 9,
         "weight": 3000
        },
        {
         "id": "543104",
-        "count": 2,
+        "count": 6,
         "weight": 3000
        }
       ]
@@ -2313,17 +2314,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941016",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543104",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "543104",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -2341,8 +2342,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 18000,
      "power": 240000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [],
@@ -2402,47 +2403,47 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510105",
-        "count": 1,
-        "weight": 200
-       },
-       {
-        "id": "510104",
         "count": 3,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 2,
+        "count": 9,
         "weight": 200
        },
        {
         "id": "510104",
-        "count": 1,
+        "count": 6,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 3,
         "weight": 200
        },
        {
         "id": "543201",
-        "count": 1,
+        "count": 3,
         "weight": 200
        },
        {
         "id": "900905",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 1000
        },
        {
         "id": "543104",
-        "count": 3,
+        "count": 9,
         "weight": 3500
        },
        {
         "id": "543104",
-        "count": 2,
+        "count": 6,
         "weight": 3500
        }
       ]
@@ -2452,17 +2453,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543104",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "543104",
-        "count": 1,
+        "count": 3,
         "weight": 2000
        }
       ]
@@ -2480,8 +2481,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 24000,
      "power": 400000,
      "unlock": {
-      "it": "[Episodio 222] Sopravvissuti",
-      "en": "[Episode 222] Survivors"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": [
       1,
@@ -2544,7 +2545,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": null,
-        "count": 2,
+        "count": 6,
         "weight": 800,
         "byRegion": {
          "1": "543201",
@@ -2559,22 +2560,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
         "weight": 600
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 550
        },
        {
         "id": "543104",
-        "count": 4,
+        "count": 12,
         "weight": 4000
        },
        {
         "id": "543104",
-        "count": 3,
+        "count": 9,
         "weight": 4000
        }
       ]
@@ -2584,7 +2585,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": null,
-        "count": 1,
+        "count": 3,
         "weight": 10000,
         "byRegion": {
          "1": "543201",
@@ -2621,11 +2622,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "543105",
-     "count": 4
+     "count": 12
     },
     {
      "id": "543105",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -2678,8 +2679,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -2696,8 +2697,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 8000,
      "power": 200000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [
@@ -2749,7 +2750,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510103",
-        "count": 1,
+        "count": 3,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 9,
+        "weight": 500
+       },
+       {
+        "id": "510102",
+        "count": 6,
         "weight": 500
        },
        {
@@ -2758,33 +2769,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 500
        },
        {
-        "id": "510102",
-        "count": 2,
-        "weight": 500
-       },
-       {
-        "id": "510102",
-        "count": 1,
-        "weight": 500
-       },
-       {
         "id": "900903",
-        "count": 2,
+        "count": 6,
         "weight": 1500
        },
        {
         "id": "900903",
-        "count": 1,
+        "count": 3,
         "weight": 1500
        },
        {
         "id": "543105",
-        "count": 3,
+        "count": 9,
         "weight": 2500
        },
        {
         "id": "543105",
-        "count": 2,
+        "count": 6,
         "weight": 2500
        }
       ]
@@ -2794,12 +2795,12 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941015",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543105",
-        "count": 1,
+        "count": 3,
         "weight": 4000
        }
       ]
@@ -2817,8 +2818,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 12000,
      "power": 300000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [
@@ -2870,7 +2871,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510104",
-        "count": 1,
+        "count": 3,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 9,
+        "weight": 300
+       },
+       {
+        "id": "510103",
+        "count": 6,
         "weight": 300
        },
        {
@@ -2879,33 +2890,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 300
        },
        {
-        "id": "510103",
-        "count": 2,
-        "weight": 300
-       },
-       {
-        "id": "510103",
-        "count": 1,
-        "weight": 300
-       },
-       {
         "id": "900904",
-        "count": 2,
+        "count": 6,
         "weight": 1400
        },
        {
         "id": "900904",
-        "count": 1,
+        "count": 3,
         "weight": 1400
        },
        {
         "id": "543105",
-        "count": 3,
+        "count": 9,
         "weight": 3000
        },
        {
         "id": "543105",
-        "count": 2,
+        "count": 6,
         "weight": 3000
        }
       ]
@@ -2915,17 +2916,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941016",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543105",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "543105",
-        "count": 1,
+        "count": 3,
         "weight": 3000
        }
       ]
@@ -2943,8 +2944,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 18000,
      "power": 400000,
      "unlock": {
-      "it": "[Capitolo 204] Larva demoniaca",
-      "en": "[Episode 204] Demonic Larva"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": null,
      "bannedHeroes": [
@@ -3012,7 +3013,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 9,
+        "weight": 200
+       },
+       {
+        "id": "510104",
+        "count": 6,
         "weight": 200
        },
        {
@@ -3021,18 +3032,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 200
        },
        {
-        "id": "510104",
-        "count": 2,
-        "weight": 200
-       },
-       {
-        "id": "510104",
-        "count": 1,
-        "weight": 200
-       },
-       {
         "id": null,
-        "count": 1,
+        "count": 3,
         "weight": 200,
         "byRegion": {
          "4": "543201",
@@ -3042,22 +3043,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "900905",
-        "count": 2,
+        "count": 6,
         "weight": 1000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 1000
        },
        {
         "id": "543105",
-        "count": 3,
+        "count": 9,
         "weight": 3500
        },
        {
         "id": "543105",
-        "count": 2,
+        "count": 6,
         "weight": 3500
        }
       ]
@@ -3067,17 +3068,17 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 6000
        },
        {
         "id": "543105",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "543105",
-        "count": 1,
+        "count": 3,
         "weight": 2000
        }
       ]
@@ -3095,8 +3096,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
      "gold": 24000,
      "power": 550000,
      "unlock": {
-      "it": "[Episodio 222] Sopravvissuti",
-      "en": "[Episode 222] Survivors"
+      "it": "Vicino al Villaggio di Ordan",
+      "en": "Near Ordan Village"
      },
      "allowedAttributes": [
       2,
@@ -3167,7 +3168,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": null,
-        "count": 2,
+        "count": 6,
         "weight": 800,
         "byRegion": {
          "4": "543201",
@@ -3182,22 +3183,22 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "510105",
-        "count": 1,
+        "count": 3,
         "weight": 600
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 550
        },
        {
         "id": "543105",
-        "count": 4,
+        "count": 12,
         "weight": 4000
        },
        {
         "id": "543105",
-        "count": 3,
+        "count": 9,
         "weight": 4000
        }
       ]
@@ -3207,7 +3208,7 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": null,
-        "count": 1,
+        "count": 3,
         "weight": 10000,
         "byRegion": {
          "4": "543201",
@@ -3252,11 +3253,11 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "repulse": [
     {
      "id": "910906",
-     "count": 1
+     "count": 3
     },
     {
      "id": "910906",
-     "count": 1
+     "count": 3
     }
    ],
    "aiTeam": {
@@ -3319,8 +3320,8 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "1575003"
      ],
      "effect": {
-      "it": "Ottieni [FFAE00]1[-] [00D5FF]Cassa materiali Miglioramento costumi casuale[-] portando a termine lo Scontro finale.\\n[00D5FF](Limite: 6 al giorno. Attivazione casuale se esistono Set Bonus di San Valentino doppioni. L'effetto non si applica quando le ricompense sono limitate.)[-]",
-      "en": "Obtain [FFAE00]1[-] [00D5FF]Random Costume Enhance Materials Box[-] when clearing Death Match.\\n[00D5FF](Limit 6 times per day. Randomized activation if a duplicate Valentines Set Bonus exists. Effect does not apply when rewards are limited.)[-]"
+      "it": "Ottieni [FFAE00]3[-] [00D5FF]Casse materiali Miglioramento costumi casuali[-] portando a termine uno Scontro finale.\\n[00D5FF](Limite: [FFAE00]2 volte[-] per [FFAE00]1[-] giorno. L'effetto non si applica quando le ricompense sono limitate.)[-]",
+      "en": "Obtain [FFAE00]3[-] [00D5FF]Random Costume Enhance Materials Boxes[-] when clearing a Death Match.\\n[00D5FF](Limit [FFAE00]2[-] times per [FFAE00]1[-] day. Effect does not apply when rewards are limited.)[-]"
      }
     }
    ],
@@ -3381,36 +3382,28 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "draws": 3,
       "entries": [
        {
-        "id": null,
-        "count": 1,
-        "weight": 800,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 800
        },
        {
         "id": "540012",
-        "count": 2,
+        "count": 6,
         "weight": 1600
        },
        {
         "id": "5301102",
-        "count": 3,
+        "count": 9,
         "weight": 2000
        },
        {
         "id": "900905",
-        "count": 1,
+        "count": 3,
         "weight": 2800
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 2800
        }
       ]
@@ -3420,26 +3413,18 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "entries": [
        {
         "id": "941017",
-        "count": 2,
+        "count": 6,
         "weight": 5000
        },
        {
         "id": "941018",
-        "count": 2,
+        "count": 6,
         "weight": 4500
        },
        {
-        "id": null,
-        "count": 1,
-        "weight": 500,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 500
        }
       ]
      }
@@ -3519,17 +3504,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "draws": 3,
       "entries": [
        {
-        "id": null,
-        "count": 2,
-        "weight": 100,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 6,
+        "weight": 100
        },
        {
         "id": "6030087",
@@ -3537,31 +3514,23 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 50
        },
        {
-        "id": null,
-        "count": 1,
-        "weight": 200,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 200
        },
        {
         "id": "540012",
-        "count": 3,
+        "count": 9,
         "weight": 1600
        },
        {
         "id": "5301102",
-        "count": 4,
+        "count": 12,
         "weight": 2850
        },
        {
         "id": "900906",
-        "count": 1,
+        "count": 3,
         "weight": 5200
        }
       ]
@@ -3570,17 +3539,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "draws": 1,
       "entries": [
        {
-        "id": null,
-        "count": 1,
-        "weight": 10000,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 10000
        }
       ]
      }
@@ -3665,17 +3626,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
         "weight": 20
        },
        {
-        "id": null,
-        "count": 2,
-        "weight": 500,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 6,
+        "weight": 500
        },
        {
         "id": "6030087",
@@ -3684,40 +3637,32 @@ export const DEATH_MATCH: DeathMatchIndex = {
        },
        {
         "id": "540012",
-        "count": 4,
+        "count": 12,
         "weight": 550
        },
        {
         "id": "5301102",
-        "count": 5,
+        "count": 15,
         "weight": 580
        },
        {
-        "id": null,
-        "count": 1,
-        "weight": 1000,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 1000
        },
        {
         "id": "540012",
-        "count": 2,
+        "count": 6,
         "weight": 2000
        },
        {
         "id": "530001",
-        "count": 5,
+        "count": 15,
         "weight": 2300
        },
        {
         "id": "5301102",
-        "count": 4,
+        "count": 12,
         "weight": 3000
        }
       ]
@@ -3726,17 +3671,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "draws": 1,
       "entries": [
        {
-        "id": null,
-        "count": 1,
-        "weight": 10000,
-        "byRegion": {
-         "1": "543201",
-         "2": "543202",
-         "3": "543203",
-         "4": "543201",
-         "5": "543202",
-         "6": "543203"
-        }
+        "id": "910906",
+        "count": 3,
+        "weight": 10000
        }
       ]
      }
@@ -4377,6 +4314,14 @@ export const DEATH_MATCH: DeathMatchIndex = {
    "passive": {
     "it": "Onnipotenza",
     "en": "Omnipotence"
+   }
+  },
+  {
+   "heroId": "2018501",
+   "source": "talent",
+   "passive": {
+    "it": "Santuario fiorito",
+    "en": "Blooming Sanctuary"
    }
   }
  ],

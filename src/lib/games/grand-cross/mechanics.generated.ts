@@ -397,6 +397,7 @@ const DRAW: MechanicsIndex["draw"] = {
   "2015501": [60,40],
   "2016501": [60,40],
   "2017501": [60,40],
+  "2018501": [60,40],
 };
 
 const TEAM_EFFECTS: MechanicsIndex["teamEffects"] = {
@@ -426,6 +427,7 @@ const TEAM_EFFECTS: MechanicsIndex["teamEffects"] = {
   "2011501": {"dark":{"passive":701942,"sameAttribute":10,"otherAllies":10}},
   "2015501": {"light":{"passive":701827,"sameAttribute":10,"otherAllies":10}},
   "2016501": {"light":{"passive":701883,"sameAttribute":10,"otherAllies":10}},
+  "2018501": {"light":{"passive":702018,"sameAttribute":10,"otherAllies":10}},
 };
 
 const STACKING: MechanicsIndex["stacking"] = {
@@ -453,7 +455,9 @@ const STACKING: MechanicsIndex["stacking"] = {
   "crit_chance_decrease": [{"rule":"piu_forte","limit":0,"cards":6}],
   "crit_chance_increase": [{"rule":"piu_forte","limit":0,"cards":12}],
   "crit_damage_increase": [{"rule":"piu_forte","limit":0,"cards":17}],
+  "crit_defense_increase": [{"rule":"piu_forte","limit":0,"cards":3}],
   "crit_resistance_crit_defense_decrease": [{"rule":"piu_forte","limit":0,"cards":3}],
+  "crit_resistance_increase": [{"rule":"piu_forte","limit":0,"cards":3}],
   "curse": [{"rule":"piu_forte","limit":0,"cards":3}],
   "cursed_chains": [{"rule":"accumula","limit":3,"cards":1}],
   "damage_dealt_decrease": [{"rule":"piu_forte","limit":0,"cards":12},{"rule":"accumula","limit":3,"cards":3}],
@@ -470,6 +474,7 @@ const STACKING: MechanicsIndex["stacking"] = {
   "divine_purification": [{"rule":"piu_forte","limit":0,"cards":1}],
   "dragon_rage": [{"rule":"piu_forte","limit":0,"cards":1}],
   "drained": [{"rule":"piu_forte","limit":0,"cards":1}],
+  "enchant_ark": [{"rule":"piu_forte","limit":0,"cards":1}],
   "enhanced_mind_break": [{"rule":"piu_forte","limit":0,"cards":1}],
   "evade": [{"rule":"piu_forte","limit":0,"cards":9}],
   "expel": [{"rule":"piu_forte","limit":0,"cards":6}],

@@ -26,8 +26,8 @@
       "ruolo": "ingresso in battaglia",
       "contenuto": null,
       "uso": {
-        "eroi": 280,
-        "abilita_speciali": 35
+        "eroi": 281,
+        "abilita_speciali": 36
       },
       "certezza": "dichiarato",
       "prove": [
@@ -147,7 +147,7 @@
       "contenuto": "destroy",
       "uso": {
         "eroi": 31,
-        "abilita_speciali": 16
+        "abilita_speciali": 17
       },
       "certezza": "dichiarato",
       "prove": [
@@ -170,7 +170,7 @@
       "ruolo": "tutti i contenuti",
       "contenuto": null,
       "uso": {
-        "eroi": 302,
+        "eroi": 303,
         "abilita_speciali": 11
       },
       "certezza": "dichiarato",

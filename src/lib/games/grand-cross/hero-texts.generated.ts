@@ -6,10 +6,10 @@
  * Sta in un file separato dal roster perche' ha un destinatario diverso: il
  * roster viaggia fino al browser per far funzionare i filtri, questi testi no.
  * Li legge solo la scheda del singolo eroe, che e' renderizzata sul server, e
- * tenerli qui evita di spedire 382 descrizioni a chi sta solo sfogliando
+ * tenerli qui evita di spedire 383 descrizioni a chi sta solo sfogliando
  * la griglia.
  *
- * Sono 382 eroi su 382: agli altri il gioco assegna i testi dal
+ * Sono 383 eroi su 383: agli altri il gioco assegna i testi dal
  * server, e nel client non ci sono.
  */
 
@@ -2689,5 +2689,12 @@ export const HERO_TEXTS: Readonly<Record<string, HeroText>> = {
     epithet: "[Osservatrice onnisciente]",
     description: "In qualità di guardiana dei nove mondi di Yggdrasil e custode dei cancelli di Asgard, Heimdallr non permette ad alcun intruso di passare.",
     i18n: {"name":{"it":"Heimdallr Dea dell'osservazione","en":"God of Observation Heimdallr"},"title":{"it":"[Osservatrice onnisciente] Heimdallr Dea dell'osservazione","en":"[Omniscient Watcher] God of Observation Heimdallr"},"epithet":{"it":"[Osservatrice onnisciente]","en":"[Omniscient Watcher]"},"description":{"it":"In qualità di guardiana dei nove mondi di Yggdrasil e custode dei cancelli di Asgard, Heimdallr non permette ad alcun intruso di passare.","en":"As the guardian of Yggdrasil's Nine Realms and the gatekeeper of Asgard, Heimdallr allows no intruder to pass."}},
+  },
+  "2018501": {
+    name: "Ellie la Sanguinaria",
+    title: "[Splendore vincolato] Ellie la Sanguinaria",
+    epithet: "[Splendore vincolato]",
+    description: "La figlia della Divinità Suprema possiede un potere magico così immenso che nemmeno [I Quattro Arcangeli] osano sottovalutarla.\\nI Demoni la chiamano \"Ellie la Sanguinaria\", un soprannome nato dalla paura che incute loro.",
+    i18n: {"name":{"it":"Ellie la Sanguinaria","en":"Bloody Ellie"},"title":{"it":"[Splendore vincolato] Ellie la Sanguinaria","en":"[Bound Radiance] Bloody Ellie"},"epithet":{"it":"[Splendore vincolato]","en":"[Bound Radiance]"},"description":{"it":"La figlia della Divinità Suprema possiede un potere magico così immenso che nemmeno [I Quattro Arcangeli] osano sottovalutarla.\\nI Demoni la chiamano \"Ellie la Sanguinaria\", un soprannome nato dalla paura che incute loro.","en":"The daughter of the Supreme Deity possesses magical power so immense that not even [The Four Archangels] dare treat her lightly.\\nThe Demons call her \"Bloody Ellie\"—a moniker born out of their fear."}},
   },
 };
