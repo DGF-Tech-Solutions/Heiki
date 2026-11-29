@@ -16,6 +16,20 @@ export const TRAINING_GROTTO: TrainingGrottoIndex = {
   "it": "Caverna di addestramento",
   "en": "Training Grotto"
  },
+ "guide": [
+  {
+   "it": "Ottieni materiali per rafforzare l'equipaggiamento combattendo contro le Ambre della Dea nella Caverna di addestramento.\\n\\nOgni Eroe può partecipare alla battaglia una volta.\\nGli Eroi che hanno partecipato alla battaglia non possono partecipare nuovamente.\\n\\nSbloccando la Caverna di addestramento, viene creata un'Ambra della Dea per ogni livello, dall'1 al 4.\\nLa battaglia comincia quando un'Ambra è selezionata.\\n\\nCompletando un'Ambra della Dea, tutte le ambre verranno rimpiazzate.\\n\\nUn'Ambra dell'illusione appare completando 3 Ambre della Dea.\\n\\nLa Caverna di addestramento viene chiusa se si vincono 9 battaglie contro le Ambre e non ne restano altre.\\nUna volta chiusa, non sarà più possibile accedere di nuovo alla Caverna di addestramento.\\n\\nLa Caverna di addestramento viene ripristinata ogni domenica alle 00:00.",
+   "en": "Acquire materials for strengthening equipment by battling against the Goddess Ambers in the Training Grotto.\\n\\nEach hero can enter battle once.\\nHeroes who have participated in battle may not be set to the team again.\\n\\nWhen the Training Grotto is unlocked, a Goddess Amber is created for each level, ranging from 1 to 4.\\nBattle starts when an Amber is selected.\\n\\nClearing a Goddess Amber replaces all Ambers.\\n\\nAn Illusion Amber appears when you clear 3 Goddess Ambers.\\n\\nThe Training Grotto closes when you win 9 battles against the Ambers and there are no more remaining.\\nThe Training Grotto may not be entered again once closed.\\n\\nThe Training Grotto resets every Sunday at 24:00."
+  },
+  {
+   "it": "Le statistiche equipaggiamento non vengono applicate nella Caverna di addestramento.\\n\\nPer poter usare l'auto-completamento, devi portare a termine la Caverna di addestramento con 5☆ e la Classe di combattimento del tuo account deve essere di un 20% superiore a quella del nemico.",
+   "en": "Equipment stats are not applied in the Training Grotto.\\n\\nIn order to use Auto Clear, it must be cleared with 5☆, and your account Combat Class must be 20% higher than the enemy's."
+  },
+  {
+   "it": "Portando a termine le Ambre della Dea si riempie la barra al massimo.\\nUn'Ambra dell'illusione appare quando la barra è completamente piena.\\n\\nCompletando le Ambre di livello alto si riempie la barra più rapidamente.\\n\\nDalle Ambre dell'illusione è possibile ottenere ricompense rare come Pietre per l'incisione Equipaggiamento.",
+   "en": "Clearing Goddess Ambers fills the gauge shown at the top.\\nAn Illusion Amber appears when the gauge is completely filled.\\n\\nClearing Ambers of higher difficulties causes the gauge to fill faster.\\n\\nRare rewards such as Equipment Engraving Stones can be acquired from Illusion Ambers."
+  }
+ ],
  "grottoes": [
   {
    "key": "fire",

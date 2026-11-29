@@ -2290,6 +2290,9 @@ const ICONS: readonly { family: string; key: string; file: string; dir?: string 
   // (exceed_type di DB_skin_exceed). Le ritaglia stella_carte.py da atlas_common e
   // atlas_awaken_vfx.
   { family: "risveglio", key: "super_stella", file: "super_stella.png", dir: STAR_SOURCE },
+  // La stella gialla del Risveglio (atlas_common star_icon, 29/11 sera): i livelli della
+  // Caverna di addestramento, una stella per livello come chiesto dall'utente.
+  { family: "risveglio", key: "stella", file: "stella_risveglio.png", dir: STAR_SOURCE },
   ...[1, 2].map((n) => ({ family: "risveglio", key: `vero_${n}`, file: `vero_risveglio_${n}.png`, dir: STAR_SOURCE })),
   // Dove si attiva una passiva: le icone del riquadro dell'abilita' unica.
   ...passiveConditionIcons().map((icon) => ({

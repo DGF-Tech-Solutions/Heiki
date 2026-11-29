@@ -1,88 +1,85 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/breadcrumb";
-import { BattleBrief } from "@/components/endgame/endgame-brief";
-import { EndgameCard } from "@/components/endgame/endgame-card";
 import {
   Amounts,
   AttributeLabel,
-  DifficultyLinks,
   DropTable,
   FoeCard,
-  HeroGrid,
   PartTitle,
   RaceLabel,
-  SectionTitle,
   endgameScope,
   say,
   sayPlain,
   type EndgameScope,
 } from "@/components/endgame/endgame-parts";
-import { EndgameStage, StageBadge } from "@/components/endgame/endgame-stage";
-import { SectionIndex } from "@/components/section-index";
-import { cx, eyebrow, HowItWorks } from "@/components/ui";
+import { BossFace, BossSwitcher, LevelTabs } from "@/components/endgame/training-parts";
+import { cx, display, eyebrow, heroEpithetClass, heroNameClass, HowItWorks, numeric } from "@/components/ui";
 import { findGame } from "@/lib/games/catalog";
-import { chosenLevel, endgameImageSrc, formatNumber, levelHref, type PageSearchParams } from "@/lib/games/endgame";
-import type { TrainingBoss, TrainingChallenge, TrainingGrottoIndex, TrainingLevel } from "@/lib/games/endgame-types";
+import { chosenLevel, formatNumber, levelHref, type PageSearchParams } from "@/lib/games/endgame";
+import type { TrainingChallenge, TrainingGrottoIndex, TrainingLevel } from "@/lib/games/endgame-types";
+import { heroCardSrc, heroEpithet, heroName } from "@/lib/games/heroes";
 import { requireGameModule } from "@/lib/games/registry";
-import type { GameModule } from "@/lib/games/types";
-import { testi } from "@/lib/i18n/locale";
+import type { GameModule, HeroEntry } from "@/lib/games/types";
+import { intlLocale, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 
 /**
- * Un boss della Caverna di addestramento: i quattro livelli, e per il livello
- * scelto le cinque sfide, il boss e le ricompense.
+ * Un boss della Caverna di addestramento: i quattro livelli, e per il livello scelto
+ * le cinque sfide e gli eroi che le completano, poi il boss e le ricompense.
  *
- * Una pagina per boss come le Bestie demoniache; il livello sta nell'indirizzo
- * (`?livello=4`) e senza si parte dal piu' alto, come le altre pagine Endgame.
+ * Una pagina per boss; il livello sta nell'indirizzo (`?livello=4`) e senza si parte
+ * dal piu' alto, come le altre pagine Endgame.
  *
- * Le sfide (scelta dell'utente, 29/11): per quelle su un effetto («Fai sanguinare
- * a morte un nemico») gli eroi che lo hanno, presi dal filtro abilita' del gioco,
- * lo stesso della griglia; per le altre (la classe, quanti eroi, chi non deve
- * morire) una frase che dice di fare quello che la sfida chiede, senza eroi. Se
- * la stessa fase chiede «solo eroi con attributo X», gli eroi con quell'attributo
- * vengono prima: una squadra che fa le due sfide insieme si sceglie fra loro.
+ * Rifatta la sera del 29/11 (richiesta dell'utente: «troppo carica e complessa, la voglio
+ * il più diretta e navigabile possibile, un punto di riferimento»). Prima la pagina
+ * arrivava a 5.700 px: palco grande, indice, riassunto, quattro gruppi di eroi con le
+ * schede larghe, le sfide con altre liste di eroi sotto quelle sugli effetti, il boss
+ * aperto, la griglia degli altri boss in fondo. Ora:
+ *   - in cima la fila dei nove boss (si cambia boss restando allo stesso livello);
+ *   - nome e livelli, la classe consigliata scritta sul pulsante del livello;
+ *   - accanto, le sfide (una riga ciascuna, col consiglio a parole dove la sfida non
+ *     dipende da chi metti in squadra) e gli eroi consigliati: UNA lista, con le card
+ *     della griglia, prima chi fa piu' sfide, e sotto ogni eroe i numeri delle sfide;
+ *   - il boss chiuso, le ricompense.
+ *
+ * Gli eroi (scelte dell'utente del 29/11): eroi per le sfide che dipendono da chi sta in
+ * squadra, cioe' gli effetti («Fai sanguinare a morte un nemico»), e dalla sera anche
+ * attributo, razza ed eroi SR («eroi per tutto il livello»); per le altre (la classe,
+ * quanti eroi, chi non deve morire) una frase che dice di fare quello che la sfida
+ * chiede. Le regole per tutta la squadra («solo eroi Forza», «solo eroi femminili»)
+ * dicono chi entra nella lista.
  */
 
 const TESTI = testi({
   it: {
     titoloPagina: (boss: string, gioco: string) => `${boss} · Caverna di addestramento di ${gioco}`,
     descrizione: (boss: string) =>
-      `${boss}, Caverna di addestramento: i quattro livelli, le sfide con gli eroi per gli effetti che chiedono, le abilità e le ricompense.`,
+      `${boss}, Caverna di addestramento: i quattro livelli, le sfide di ogni livello e gli eroi che le completano, le abilità e le ricompense.`,
     sezione: "Caverna di addestramento",
-    livelli: "Livelli",
+    altriBoss: "I boss della Caverna",
     scegli: "Livello",
-    inBreve: "Il livello scelto in breve",
-    livelloBoss: "Livello del boss",
-    potenza: "Classe consigliata",
-    energia: "Energia",
-    oro: "Oro",
+    livelloN: (livello: number) => `Livello ${livello}`,
+    riassunto: (classe: string, energia: number, oro: string) => `Classe consigliata ${classe} · Energia ${energia} · Oro ${oro}`,
     sfide: "Sfide",
-    sfideIntro:
-      "Le cinque sfide del livello. Per quelle su un effetto, gli eroi che lo hanno sulle carte; per le altre, cosa fare.",
-    chiLoFa: (n: number) => (n === 1 ? "1 eroe lo ha" : `${n} eroi lo hanno`),
-    femminili: (n: number) => `${n} eroi femminili`,
-    compatibili: (regole: string, n: number) => `Vanno bene anche per le altre sfide della fase: ${regole} (${n})`,
-    regolaAttributo: (attributo: string) => `attributo ${attributo}`,
+    eroi: "Eroi consigliati",
+    eroiIntro: "Prima chi fa più sfide del livello. Sotto ogni eroe, i numeri delle sfide che fa.",
+    soloSquadra: (regole: string) => `La squadra può avere ${regole}.`,
+    regolaSfida: (regola: string, numero: number) => `solo ${regola} (sfida ${numero})`,
+    eroiAttributo: (attributo: string) => `eroi ${attributo}`,
     regolaFemminili: "eroi femminili",
-    altri: (n: number) => `Gli altri (${n})`,
-    nessunCompatibile: (regole: string) => `Nessuno di questi va bene anche per le altre sfide della fase (${regole}).`,
-    tuttiNellaGriglia: (nome: string, n: number) => `Tutti i ${n} con «${nome}» nella griglia`,
-    mostraAltri: (n: number) => `Mostra gli altri ${n}`,
+    faSfide: (numeri: string) => `Fa le sfide ${numeri}`,
+    mostraTutti: (n: number) => `Mostra tutti i ${n} eroi`,
+    nessuno: "Nessun eroe fa queste sfide rispettando le regole della squadra.",
     boss: "Il boss",
     ricompense: "Ricompense",
     completamento: "A ogni completamento",
     drop: "Drop",
-    altriBoss: "Gli altri boss della Caverna",
-    inPagina: "In questa pagina",
-    vicini: "Gli altri boss",
-    precedente: (nome: string) => `Boss precedente: ${nome}`,
-    successivo: (nome: string) => `Boss successivo: ${nome}`,
-    grotta: "Grotta",
     datiDa: "Da dove vengono i dati",
     fonte:
-      "Fonte: le tabelle e i testi del client del gioco. Le statistiche del boss sono stimate: il client non le scrive. Quale sfida chiede quale effetto è dedotto dai nomi della sfida e delle voci del filtro abilità del gioco; gli eroi sono quelli che il filtro Effetto della griglia mostra, per le carte A, B e la Mossa finale. Le sfide su un tipo di carta (Debuff, Recupero, Atteggiamento) guardano le carte A e B della rarità più alta. Per «solo eroi femminili» vale il genere che il gioco usa per le missioni.",
+      "Fonte: le tabelle e i testi del client del gioco. Le statistiche del boss sono stimate: il client non le scrive. Quale sfida chiede quale effetto è dedotto dai nomi della sfida e delle voci del filtro abilità del gioco; gli eroi di un effetto sono quelli che il filtro Effetto della griglia mostra, per le carte A, B e la Mossa finale. Le sfide su un tipo di carta (Debuff, Recupero, Atteggiamento) guardano le carte A e B della rarità più alta. Attributo e razza sono quelli della griglia (il gioco conta la razza principale: «razze aggiuntive escluse»), «esce SR» è la rarità con cui l'eroe esce dal gacha, e per «solo eroi femminili» vale il genere che il gioco usa per le missioni.",
     diritti: (editore: string) => `Immagini e nomi appartengono a ${editore} e sono qui a scopo di consultazione.`,
     consigli: {
       Stage_Battle_Team_Power_Win: (v: string) => `Entra con una squadra che abbia almeno ${v} di classe di combattimento.`,
@@ -96,13 +93,7 @@ const TESTI = testi({
       Stage_Battle_NotUse_Food: () => "Non mangiare pietanze prima di questa battaglia.",
       Stage_Battle_CardUse_Lv2: (v: string) => `Usa ${v} volte un'abilità di rango 2.`,
       Stage_Battle_CardUse_Lv3: (v: string) => `Usa ${v} volte un'abilità di rango 3.`,
-      Stage_Battle_Woman_Win: () => "Usa solo eroi femminili.",
-      stage_battle_sr_birth_count: (v: string) =>
-        v === "1" ? "Metti in squadra un eroe che esce come SR dal gacha." : `Metti in squadra ${v} eroi che escono come SR dal gacha.`,
     } as Record<string, (v: string) => string>,
-    almenoUno: (attributo: string) => `Metti in squadra almeno un eroe con attributo ${attributo}.`,
-    soloAttributo: (attributo: string) => `Usa solo eroi con attributo ${attributo}.`,
-    razza: (razza: string) => `Metti in squadra almeno un eroe di razza ${razza}.`,
     mosseFinaliMeno: (v: number) => (v <= 1 ? "Non usare la Mossa finale." : `Usa la Mossa finale al massimo ${v - 1} volte.`),
     svantaggio: (v: string, boss: string, debole: string) =>
       `Attacca ${v} volte con un eroe in svantaggio d'attributo: contro un boss ${boss}, un eroe ${debole}.`,
@@ -110,40 +101,29 @@ const TESTI = testi({
   en: {
     titoloPagina: (boss: string, gioco: string) => `${boss} · ${gioco} Training Grotto`,
     descrizione: (boss: string) =>
-      `${boss}, Training Grotto: the four levels, the challenges with heroes for the effects they ask for, the skills and the rewards.`,
+      `${boss}, Training Grotto: the four levels, each level's challenges and the heroes who clear them, the skills and the rewards.`,
     sezione: "Training Grotto",
-    livelli: "Levels",
+    altriBoss: "The Training Grotto bosses",
     scegli: "Level",
-    inBreve: "The chosen level at a glance",
-    livelloBoss: "Boss level",
-    potenza: "Recommended class",
-    energia: "Stamina",
-    oro: "Gold",
+    livelloN: (livello: number) => `Level ${livello}`,
+    riassunto: (classe: string, energia: number, oro: string) => `Recommended class ${classe} · Stamina ${energia} · Gold ${oro}`,
     sfide: "Challenges",
-    sfideIntro:
-      "The level's five challenges. For the ones about an effect, the heroes who have it on their cards; for the others, what to do.",
-    chiLoFa: (n: number) => (n === 1 ? "1 hero has it" : `${n} heroes have it`),
-    femminili: (n: number) => `${n} female heroes`,
-    compatibili: (regole: string, n: number) => `Also fit the stage's other challenges: ${regole} (${n})`,
-    regolaAttributo: (attributo: string) => `${attributo} attribute`,
+    eroi: "Recommended heroes",
+    eroiIntro: "Those who do the most of the level's challenges come first. Under each hero, the numbers of the challenges they do.",
+    soloSquadra: (regole: string) => `The team can only have ${regole}.`,
+    regolaSfida: (regola: string, numero: number) => `${regola} (challenge ${numero})`,
+    eroiAttributo: (attributo: string) => `${attributo} heroes`,
     regolaFemminili: "female heroes",
-    altri: (n: number) => `The others (${n})`,
-    nessunCompatibile: (regole: string) => `None of these also fits the stage's other challenges (${regole}).`,
-    tuttiNellaGriglia: (nome: string, n: number) => `All ${n} with «${nome}» in the grid`,
-    mostraAltri: (n: number) => `Show the other ${n}`,
+    faSfide: (numeri: string) => `Does challenges ${numeri}`,
+    mostraTutti: (n: number) => `Show all ${n} heroes`,
+    nessuno: "No hero does these challenges while following the team rules.",
     boss: "The boss",
     ricompense: "Rewards",
     completamento: "On every clear",
     drop: "Drops",
-    altriBoss: "The other Training Grotto bosses",
-    inPagina: "On this page",
-    vicini: "The other bosses",
-    precedente: (nome: string) => `Previous boss: ${nome}`,
-    successivo: (nome: string) => `Next boss: ${nome}`,
-    grotta: "Cave",
     datiDa: "Where the data comes from",
     fonte:
-      "Source: the game client's tables and texts. The boss's stats are estimated: the client does not store them. Which challenge asks for which effect is deduced from the names of the challenge and of the game's skill filter entries; the heroes are the ones the grid's Effect filter shows, for cards A, B and the Ultimate Move. The challenges about a card type (Debuff, Recovery, Stance) look at cards A and B of the highest rarity. For «female heroes only», the gender is the one the game uses for missions.",
+      "Source: the game client's tables and texts. The boss's stats are estimated: the client does not store them. Which challenge asks for which effect is deduced from the names of the challenge and of the game's skill filter entries; an effect's heroes are the ones the grid's Effect filter shows, for cards A, B and the Ultimate Move. The challenges about a card type (Debuff, Recovery, Stance) look at cards A and B of the highest rarity. Attribute and race are the grid's (the game counts the main race: «additional races excluded»), «SR» is the rarity the hero comes out of the gacha with, and for «female heroes only» the gender is the one the game uses for missions.",
     diritti: (editore: string) => `Images and names belong to ${editore} and are here for reference.`,
     consigli: {
       Stage_Battle_Team_Power_Win: (v: string) => `Go in with a team of at least ${v} combat class.`,
@@ -157,13 +137,7 @@ const TESTI = testi({
       Stage_Battle_NotUse_Food: () => "Do not eat dishes before this battle.",
       Stage_Battle_CardUse_Lv2: (v: string) => `Use a Rank 2 skill ${v} times.`,
       Stage_Battle_CardUse_Lv3: (v: string) => `Use a Rank 3 skill ${v} times.`,
-      Stage_Battle_Woman_Win: () => "Use female heroes only.",
-      stage_battle_sr_birth_count: (v: string) =>
-        v === "1" ? "Put a hero that comes out of the gacha as SR in the team." : `Put ${v} heroes that come out of the gacha as SR in the team.`,
     } as Record<string, (v: string) => string>,
-    almenoUno: (attributo: string) => `Put at least one ${attributo} attribute hero in the team.`,
-    soloAttributo: (attributo: string) => `Use ${attributo} attribute heroes only.`,
-    razza: (razza: string) => `Put at least one ${razza} hero in the team.`,
     mosseFinaliMeno: (v: number) => (v <= 1 ? "Do not use the Ultimate Move." : `Use the Ultimate Move ${v - 1} times at most.`),
     svantaggio: (v: string, boss: string, debole: string) =>
       `Attack ${v} times with a hero at an attribute disadvantage: against a ${boss} boss, a ${debole} hero.`,
@@ -173,8 +147,10 @@ const TESTI = testi({
 type T = (typeof TESTI)["it"];
 
 const LEVEL_PARAM = "livello";
-/** quanti eroi per sfida si vedono subito: gli altri si aprono, o si guardano nella griglia filtrata */
+/** quanti eroi consigliati si vedono subito: gli altri si aprono */
 const SHOWN = 12;
+/** fino a quanti oltre i 12 si mostrano tutti: «Mostra tutti» per un eroe in piu' non serve */
+const SLACK = 4;
 /**
  * L'attributo che il boss batte, cioe' quello in svantaggio contro di lui: il
  * triangolo del codice del combattimento (Meccaniche, «Attributi»): Forza batte
@@ -227,16 +203,6 @@ export default async function TrainingBossPage({ params, searchParams }: Props) 
   const monster = data.monsters[boss.monster];
   const grotto = data.grottoes.find((candidate) => candidate.key === boss.grotto);
 
-  // il boss prima e dopo nell'ordine dell'indice, a giro, come le bestie
-  const position = data.bosses.findIndex((candidate) => candidate.key === boss.key);
-  const neighbour = (step: number) => data.bosses[(position + step + data.bosses.length) % data.bosses.length];
-  const prev = data.bosses.length > 1 ? neighbour(-1) : undefined;
-  const next = data.bosses.length > 1 ? neighbour(1) : undefined;
-  const levelLink = (level: number) => levelHref(query, LEVEL_PARAM, level, "livelli");
-  const bossHref = (other: TrainingBoss) => `/${game}/caverna-addestramento/${other.key}`;
-  const cutIn = (other: TrainingBoss) =>
-    other.cutIn ? endgameImageSrc(game, `caverna/${other.key}-cutin.png`) : null;
-
   return (
     <main className="pt-6 pb-20">
       <Breadcrumb
@@ -247,83 +213,39 @@ export default async function TrainingBossPage({ params, searchParams }: Props) 
         ]}
       />
 
-      <EndgameStage
-        title={name}
-        mode="cutout"
-        image={boss.cutIn ? { src: endgameImageSrc(game, `caverna/${boss.key}-cutin.png`), width: 512, height: 512 } : null}
-        navLabel={t.vicini}
-        prev={prev ? { href: bossHref(prev), label: t.precedente(sayPlain(prev.name, scope)) } : null}
-        next={next ? { href: bossHref(next), label: t.successivo(sayPlain(next.name, scope)) } : null}
-      >
-        {grotto ? <StageBadge>{sayPlain(grotto.name, scope)}</StageBadge> : null}
-        {monster?.attribute != null ? (
-          <StageBadge>
-            <AttributeLabel code={monster.attribute} scope={scope} />
-          </StageBadge>
-        ) : null}
-        {monster?.race != null ? (
-          <StageBadge>
-            <RaceLabel code={monster.race} scope={scope} />
-          </StageBadge>
-        ) : null}
-      </EndgameStage>
+      <BossSwitcher data={data} scope={scope} current={boss.key} level={chosen?.level ?? 0} label={t.altriBoss} />
 
-      <SectionIndex
-        label={t.inPagina}
-        entries={[
-          { id: "livelli", label: t.livelli },
-          ...(chosen
-            ? [
-                { id: "sfide", label: t.sfide },
-                { id: "boss", label: t.boss },
-                { id: "ricompense", label: t.ricompense },
-              ]
-            : []),
-        ]}
-      />
+      <header className="mt-6 flex items-center gap-4 sm:gap-6">
+        <BossFace boss={boss} scope={scope} size={104} />
+        <div className="min-w-0">
+          <h1 className={cx(display, "m-0 text-[clamp(32px,4.5vw,52px)]")}>{name}</h1>
+          <p className="m-0 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink-2">
+            {grotto ? <span>{sayPlain(grotto.name, scope)}</span> : null}
+            {monster?.attribute != null ? <AttributeLabel code={monster.attribute} scope={scope} /> : null}
+            {monster?.race != null ? <RaceLabel code={monster.race} scope={scope} /> : null}
+          </p>
+        </div>
+      </header>
 
-      <section id="livelli" className="scroll-mt-[120px]">
-        <SectionTitle>{t.livelli}</SectionTitle>
-        <DifficultyLinks
+      <section id="livelli" className="mt-8 scroll-mt-[120px]">
+        <LevelTabs
           legend={t.scegli}
+          levels={levels}
           current={current}
-          tabs={boss.levels.map((level) => ({ label: say(level.name, scope), color: level.color, href: levelLink(level.level) }))}
+          href={(level) => levelHref(query, LEVEL_PARAM, level, "livelli")}
+          levelName={t.livelloN}
+          scope={scope}
         />
         {chosen ? (
-          <BattleBrief
-            label={t.inBreve}
-            title={say(chosen.name, scope)}
-            color={chosen.color}
-            stats={[
-              [t.livelloBoss, chosen.foe?.level ?? "—"],
-              [t.potenza, formatNumber(chosen.power, locale)],
-              [t.energia, chosen.energy],
-              [t.oro, formatNumber(chosen.gold, locale)],
-            ]}
-          />
+          <p className={cx(numeric, "m-0 mt-3 text-[13px] text-ink-3")}>
+            {t.riassunto(formatNumber(chosen.power, locale), chosen.energy, formatNumber(chosen.gold, locale))}
+          </p>
         ) : null}
       </section>
 
       {chosen ? <LevelPanel level={chosen} gameModule={gameModule} data={data} scope={scope} t={t} /> : null}
 
-      <section className="mt-16 border-t border-rule pt-8">
-        <PartTitle>{t.altriBoss}</PartTitle>
-        <ul className="m-0 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
-          {data.bosses.map((other) => (
-            <li key={other.key} className="min-w-0">
-              <EndgameCard
-                href={bossHref(other)}
-                image={cutIn(other)}
-                title={sayPlain(other.name, scope)}
-                compact
-                current={other.key === boss.key}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <HowItWorks summary={t.datiDa} className="mt-12">
+      <HowItWorks summary={t.datiDa} className="mt-16">
         <p>{t.fonte}</p>
       </HowItWorks>
       <p className="m-0 mt-4 text-[13px] text-ink-3">{t.diritti(entry.publisher)}</p>
@@ -331,7 +253,7 @@ export default async function TrainingBossPage({ params, searchParams }: Props) 
   );
 }
 
-/** Il livello scelto: le sfide, il boss, le ricompense. */
+/** Il livello scelto: le sfide e gli eroi accanto, poi il boss e le ricompense. */
 function LevelPanel({
   level,
   gameModule,
@@ -346,43 +268,65 @@ function LevelPanel({
   t: T;
 }) {
   const bossAttribute = level.foe ? (data.monsters[level.foe.monster]?.attribute ?? null) : null;
-  // Le regole che una sfida impone a TUTTA la squadra («solo eroi con attributo X», «solo eroi
-  // femminili»): gli eroi delle altre sfide della fase si dividono su queste.
-  const onlyAttribute = level.challenges.find((entry) => entry.type === SAME_ATTRIBUTE)?.value ?? null;
-  const onlyFemale = level.challenges.some((entry) => entry.type === WOMEN_ONLY);
-  const female = new Set(data.femaleHeroes);
+  const { rules, needs } = levelRequirements(level, gameModule, new Set(data.femaleHeroes), scope, t);
+  // le sfide che la lista degli eroi copre: per loro la frase sarebbe un doppione
+  const covered = new Set([...rules, ...needs].map((requirement) => requirement.number));
+  const withHeroes = needs.length > 0;
   return (
     <>
-      <section id="sfide" className="mt-16 scroll-mt-[120px]">
-        <SectionTitle>{t.sfide}</SectionTitle>
-        <p className="-mt-2 mb-6 max-w-[64ch] text-sm text-ink-2">{t.sfideIntro}</p>
-        <ol className="m-0 grid list-none gap-3 p-0">
-          {level.challenges.map((challenge, index) => (
-            <li key={challenge.id} className="min-w-0 border border-rule p-4 sm:p-5">
-              <ChallengeCard
-                challenge={challenge}
-                number={index + 1}
-                gameModule={gameModule}
-                scope={scope}
-                t={t}
-                bossAttribute={bossAttribute}
-                onlyAttribute={challenge.type === SAME_ATTRIBUTE ? null : onlyAttribute}
-                onlyFemale={onlyFemale && challenge.type !== WOMEN_ONLY ? female : null}
-              />
-            </li>
-          ))}
-        </ol>
-      </section>
+      <div
+        className={cx(
+          "mt-10 grid gap-x-12 gap-y-12",
+          withHeroes ? "xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : "max-w-[72ch]",
+        )}
+      >
+        <section id="sfide" className="min-w-0 scroll-mt-[120px]">
+          <PartTitle>{t.sfide}</PartTitle>
+          <ol className="m-0 list-none border-t border-rule p-0">
+            {level.challenges.map((challenge, index) => {
+              const advice = covered.has(index + 1) ? null : adviceFor(challenge, scope, t, bossAttribute);
+              return (
+                <li key={challenge.id} className="flex gap-3 border-b border-rule py-3">
+                  <span className={cx(numeric, "w-4 shrink-0 pt-px text-[15px] font-semibold text-ink-3")}>{index + 1}</span>
+                  <div className="min-w-0">
+                    <p className="m-0 text-[15px] font-semibold leading-snug text-ink">{challengeText(challenge, scope)}</p>
+                    {advice ? <p className="m-0 mt-1 text-[13px] leading-snug text-ink-2">{advice}</p> : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        {withHeroes ? (
+          <section id="eroi" className="min-w-0 scroll-mt-[120px]">
+            <PartTitle>{t.eroi}</PartTitle>
+            {rules.length > 0 ? (
+              <p className="m-0 mb-1 text-[15px] font-semibold leading-snug text-ink">
+                {t.soloSquadra(
+                  joined(
+                    rules.map((rule) => t.regolaSfida(rule.label, rule.number)),
+                    "conjunction",
+                    scope,
+                  ),
+                )}
+              </p>
+            ) : null}
+            <p className="m-0 mb-4 text-[13px] text-ink-3">{t.eroiIntro}</p>
+            <RecommendedHeroes rules={rules} needs={needs} gameModule={gameModule} scope={scope} t={t} />
+          </section>
+        ) : null}
+      </div>
 
       {level.foe ? (
-        <section id="boss" className="mt-16 scroll-mt-[120px]">
-          <SectionTitle>{t.boss}</SectionTitle>
-          <FoeCard foe={level.foe} scope={scope} open />
+        <section id="boss" className="mt-14 scroll-mt-[120px]">
+          <PartTitle>{t.boss}</PartTitle>
+          <FoeCard foe={level.foe} scope={scope} />
         </section>
       ) : null}
 
-      <section id="ricompense" className="mt-16 scroll-mt-[120px]">
-        <SectionTitle>{t.ricompense}</SectionTitle>
+      <section id="ricompense" className="mt-14 scroll-mt-[120px]">
+        <PartTitle>{t.ricompense}</PartTitle>
         <div className="grid gap-x-8 gap-y-5 lg:grid-cols-2">
           {level.clear.length > 0 ? (
             <div>
@@ -407,17 +351,11 @@ function attributeName(code: number, scope: EndgameScope): string {
   return say(scope.attributes[String(code)], scope) || String(code);
 }
 
-/** Cosa scrive la pagina per una sfida senza eroi: fare quello che la sfida chiede. */
+/** Cosa scrive la pagina per una sfida che non dipende dagli eroi: fare quello che chiede. */
 function adviceFor(challenge: TrainingChallenge, scope: EndgameScope, t: T, bossAttribute: number | null): string | null {
   const value = challenge.value;
   const shown = formatNumber(value, scope.locale);
   switch (challenge.type) {
-    case "Stage_Battle_Hero_Attribute":
-      return t.almenoUno(attributeName(value, scope));
-    case SAME_ATTRIBUTE:
-      return t.soloAttributo(attributeName(value, scope));
-    case "Stage_Battle_Hero_Kind":
-      return t.razza(say(scope.races[String(value)], scope) || String(value));
     case "Stage_Battle_Under_Special_Count":
       return t.mosseFinaliMeno(value);
     case "Stage_Battle_HandicapSkill_Count": {
@@ -430,127 +368,198 @@ function adviceFor(challenge: TrainingChallenge, scope: EndgameScope, t: T, boss
   }
 }
 
-/** Gli eroi di una sfida: dal filtro abilita' (come la griglia), dal tipo di carta o dal genere. */
+/** Gli eroi di una sfida su un effetto: dal filtro abilita' (come la griglia) o dal tipo di carta. */
 function challengeHeroes(challenge: TrainingChallenge, gameModule: GameModule) {
   const entries = (gameModule.skillTags?.groups ?? [])
     .flatMap((group) => group.entries)
     .filter((entry) => challenge.tags?.includes(entry.tags[0] ?? -1));
-  const ids = new Set<string>([...entries.flatMap((entry) => entry.heroes), ...(challenge.heroes ?? [])]);
-  // nell'ordine della griglia (il roster), cosi' le due liste si leggono allo stesso modo
-  const ordered = (gameModule.roster?.heroes ?? []).map((hero) => hero.id).filter((id) => ids.has(id));
-  return { entries, ordered };
+  return new Set<string>([...entries.flatMap((entry) => entry.heroes), ...(challenge.heroes ?? [])]);
 }
 
-function ChallengeCard({
-  challenge,
-  number,
+/** L'attributo di un eroe come codice del gioco (1-5): l'icona del suo attributo nella griglia. */
+function heroAttribute(id: string, scope: EndgameScope): number | null {
+  const hero = scope.heroes.get(id);
+  const key = hero ? scope.affinities.get(hero.affinity)?.iconKey : undefined;
+  return key ? Number(key) : null;
+}
+
+/** «solo eroi PS (sfida 2) e solo eroi femminili (sfida 4)»: le liste nella lingua della pagina. */
+function joined(items: readonly string[], type: "conjunction" | "disjunction", scope: EndgameScope): string {
+  return new Intl.ListFormat(intlLocale(scope.locale), { type }).format(items);
+}
+
+/** Una sfida che si fa scegliendo gli eroi: il suo numero nel livello e chi la soddisfa. */
+interface Requirement {
+  readonly number: number;
+  readonly label: string;
+  readonly heroes: ReadonlySet<string>;
+}
+
+/**
+ * Le sfide del livello che dipendono da chi sta in squadra, in due specie: le regole
+ * per TUTTA la squadra («solo eroi Forza», «solo eroi femminili»), che dicono chi puo'
+ * entrare, e le richieste che basta un eroe a soddisfare (un attributo, una razza, un
+ * eroe che esce SR, un effetto o un tipo di carta). Classe, numero di eroi, PS, Mossa
+ * finale non dipendono dagli eroi scelti: restano frasi nelle sfide.
+ */
+function levelRequirements(
+  level: TrainingLevel,
+  gameModule: GameModule,
+  female: ReadonlySet<string>,
+  scope: EndgameScope,
+  t: T,
+): { rules: Requirement[]; needs: Requirement[] } {
+  const roster = gameModule.roster?.heroes ?? [];
+  const ids = (test: (hero: HeroEntry) => boolean) => new Set(roster.filter(test).map((hero) => hero.id));
+  const rules: Requirement[] = [];
+  const needs: Requirement[] = [];
+  level.challenges.forEach((challenge, index) => {
+    const number = index + 1;
+    const value = challenge.value;
+    const label = challengeText(challenge, scope);
+    switch (challenge.type) {
+      case SAME_ATTRIBUTE:
+        rules.push({
+          number,
+          label: t.eroiAttributo(attributeName(value, scope)),
+          heroes: ids((hero) => heroAttribute(hero.id, scope) === value),
+        });
+        return;
+      case WOMEN_ONLY:
+        rules.push({ number, label: t.regolaFemminili, heroes: female });
+        return;
+      case "Stage_Battle_Hero_Attribute":
+        needs.push({ number, label, heroes: ids((hero) => heroAttribute(hero.id, scope) === value) });
+        return;
+      case "Stage_Battle_Hero_Kind":
+        // il gioco conta la razza principale («razze aggiuntive escluse», DB_training_mission_07)
+        needs.push({ number, label, heroes: ids((hero) => gameModule.heroContext?.heroes[hero.id]?.race === value) });
+        return;
+      case "stage_battle_sr_birth_count":
+        needs.push({ number, label, heroes: ids((hero) => hero.obtainedAs === "SR") });
+        return;
+    }
+    if (challenge.tags || challenge.heroes) needs.push({ number, label, heroes: challengeHeroes(challenge, gameModule) });
+  });
+  return { rules, needs };
+}
+
+/**
+ * Gli eroi consigliati per il livello: UNA lista, con le card della griglia. Entrano
+ * solo gli eroi ammessi dalle regole per tutta la squadra e che fanno almeno una
+ * richiesta; prima chi ne fa di piu', a pari merito nell'ordine della griglia (il piu'
+ * recente prima). Sotto ogni card i numeri delle sfide che fa, quelli della colonna
+ * accanto. Una squadra si compone prendendo dall'alto: nel gioco ogni eroe combatte
+ * una volta sola per apertura della Caverna, quindi la lista e' lunga apposta.
+ *
+ * Per qualche ora, la sera del 29/11, c'erano gruppi per combinazione di sfide, ognuno
+ * col suo titolo e le schede larghe: quattro gruppi e 86 schede su Pump al livello 3.
+ */
+function RecommendedHeroes({
+  rules,
+  needs,
   gameModule,
   scope,
   t,
-  bossAttribute,
-  onlyAttribute,
-  onlyFemale,
 }: {
-  challenge: TrainingChallenge;
-  number: number;
+  rules: readonly Requirement[];
+  needs: readonly Requirement[];
   gameModule: GameModule;
   scope: EndgameScope;
   t: T;
-  bossAttribute: number | null;
-  /** l'attributo che un'altra sfida della fase impone a tutta la squadra */
-  onlyAttribute: number | null;
-  /** gli eroi femminili, se un'altra sfida della fase vuole solo loro */
-  onlyFemale: ReadonlySet<string> | null;
 }) {
-  const effect = Boolean(challenge.tags || challenge.heroes);
-  const heading = (
-    <p className="m-0 flex gap-3 text-[15px] font-semibold leading-snug text-ink">
-      <span className="tabular-nums text-ink-3">{number}</span>
-      <span>{challengeText(challenge, scope)}</span>
-    </p>
+  const ranked = (gameModule.roster?.heroes ?? [])
+    .filter((hero) => rules.every((rule) => rule.heroes.has(hero.id)))
+    .map((hero) => ({ hero, done: needs.filter((need) => need.heroes.has(hero.id)).map((need) => need.number) }))
+    .filter((entry) => entry.done.length > 0)
+    // sort e' stabile: a pari merito resta l'ordine del roster, quello della griglia
+    .sort((a, b) => b.done.length - a.done.length);
+  if (ranked.length === 0) return <p className="m-0 text-[14px] text-ink-2">{t.nessuno}</p>;
+  const cut = ranked.length > SHOWN + SLACK ? SHOWN : ranked.length;
+  const card = ({ hero, done }: (typeof ranked)[number]) => (
+    <HeroCard
+      key={hero.id}
+      hero={hero}
+      scope={scope}
+      done={done}
+      label={t.faSfide(
+        joined(
+          done.map(String),
+          "conjunction",
+          scope,
+        ),
+      )}
+    />
   );
-  if (!effect) {
-    const advice = adviceFor(challenge, scope, t, bossAttribute);
-    return (
-      <>
-        {heading}
-        {advice ? <p className="m-0 mt-2 pl-6 text-[14px] text-ink-2">{advice}</p> : null}
-      </>
-    );
-  }
-
-  const { entries, ordered } = challengeHeroes(challenge, gameModule);
-  const attributeOf = (id: string) => {
-    const hero = scope.heroes.get(id);
-    const key = hero ? scope.affinities.get(hero.affinity)?.iconKey : undefined;
-    return key ? Number(key) : null;
-  };
-  // le regole per tutta la squadra che le altre sfide della fase impongono
-  const rules = [
-    onlyAttribute !== null ? t.regolaAttributo(attributeName(onlyAttribute, scope)) : null,
-    onlyFemale ? t.regolaFemminili : null,
-  ].filter((rule): rule is string => rule !== null);
-  const fits = (id: string) =>
-    (onlyAttribute === null || attributeOf(id) === onlyAttribute) && (!onlyFemale || onlyFemale.has(id));
-  const split = rules.length > 0;
-  const first = split ? ordered.filter(fits) : [];
-  const rest = split ? ordered.filter((id) => !fits(id)) : ordered;
-  const shownRules = rules.join(", ");
   return (
-    <>
-      {heading}
-      <div className="mt-3 grid gap-4 pl-6">
-        <p className={cx(eyebrow, "m-0")}>
-          {challenge.type === WOMEN_ONLY ? t.femminili(ordered.length) : t.chiLoFa(ordered.length)}
-        </p>
-        {split ? (
-          <div>
-            <p className="m-0 mb-2 text-[13px] font-semibold text-ink">{t.compatibili(shownRules, first.length)}</p>
-            {first.length > 0 ? (
-              <HeroList ids={first} scope={scope} t={t} />
-            ) : (
-              <p className="m-0 text-[13px] text-ink-3">{t.nessunCompatibile(shownRules)}</p>
-            )}
-            {rest.length > 0 ? <p className="m-0 mt-4 mb-2 text-[13px] font-semibold text-ink">{t.altri(rest.length)}</p> : null}
-          </div>
-        ) : null}
-        {rest.length > 0 ? <HeroList ids={rest} scope={scope} t={t} /> : null}
-        {entries.length > 0 ? (
-          <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-[13px]">
-            {entries.map((entry) => (
-              <li key={entry.tags[0]}>
-                <Link
-                  href={`/${scope.game}/eroi?effetto=${entry.tags[0]}`}
-                  className="font-semibold text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
-                >
-                  {t.tuttiNellaGriglia(say(entry.label, scope), entry.heroes.length)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-    </>
-  );
-}
-
-/** I primi eroi in griglia, gli altri in una parte che si apre: con 87 eroi la pagina diventava un elenco. */
-function HeroList({ ids, scope, t }: { ids: readonly string[]; scope: EndgameScope; t: T }) {
-  const head = ids.slice(0, SHOWN);
-  const tail = ids.slice(SHOWN);
-  return (
-    <div className="grid gap-2">
-      <HeroGrid ids={head} scope={scope} />
-      {tail.length > 0 ? (
-        <details>
+    <div>
+      <ul className="griglia-eroi m-0 grid list-none gap-2.5 p-0">{ranked.slice(0, cut).map(card)}</ul>
+      {ranked.length > cut ? (
+        <details className="mt-3">
           <summary className="flex min-h-11 cursor-pointer list-none items-center text-[13px] font-semibold text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
-            {t.mostraAltri(tail.length)}
+            {t.mostraTutti(ranked.length)}
           </summary>
-          <div className="mt-2">
-            <HeroGrid ids={tail} scope={scope} />
-          </div>
+          <ul className="griglia-eroi m-0 mt-2 grid list-none gap-2.5 p-0">{ranked.slice(cut).map(card)}</ul>
         </details>
       ) : null}
     </div>
+  );
+}
+
+/** La card dell'eroe della griglia, con sotto i numeri delle sfide che fa. */
+function HeroCard({
+  hero,
+  scope,
+  done,
+  label,
+}: {
+  hero: HeroEntry;
+  scope: EndgameScope;
+  done: readonly number[];
+  label: string;
+}) {
+  const tint = scope.affinities.get(hero.affinity)?.color;
+  const name = heroName(hero, scope.locale);
+  const epithet = heroEpithet(hero, scope.locale);
+  return (
+    <li className="min-w-0">
+      <Link
+        href={`/${scope.game}/eroi/${hero.id}`}
+        style={tint ? ({ "--tinta": tint } as CSSProperties) : undefined}
+        className="hero-card group block"
+      >
+        <span className="hero-card-art block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={heroCardSrc(scope.game, hero.id, 2)}
+            alt=""
+            width={256}
+            height={256}
+            loading="lazy"
+            decoding="async"
+            className="block aspect-square w-full bg-paper-2"
+          />
+        </span>
+        <span className="mt-1.5 block">
+          <span className={heroEpithetClass} title={epithet}>
+            {epithet}
+          </span>
+          <span className={cx(heroNameClass, "mt-0.5")} title={name}>
+            {name}
+          </span>
+          <span className="sr-only">{label}</span>
+          <span className="mt-1 flex flex-wrap gap-1" aria-hidden title={label}>
+            {done.map((number) => (
+              <span
+                key={number}
+                className={cx(numeric, "inline-flex h-5 min-w-5 items-center justify-center bg-piastra-forte px-1 text-[11px] font-semibold text-ink")}
+              >
+                {number}
+              </span>
+            ))}
+          </span>
+        </span>
+      </Link>
+    </li>
   );
 }

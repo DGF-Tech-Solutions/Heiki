@@ -674,6 +674,10 @@ header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
 .p5-menu-item[href$="/divinita-suprema"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/divinita-suprema.png");
 }
+/* lo scudo con le gemme che il gioco usa per la Caverna (icone_menu.py, modo «gemme») */
+.p5-menu-item[href$="/caverna-addestramento"] {
+  --icona-voce: url("/eroi/grand-cross/icone/menu/voci/caverna-addestramento.png");
+}
 .p5-menu-item[href$="/buff-account"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/buff-account.png");
 }

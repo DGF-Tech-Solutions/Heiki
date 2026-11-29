@@ -1091,6 +1091,8 @@ interface SrcTrainingLevel {
 
 interface SrcTraining extends SrcDictionary {
   nome: SrcLabel;
+  /** i testi d'aiuto del gioco sulla Caverna (dal 29/11 sera), coi paragrafi separati da \n\n */
+  guida: { chiave: string; testo: SrcLabel }[];
   grotte: {
     chiave: string;
     nome: SrcLabel;
@@ -1177,8 +1179,10 @@ if (trainingSource) {
     };
   });
 
+  if (!source.guida?.length) fail("caverna.json senza la guida: rilancia python script/caverna.py");
   const index: TrainingGrottoIndex = {
     name: label(source.nome),
+    guide: source.guida.map((entry) => label(entry.testo)),
     grottoes,
     bosses,
     femaleHeroes: groupHeroes("femminili"),

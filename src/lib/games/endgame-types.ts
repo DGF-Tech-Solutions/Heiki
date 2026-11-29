@@ -468,6 +468,9 @@ export interface EndgameHeroLink {
  * («Fai sanguinare a morte un nemico»); per le altre (la classe, quanti eroi, chi
  * non deve morire) la pagina scrive di fare quello che la sfida chiede. Il legame
  * fra la sfida e l'effetto e' DEDOTTO dai nomi (caverna.py, MAPPA_EFFETTI).
+ * Dal 29/11 sera la pagina mette anche, sopra le sfide, gli eroi che fanno insieme
+ * quelle che dipendono dalla squadra (attributo, razza, eroi SR, effetti): li
+ * calcola lei dal roster, i dati della sfida non cambiano.
  */
 export interface TrainingChallenge {
   readonly id: string;
@@ -539,6 +542,12 @@ export interface TrainingGrotto {
 
 export interface TrainingGrottoIndex extends EndgameDictionary {
   readonly name: HeroLabel;
+  /**
+   * Le regole della Caverna con le parole del gioco, i suoi testi d'aiuto (la guida del
+   * PNG, equipaggiamento e auto-completamento, l'Ambra dell'illusione): un testo per voce,
+   * coi paragrafi separati da «\n\n» come nel client.
+   */
+  readonly guide: readonly HeroLabel[];
   readonly grottoes: readonly TrainingGrotto[];
   readonly bosses: readonly TrainingBoss[];
   /** gli eroi femminili per le missioni: «solo eroi femminili» divide gli eroi delle altre sfide della fase */
