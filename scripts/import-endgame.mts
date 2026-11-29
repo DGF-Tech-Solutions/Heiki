@@ -8,14 +8,16 @@
  *   eroi/scontri_finali.json       python script/scontri_finali.py
  *   eroi/creature_nest.json        python script/creature_nest.py
  *   eroi/re_demone_divinita.json   python script/re_demone_divinita.py
+ *   eroi/caverna.json              python script/caverna.py
  *
- * e ne ricava i dati delle quattro pagine del gruppo Endgame, piu' i legami
+ * e ne ricava i dati delle pagine del gruppo Endgame, piu' i legami
  * con gli eroi per la loro scheda:
  *
  *   src/lib/games/grand-cross/death-match.generated.ts
  *   src/lib/games/grand-cross/creature-nest.generated.ts
  *   src/lib/games/grand-cross/demon-king.generated.ts
  *   src/lib/games/grand-cross/supreme-deity.generated.ts
+ *   src/lib/games/grand-cross/training-grotto.generated.ts
  *   src/lib/games/grand-cross/endgame-heroes.generated.ts
  *   public/eroi/grand-cross/endgame/                        immagini, NON versionate
  *
@@ -70,6 +72,11 @@ import type {
   NestSurtrPhase,
   SupremeDeityDifficulty,
   SupremeDeityIndex,
+  TrainingBoss,
+  TrainingChallenge,
+  TrainingGrotto,
+  TrainingGrottoIndex,
+  TrainingLevel,
 } from "../src/lib/games/endgame-types";
 import type { HeroLabel } from "../src/lib/games/types";
 
@@ -1049,6 +1056,156 @@ client non ha stagioni. Lo studio: CREATURE_NEST.md.`,
   written.push(
     `bestie demoniache: ${beasts.length} bestie, ${beasts.reduce((n, beast) => n + beast.floors.length, 0)} piani, ` +
       `${Object.keys(dict.monsters).length} mostri, ${Object.keys(dict.passives).length} passive`,
+  );
+}
+
+/* ------------------------------------------- Caverna di addestramento -- */
+
+interface SrcTrainingLevel {
+  id: number;
+  livello: number;
+  nome_livello: SrcLabel;
+  classe_consigliata: number;
+  costo: { quantita: number };
+  oro: number;
+  moltiplicatori_percento: SrcStats;
+  nemico: {
+    mostro: number;
+    livello: number;
+    moltiplicatori_percento: SrcStats;
+    stat_stimate: SrcStats | null;
+    passive_fase: SrcRef[];
+  } | null;
+  completamento: SrcAmount[];
+  drop: SrcDrops;
+  sfide: {
+    id: number;
+    tipo: string;
+    valore: number;
+    testo: SrcLabel;
+    genere: "eroi" | "testo";
+    tag?: number[];
+    gruppo_eroi?: string;
+  }[];
+}
+
+interface SrcTraining extends SrcDictionary {
+  nome: SrcLabel;
+  grotte: {
+    chiave: string;
+    nome: SrcLabel;
+    attributo: number | null;
+    speciale: boolean;
+    boss: { gruppo: number; mostro: number; nome: SrcLabel | null; livelli: SrcTrainingLevel[] }[];
+    livelli?: SrcTrainingLevel[];
+  }[];
+  soglie: { sfide_min: number; sfide_max: number; livello_fase_speciale: number; biglietti: number }[];
+  /** chi soddisfa le sfide che non sono una voce del filtro: tipo di carta (debuff, heal, stance) e genere (femminili) */
+  gruppi_di_eroi: Record<string, (number | string)[]>;
+}
+
+const trainingSource = load<SrcTraining>("caverna.json", "caverna.py");
+if (trainingSource) {
+  const source = trainingSource;
+  const dict = new Dictionary(source);
+
+  const groupHeroes = (kind: string): string[] => {
+    const list = source.gruppi_di_eroi[kind];
+    if (!list) fail(`la sfida chiede un gruppo di eroi che la pipeline non ha: ${kind}`);
+    return heroIds(list.map((heroId) => ({ heroId: Number(heroId) })));
+  };
+
+  const challenge = (entry: SrcTrainingLevel["sfide"][number]): TrainingChallenge => {
+    const text = label(entry.testo);
+    if (!text.it && !text.en) fail(`la sfida ${entry.id} non ha testo`);
+    const effect = entry.genere === "eroi";
+    if (effect && !entry.tag?.length && !entry.gruppo_eroi) fail(`la sfida ${entry.id} vuole degli eroi ma non dice quali`);
+    return {
+      id: String(entry.id),
+      type: entry.tipo,
+      value: entry.valore,
+      text,
+      ...(effect && entry.tag?.length ? { tags: entry.tag } : {}),
+      ...(effect && entry.gruppo_eroi ? { heroes: groupHeroes(entry.gruppo_eroi) } : {}),
+    };
+  };
+
+  const level = (entry: SrcTrainingLevel): TrainingLevel => {
+    const foe = entry.nemico;
+    return {
+      ...coloredName(entry.nome_livello),
+      id: entry.id,
+      level: entry.livello,
+      power: entry.classe_consigliata,
+      energy: entry.costo.quantita,
+      gold: entry.oro,
+      foe: foe ? dict.foe(foe.mostro, foe.livello, foe.moltiplicatori_percento, foe.stat_stimate, foe.passive_fase) : null,
+      multipliers: {
+        atk: entry.moltiplicatori_percento.atk,
+        def: entry.moltiplicatori_percento.def,
+        hp: entry.moltiplicatori_percento.hp,
+      },
+      clear: dict.amounts(entry.completamento),
+      drops: dict.drops(entry.drop),
+      challenges: entry.sfide.map(challenge),
+    };
+  };
+
+  const bosses: TrainingBoss[] = [];
+  const grottoes: TrainingGrotto[] = source.grotte.map((grotto) => {
+    const keys = grotto.boss.map((boss) => {
+      const key = slug(boss.nome?.en ?? boss.nome?.it ?? String(boss.mostro));
+      if (!key || bosses.some((known) => known.key === key)) fail(`chiave del boss della Caverna vuota o doppia: «${key}»`);
+      const levels = boss.livelli.map(level);
+      bosses.push({
+        key,
+        grotto: grotto.chiave,
+        monster: String(boss.mostro),
+        name: label(boss.nome),
+        cutIn: copyImage(source.mostri[String(boss.mostro)]?.immagini?.cut_in, `caverna/${key}-cutin.png`),
+        levels,
+      });
+      return key;
+    });
+    return {
+      key: grotto.chiave,
+      name: label(grotto.nome),
+      attribute: grotto.attributo,
+      special: grotto.speciale,
+      bosses: keys,
+      levels: (grotto.livelli ?? []).map(level),
+    };
+  });
+
+  const index: TrainingGrottoIndex = {
+    name: label(source.nome),
+    grottoes,
+    bosses,
+    femaleHeroes: groupHeroes("femminili"),
+    grades: source.soglie.map((grade) => ({
+      min: grade.sfide_min,
+      max: grade.sfide_max,
+      level: grade.livello_fase_speciale,
+      tickets: grade.biglietti,
+    })),
+    ...dict.tables(),
+  };
+  writeGenerated(
+    "training-grotto.generated.ts",
+    `La Caverna di addestramento («Training Grotto») di Grand Cross.
+
+FONTE: il client, via python script/caverna.py (eroi/caverna.json). Tre grotte con tre
+boss ciascuna e quattro livelli, cinque sfide per livello; la Grotta delle illusioni
+senza nemico (copia una squadra del giocatore). Il legame fra una sfida e l'effetto
+che chiede e' dedotto dai nomi (caverna.py, MAPPA_EFFETTI).`,
+    "TRAINING_GROTTO",
+    "TrainingGrottoIndex",
+    index,
+  );
+  const challenges = bosses.flatMap((boss) => boss.levels.flatMap((entry) => entry.challenges));
+  written.push(
+    `caverna di addestramento: ${grottoes.length} grotte, ${bosses.length} boss, ${challenges.length} sfide ` +
+      `(${challenges.filter((entry) => entry.tags || entry.heroes).length} con eroi consigliati)`,
   );
 }
 

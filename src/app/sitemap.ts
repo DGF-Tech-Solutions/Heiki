@@ -75,6 +75,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const beast of gameModule?.creatureNest?.beasts ?? []) {
       entries.push({ url: `${root}/bestie-demoniache/${beast.key}`, changeFrequency: "monthly", priority: 0.6 });
     }
+    for (const boss of gameModule?.trainingGrotto?.bosses ?? []) {
+      entries.push({ url: `${root}/caverna-addestramento/${boss.key}`, changeFrequency: "monthly", priority: 0.6 });
+    }
     for (const set of gameModule?.artifacts?.sets ?? []) {
       entries.push({ url: `${root}/set-artefatto/${set.number}`, changeFrequency: "monthly", priority: 0.5 });
     }

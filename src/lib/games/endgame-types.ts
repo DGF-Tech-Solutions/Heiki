@@ -457,3 +457,92 @@ export interface EndgameHeroLink {
   /** quale abilita' dell'eroe e' la passiva: un Talento spento non e' l'Unica spenta */
   readonly source?: EndgamePassiveSource;
 }
+
+/* ------------------------------------------- Caverna di addestramento -- */
+
+/**
+ * Una sfida di una fase della Caverna (DB_training_stage_mission): il gioco ne da'
+ * cinque per fase, e completarle apre i livelli della fase speciale.
+ *
+ * Scelta dell'utente (29/11): eroi consigliati SOLO per le sfide su un effetto
+ * («Fai sanguinare a morte un nemico»); per le altre (la classe, quanti eroi, chi
+ * non deve morire) la pagina scrive di fare quello che la sfida chiede. Il legame
+ * fra la sfida e l'effetto e' DEDOTTO dai nomi (caverna.py, MAPPA_EFFETTI).
+ */
+export interface TrainingChallenge {
+  readonly id: string;
+  /** il tipo del client (mission_type): sceglie il consiglio che la pagina scrive */
+  readonly type: string;
+  readonly value: number;
+  /** il testo del gioco, col suo {0} al posto del valore */
+  readonly text: HeroLabel;
+  /**
+   * Solo le sfide su un effetto: le voci del filtro abilita' del gioco (il primo
+   * tag di ogni voce, come `?effetto=` della griglia). Gli eroi li prende la
+   * pagina dal filtro, cosi' sono sempre quelli che la griglia mostra.
+   */
+  readonly tags?: readonly number[];
+  /**
+   * Le sfide che non sono una voce del filtro: chi ha una carta A o B di quel tipo
+   * (Debuff, Recupero, Atteggiamento) e, per «solo eroi femminili», le eroine
+   * (DB_hero_base.event_mission_gender, il genere che il gioco usa per le missioni).
+   */
+  readonly heroes?: readonly string[];
+}
+
+/** Un livello di una fase: classe consigliata, nemico, ricompense, sfide. */
+export interface TrainingLevel extends EndgameDifficultyName {
+  readonly id: number;
+  /** 1-4 */
+  readonly level: number;
+  readonly power: number;
+  readonly energy: number;
+  readonly gold: number;
+  /** null nella Grotta delle illusioni: il nemico e' una copia di una tua squadra */
+  readonly foe: EndgameFoe | null;
+  /** i moltiplicatori del nemico in percento (nella Grotta delle illusioni valgono per la copia) */
+  readonly multipliers: { readonly atk: number; readonly def: number; readonly hp: number };
+  readonly clear: readonly EndgameAmount[];
+  readonly drops: EndgameDrops;
+  readonly challenges: readonly TrainingChallenge[];
+}
+
+/** Un boss di una grotta, con i suoi quattro livelli: la pagina /<gioco>/caverna-addestramento/<key>. */
+export interface TrainingBoss {
+  readonly key: string;
+  /** la chiave della sua grotta */
+  readonly grotto: string;
+  /** il monster id: la sua scheda sta in `monsters` */
+  readonly monster: string;
+  readonly name: HeroLabel;
+  /** il cut-in del boss, in endgame/caverna/<key>-cutin.png */
+  readonly cutIn: boolean;
+  readonly levels: readonly TrainingLevel[];
+}
+
+/**
+ * Una grotta: Forza, Agilita', Vita hanno tre boss che si alternano (quale e' di
+ * turno lo decide il server: le tabelle danno a tutti e tre lo stesso peso); la
+ * Grotta delle illusioni ha solo i livelli.
+ */
+export interface TrainingGrotto {
+  readonly key: string;
+  readonly name: HeroLabel;
+  /** l'attributo dei suoi boss (1-5); la Grotta delle illusioni e' gialla, Luce */
+  readonly attribute: number | null;
+  readonly special: boolean;
+  /** le chiavi dei suoi boss, nell'ordine del client */
+  readonly bosses: readonly string[];
+  /** solo la Grotta delle illusioni */
+  readonly levels: readonly TrainingLevel[];
+}
+
+export interface TrainingGrottoIndex extends EndgameDictionary {
+  readonly name: HeroLabel;
+  readonly grottoes: readonly TrainingGrotto[];
+  readonly bosses: readonly TrainingBoss[];
+  /** gli eroi femminili per le missioni: «solo eroi femminili» divide gli eroi delle altre sfide della fase */
+  readonly femaleHeroes: readonly string[];
+  /** quante sfide completate aprono ogni livello della fase speciale */
+  readonly grades: readonly { readonly min: number; readonly max: number; readonly level: number; readonly tickets: number }[];
+}

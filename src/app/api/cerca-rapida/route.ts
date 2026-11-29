@@ -5,7 +5,8 @@
  *
  *   GET /api/cerca-rapida?gioco=grand-cross
  *
- * Eroi, pagine della barra, boss degli Scontri finali, Bestie demoniache, set e
+ * Eroi, pagine della barra, boss degli Scontri finali, Bestie demoniache, boss
+ * della Caverna di addestramento, set e
  * carte artefatto: circa 90 KB (20 compressi), che il browser tiene in cache. Solo dati del
  * gioco, niente dell'utente.
  */
@@ -43,6 +44,7 @@ export function GET(request: Request) {
   const items: QuickIndex["items"][number][] = [
     ...(gameModule.deathMatch?.bosses ?? []).map((boss) => ["boss", ...name(boss.name), `/scontri-finali/${boss.key}`] as const),
     ...(gameModule.creatureNest?.beasts ?? []).map((beast) => ["bestia", ...name(beast.name), `/bestie-demoniache/${beast.key}`] as const),
+    ...(gameModule.trainingGrotto?.bosses ?? []).map((boss) => ["caverna", ...name(boss.name), `/caverna-addestramento/${boss.key}`] as const),
     ...(gameModule.artifacts?.sets ?? []).map((set) => ["set", ...name(set.name), `/set-artefatto/${set.number}`] as const),
     ...(gameModule.artifacts?.cards ?? []).map((card) => ["carta", ...name(card.name), `/carte-artefatto/${card.id}`] as const),
   ];

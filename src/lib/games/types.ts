@@ -31,6 +31,7 @@ import type {
   DemonKingIndex,
   EndgameHeroLink,
   SupremeDeityIndex,
+  TrainingGrottoIndex,
 } from "./endgame-types";
 import type { AccountBuffIndex } from "./account-buff-types";
 import type { ArtifactIndex } from "./artifact-types";
@@ -850,6 +851,8 @@ export interface GameModule<TBuild extends GameBuildPayload = GameBuildPayload> 
   readonly creatureNest?: CreatureNestIndex;
   readonly demonKing?: DemonKingIndex;
   readonly supremeDeity?: SupremeDeityIndex;
+  /** la Caverna di addestramento: grotte, boss, livelli e sfide */
+  readonly trainingGrotto?: TrainingGrottoIndex;
   /** heroId -> i suoi legami con le quattro modalita', per la scheda */
   readonly endgameHeroes?: Readonly<Record<string, readonly EndgameHeroLink[]>>;
 

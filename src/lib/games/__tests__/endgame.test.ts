@@ -93,7 +93,7 @@ describe("countFoes", () => {
 
 /* -------------------------------------------------------- dati veri -- */
 
-const { deathMatch, creatureNest, demonKing, supremeDeity, endgameHeroes, roster } = grandCrossModule;
+const { deathMatch, creatureNest, demonKing, supremeDeity, trainingGrotto, endgameHeroes, roster } = grandCrossModule;
 const rosterIds = new Set((roster?.heroes ?? []).map((hero) => hero.id));
 
 /** Ogni mostro, passiva e oggetto citati esistono nel dizionario della modalita'. */
@@ -122,15 +122,42 @@ function checkHeroes(ids: readonly string[]) {
 }
 
 describe("i dati di Grand Cross", () => {
-  it("le quattro modalita' ci sono, e la barra laterale le mostra nel gruppo Endgame", () => {
-    expect(deathMatch && creatureNest && demonKing && supremeDeity).toBeTruthy();
+  // 29/11: la Caverna di addestramento entra in Endgame per scelta dell'utente («per ora
+  // mettila in endgame»): il gruppo passa da quattro a cinque voci.
+  it("le cinque modalita' ci sono, e la barra laterale le mostra nel gruppo Endgame", () => {
+    expect(deathMatch && creatureNest && demonKing && supremeDeity && trainingGrotto).toBeTruthy();
     const endgame = gameGroups("grand-cross").find((group) => group.label === "Endgame");
     expect(endgame?.items.map((item) => item.path)).toEqual([
       "/scontri-finali",
       "/bestie-demoniache",
       "/re-demone",
       "/divinita-suprema",
+      "/caverna-addestramento",
     ]);
+  });
+
+  it("Caverna di addestramento: quattro livelli e cinque sfide per boss, effetti che la griglia conosce", () => {
+    const data = trainingGrotto!;
+    // le voci del filtro Effetto della griglia, per il loro primo tag (quello di ?effetto=)
+    const gridTags = new Set(
+      (grandCrossModule.skillTags?.groups ?? []).flatMap((group) => group.entries.map((entry) => entry.tags[0])),
+    );
+    expect(data.bosses).toHaveLength(9);
+    expect(data.femaleHeroes.length).toBeGreaterThan(100);
+    for (const id of data.femaleHeroes) expect(rosterIds.has(id), id).toBe(true);
+    for (const boss of data.bosses) {
+      expect(boss.levels.map((level) => level.level), boss.key).toEqual([1, 2, 3, 4]);
+      for (const level of boss.levels) {
+        expect(level.foe, boss.key).not.toBeNull();
+        expect(level.challenges, `${boss.key} ${level.level}`).toHaveLength(5);
+        for (const challenge of level.challenges) {
+          for (const tag of challenge.tags ?? []) expect(gridTags.has(tag), `${challenge.type} ${tag}`).toBe(true);
+          for (const id of challenge.heroes ?? []) expect(rosterIds.has(id), id).toBe(true);
+        }
+      }
+    }
+    const illusions = data.grottoes.find((grotto) => grotto.special);
+    expect(illusions?.levels.every((level) => level.foe === null && level.challenges.length === 0)).toBe(true);
   });
 
   it("Scontri finali: riferimenti, drop, eroi, difficolta' distinte", () => {

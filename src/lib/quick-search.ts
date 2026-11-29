@@ -12,7 +12,7 @@
 
 import type { Locale } from "@/lib/i18n/locale";
 
-export type QuickKind = "boss" | "bestia" | "set" | "carta";
+export type QuickKind = "boss" | "bestia" | "caverna" | "set" | "carta";
 
 export interface QuickIndex {
   /** id, nome it, epiteto it, nome en, epiteto en, personaggio */

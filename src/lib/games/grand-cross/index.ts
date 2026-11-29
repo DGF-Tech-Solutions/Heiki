@@ -71,6 +71,7 @@ import { ARTIFACTS } from "./artifacts.generated";
 import { COSTUMES } from "./costumes.generated";
 import { GEAR } from "./gear.generated";
 import { SUPREME_DEITY } from "./supreme-deity.generated";
+import { TRAINING_GROTTO } from "./training-grotto.generated";
 import { GAME_ICONS } from "./game-icons.generated";
 import { HERO_STATS } from "./hero-stats.generated";
 import { HERO_TEXTS } from "./hero-texts.generated";
@@ -511,6 +512,7 @@ export const grandCrossModule: GameModule<GrandCrossBuild> = {
   creatureNest: CREATURE_NEST,
   demonKing: DEMON_KING,
   supremeDeity: SUPREME_DEITY,
+  trainingGrotto: TRAINING_GROTTO,
   endgameHeroes: ENDGAME_HEROES,
   artifacts: ARTIFACTS,
   accountBuff: ACCOUNT_BUFF,

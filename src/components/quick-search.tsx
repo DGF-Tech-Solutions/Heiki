@@ -39,7 +39,7 @@ const TESTI = testi({
     nessuno: "Niente con queste parole.",
     caricamento: "Carico l'indice…",
     discussioni: (q: string) => `Cerca «${q}» anche nelle discussioni`,
-    tipo: { boss: "Scontro finale", bestia: "Bestia demoniaca", set: "Set artefatto", carta: "Carta artefatto", pagina: "Pagina", eroe: "Eroe" },
+    tipo: { boss: "Scontro finale", bestia: "Bestia demoniaca", caverna: "Caverna di addestramento", set: "Set artefatto", carta: "Carta artefatto", pagina: "Pagina", eroe: "Eroe" },
     scorciatoia: "Premi / per aprirla da qualunque pagina",
   },
   en: {
@@ -53,7 +53,7 @@ const TESTI = testi({
     nessuno: "Nothing matches these words.",
     caricamento: "Loading the index…",
     discussioni: (q: string) => `Search “${q}” in the discussions too`,
-    tipo: { boss: "Death Match", bestia: "Demonic Beast", set: "Artifact Set", carta: "Artifact Card", pagina: "Page", eroe: "Hero" },
+    tipo: { boss: "Death Match", bestia: "Demonic Beast", caverna: "Training Grotto", set: "Artifact Set", carta: "Artifact Card", pagina: "Page", eroe: "Hero" },
     scorciatoia: "Press / to open it from any page",
   },
 });
@@ -269,7 +269,7 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
                           <img src={heroCardSrc(game, result.id)} alt="" width={40} height={40} className="h-10 w-10 shrink-0 bg-paper" loading="lazy" />
                         ) : (
                           <span className={cx("grid h-10 w-10 shrink-0 place-items-center", mine === active ? "text-on-brand" : "text-ink-3")}>
-                            {result.kind === "boss" || result.kind === "bestia" ? (
+                            {result.kind === "boss" || result.kind === "bestia" || result.kind === "caverna" ? (
                               <IconSword size={20} />
                             ) : result.kind === "pagina" ? (
                               <IconPage size={20} />

@@ -133,7 +133,8 @@ export interface GameSection {
     | "deathMatch"
     | "creatureNest"
     | "demonKing"
-    | "supremeDeity";
+    | "supremeDeity"
+    | "trainingGrotto";
 }
 
 export interface GameSectionGroup {
@@ -289,6 +290,17 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
           en: "Judgments, magic, Edicts and Archangels",
         },
         needs: "supremeDeity",
+      },
+      {
+        // 29/11, scelta dell'utente: «per ora mettila in endgame». Il gruppo passa a
+        // cinque voci, contro la regola del 10/10 (quattro al massimo).
+        path: "/caverna-addestramento",
+        label: { it: "Caverna di addestramento", en: "Training Grotto" },
+        hint: {
+          it: "Le grotte, i boss, i livelli e le sfide, con gli eroi per gli effetti che chiedono",
+          en: "The caves, the bosses, the levels and the challenges, with heroes for the effects they ask for",
+        },
+        needs: "trainingGrotto",
       },
     ],
   },

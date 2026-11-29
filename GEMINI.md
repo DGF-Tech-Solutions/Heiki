@@ -27,9 +27,11 @@ regole.
 ## 2. Prima di toccare qualcosa
 
 1. Lancia `git status` e `git log --oneline -15`: cosa c'è, cosa non è committato, chi ha lavorato per ultimo.
-2. Leggi le sezioni in cima a `C:\Users\franc\Desktop\All\Ougi\Video\GC\_7dsgc\CONTESTO_PER_NUOVA_CHAT.md`. Lì ci sono
-   lo stato del lavoro, le decisioni dell'utente, i lavori aperti e le trappole. Il file è lungo: le sezioni sono in
-   ordine dalla più recente, quindi leggi fino alla prima che conosci già.
+2. Leggi `C:\Users\franc\Desktop\All\Ougi\Video\GC\_7dsgc\CONTESTO_PER_NUOVA_CHAT.md`. In cima c'è il **Diario**
+   delle ultime sessioni, dalla più recente: leggilo fino alla prima che conosci già. Sotto ci sono le sezioni per
+   argomento (il sito area per area, la pipeline, cosa si sa del gioco, le decisioni dell'utente, cosa è aperto, le
+   trappole): leggi quelle che toccano il tuo lavoro, sempre «Aperto» e «Decisioni dell'utente». La versione intera
+   fino al 28/11, con ogni sessione per esteso, è in `_7dsgc\archivio\contesto\`: ci si cerca un dettaglio.
 3. Per capire il codice usa prima `graphify query "<domanda>"` (c'è `graphify-out/`), poi apri i file.
 4. Cerca un modulo che fa già qualcosa di simile e copialo: non inventare un modo nuovo. Esempi già rivisti:
    - azioni del server: `src/lib/strategies/actions.ts`, `src/lib/ratings/actions.ts`, `src/lib/tier-list/actions.ts`;
@@ -312,8 +314,8 @@ Una catena finita bene non vuol dire dati giusti. Sulla patch del 29/10 sono usc
 
 - Nel README entrano solo cose vere e numeri misurati. Per esempio, le tabelle del client non sono «SQLite»: sono file
   binari dentro bundle Unity cifrati con AES.
-- **A fine lavoro** scrivi una sezione datata **in cima** a `CONTESTO_PER_NUOVA_CHAT.md`, nello stile delle altre.
-  Deve dire:
+- **A fine lavoro** scrivi una sezione datata **in cima al Diario** di `CONTESTO_PER_NUOVA_CHAT.md`, nello stile
+  delle altre e breve (i numeri che servono, non il racconto di ogni prova). Deve dire:
   - la richiesta dell'utente;
   - i commit, o «non committato»;
   - i file toccati;
@@ -321,8 +323,9 @@ Una catena finita bene non vuol dire dati giusti. Sulla patch del 29/10 sono usc
   - cosa è verificato e come;
   - cosa resta aperto.
 
-  Non riscrivere le sezioni vecchie e conserva gli a capo CRLF del file. Chi viene dopo, Claude Code compreso, riparte
-  da lì.
+  Le trappole nuove vanno nella sezione «Trappole», nel loro tema, col numero dopo l'ultimo; una decisione nuova
+  dell'utente anche in «Decisioni dell'utente», un lavoro lasciato a metà anche in «Aperto». Non riscrivere le
+  sezioni vecchie del Diario e conserva gli a capo CRLF del file. Chi viene dopo, Claude Code compreso, riparte da lì.
 
 ## 8. Mappa veloce
 
