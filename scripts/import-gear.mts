@@ -28,8 +28,9 @@
  * scheda. Se i JSON mancano non tocca niente.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 import type { Costume, CostumeIndex, CostumeKind, GearIndex, PassiveMode } from "../src/lib/games/gear-types";
 import { costumeFlat, costumeMaxStep } from "../src/lib/games/gear";
 import type { HeroLabel } from "../src/lib/games/types";
@@ -288,14 +289,17 @@ for (const hero of HEROES) {
 
 /* --------------------------------------------------------------- immagini -- */
 
+/**
+ * La cartella con esattamente questi file. Prima si svuotava e si ricopiava (5.800
+ * immagini, 8 dei 10 s dell'import); dal 01/12 MirrorDir toglie il di piu' e
+ * ricopia solo cio' che e' cambiato, col registro di file-ledger.mts.
+ */
+const ledger = new Ledger("import-gear");
+
 function copyDir(from: string, to: string, files: string[]) {
-  rmSync(to, { recursive: true, force: true });
-  mkdirSync(to, { recursive: true });
-  for (const file of files) {
-    const target = resolve(to, file);
-    mkdirSync(resolve(target, ".."), { recursive: true });
-    copyFileSync(resolve(from, file), target);
-  }
+  const dir = new MirrorDir(ledger, to, true);
+  for (const file of files) dir.add(resolve(from, file), file);
+  dir.sync();
 }
 
 copyDir(SOURCE_GEAR_IMAGES, DEST_GEAR_IMAGES, [

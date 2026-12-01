@@ -40,8 +40,9 @@
  * la voce non compare nella barra laterale.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 import type {
   CreatureNestIndex,
   DeathMatchBoss,
@@ -249,12 +250,16 @@ let imagesCopied = 0;
 const imagesMissing = new Set<string>();
 
 /**
- * Copia un'immagine della pipeline in public/eroi/<gioco>/endgame/<rel>.
- *
- * Il riprova e' lo stesso dell'import degli eroi: su Windows la copia di tanti
- * file piccoli fallisce ogni tanto con EBUSY o EPERM, e un secondo tentativo
- * passa sempre.
+ * Le immagini di public/eroi/<gioco>/endgame/: esattamente quelle messe nel piano
+ * in questo giro. Prima la cartella si svuotava all'inizio e ogni immagine si
+ * copiava subito; dal 01/12 la copia la fa destination.sync() alla fine, e solo per
+ * cio' che e' cambiato (MirrorDir di file-ledger.mts, col riprova degli altri
+ * import). Il risultato e' lo stesso: se due voci danno lo stesso file, vince
+ * l'ultima, come vinceva l'ultima copia.
  */
+const destination = new MirrorDir(new Ledger("import-endgame"), DEST_IMAGES, true);
+
+/** Mette nel piano un'immagine della pipeline, in endgame/<rel>. Dice se c'e'. */
 function copyImage(image: SrcImage | null | undefined, rel: string): boolean {
   const file = image?.file?.[0];
   if (!file) {
@@ -266,17 +271,9 @@ function copyImage(image: SrcImage | null | undefined, rel: string): boolean {
     imagesMissing.add(file);
     return false;
   }
-  const to = resolve(DEST_IMAGES, rel);
-  mkdirSync(dirname(to), { recursive: true });
-  for (let attempt = 0; ; attempt++) {
-    try {
-      copyFileSync(from, to);
-      imagesCopied++;
-      return true;
-    } catch (error) {
-      if (attempt >= 2) throw error;
-    }
-  }
+  destination.add(from, rel);
+  imagesCopied++;
+  return true;
 }
 
 /* ------------------------------------------------------------- eroi -- */
@@ -583,8 +580,6 @@ export const ${name}: ${type} = ${JSON.stringify(value, null, 1)};
 /* ------------------------------------------------------------ inizio -- */
 
 console.log("\n  Endgame: Scontri finali, Bestie demoniache, Re Demone, Divinita' Suprema");
-rmSync(DEST_IMAGES, { recursive: true, force: true });
-mkdirSync(DEST_IMAGES, { recursive: true });
 
 const written: string[] = [];
 
@@ -1597,6 +1592,7 @@ ${heroRows.join("\n")}
   "utf8",
 );
 written.push(`legami con gli eroi: ${heroRows.length} eroi`);
+destination.sync();
 
 for (const line of written) console.log(`  ${line}`);
 console.log(`  immagini: ${imagesCopied} copiate in public/eroi/${GAME}/endgame/`);

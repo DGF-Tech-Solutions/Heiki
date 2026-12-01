@@ -40,9 +40,13 @@ import {
   heroCardSrc,
   heroEpithet,
   heroName,
+  rosterCardKey,
   sortHeroes,
+  urArtId,
+  withLrEvolutions,
   type HeroOrder,
   type IconFamily,
+  type RosterCard,
 } from "@/lib/games/heroes";
 import type { HeroEntry, HeroRoster } from "@/lib/games/types";
 import { useLocale } from "@/lib/i18n/client";
@@ -208,6 +212,7 @@ export function RosterBrowser({
   icons,
   traits,
   effects,
+  lrSlots,
 }: {
   game: string;
   roster: HeroRoster;
@@ -225,6 +230,11 @@ export function RosterBrowser({
   };
   /** i gruppi del menu «Effetto»; senza, il menu non c'e' */
   effects?: readonly EffectGroup[];
+  /**
+   * Gli eroi LR con la loro evoluzione come card a se': heroId -> il posto della card
+   * LR nel roster (withLrEvolutions). Valgono solo in ordine d'uscita e senza ricerca.
+   */
+  lrSlots?: Readonly<Record<string, number>>;
 }) {
   const locale = useLocale();
   const t = TESTI[locale];
@@ -262,6 +272,21 @@ export function RosterBrowser({
   const visible = useMemo(
     () => sortHeroes(filterHeroes(heroes, { search, rarity, affinity, obtainable, race, faction }), order, locale),
     [heroes, search, rarity, affinity, obtainable, race, faction, order, locale],
+  );
+
+  // Le card. In ordine d'uscita e senza ricerca (01/12, richiesta dell'utente) un eroe LR
+  // ne ha due: la UR alla data d'uscita, che apre la scheda in versione UR, e la LR alla
+  // data dell'evoluzione. Col filtro «LR» solo le card LR, alla data dell'evoluzione. Con
+  // un altro ordine, o cercando, resta la card LR sola. Il conteggio della barra resta
+  // quello degli eroi (`visible`), non delle card.
+  const position = useMemo(() => new Map(roster.heroes.map((hero, index) => [hero.id, index])), [roster.heroes]);
+  const timeline = order === "roster" && search.trim() === "" && lrSlots !== undefined;
+  const cards = useMemo<RosterCard[]>(
+    () =>
+      timeline && lrSlots
+        ? withLrEvolutions(visible, position, lrSlots, { withUr: rarity !== "LR" })
+        : visible.map((hero) => ({ hero, version: null })),
+    [timeline, visible, position, lrSlots, rarity],
   );
 
   // Ogni gruppo di pulsanti si conta escludendo se stesso dal filtro: il numero
@@ -305,21 +330,22 @@ export function RosterBrowser({
   const onGridKey = (event: KeyboardEvent<HTMLUListElement>) => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const columns = grid.current ? getComputedStyle(grid.current).gridTemplateColumns.split(" ").length : 1;
+    // si conta sulle card, non sugli eroi: in ordine d'uscita un eroe LR ne ha due
     const focused = (event.target as HTMLElement).closest<HTMLElement>("[data-hero]")?.dataset.hero;
-    const from = Math.max(0, visible.findIndex((hero) => hero.id === focused));
+    const from = Math.max(0, cards.findIndex((item) => rosterCardKey(item) === focused));
     const moves: Record<string, number> = {
       ArrowLeft: from - 1,
       ArrowRight: from + 1,
       ArrowUp: from - columns,
       ArrowDown: from + columns,
       Home: 0,
-      End: visible.length - 1,
+      End: cards.length - 1,
     };
     const target = moves[event.key];
     if (target === undefined) return;
     event.preventDefault();
-    const next = visible[Math.min(visible.length - 1, Math.max(0, target))];
-    const card = next ? grid.current?.querySelector<HTMLElement>(`[data-hero="${next.id}"]`) : null;
+    const next = cards[Math.min(cards.length - 1, Math.max(0, target))];
+    const card = next ? grid.current?.querySelector<HTMLElement>(`[data-hero="${rosterCardKey(next)}"]`) : null;
     // `focus()` da solo lascia una card mezza sotto la barra ferma, o mezza fuori dallo
     // schermo: `scrollIntoView` tiene conto dei margini di scorrimento della card
     card?.focus({ preventScroll: true });
@@ -609,14 +635,15 @@ export function RosterBrowser({
               onKeyDown={onGridKey}
               className="griglia-eroi m-0 grid list-none scroll-mt-24 gap-x-2.5 gap-y-4 p-0 focus:outline-none lg:max-xl:scroll-mt-48 xl:scroll-mt-36"
             >
-              {visible.map((hero) => (
+              {cards.map((item) => (
                 <HeroCard
-                  key={hero.id}
+                  key={rosterCardKey(item)}
                   game={game}
                   locale={locale}
-                  hero={hero}
-                  owned={hasBox && ownsHero(box, hero.id)}
-                  tint={byAffinity.get(hero.affinity)?.color}
+                  hero={item.hero}
+                  version={item.version}
+                  owned={hasBox && ownsHero(box, item.hero.id)}
+                  tint={byAffinity.get(item.hero.affinity)?.color}
                 />
               ))}
             </ul>
@@ -720,25 +747,29 @@ const HeroCard = memo(function HeroCard({
   game,
   locale,
   hero,
+  version,
   owned,
   tint,
 }: {
   game: string;
   locale: Locale;
   hero: HeroEntry;
+  /** la versione della card, in ordine d'uscita (RosterCard): la UR apre la scheda in versione UR */
+  version: RosterCard["version"];
   owned: boolean;
   /** il colore dell'attributo: la piastra al passaggio */
   tint?: string;
 }) {
   const name = heroName(hero, locale);
   const epithet = heroEpithet(hero, locale);
+  const ur = version === "ur";
 
   return (
     <li className="min-w-0">
       {/* tutta la card e' il bersaglio del clic, immagine compresa: si centra al primo colpo anche col pollice */}
       <Link
-        href={`/${game}/eroi/${hero.id}`}
-        data-hero={hero.id}
+        href={ur ? `/${game}/eroi/${hero.id}?versione=ur` : `/${game}/eroi/${hero.id}`}
+        data-hero={ur ? urArtId(hero.id) : hero.id}
         style={tint ? ({ "--tinta": tint } as CSSProperties) : undefined}
         // col fuoco la card scorre in vista sotto intestazione e barra ferme, non dietro (WCAG 2.4.11)
         className="hero-card group block scroll-mt-24 scroll-mb-4 lg:max-xl:scroll-mt-48 xl:scroll-mt-36"
@@ -751,7 +782,7 @@ const HeroCard = memo(function HeroCard({
           */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={heroCardSrc(game, hero.id, 2)}
+            src={heroCardSrc(game, ur ? urArtId(hero.id) : hero.id, 2)}
             // Il nome e' scritto qui sotto: ripeterlo nell'alt lo farebbe
             // annunciare due volte a chi usa uno screen reader.
             alt=""
@@ -775,6 +806,8 @@ const HeroCard = memo(function HeroCard({
           {/* due righe e non una troncata: «Dio supremo Odino» non sta in 100px */}
           <span className={cx(heroNameClass, "mt-0.5")} title={name}>
             {name}
+            {/* le due card hanno lo stesso nome: chi non vede la cornice sente quale versione apre */}
+            {version ? <span className="sr-only"> · {version.toUpperCase()}</span> : null}
           </span>
         </span>
       </Link>

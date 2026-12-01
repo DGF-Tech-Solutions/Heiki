@@ -26,8 +26,9 @@
  * Se il JSON manca non tocca niente: il file generato resta quello di prima.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 import type { ArtifactCard, ArtifactIndex, ArtifactPack, ArtifactSet } from "../src/lib/games/artifact-types";
 import type { HeroLabel } from "../src/lib/games/types";
 
@@ -133,25 +134,16 @@ function required(value: SrcLabel | null | undefined, what: string): HeroLabel {
 /* ------------------------------------------------------------ immagini -- */
 
 /**
- * Copia una cartella della pipeline cosi' com'e'. Il riprova e' quello degli
- * altri import: su Windows la copia di tanti file piccoli fallisce ogni tanto
- * con EBUSY o EPERM, e un secondo tentativo passa sempre.
+ * Una cartella della pipeline cosi' com'e', nel piano di `destination`: la copia
+ * vera la fa destination.sync(), col riprova degli altri import (file-ledger.mts).
  */
 function copyFolder(folder: string): Set<string> {
   const from = resolve(SOURCE_IMAGES, folder);
   const copied = new Set<string>();
   if (!existsSync(from)) return copied;
-  const to = resolve(DEST_IMAGES, folder);
-  mkdirSync(to, { recursive: true });
+  destination.dir(folder);
   for (const file of readdirSync(from)) {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        copyFileSync(resolve(from, file), resolve(to, file));
-        break;
-      } catch (error) {
-        if (attempt >= 2) throw error;
-      }
-    }
+    destination.add(resolve(from, file), `${folder}/${file}`);
     copied.add(file);
   }
   return copied;
@@ -166,8 +158,10 @@ if (!existsSync(SOURCE_JSON)) {
 }
 const source = JSON.parse(readFileSync(SOURCE_JSON, "utf8")) as Src;
 
-rmSync(DEST_IMAGES, { recursive: true, force: true });
-mkdirSync(DEST_IMAGES, { recursive: true });
+// La cartella con esattamente le immagini delle cinque cartelle della pipeline.
+// Prima si svuotava e si ricopiava; dal 01/12 si toglie il di piu' e si ricopia
+// solo cio' che e' cambiato (MirrorDir), con lo stesso risultato.
+const destination = new MirrorDir(new Ledger("import-artifacts"), DEST_IMAGES, true);
 const images = {
   cards: copyFolder("carte"),
   small: copyFolder("carte-piccole"),
@@ -175,6 +169,7 @@ const images = {
   plates: copyFolder("placcate"),
   filters: copyFolder("filtri"),
 };
+destination.sync();
 
 /* ---------------------------------------------------------- dizionari -- */
 

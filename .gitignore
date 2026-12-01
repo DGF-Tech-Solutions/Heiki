@@ -31,6 +31,10 @@ CLAUDE.md
 # Grafo del codice di graphify: locale, si rigenera con `graphify update .`
 graphify-out/
 
+# Il registro degli import (scripts/file-ledger.mts): cosa e' gia' copiato e
+# calcolato in public/eroi/. Locale, si rifà da solo se manca
+/.cache/
+
 # Copie del database (npm run db:backup): account e hash delle password, mai nel repo
 /backups/
 

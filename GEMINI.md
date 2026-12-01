@@ -190,6 +190,8 @@ regole.
 
 - Molti file sono CRLF. Modificali con lo strumento di modifica; mai `sed -i` (riscrive tutto in LF), né riscritture
   da script che non conservano gli a capo.
+- `src/lib/games/grand-cross/index.ts` ha un carattere NUL vero (si modifica in byte, contando che resti uno) ed è a
+  LF, non CRLF: una sostituzione scritta con `\r\n` non lo trova (trappola 234 del contesto).
 - Il server di sviluppo (Turbopack) può servire codice vecchio dopo un export nuovo in un modulo condiviso o dopo un
   import di dati («X is not a function», dati vecchi). Si riavvia fermandolo per PID. Mai due `npm run dev` insieme.
 - Lancia vitest da solo, non insieme a script pesanti: sotto carico qualche test va in timeout.
@@ -207,29 +209,34 @@ pipeline era avanti e il sito indietro, i quattro eroi nuovi restavano fuori, e 
 lo dicesse. Per non ripeterlo, segui questi passi in ordine:
 
 1. L'utente apre il gioco e scarica la patch. Se il gioco non è aggiornato, la pipeline legge la patch vecchia.
-2. `python script\aggiorna_gc.py`: dice cosa è arrivato.
-3. Robocopy della cartella datata nell'albero, **da PowerShell** (in Git Bash `/E` diventa un percorso e il comando
-   fallisce). Il comando esatto lo stampa `aggiorna_gc.py`. Robocopy esce con 1 o 3 quando ha copiato: non è un errore.
-4. `_novita.txt` va in `7dsgc_estratti\_storico\novita_<data>.txt`, poi la cartella datata si cancella. Quell'elenco
-   non è un promemoria: `date_uscita.py` lo legge per datare gli eroi.
-5. La catena, **in background e con l'output su un file**, perché dura una ventina di minuti:
-   `python -X utf8 script\catena.py > catena_log\giro_<data>.txt 2>&1`
-6. Leggi `catena_log\ultimo_giro.txt`:
+2. Dal 01/12 un comando solo, **in background e con l'output su un file**, col giorno della PATCH (non quello di
+   oggi: si estrae anche giorni dopo, e `date_uscita.py` data gli eroi da quel giorno; le patch escono di giovedì):
+   `python -X utf8 script\catena.py --patch AAAA-MM-GG --estrai > catena_log\giro_<data>.txt 2>&1`
+   Fa da solo quello che prima si faceva a mano (`script\porta_patch.py`): estrae le novità (`aggiorna_gc.py`), le
+   copia nell'albero verificando file per file, mette `_novita.txt` in `_storico\novita_<giorno>.txt`, cancella la
+   cartella datata; poi tutti i passi e l'import (circa 3-4 minuti dal 01/12, più l'estrazione; i tempi in
+   `catena_log\tempi.tsv`).
+   Se l'estrazione c'è già (una cartella `nuovi_*`), senza `--estrai`. Il riassunto di cosa porta la patch è in
+   `catena_log\porta_patch.txt`: leggilo.
+3. Leggi `catena_log\ultimo_giro.txt`:
    - `COMPLETA`: la catena è arrivata in fondo, import compreso, e la riga dice quali eroi sono entrati e usciti;
    - `FERMATA`: un controllo non è tornato. Leggi il registro indicato, correggi la causa e riparti con `--da N`;
    - `IN CORSO` con nessun processo acceso: si è interrotta. Riparti dal passo dopo l'ultimo registro scritto.
-7. Leggi i registri che dicono se il risultato è giusto, anche quando la catena è finita bene:
+4. Leggi `catena_log\resoconto.txt` (dal 01/12 lo scrive la catena alla fine, `script\resoconto_catena.py`): gli
+   eroi entrati con card, illustrazione, cut-in, volto e fonte della data; le evoluzioni LR e le card da rifare; le
+   tabelle aperte, gli eroi senza data, le parole nuove del simulatore, i `null` nuovi nei generati; e in fondo la
+   lista DA GUARDARE, con cosa fare per ogni voce. I registri restano lì per i dettagli:
 
    | Registro | Cosa guardare |
    |---|---|
    | `*_date_uscita.txt` | la riga `senza data` deve essere vuota, o contenere solo eroi davvero non usciti |
-   | `*_decifra_bundle.txt` | `NESSUNA passphrase lo apre` è un problema: non andare avanti senza capirlo |
+   | `*_decifra_bundle.txt` | `NESSUNA passphrase lo apre`: uno è atteso (il vecchio bundle dei CSV, non serve al sito), di più è un problema |
    | `*_cambiamenti.txt` | gli eroi nuovi devono essere quelli che ti aspetti |
 
-8. Guarda il `git diff` dei generati e spiega ogni cambiamento: le rinumerazioni sono normali, un valore cambiato va
+5. Guarda il `git diff` dei generati e spiega ogni cambiamento: le rinumerazioni sono normali, un valore cambiato va
    giustificato. **Un eroe che esce dal roster è sempre un errore.**
-9. Verifica come in §6, aprendo la scheda di ogni eroe nuovo e le pagine Eroi, Uscite e Cambiamenti.
-10. Scrivi la sezione nel contesto (§7) e di' all'utente quali eroi sono entrati, con che data e da quale fonte.
+6. Verifica come in §6, aprendo la scheda di ogni eroe nuovo e le pagine Eroi, Uscite e Cambiamenti.
+7. Scrivi la sezione nel contesto (§7) e di' all'utente quali eroi sono entrati, con che data e da quale fonte.
 
 ### Le date degli eroi nuovi
 
@@ -241,6 +248,11 @@ sono, e la riga del 22/10 dice solo «Collab?». `date_uscita.py` prova queste f
 3. la patch che ha portato l'illustrazione dell'eroe, dagli elenchi in `_storico` (dedotta, e il sito lo dice).
 
 Se nessuna delle tre risponde, l'eroe resta fuori e lo dici all'utente. Non si data a mano.
+
+Un'eccezione sola, per le evoluzioni LR arrivate prima dell'archivio delle patch e che il foglio non riporta:
+`LR_DALLE_NOTE` in `date_uscita.py` (oggi solo Capitano Hawk, 07/05/2026), con la data delle note ufficiali
+dell'aggiornamento che le ha portate e la fonte scritta accanto; il sito dice da dove viene. Ci entra solo una data
+che una fonte ufficiale dice per esteso, e su richiesta dell'utente. Il foglio, quando arriva, vince.
 
 `date_uscita.py` si ferma da solo se un eroe che aveva una data la perde, o se la data della patch non torna col
 primo stendardo dell'eroe. È una prova che non torna: va capita, non aggirata.
@@ -279,9 +291,15 @@ Una catena finita bene non vuol dire dati giusti. Sulla patch del 29/10 sono usc
 ### Altre regole
 
 - Se un passo della catena si ferma, è una prova che non torna: leggi il motivo e non aggirarlo.
-- Se le date cambiano dopo che la catena ha girato, rilancia `python script\cambiamenti.py --rifai` e
-  `npm run cambiamenti:import`. Altrimenti la pagina Cambiamenti non conta l'eroe nuovo. Nella catena il `--rifai` c'è
-  già.
+- Se le date cambiano dopo che la catena ha girato, rilancia `python script\cambiamenti.py` e
+  `npm run cambiamenti:import`. Altrimenti la pagina Cambiamenti non conta l'eroe nuovo. Dal 01/12 ogni coppia di
+  patch porta la chiave dei suoi ingressi e si rifà da sola quando cambiano (date, zip, codice); `--rifai` le rifà
+  tutte.
+- Dal 01/12 alcuni passi hanno una cache (`_7dsgc\cache\`, `eroi\cambiamenti\`, `catena_log\impronte_cache.json`, e
+  nel repo `.cache\import\`, ignorata da git, per gli import: `scripts/file-ledger.mts`): rifanno solo quello che la
+  patch ha cambiato, e una modifica allo script fa rifare tutto la volta dopo. Una cache si può cancellare in qualunque
+  momento: il giro dopo è più lento, il risultato è lo stesso. Negli import una cartella di `public/` non si svuota
+  più per ricopiarla: `MirrorDir` toglie i file che non devono più esserci e copia solo quelli cambiati.
 - Un dato si controlla sul client (`_7dsgc\tabelle\DB_*.json`, `_7dsgc\tabelle\testi_en.json` e `testi_it.json`),
   non su un sito di terzi.
 - Se trovi un dato che non torna fra client e foglio, vince il client. Se non sai quale sia giusto, chiedi all'utente.

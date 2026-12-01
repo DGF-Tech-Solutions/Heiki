@@ -106,7 +106,9 @@ export default async function HeroesPage({ params }: Props) {
     heroes: heroContext
       ? roster.heroes.map((hero) => {
           const context = heroContext.heroes[hero.id];
-          return context ? { ...hero, race: context.race, factions: context.factions } : hero;
+          return context
+            ? { ...hero, race: context.race, extraRace: context.extraRace?.code ?? null, factions: context.factions }
+            : hero;
         })
       : roster.heroes,
   };
@@ -152,6 +154,23 @@ export default async function HeroesPage({ params }: Props) {
     })),
   }));
 
+  // Le evoluzioni LR come card a se', in ordine d'uscita (01/12): dove va la card LR,
+  // cioe' davanti al primo eroe uscito prima dell'evoluzione (withLrEvolutions). Solo per
+  // chi ha la card della versione UR e la data dell'evoluzione nel globale; il roster e'
+  // gia' per data globale, dal piu' recente.
+  const lrSlots: Record<string, number> = {};
+  if (releases) {
+    for (const hero of roster.heroes) {
+      const lr = releases.heroes[hero.id]?.lrGlobal;
+      if (!lr || !gameModule.heroUrVersions?.[hero.id]?.assets.card) continue;
+      // uscito gia' con l'evoluzione (Milim, Subaru & Beatrice, Meliodas Nemesi): una card
+      // sola, la LR (01/12, l'utente: «non mettere anche il quadratino UR»)
+      if (lr <= (releases.heroes[hero.id]?.global ?? "")) continue;
+      const slot = roster.heroes.findIndex((other) => (releases.heroes[other.id]?.global ?? "") < lr);
+      lrSlots[hero.id] = slot === -1 ? roster.heroes.length : slot;
+    }
+  }
+
   const rarest = roster.rarities[0];
   const counted = roster.heroes.filter((hero) => hero.rarity === rarest).length;
 
@@ -179,7 +198,7 @@ export default async function HeroesPage({ params }: Props) {
         </p>
       </PageHeader>
 
-      <RosterBrowser game={game} roster={localized} icons={icons} traits={traits} effects={effects} />
+      <RosterBrowser game={game} roster={localized} icons={icons} traits={traits} effects={effects} lrSlots={lrSlots} />
 
       <p className="mt-8 border-t border-rule-2 pt-4 text-[13px] text-ink-3">
         {t.card} {t.diritti(entry.publisher)}

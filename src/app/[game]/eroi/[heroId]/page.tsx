@@ -26,6 +26,7 @@ import type { HeroRatingSummary } from "@/lib/ratings/types";
 import { dayKey } from "@/lib/games/birthdays";
 import type { BirthdaysIndex, MonthDay } from "@/lib/games/birthdays-types";
 import { HeroStage, stageArtOf } from "@/components/heroes/hero-stage";
+import { HeroVersionSwitch } from "@/components/heroes/hero-version-switch";
 import { buttonClass, cx, eyebrow, MoreArrow, MoreLink, Notice, numeric, Tag, tapArea } from "@/components/ui";
 import { sliderData } from "@/lib/games/account-buff";
 import type { AccountBuffIndex } from "@/lib/games/account-buff-types";
@@ -34,11 +35,12 @@ import { heroHistory } from "@/lib/games/changes";
 import type { EndgameHeroLink } from "@/lib/games/endgame-types";
 import { calculatorDataFor, type CalculatorData } from "@/lib/games/hero-build";
 import { plainHeroText } from "@/lib/games/hero-markup";
-import { gameIconSrc, heroCardSrc, heroCutInSrc, heroEpithet, heroName, heroSplashSrc } from "@/lib/games/heroes";
+import { gameIconSrc, heroCardSrc, heroCutInSrc, heroEpithet, heroName, heroSplashSrc, urArtId } from "@/lib/games/heroes";
 import { requireGameModule } from "@/lib/games/registry";
 import type {
   HeroAffinity,
   HeroEntry,
+  HeroExtraRace,
   HeroLabel,
   HeroRelease,
   HeroRelic,
@@ -62,10 +64,24 @@ const TESTI = testi({
     altriEroi: "Altri eroi",
     precedente: "Eroe precedente",
     successivo: "Eroe successivo",
+    versioneGruppo: "Versione dell'eroe",
+    versioneTitolo: {
+      ur: "Versione UR: abilità e cut-in prima dell'evoluzione LR",
+      lr: "Versione LR: abilità e cut-in dopo l'evoluzione",
+    },
+    versioneUrNota:
+      "Versione UR, prima dell'evoluzione LR: carte, Unica e cut-in della skin UR. Statistiche, costumi e reliquia restano quelli della versione LR.",
     nelGioco: "Nel gioco:",
     attributo: "Attributo",
     raritaCampo: "Rarità",
     razza: "Razza",
+    // le parole del gioco: «l'eroe riceve la razza aggiuntiva Demone»
+    razzaAggiuntiva: {
+      always: "razza aggiuntiva",
+      unique: "razza aggiuntiva, dall’Unica",
+      relic: "razza aggiuntiva, con la Reliquia",
+      uniqueCondition: "razza aggiuntiva, dall’Unica a una condizione",
+    } satisfies Record<HeroExtraRace["when"], string>,
     caratteristiche: "Caratteristiche",
     personaggio: "Personaggio",
     compleanno: "Compleanno",
@@ -81,6 +97,8 @@ const TESTI = testi({
     dallaPatch: "Data della patch che ha portato l'eroe nel gioco: il foglio delle uscite non ha ancora la sua riga",
     lrDallaPatch:
       "L'evoluzione LR ha la data della patch che ha portato la skin LR nel gioco: il foglio delle uscite non la riporta ancora",
+    lrDalleNote: (versione: string) =>
+      `L'evoluzione LR ha la data delle note ufficiali dell'aggiornamento ${versione} che l'ha portata: il foglio delle uscite non la riporta`,
     dateTitolo: "Date",
     festival: "Festival",
     altIllustrazione: (eroe: string) => `Illustrazione di ${eroe}`,
@@ -120,10 +138,23 @@ const TESTI = testi({
     altriEroi: "Other heroes",
     precedente: "Previous hero",
     successivo: "Next hero",
+    versioneGruppo: "Hero version",
+    versioneTitolo: {
+      ur: "UR version: skills and cut-in before the LR evolution",
+      lr: "LR version: skills and cut-in after the evolution",
+    },
+    versioneUrNota:
+      "UR version, before the LR evolution: cards, Unique and cut-in of the UR skin. Stats, costumes and relic stay those of the LR version.",
     nelGioco: "In game:",
     attributo: "Attribute",
     raritaCampo: "Rarity",
     razza: "Race",
+    razzaAggiuntiva: {
+      always: "additional race",
+      unique: "additional race, from the Unique",
+      relic: "additional race, with the Relic",
+      uniqueCondition: "additional race, from the Unique under a condition",
+    } satisfies Record<HeroExtraRace["when"], string>,
     caratteristiche: "Characteristics",
     personaggio: "Character",
     compleanno: "Birthday",
@@ -139,6 +170,8 @@ const TESTI = testi({
     dallaPatch: "Date of the patch that brought this hero into the game: the releases spreadsheet doesn't have its row yet",
     lrDallaPatch:
       "The LR evolution has the date of the patch that brought the LR skin into the game: the releases spreadsheet doesn't list it yet",
+    lrDalleNote: (versione: string) =>
+      `The LR evolution has the date of the official notes of update ${versione}, which brought it: the releases spreadsheet doesn't list it`,
     dateTitolo: "Dates",
     festival: "Festival",
     altIllustrazione: (eroe: string) => `Illustration of ${eroe}`,
@@ -207,8 +240,11 @@ const SENZA_CUTIN = new Set(["1135502"]);
 
 interface Props {
   params: Promise<{ game: string; heroId: string }>;
-  /** `?scheda=statistiche`: la scheda da aprire, per i collegamenti da altre pagine */
-  searchParams: Promise<{ scheda?: string | string[] }>;
+  /**
+   * `?scheda=statistiche`: la scheda da aprire, per i collegamenti da altre pagine.
+   * `?versione=ur`: per un eroe LR, kit e cut-in della versione UR (HeroVersionSwitch).
+   */
+  searchParams: Promise<{ scheda?: string | string[]; versione?: string | string[] }>;
 }
 
 /** Le abilita' speciali dell'eroe, risolte dall'indice: l'id serve per l'icona. */
@@ -251,6 +287,8 @@ function lookup(game: string, heroId: string) {
     text: gameModule.heroTexts?.[heroId],
     assets: gameModule.heroAssets?.[heroId],
     abilities: gameModule.heroAbilities?.[heroId],
+    // gli eroi LR com'erano da UR, per l'interruttore in testa (01/12)
+    urVersion: gameModule.heroUrVersions?.[heroId],
     stats: gameModule.heroStats?.[heroId],
     codes: gameModule.heroContext?.codes,
     passiveConditions: gameModule.heroContext?.passiveConditions,
@@ -311,7 +349,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function HeroPage({ params, searchParams }: Props) {
   const { game, heroId } = await params;
-  const { scheda } = await searchParams;
+  const { scheda, versione } = await searchParams;
 
   const found = lookup(game, heroId);
   if (!found) notFound();
@@ -331,8 +369,9 @@ export default async function HeroPage({ params, searchParams }: Props) {
     roster,
     hero,
     text,
-    assets,
-    abilities,
+    assets: heroAssets,
+    abilities: heroAbilities,
+    urVersion,
     stats,
     affinity,
     codes,
@@ -345,7 +384,6 @@ export default async function HeroPage({ params, searchParams }: Props) {
     release,
     endgame,
     beastPages,
-    context,
     icons,
     accountBuff,
     gear,
@@ -358,7 +396,29 @@ export default async function HeroPage({ params, searchParams }: Props) {
     specialIndex,
     contextIndex,
     changes,
+    context: heroContext,
   } = found;
+
+  /**
+   * La versione mostrata, per gli eroi LR (01/12): `?versione=ur` mette al posto
+   * della skin LR il kit e il cut-in della skin UR. Cambiano le carte, l'Unica con
+   * le sue condizioni, le loro immagini (sotto `urArtId`) e il cut-in; il resto
+   * della scheda e' dell'eroe e resta com'e'. Un `?versione=ur` su un eroe che
+   * non e' LR non cambia niente.
+   */
+  const showUr = versione === "ur" && urVersion !== undefined;
+  const abilities = showUr ? urVersion.abilities : heroAbilities;
+  const assets = showUr ? { ...heroAssets, ...urVersion.assets } : heroAssets;
+  const abilityArtId = showUr ? urArtId(hero.id) : hero.id;
+  const context =
+    showUr && heroContext ? { ...heroContext, passiveConditions: urVersion.passiveConditions } : heroContext;
+  const cutInSrc = showUr
+    ? urVersion.assets.cutIn
+      ? heroCutInSrc(game, urArtId(hero.id))
+      : undefined
+    : heroAssets?.cutIn && !SENZA_CUTIN.has(hero.id)
+      ? heroCutInSrc(game, hero.id)
+      : undefined;
 
   /**
    * Razza e fazioni, coi nomi che il gioco da' ai propri codici.
@@ -373,6 +433,7 @@ export default async function HeroPage({ params, searchParams }: Props) {
    */
   const label = (value: HeroLabel | undefined) => inLingua(value, locale);
   const raceLabel = context?.race != null ? label(codes?.race[String(context.race)]) : null;
+  const extraRaceLabel = context?.extraRace ? label(codes?.race[String(context.extraRace.code)]) : null;
   const factionLabels = (context?.factions ?? [])
     .map((code) => label(codes?.faction[String(code)]))
     .filter((value): value is string => value !== null);
@@ -448,21 +509,28 @@ export default async function HeroPage({ params, searchParams }: Props) {
       key: "abilita",
       label: t.schedaAbilita,
       content: (
-        <HeroAbilities
-          game={game}
-          locale={locale}
-          heroId={hero.id}
-          abilities={abilities}
-          assets={assets}
-          context={context}
-          passiveConditions={passiveConditions}
-          specials={specials}
-          specialKinds={specialKinds}
-          icons={icons}
-          termIds={terms?.ids}
-          draw={mechanics?.draw[hero.id]}
-          teamEffect={mechanics?.teamEffects[hero.id]}
-        />
+        <>
+          {/* la versione UR lo dice in cima: le altre schede restano quelle della LR */}
+          {showUr ? (
+            <p className="m-0 mb-4 max-w-[75ch] text-[13px] leading-snug text-ink-2">{t.versioneUrNota}</p>
+          ) : null}
+          <HeroAbilities
+            game={game}
+            locale={locale}
+            // l'id delle immagini e dei gruppi di pulsanti: per la versione UR `<id>-ur`
+            heroId={abilityArtId}
+            abilities={abilities}
+            assets={assets}
+            context={context}
+            passiveConditions={passiveConditions}
+            specials={specials}
+            specialKinds={specialKinds}
+            icons={icons}
+            termIds={terms?.ids}
+            draw={mechanics?.draw[hero.id]}
+            teamEffect={mechanics?.teamEffects[hero.id]}
+          />
+        </>
       ),
     });
   }
@@ -594,9 +662,27 @@ export default async function HeroPage({ params, searchParams }: Props) {
               priority
               headingLevel="h1"
               art={stageArtOf(assets)}
-              cutInSrc={assets?.cutIn && !SENZA_CUTIN.has(hero.id) ? heroCutInSrc(game, hero.id) : undefined}
+              cutInSrc={cutInSrc}
               className="p5-corner"
             />
+            {/* per gli eroi LR, in alto a sinistra come le frecce a destra: UR | LR */}
+            {urVersion ? (
+              <div className="absolute top-3 left-3 z-10">
+                <HeroVersionSwitch
+                  current={showUr ? "ur" : "lr"}
+                  label={t.versioneGruppo}
+                  items={(["ur", "lr"] as const).map((key) => {
+                    const rarity = key === "ur" ? "UR" : "LR";
+                    return {
+                      key,
+                      text: rarity,
+                      title: t.versioneTitolo[key],
+                      iconSrc: hasIcon(icons, "rarita", rarity) ? gameIconSrc(game, "rarita", rarity) : null,
+                    };
+                  })}
+                />
+              </div>
+            ) : null}
             {prev || next ? (
               <nav aria-label={t.altriEroi} className="absolute top-3 right-3 z-10 flex gap-1.5">
                 {prev ? (
@@ -623,6 +709,11 @@ export default async function HeroPage({ params, searchParams }: Props) {
             hero={hero}
             affinity={affinity}
             race={context?.race != null && raceLabel ? { code: String(context.race), label: raceLabel } : null}
+            extraRace={
+              context?.extraRace && extraRaceLabel
+                ? { code: String(context.extraRace.code), label: extraRaceLabel, when: context.extraRace.when }
+                : null
+            }
             factions={factionLabels}
             canReachLr={context?.rarity.canReachLr ?? false}
             ratingSummary={ratingSummary}
@@ -847,6 +938,7 @@ function HeroFacts({
   hero,
   affinity,
   race,
+  extraRace,
   factions,
   canReachLr,
   ratingSummary,
@@ -857,6 +949,8 @@ function HeroFacts({
   hero: HeroEntry;
   affinity: HeroAffinity | undefined;
   race: { code: string; label: string } | null;
+  /** la razza aggiuntiva, e da dove viene (`HeroContext.extraRace`) */
+  extraRace: { code: string; label: string; when: HeroExtraRace["when"] } | null;
   factions: readonly string[];
   canReachLr: boolean;
   ratingSummary: HeroRatingSummary;
@@ -906,14 +1000,26 @@ function HeroFacts({
           sigle di rarita', e da soli direbbero poco a chi arriva da una
           ricerca senza conoscere il gioco.
         */}
+        {/*
+          La razza aggiuntiva sotto la principale, come le caratteristiche una per
+          riga, con da dove viene in piccolo: Sigurd e' Demone solo con l'Unica,
+          Freyja Dea solo con la Reliquia. Le parole sono quelle del gioco.
+        */}
         {race ? (
           <Fact label={t.razza}>
-            <span className={cx(factValue, "flex items-center gap-2 text-ink")}>
-              {hasIcon(icons, "razza", race.code) ? (
-                <GameIcon game={game} family="razza" iconKey={race.code} label="" size={22} className="shrink-0" />
-              ) : null}
-              {race.label}
-            </span>
+            {[{ ...race, when: null }, ...(extraRace ? [extraRace] : [])].map((item) => (
+              <span key={item.code} className={cx(factValue, "flex flex-wrap items-center gap-x-2 text-ink")}>
+                {hasIcon(icons, "razza", item.code) ? (
+                  <GameIcon game={game} family="razza" iconKey={item.code} label="" size={22} className="shrink-0" />
+                ) : null}
+                {item.label}
+                {item.when ? (
+                  <span className="font-body text-[12px] font-normal normal-case tracking-normal text-ink-2 [font-variation-settings:normal]">
+                    {t.razzaAggiuntiva[item.when]}
+                  </span>
+                ) : null}
+              </span>
+            ))}
           </Fact>
         ) : null}
 
@@ -1138,6 +1244,9 @@ function HeroDates({
         </p>
       ) : null}
       {release?.lrPatch ? <p className="m-0 mt-3 max-w-[48ch] text-[13px] text-ink-2">{t.lrDallaPatch}</p> : null}
+      {release?.lrNotes ? (
+        <p className="m-0 mt-3 max-w-[48ch] text-[13px] text-ink-2">{t.lrDalleNote(release.lrNotes)}</p>
+      ) : null}
     </div>
   );
 }

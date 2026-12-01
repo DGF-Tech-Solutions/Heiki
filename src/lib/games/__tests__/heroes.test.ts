@@ -15,7 +15,9 @@ import {
   heroCardSrc,
   heroEpithet,
   heroName,
+  rosterCardKey,
   sortHeroes,
+  withLrEvolutions,
 } from "../heroes";
 import { grandCrossModule } from "../grand-cross";
 import type { HeroEntry } from "../types";
@@ -80,6 +82,20 @@ describe("filterHeroes", () => {
     // niente se non scelti, e tolgono tutto se scelti
     expect(filterHeroes(SAMPLE, {})).toHaveLength(4);
     expect(filterHeroes(SAMPLE, { race: 1 })).toEqual([]);
+  });
+
+  it("trova chi ha una razza aggiuntiva in tutte e due le razze (01/12)", () => {
+    // Sigurd: Umano, e Demone con l'Unica
+    const races: readonly HeroEntry[] = [
+      hero({ id: "sigurd", race: 3, extraRace: 1 }),
+      hero({ id: "demone", race: 1 }),
+      hero({ id: "umano", race: 3, extraRace: null }),
+    ];
+    expect(filterHeroes(races, { race: 1 }).map((h) => h.id)).toEqual(["sigurd", "demone"]);
+    expect(filterHeroes(races, { race: 3 }).map((h) => h.id)).toEqual(["sigurd", "umano"]);
+    // i numeri sui pulsanti contano come il filtro: Sigurd una volta per razza
+    expect(countTraits(races, "race").get(1)).toBe(2);
+    expect(countTraits(races, "race").get(3)).toBe(2);
   });
 
   it("un criterio nullo non restringe", () => {
@@ -201,6 +217,40 @@ describe("sortHeroes", () => {
   });
 });
 
+describe("withLrEvolutions", () => {
+  // il roster dal piu' recente: n (nuovo), m (stesso giorno di un'evoluzione), e (LR,
+  // evoluta prima di v), v (vecchio), s (LR evoluta lo stesso giorno in cui e' uscita)
+  const roster = ["n", "m", "s", "e", "v"].map((id) => hero({ id }));
+  const position = new Map(roster.map((h, i) => [h.id, i]));
+  // e: l'evoluzione e' uscita dopo m e prima di s, quindi la card va davanti a s (posto 2);
+  // s: evoluta il giorno stesso, dopo gli eroi di quel giorno, cioe' davanti a e (posto 3)
+  const slots = { e: 2, s: 3 };
+  const keys = (cards: ReturnType<typeof withLrEvolutions>) => cards.map((c) => rosterCardKey(c));
+
+  it("mette la card LR alla data dell'evoluzione e la UR alla data d'uscita", () => {
+    const cards = withLrEvolutions(roster, position, slots);
+    expect(keys(cards)).toEqual(["n", "m", "e", "s-ur", "s", "e-ur", "v"]);
+    expect(cards.map((c) => c.version)).toEqual([null, null, "lr", "ur", "lr", "ur", null]);
+  });
+
+  it("con un filtro, la card LR va davanti al primo eroe rimasto dopo il suo posto", () => {
+    const filtered = roster.filter((h) => h.id !== "s");
+    expect(keys(withLrEvolutions(filtered, position, slots))).toEqual(["n", "m", "e", "e-ur", "v"]);
+    // se nessuno viene dopo, la card LR va in fondo
+    expect(keys(withLrEvolutions([roster[0]!, roster[3]!], position, { e: 9 }))).toEqual(["n", "e-ur", "e"]);
+  });
+
+  it("col filtro LR restano solo le card LR, alla data dell'evoluzione", () => {
+    const cards = withLrEvolutions(roster, position, slots, { withUr: false });
+    expect(keys(cards)).toEqual(["n", "m", "e", "s", "v"]);
+    expect(cards.map((c) => c.version)).toEqual([null, null, "lr", "lr", null]);
+  });
+
+  it("senza posti l'elenco resta quello degli eroi", () => {
+    expect(keys(withLrEvolutions(roster, position, {}))).toEqual(["n", "m", "s", "e", "v"]);
+  });
+});
+
 describe("heroCardSrc", () => {
   it("indirizza alla card e alla sua variante densa", () => {
     expect(heroCardSrc("grand-cross", "1004001")).toBe("/eroi/grand-cross/1004001.webp");
@@ -243,6 +293,34 @@ describe("roster di Grand Cross", () => {
     const assets = grandCrossModule.heroAssets ?? {};
     const missing = roster?.heroes.filter((h) => !assets[h.id]?.splash || !assets[h.id]?.cutIn) ?? [];
     expect(missing.map((h) => h.id)).toEqual([]);
+  });
+
+  // L'interruttore UR | LR della scheda (01/12): ogni eroe LR ha la sua versione UR
+  // completa (carte A e B, ultimate, Unica, cut-in e immagini), e solo gli LR ce
+  // l'hanno. Le carte UR sono altre righe del client: se fossero identiche a quelle
+  // LR in tutti gli eroi, versione_ur.py starebbe leggendo la skin sbagliata
+  it("ogni eroe LR ha la versione UR, e solo loro", () => {
+    const versions = grandCrossModule.heroUrVersions ?? {};
+    const abilities = grandCrossModule.heroAbilities ?? {};
+    const lr = (roster?.heroes ?? []).filter((h) => h.rarity === "LR").map((h) => h.id);
+    expect(Object.keys(versions).sort()).toEqual([...lr].sort());
+    const incomplete = lr.filter((id) => {
+      const v = versions[id]!;
+      return (
+        v.abilities.cards.length !== 2 ||
+        !v.abilities.ultimate ||
+        !v.abilities.passive?.text ||
+        !v.assets.cutIn ||
+        !v.assets.skill ||
+        !v.assets.ultimate ||
+        v.assets.cards !== 2
+      );
+    });
+    expect(incomplete).toEqual([]);
+    const sameAsLr = lr.filter(
+      (id) => JSON.stringify(versions[id]!.abilities.cards) === JSON.stringify(abilities[id]?.cards),
+    );
+    expect(sameAsLr.length).toBeLessThan(lr.length);
   });
 
   // Dall'11/10 il palco ingrandisce la figura col volto a un'altezza fissa, e la

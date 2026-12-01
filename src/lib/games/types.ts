@@ -110,6 +110,11 @@ export interface HeroEntry {
    * (26/09). Assenti, quei filtri non restringono niente.
    */
   race?: number | null;
+  /**
+   * La razza aggiuntiva (`HeroContext.extraRace`), solo il codice: il filtro per
+   * razza trova l'eroe in tutte e due (01/12, richiesta dell'utente).
+   */
+  extraRace?: number | null;
   factions?: readonly number[];
 }
 
@@ -308,6 +313,30 @@ export interface HeroAbilities {
 }
 
 /**
+ * Un eroe LR com'era prima dell'evoluzione: il kit e il cut-in della sua skin UR.
+ *
+ * Per l'interruttore UR | LR della scheda (01/12, richiesta dell'utente: «vedere
+ * com'e' un personaggio prima e dopo l'evoluzione»). La scheda mostra la skin di
+ * rango piu' alto; questa e' l'altra, letta dalla pipeline (versione_ur.py) con
+ * le stesse funzioni: le carte della skin UR, la sua Unica (la prima delle due
+ * esclusive), le loro illustrazioni e il cut-in.
+ *
+ * Le immagini stanno accanto a quelle dell'eroe sotto l'id `<heroId>-ur`
+ * (`urArtId`): `carte/<id>-ur/1.png`, `ultimate/<id>-ur.png`, `abilita/<id>-ur.png`,
+ * `cutin/<id>-ur.webp`. Le bandierine di `assets` dicono quali ci sono.
+ */
+export interface HeroUrVersion {
+  abilities: HeroAbilities;
+  /** dove si attiva la sua Unica, coi codici di `HeroContext.passiveConditions` */
+  passiveConditions?: readonly number[];
+  /**
+   * `card`: la card del roster della versione UR (`<id>-ur.webp`, heroCardSrc con
+   * urArtId), per la griglia in ordine d'uscita, dove l'eroe compare due volte.
+   */
+  assets: Pick<HeroAssets, "skill" | "ultimate" | "cutIn" | "cards"> & { card?: boolean };
+}
+
+/**
  * Statistiche di un eroe al massimo livello.
  *
  * Calcolate dalle tabelle del client (scheda_client.py): fino al 24/09
@@ -477,11 +506,25 @@ export interface HeroCardContext {
   appliesTo?: { races: readonly number[]; factions: readonly number[] };
 }
 
+/** La razza aggiuntiva di un eroe: il codice (come `HeroContext.race`) e da dove viene. */
+export interface HeroExtraRace {
+  code: number;
+  when: "always" | "unique" | "relic" | "uniqueCondition";
+}
+
 /** Quello che si sa di un eroe oltre ai suoi testi. */
 export interface HeroContext {
   rarity: HeroRarityPath;
   attribute: number | null;
   race: number | null;
+  /**
+   * La seconda razza che il gioco gli conta, e quando: `DB_hero_base.sub_kind` e
+   * `sub_kind_check`, letti come fa `TeamHeroData.GetSubKind`. «always» sempre,
+   * «unique» la da' l'Unica (Sigurd, Joker, Violet), «relic» la Reliquia (Freyja),
+   * «uniqueCondition» l'Unica a una condizione che dice il suo testo (Beru, con un
+   * eroe Oscurita'). Assente per chi ha una razza sola.
+   */
+  extraRace?: HeroExtraRace;
   factions: readonly number[];
   cards: Readonly<Record<string, HeroCardContext>>;
   /**
@@ -612,6 +655,8 @@ export interface ReleaseLrEvolution {
   heroId?: string;
   /** la riga non viene dal foglio ma dal client: la patch che ha portato la skin LR */
   fromClient?: true;
+  /** la riga non viene dal foglio ma dalle note ufficiali dell'aggiornamento: la versione */
+  fromNotes?: string;
 }
 
 /**
@@ -700,6 +745,14 @@ export interface HeroRelease {
    * `lrJp` e `lrGlobal` sono questa data; sparisce quando il foglio la aggiunge.
    */
   lrPatch?: string;
+  /**
+   * L'evoluzione LR datata dalle note ufficiali di un aggiornamento: la versione
+   * («2.101.2»). Per chi ne' il foglio ne' l'archivio delle patch datano: Capitano
+   * Hawk, arrivato a LR il 07/05/2026, prima dell'archivio (LR_DALLE_NOTE in
+   * date_uscita.py). Allora `lrJp` e `lrGlobal` sono quella data; sparisce quando il
+   * foglio aggiunge l'evoluzione.
+   */
+  lrNotes?: string;
 }
 
 /**
@@ -810,6 +863,12 @@ export interface GameModule<TBuild extends GameBuildPayload = GameBuildPayload> 
    * provenienza va tenuta visibile fino in pagina.
    */
   readonly heroAbilities?: Readonly<Record<string, HeroAbilities>>;
+
+  /**
+   * La versione UR degli eroi LR (01/12): kit e cut-in prima dell'evoluzione,
+   * per l'interruttore della scheda. Solo per chi ha una skin LR.
+   */
+  readonly heroUrVersions?: Readonly<Record<string, HeroUrVersion>>;
 
   /**
    * Statistiche al massimo livello, calcolate dalle tabelle del client.

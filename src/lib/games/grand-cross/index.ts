@@ -49,6 +49,7 @@ import {
   type SkillData,
 } from "./data";
 import { HERO_ABILITIES } from "./hero-abilities.generated";
+import { HERO_UR_VERSIONS } from "./hero-ur-versions.generated";
 import { HERO_ASSETS } from "./hero-assets.generated";
 import { HERO_CONTEXT } from "./hero-context.generated";
 import { HERO_SPECIALS } from "./hero-specials.generated";
@@ -495,6 +496,7 @@ export const grandCrossModule: GameModule<GrandCrossBuild> = {
   heroTexts: HERO_TEXTS,
   heroAssets: HERO_ASSETS,
   heroAbilities: HERO_ABILITIES,
+  heroUrVersions: HERO_UR_VERSIONS,
   heroStats: HERO_STATS,
   heroContext: HERO_CONTEXT,
   heroSpecials: HERO_SPECIALS,

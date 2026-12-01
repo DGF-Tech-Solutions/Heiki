@@ -18,8 +18,9 @@
  * moltiplicatori diversi fra i clienti. Se il JSON manca non tocca niente.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 import type { BirthdaysIndex, BirthdayText, MonthDay, TavernGift } from "../src/lib/games/birthdays-types";
 import type { HeroLabel } from "../src/lib/games/types";
 import { HEROES } from "../src/lib/games/grand-cross/heroes.generated";
@@ -94,15 +95,17 @@ const heroes: BirthdaysIndex["heroes"] = Object.fromEntries(
 
 // --- gli oggetti, con l'immagine
 const items: Record<string, BirthdaysIndex["items"][string]> = {};
-rmSync(DEST_IMAGES, { recursive: true, force: true });
-mkdirSync(DEST_IMAGES, { recursive: true });
+// la cartella con esattamente le immagini degli oggetti: prima si svuotava e si
+// ricopiava, dal 01/12 si ricopia solo cio' che e' cambiato (file-ledger.mts)
+const destination = new MirrorDir(new Ledger("import-birthdays"), DEST_IMAGES, true);
 for (const [id, item] of Object.entries(src.oggetti)) {
   if (!item.nome?.it && !item.nome?.en) fail(`l'oggetto ${id} non ha nome`);
   const from = resolve(SOURCE_IMAGES, item.immagine);
   if (!existsSync(from)) fail(`l'oggetto ${id}: ${from} non c'e'`);
-  copyFileSync(from, resolve(DEST_IMAGES, `${id}.png`));
+  destination.add(from, `${id}.png`);
   items[id] = { name: item.nome, description: item.descrizione };
 }
+destination.sync();
 const gift = (g: SrcGift, where: string): TavernGift => {
   for (const id of [g.oggetto, g.ritorno.oggetto]) if (!items[id]) fail(`${where}: l'oggetto ${id} non c'e'`);
   return { item: String(g.oggetto), count: g.quantita, affection: g.affetto, returnItem: String(g.ritorno.oggetto), returnCount: g.ritorno.quantita };

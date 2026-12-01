@@ -92,7 +92,8 @@ export function filterHeroes<T extends HeroEntry>(heroes: readonly T[], filter: 
     if (filter.rarity && hero.rarity !== filter.rarity) return false;
     if (filter.affinity && hero.affinity !== filter.affinity) return false;
     if (filter.obtainable && hero.obtainedAs !== filter.obtainable) return false;
-    if (filter.race != null && hero.race !== filter.race) return false;
+    // la razza aggiuntiva conta come la principale (01/12): Sigurd e' anche fra i Demoni
+    if (filter.race != null && hero.race !== filter.race && hero.extraRace !== filter.race) return false;
     if (filter.faction != null && !(hero.factions ?? []).includes(filter.faction)) return false;
     if (words.length === 0) return true;
 
@@ -124,12 +125,16 @@ export function countHeroes(
  * Quante voci per ogni razza o caratteristica, come `countHeroes`.
  *
  * A parte perche' i codici sono numeri e un eroe ha piu' caratteristiche (Ban e'
- * Ragnarok e Sette Peccati): conta una volta in ciascuna.
+ * Ragnarok e Sette Peccati): conta una volta in ciascuna. Lo stesso per la razza
+ * aggiuntiva: Sigurd conta fra gli Umani e fra i Demoni, come lo trova il filtro.
  */
 export function countTraits(heroes: readonly HeroEntry[], trait: "race" | "faction"): Map<number, number> {
   const counts = new Map<number, number>();
   for (const hero of heroes) {
-    const values = trait === "race" ? (hero.race != null ? [hero.race] : []) : (hero.factions ?? []);
+    const values =
+      trait === "race"
+        ? [hero.race, hero.extraRace].filter((code): code is number => code != null)
+        : (hero.factions ?? []);
     for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
   }
   return counts;
@@ -168,6 +173,64 @@ export function sortHeroes(
   return sorted;
 }
 
+/** Una card della griglia: l'eroe, e quale versione mostra. */
+export interface RosterCard<T extends HeroEntry = HeroEntry> {
+  hero: T;
+  /**
+   * `"ur"` la card della versione UR di un eroe LR, alla sua data d'uscita, che apre
+   * la scheda in versione UR; `"lr"` la card dell'evoluzione, alla sua data; `null` la
+   * card di sempre (gli altri eroi, e tutti fuori dall'ordine d'uscita).
+   */
+  version: "ur" | "lr" | null;
+}
+
+/** La chiave di una card: un eroe LR in ordine d'uscita ne ha due. */
+export function rosterCardKey(card: RosterCard): string {
+  return card.version === "ur" ? urArtId(card.hero.id) : card.hero.id;
+}
+
+/**
+ * L'elenco in ordine d'uscita con le evoluzioni LR come card a se' (01/12, richiesta
+ * dell'utente): Elattë compare dov'e' uscita, con la card UR, e di nuovo dove e'
+ * uscita la sua evoluzione, con la card LR.
+ *
+ * `slots` dice dove va la card LR: il posto, nel roster intero, del primo eroe uscito
+ * PRIMA dell'evoluzione (il roster e' dal piu' recente). La card LR va davanti a lui,
+ * quindi dopo gli eroi usciti lo stesso giorno dell'evoluzione. Il posto si conta sul
+ * roster intero e non sull'elenco filtrato: con un filtro l'eroe di riferimento puo'
+ * non esserci, e la card va davanti al primo che viene dopo di lui. `position` e' il
+ * posto di ogni eroe nel roster intero.
+ *
+ * Chi non ha un posto in `slots` (gli eroi non LR, e quelli usciti gia' con l'evoluzione,
+ * come Milim) resta con la sua card sola.
+ *
+ * `withUr: false` toglie le card UR e lascia le LR al posto dell'evoluzione: e' il filtro
+ * «LR» della griglia (01/12, l'utente: «solo i riquadri LR in ordine d'uscita»).
+ */
+export function withLrEvolutions<T extends HeroEntry>(
+  heroes: readonly T[],
+  position: ReadonlyMap<string, number>,
+  slots: Readonly<Record<string, number>>,
+  { withUr = true }: { withUr?: boolean } = {},
+): RosterCard<T>[] {
+  const pending = heroes
+    .flatMap((hero) => (slots[hero.id] !== undefined ? [{ hero, slot: slots[hero.id]! }] : []))
+    .sort((a, b) => a.slot - b.slot);
+  const out: RosterCard<T>[] = [];
+  let next = 0;
+  for (const hero of heroes) {
+    const here = position.get(hero.id) ?? Number.POSITIVE_INFINITY;
+    while (next < pending.length && pending[next]!.slot <= here) {
+      out.push({ hero: pending[next]!.hero, version: "lr" });
+      next++;
+    }
+    if (slots[hero.id] === undefined) out.push({ hero, version: null });
+    else if (withUr) out.push({ hero, version: "ur" });
+  }
+  for (; next < pending.length; next++) out.push({ hero: pending[next]!.hero, version: "lr" });
+  return out;
+}
+
 /**
  * Percorso della card di un eroe.
  *
@@ -188,6 +251,15 @@ export function heroSplashSrc(gameSlug: string, heroId: string): string {
 /** Cut-in della Mossa finale: `public/eroi/<gioco>/cutin/<id>.webp`. */
 export function heroCutInSrc(gameSlug: string, heroId: string): string {
   return `/eroi/${gameSlug}/cutin/${heroId}.webp`;
+}
+
+/**
+ * L'id sotto cui stanno le immagini della versione UR di un eroe LR (`HeroUrVersion`):
+ * `cutin/<id>-ur.webp`, `carte/<id>-ur/1.png`, `ultimate/<id>-ur.png`, `abilita/<id>-ur.png`.
+ * Le funzioni qui sopra lo prendono come un heroId qualsiasi.
+ */
+export function urArtId(heroId: string): string {
+  return `${heroId}-ur`;
 }
 
 /** Carta d'attacco n-esima: `public/eroi/<gioco>/carte/<id>/<n>.png`. */

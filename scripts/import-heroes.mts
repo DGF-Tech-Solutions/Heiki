@@ -16,16 +16,25 @@
  * vede il roster con i riquadri vuoti, non un sito rotto.
  *
  * E' idempotente: rilanciarlo dopo un aggiornamento del gioco riscrive il
- * dataset e ricopia solo le card cambiate.
+ * dataset e ricopia solo le immagini cambiate (dal 01/12 col registro di
+ * file-ledger.mts, che tiene anche i numeri ricavati con sharp).
  */
 
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 // La stessa somma dello slider della scheda: il controllo dei pezzi si fa con
 // la funzione che poi li usera', non con una copia.
 import { maxSelection, statsAt } from "../src/lib/games/hero-stats";
-import type { HeroStatSteps } from "../src/lib/games/types";
+import type {
+  HeroAbilities,
+  HeroCard,
+  HeroExtraRace,
+  HeroStatSteps,
+  HeroUrVersion,
+} from "../src/lib/games/types";
 
 /** Cartella della pipeline di estrazione. Fuori dal repo: e' materiale di lavoro. */
 const SOURCE = process.env.GC_ASSETS ?? "C:/Users/franc/Desktop/All/Ougi/Video/GC/_7dsgc";
@@ -42,6 +51,27 @@ const DEST_CONTEXT = resolve(ROOT, "src/lib/games", GAME, "hero-context.generate
 const DEST_SPECIALS = resolve(ROOT, "src/lib/games", GAME, "hero-specials.generated.ts");
 const DEST_RELICS = resolve(ROOT, "src/lib/games", GAME, "hero-relics.generated.ts");
 const DEST_ICONS = resolve(ROOT, "src/lib/games", GAME, "game-icons.generated.ts");
+
+/**
+ * Cosa e' gia' stato copiato in public/ e calcolato con sharp (file-ledger.mts): le
+ * copie che qui si fanno SEMPRE non si rifanno se la destinazione e' gia' quella
+ * copia, e le cartelle che si svuotavano si allineano togliendo solo il di piu'.
+ */
+const ledger = new Ledger("import-heroes");
+
+/**
+ * Come il registro riconosce un lavoro di sharp: la versione di sharp e di libvips
+ * e il testo del codice che lo fa (FIGURE_WORK per il volto). Se una delle due
+ * cambia, i risultati tenuti non valgono piu' e si rifanno.
+ */
+const sharpWork = (...code: readonly { toString(): string }[]) =>
+  [`sharp ${sharp.versions.sharp} vips ${sharp.versions.vips}`, ...code.map(String)].join("\n");
+
+/** Una card, un cut-in a 512: WebP a qualita' 90. */
+const toWebp = (from: string, to: string) => sharp(from).webp({ quality: 90 }).toFile(to);
+
+/** Un'immagine senza trasparenza: per gli eroi vuol dire l'omonimo preso al posto suo. */
+const isOpaque = async (file: string) => (await sharp(file).stats()).isOpaque;
 
 /** Forma delle voci in eroi.json, come le scrive la pipeline. */
 interface SourceHero {
@@ -275,7 +305,7 @@ interface SourceReleaseUpdate {
   ritorni?: string;
   armi_ur?: string;
   reliquie?: string;
-  evoluzioni_lr?: { colori: string[]; nome: string; heroId?: string; dal_client?: boolean }[];
+  evoluzioni_lr?: { colori: string[]; nome: string; heroId?: string; dal_client?: boolean; dalle_note?: string }[];
   eventi?: string[];
   guerra_cavalieri?: string;
   boss_cavalieri?: string;
@@ -305,6 +335,8 @@ interface SourceCalendar {
       stendardo?: string;
       patch?: string;
       lr_patch?: string;
+      /** la versione dell'aggiornamento dalle cui note viene la data LR (LR_DALLE_NOTE) */
+      lr_note?: string;
     }
   >;
 }
@@ -442,6 +474,9 @@ if (!calendarSource) {
     // lo stesso per l'evoluzione LR: la patch che ha portato la skin LR (Freyr 08/10,
     // Elatte 19/11/2026), finche' il foglio non lega una sua evoluzione all'eroe
     if (dated?.lr_patch) entry.lrPatch = dated.lr_patch;
+    // e dalle note ufficiali di un aggiornamento, per chi e' arrivato a LR prima
+    // dell'archivio delle patch (Hawk, 2.101.2 del 07/05/2026)
+    if (dated?.lr_note) entry.lrNotes = dated.lr_note;
     releaseHeroes[id] = entry;
   }
 
@@ -494,6 +529,7 @@ if (!calendarSource) {
         colors: lr.colori,
         ...(lr.heroId ? { heroId: lr.heroId } : {}),
         ...(lr.dal_client ? { fromClient: true } : {}),
+        ...(lr.dalle_note ? { fromNotes: lr.dalle_note } : {}),
       }));
     }
     if (update.eventi?.length) out.events = update.eventi;
@@ -892,12 +928,13 @@ if (!existsSync(choicesJson)) {
     if (!voce) continue;
     if (voce.ultimate) ultimateChoice.set(hid, voce.ultimate);
 
-    // La cartella si svuota prima di copiare. Prima si copiava "se piu' nuovo"
-    // e non si puliva mai: i file estratti hanno date vecchie, quindi un `1.png`
-    // lasciato da un accostamento precedente restava li', con l'arte di
-    // un'altra carta.
-    const dir = resolve(DEST_IMAGES, "carte", hid);
-    rmSync(dir, { recursive: true, force: true });
+    // La cartella resta con le sole carte di questo giro. Prima si copiava "se
+    // piu' nuovo" e non si puliva mai: i file estratti hanno date vecchie, quindi
+    // un `1.png` lasciato da un accostamento precedente restava li', con l'arte
+    // di un'altra carta. Poi (fino al 01/12) si svuotava e si ricopiava tutto;
+    // ora MirrorDir toglie il di piu' e ricopia solo cio' che e' cambiato, con
+    // lo stesso risultato. Senza carte la cartella sparisce, come allora.
+    const dir = new MirrorDir(ledger, resolve(DEST_IMAGES, "carte", hid), false);
 
     const perSlot = new Map<string, CardSprite>();
     for (const slot of ["A", "B"] as const) {
@@ -905,12 +942,12 @@ if (!existsSync(choicesJson)) {
       if (!choice) continue;
       const from = resolve(estratti, choice.file);
       if (!existsSync(from)) continue;
-      mkdirSync(dir, { recursive: true });
       const n = perSlot.size + 1;
-      copyFileSync(from, resolve(dir, `${n}.png`));
+      dir.add(from, `${n}.png`);
       copied++;
       perSlot.set(slot, { n });
     }
+    dir.sync();
     if (perSlot.size > 0) cardSprites.set(hid, perSlot);
   }
 
@@ -1344,6 +1381,8 @@ interface SourceContext {
       puo_diventare_lr: boolean };
     attributo: number | null;
     razza: number | null;
+    /** dal 01/12: DB_hero_base.sub_kind e sub_kind_check (contesto_eroi.razze_aggiuntive) */
+    razza_aggiuntiva?: { codice: number; quando: string };
     fazioni: number[];
     abilita: Record<string, {
       tipo: string; effetti: string[];
@@ -1376,7 +1415,16 @@ if (!existsSync(contextJson)) {
   let withLr = 0;
   let withEffects = 0;
   let withConditions = 0;
+  let withExtraRace = 0;
   const heroRows: string[] = [];
+  // Le parole della pipeline nei nomi del tipo. Una parola nuova ferma l'import:
+  // finirebbe in pagina senza una frase che la spieghi.
+  const EXTRA_RACE_WHEN: Readonly<Record<string, HeroExtraRace["when"]>> = {
+    sempre: "always",
+    unica: "unique",
+    reliquia: "relic",
+    unica_condizione: "uniqueCondition",
+  };
 
   for (const hero of heroes) {
     const hid = String(hero.heroId);
@@ -1400,6 +1448,14 @@ if (!existsSync(contextJson)) {
     if (voce.condizioni?.length) withConditions++;
     if (Object.values(cards).length > 0) withEffects++;
 
+    let extraRace: HeroExtraRace | undefined;
+    if (voce.razza_aggiuntiva) {
+      const when = EXTRA_RACE_WHEN[voce.razza_aggiuntiva.quando];
+      if (!when) throw new Error(`${hid}: razza aggiuntiva «${voce.razza_aggiuntiva.quando}», parola sconosciuta`);
+      extraRace = { code: voce.razza_aggiuntiva.codice, when };
+      withExtraRace++;
+    }
+
     heroRows.push(
       `  ${JSON.stringify(hid)}: ${JSON.stringify({
         rarity: {
@@ -1409,6 +1465,7 @@ if (!existsSync(contextJson)) {
         },
         attribute: voce.attributo,
         race: voce.razza,
+        ...(extraRace ? { extraRace } : {}),
         factions: voce.fazioni,
         cards,
         // Dove si attiva la passiva: solo i codici, icona e frase stanno una
@@ -1485,7 +1542,8 @@ export const HERO_CONTEXT: HeroContextIndex = {
   writeFileSync(DEST_CONTEXT, generatedContext, "utf8");
   console.log(
     `  contesto: ${heroRows.length}/${heroes.length} eroi, ${withEffects} con effetti, ` +
-      `${withLr} che possono arrivare a LR, ${withConditions} con le condizioni della passiva ` +
+      `${withLr} che possono arrivare a LR, ${withExtraRace} con una razza aggiuntiva, ` +
+      `${withConditions} con le condizioni della passiva ` +
       `(${Object.keys(ctx.condizioni_passiva ?? {}).length} codici)`,
   );
   console.log(
@@ -1563,9 +1621,8 @@ if (!specialsSource) {
   console.log(`  abilita_speciali.json non trovato: salto Comandamenti, Grazie, Unita' e Talenti.`);
   console.log(`  (si genera con: python abilita_speciali.py, dentro _7dsgc)`);
 } else {
-  const iconDir = resolve(DEST_IMAGES, "speciali");
-  rmSync(iconDir, { recursive: true, force: true });
-  mkdirSync(iconDir, { recursive: true });
+  // la cartella contiene solo le icone di questo giro (prima: svuotata e ricopiata)
+  const iconDir = new MirrorDir(ledger, resolve(DEST_IMAGES, "speciali"), true);
 
   const rosterIds = new Set(heroes.map((hero) => String(hero.heroId)));
   const specialRows: string[] = [];
@@ -1578,7 +1635,7 @@ if (!specialsSource) {
     const from = resolve(SOURCE, "abilita_speciali/icone", `${id}.png`);
     const icon = existsSync(from);
     if (icon) {
-      copyFileSync(from, resolve(iconDir, `${id}.png`));
+      iconDir.add(from, `${id}.png`);
       copiedSpecials++;
     }
     // L'italiano per posizione, come per la passiva: solo se la scheda italiana
@@ -1618,6 +1675,7 @@ if (!specialsSource) {
       })},`,
     );
   }
+  iconDir.sync();
 
   const specialHeroes = Object.fromEntries(
     Object.entries(specialsSource.eroi).filter(([hid]) => rosterIds.has(hid)),
@@ -1675,7 +1733,8 @@ ${specialRows.join("\n")}
  * grande (<arma>_c, 256px) e le icone degli oggetti. Qui si copiano le immagini
  * e si traducono i nomi dei campi.
  *
- * `reliquie/` e `oggetti/` si svuotano prima di copiare, come `speciali/`.
+ * `reliquie/` e `oggetti/` contengono solo le immagini di questo giro, come
+ * `speciali/` (prima si svuotavano e si ricopiavano; dal 01/12 MirrorDir).
  */
 interface SourceAmount {
   id: number;
@@ -1712,12 +1771,8 @@ if (!relicsSource) {
   console.log(`  reliquie.json non trovato: salto le Reliquie sacre.`);
   console.log(`  (si genera con: python scheda_client.py, dentro _7dsgc)`);
 } else {
-  const relicDir = resolve(DEST_IMAGES, "reliquie");
-  const itemDir = resolve(DEST_IMAGES, "oggetti");
-  for (const dir of [relicDir, itemDir]) {
-    rmSync(dir, { recursive: true, force: true });
-    mkdirSync(dir, { recursive: true });
-  }
+  const relicDir = new MirrorDir(ledger, resolve(DEST_IMAGES, "reliquie"), true);
+  const itemDir = new MirrorDir(ledger, resolve(DEST_IMAGES, "oggetti"), true);
   const extracted = (file: string | null | undefined) =>
     file ? resolve(SOURCE, "7dsgc_estratti", file) : null;
 
@@ -1741,7 +1796,7 @@ if (!relicsSource) {
     const from = extracted(relic.icona?.file);
     const image = from !== null && existsSync(from);
     if (image) {
-      copyFileSync(from, resolve(relicDir, `${id}.png`));
+      relicDir.add(from, `${id}.png`);
       relicImages++;
     }
     const upgrades = relic.potenziamenti.map((u) => ({
@@ -1776,11 +1831,13 @@ if (!relicsSource) {
     const from = extracted(source?.icona.file);
     const icon = from !== null && existsSync(from);
     if (icon) {
-      copyFileSync(from, resolve(itemDir, `${id}.png`));
+      itemDir.add(from, `${id}.png`);
       itemIcons++;
     }
     items[id] = { name: source?.nome ?? { it: null, en: null }, icon };
   }
+  relicDir.sync();
+  itemDir.sync();
   const beasts = Object.fromEntries(
     Object.entries(relicsSource.bestie).flatMap(([id, label]) => (label ? [[id, label]] : [])),
   );
@@ -2039,6 +2096,17 @@ async function figureOf(
   return { face: centroid((x, y) => y < end && core[y * n + x] === 1), top, box };
 }
 
+/**
+ * figureOf come la riconosce il registro: il testo di TUTTO questo script, con la
+ * versione di sharp. Scartato il solo testo di figureOf, morph e FACE_SIDE: i volti
+ * si ricalcolerebbero solo quando cambia la loro ricerca, ma l'elenco andrebbe
+ * tenuto a mano, e una funzione nuova usata da figureOf e dimenticata li' lascerebbe
+ * i volti di prima. Cosi' ogni ritocco a questo file ricalcola i 383 volti una
+ * volta: ~9 s (misurato il 01/12). isOpaque e toWebp invece si riconoscono dal
+ * proprio testo: una riga che chiama solo sharp, non c'e' altro da dimenticare.
+ */
+const FIGURE_WORK = sharpWork(readFileSync(fileURLToPath(import.meta.url), "utf8"));
+
 const assetsJson = resolve(SOURCE, "eroi/asset_eroi.json");
 const ASSET_KINDS = [
   { key: "splash" as const, dir: "splash" },
@@ -2074,7 +2142,9 @@ if (!existsSync(assetsJson)) {
       // nome puo' essere sul disco con una data piu' recente di quello giusto.
       // Lo stesso vale dal 10/10 per l'illustrazione: mappa_asset.py ne ha
       // corrette cinque (Thonar vagabondo aveva quella di Merlin), e il file
-      // giusto e' piu' vecchio di quello sbagliato gia' copiato.
+      // giusto e' piu' vecchio di quello sbagliato gia' copiato. Dal 01/12
+      // «sempre» vuol dire: se la destinazione non e' gia' la copia di QUESTA
+      // sorgente (il registro di file-ledger.mts, che non guarda le date relative).
       const unica = kind.key === "abilita" ? specialsSource?.icone_uniche?.[hid] : undefined;
       const rel = unica ? `m/Texture2D/${unica}` : voce[kind.key];
       if (!rel) continue;
@@ -2082,7 +2152,7 @@ if (!existsSync(assetsJson)) {
       if (!existsSync(from)) continue;
       const to = resolve(DEST_IMAGES, kind.dir, `${hid}.png`);
       if (unica || kind.key === "splash") {
-        copyFileSync(from, to);
+        ledger.copy(from, to);
         copied[kind.dir]!++;
       } else if (copyIfNewer(from, to)) {
         copied[kind.dir]!++;
@@ -2093,9 +2163,11 @@ if (!existsSync(assetsJson)) {
       // pieno e' quasi certamente un omonimo preso al posto suo, come le 9
       // carte artefatto del 10/10
       // (illustrazioni_omonime.py nella pipeline)
+      // I due numeri si leggono dalla copia, che e' uguale alla sorgente: nel
+      // registro stanno con la sorgente, e si ricalcolano se cambia lei o il codice.
       if (kind.key === "splash") {
-        if ((await sharp(to).stats()).isOpaque) opaque.push(hid);
-        const figure = await figureOf(to);
+        if (await ledger.value(`splash ${hid} opaca`, from, sharpWork(isOpaque), () => isOpaque(to))) opaque.push(hid);
+        const figure = await ledger.value(`splash ${hid} figura`, from, FIGURE_WORK, () => figureOf(to));
         flags.push(
           `face: ${JSON.stringify(VOLTI_A_MANO[hid] ?? figure.face)}`,
           `top: ${figure.top}`,
@@ -2115,12 +2187,14 @@ if (!existsSync(assetsJson)) {
       if (existsSync(from)) {
         const to = resolve(DEST_IMAGES, "cutin", `${hid}.webp`);
         const hd = resolve(SOURCE, "cutin_hd", `${hid}.webp`);
-        if (existsSync(hd)) copyFileSync(hd, to);
+        if (existsSync(hd)) ledger.copy(hd, to);
         else {
-          await sharp(from).webp({ quality: 90 }).toFile(to);
+          await ledger.make(from, to, sharpWork(toWebp), () => toWebp(from, to));
           cutInsAt512.push(hid);
         }
-        if ((await sharp(from).stats()).isOpaque) opaqueCutIns.push(hid);
+        if (await ledger.value(`cutin ${hid} opaco`, from, sharpWork(isOpaque), () => isOpaque(from))) {
+          opaqueCutIns.push(hid);
+        }
         copied.cutin!++;
         flags.push(`cutIn: true`);
       }
@@ -2133,12 +2207,13 @@ if (!existsSync(assetsJson)) {
 
     // La carta dell'ultimate, dagli accostamenti. Si copia SEMPRE e non "se
     // piu' nuova", per la stessa ragione delle carte: un'ultimate accostata
-    // diversamente al giro prima resterebbe al suo posto.
+    // diversamente al giro prima resterebbe al suo posto. Il registro non la
+    // riscrive se e' gia' la copia di questa sorgente.
     const ultimate = ultimateChoice.get(hid);
     if (ultimate) {
       const from = resolve(estratti, ultimate.file);
       if (existsSync(from)) {
-        copyFileSync(from, resolve(DEST_IMAGES, "ultimate", `${hid}.png`));
+        ledger.copy(from, resolve(DEST_IMAGES, "ultimate", `${hid}.png`));
         copied.ultimate!++;
         flags.push(`ultimate: true`);
       }
@@ -2382,11 +2457,219 @@ function copyIfNewer(from: string, to: string): boolean {
   for (let attempt = 0; ; attempt++) {
     try {
       copyFileSync(from, to);
+      // lo stesso file puo' averlo scritto il registro (l'icona di un eroe che
+      // aveva l'Unica dal client): la sua voce non dice piu' cosa c'e' sul disco
+      ledger.forget(to);
       return true;
     } catch (error) {
       if (attempt >= 2) throw error;
     }
   }
+}
+
+/* --------------------------------------------- la versione UR degli LR -- */
+
+/**
+ * Il kit e il cut-in della skin UR degli eroi LR, per l'interruttore UR | LR della
+ * scheda (01/12, richiesta dell'utente). Li scrive `python script\versione_ur.py` in
+ * eroi/versione_ur.json, con le funzioni delle schede, e i cut-in a 1024 in
+ * cutin_hd/ur/.
+ *
+ * Le immagini vanno accanto a quelle dell'eroe sotto l'id `<heroId>-ur` (urArtId di
+ * heroes.ts): la scheda le trova con le funzioni di sempre, e le cartelle si
+ * puliscono come quelle dell'eroe. I testi prendono la forma di HERO_ABILITIES, con
+ * le stesse regole: il nome italiano se c'e', i passi dell'Unica da ultimateStepsOf.
+ */
+interface SourceUrText {
+  en: string | null;
+  it: string | null;
+}
+
+interface SourceUrVersion {
+  skin_ur: number;
+  carte: {
+    tipo: string;
+    nome: SourceUrText;
+    ranghi: { id: number; rango: number; testo_en: string; testo_it: string | null }[];
+  }[];
+  passiva: {
+    id: number;
+    nome: SourceUrText;
+    livelli: { testo_en: string; testo_it: string | null; livello_speciale: number | null }[];
+    condizioni: number[];
+  } | null;
+  sprite: Partial<Record<"A" | "B" | "ultimate", string>>;
+  icona_unica: string | null;
+  cutin: string | null;
+}
+
+const DEST_UR = resolve(ROOT, "src/lib/games", GAME, "hero-ur-versions.generated.ts");
+const urJson = resolve(SOURCE, "eroi/versione_ur.json");
+
+if (!existsSync(urJson)) {
+  console.log(`  versione_ur.json non trovato: le schede restano senza l'interruttore UR | LR.`);
+  console.log(`  (si genera con: python script\\versione_ur.py, dentro _7dsgc)`);
+} else {
+  const source = (JSON.parse(readFileSync(urJson, "utf8")) as { eroi: Record<string, SourceUrVersion> }).eroi;
+  const estratti = resolve(SOURCE, "7dsgc_estratti");
+  // i codici delle condizioni che il sito sa disegnare, come per l'Unica LR (contesto)
+  const contextPath = resolve(SOURCE, "eroi/contesto_sito.json");
+  const knownConditions = existsSync(contextPath)
+    ? new Set(Object.keys((JSON.parse(readFileSync(contextPath, "utf8")) as SourceContext).condizioni_passiva ?? {}))
+    : null;
+  const label = (nome: SourceUrText) => ({
+    it: italian(nome.it) ? clean(nome.it!) : null,
+    en: nome.en ? clean(nome.en) : null,
+  });
+
+  const rows: string[] = [];
+  const copied = { cards: 0, ultimate: 0, skill: 0, cutIn: 0, cutInAt512: 0, card: 0 };
+  let inItalian = 0;
+
+  for (const hero of heroes) {
+    const hid = String(hero.heroId);
+    const voce = source[hid];
+    if (!voce) continue;
+    // lo stesso id di urArtId (src/lib/games/heroes.ts): l'import non importa dal sito
+    const art = `${hid}-ur`;
+    const assets: HeroUrVersion["assets"] = {};
+
+    // Le carte A e B, numerate come quelle dell'eroe; nella cartella solo quelle
+    // di questo giro (MirrorDir, come per l'eroe).
+    const cardDir = new MirrorDir(ledger, resolve(DEST_IMAGES, "carte", art), false);
+    const sprites = new Map<string, number>();
+    for (const slot of ["A", "B"] as const) {
+      const rel = voce.sprite[slot];
+      if (!rel || !existsSync(resolve(estratti, rel))) continue;
+      const n = sprites.size + 1;
+      cardDir.add(resolve(estratti, rel), `${n}.png`);
+      sprites.set(slot, n);
+      copied.cards++;
+    }
+    cardDir.sync();
+    if (sprites.size > 0) assets.cards = sprites.size;
+
+    const copyTo = (rel: string | null | undefined, dir: string, name: string): boolean => {
+      if (!rel || !existsSync(resolve(estratti, rel))) return false;
+      mkdirSync(resolve(DEST_IMAGES, dir), { recursive: true });
+      ledger.copy(resolve(estratti, rel), resolve(DEST_IMAGES, dir, name));
+      return true;
+    };
+    if (copyTo(voce.sprite.ultimate, "ultimate", `${art}.png`)) {
+      assets.ultimate = true;
+      copied.ultimate++;
+    }
+    if (copyTo(voce.icona_unica, "abilita", `${art}.png`)) {
+      assets.skill = true;
+      copied.skill++;
+    }
+    // Il cut-in: il 1024 di versione_ur.py, se no il 512 del gioco in WebP, come per l'eroe.
+    if (voce.cutin && existsSync(resolve(estratti, voce.cutin))) {
+      const to = resolve(DEST_IMAGES, "cutin", `${art}.webp`);
+      const hd = resolve(SOURCE, "cutin_hd", "ur", `${hid}.webp`);
+      if (existsSync(hd)) ledger.copy(hd, to);
+      else {
+        const from = resolve(estratti, voce.cutin);
+        await ledger.make(from, to, sharpWork(toWebp), () => toWebp(from, to));
+        copied.cutInAt512++;
+      }
+      assets.cutIn = true;
+      copied.cutIn++;
+    }
+    // La card UR per la griglia in ordine d'uscita (versione_ur.py, card_ur/): in WebP a
+    // qualita' 90 come le card dell'eroe, alle due misure, accanto a quelle. Si
+    // rifanno solo se cambia la card della pipeline (il registro).
+    const card1x = resolve(SOURCE, "card_ur", `${hid}.png`);
+    const card2x = resolve(SOURCE, "card_ur", "2x", `${hid}.png`);
+    if (existsSync(card1x) && existsSync(card2x)) {
+      mkdirSync(resolve(DEST_IMAGES, "2x"), { recursive: true });
+      const webp1x = resolve(DEST_IMAGES, `${art}.webp`);
+      const webp2x = resolve(DEST_IMAGES, "2x", `${art}.webp`);
+      await ledger.make(card1x, webp1x, sharpWork(toWebp), () => toWebp(card1x, webp1x));
+      await ledger.make(card2x, webp2x, sharpWork(toWebp), () => toWebp(card2x, webp2x));
+      assets.card = true;
+      copied.card++;
+    }
+
+    let allItalian = true;
+    const card = (carta: SourceUrVersion["carte"][number]): HeroCard => {
+      const nameI18n = label(carta.nome);
+      const sprite = sprites.get(carta.tipo);
+      return {
+        name: nameI18n.it ?? nameI18n.en ?? "",
+        slot: carta.tipo,
+        ...(sprite !== undefined ? { sprite } : {}),
+        nameI18n,
+        ranks: carta.ranghi.map((rango) => {
+          const textIt = italian(rango.testo_it);
+          if (!textIt) allItalian = false;
+          return { rank: rango.rango, text: rango.testo_en, ...(textIt ? { textIt } : {}) };
+        }),
+      };
+    };
+    const cards = voce.carte.filter((c) => c.tipo === "A" || c.tipo === "B").map(card);
+    const ultimateCard = voce.carte.find((c) => c.tipo === "ultimate");
+
+    let passive: HeroAbilities["passive"];
+    if (voce.passiva?.livelli[0]) {
+      const levels = voce.passiva.livelli.map((level) => ({ ...level, testo_it: italian(level.testo_it) }));
+      if (levels.some((level) => !level.testo_it)) allItalian = false;
+      const steps = ultimateStepsOf(levels, `Unica UR di ${hid}`);
+      const nameI18n = label(voce.passiva.nome);
+      passive = {
+        name: nameI18n.it ?? nameI18n.en ?? "",
+        nameI18n,
+        text: levels[0]!.testo_en,
+        ...(levels[0]!.testo_it ? { textIt: levels[0]!.testo_it } : {}),
+        ...(steps.length > 0 ? { ultimateSteps: steps } : {}),
+      };
+    }
+
+    const abilities: HeroAbilities = {
+      cards,
+      ...(ultimateCard ? { ultimate: card(ultimateCard) } : {}),
+      ...(passive ? { passive } : {}),
+      source: "client del gioco",
+      textsInEnglish: true,
+      ...(allItalian ? { textsInItalian: true } : {}),
+    };
+    if (allItalian) inItalian++;
+    const conditions = (voce.passiva?.condizioni ?? []).filter(
+      (code) => knownConditions === null || knownConditions.has(String(code)),
+    );
+    const version: HeroUrVersion = {
+      abilities,
+      ...(conditions.length > 0 ? { passiveConditions: conditions } : {}),
+      assets,
+    };
+    rows.push(`  ${JSON.stringify(hid)}: ${JSON.stringify(version)},`);
+  }
+
+  writeFileSync(
+    DEST_UR,
+    `/**
+ * Gli eroi LR prima dell'evoluzione: carte, Unica e cut-in della skin UR.
+ *
+ * GENERATO DA scripts/import-heroes.mts - NON MODIFICARE A MANO.
+ *
+ * FONTE: il client, letto da versione_ur.py con le funzioni delle schede. Serve
+ * all'interruttore UR | LR della scheda (?versione=ur). Le immagini stanno sotto
+ * l'id \`<heroId>-ur\` (urArtId). ${rows.length} eroi, ${inItalian} con tutti i testi in italiano.
+ */
+
+import type { HeroUrVersion } from "../types";
+
+export const HERO_UR_VERSIONS: Readonly<Record<string, HeroUrVersion>> = {
+${rows.join("\n")}
+};
+`,
+    "utf8",
+  );
+  console.log(
+    `  versione UR: ${rows.length} eroi LR, ${copied.cards} carte, ${copied.ultimate} ultimate, ` +
+      `${copied.skill} icone dell'Unica, ${copied.cutIn} cut-in, ${copied.card} card` +
+      (copied.cutInAt512 > 0 ? ` (${copied.cutInAt512} a 512)` : ""),
+  );
 }
 
 const wanted = new Set(heroes.map((hero) => String(hero.heroId)));

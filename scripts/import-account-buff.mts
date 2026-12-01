@@ -20,8 +20,9 @@
  */
 
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { Ledger, MirrorDir } from "./file-ledger.mjs";
 import type {
   AccountBuffIndex,
   AccountPowerTier,
@@ -134,25 +135,22 @@ if (!existsSync(SOURCE_JSON)) {
 }
 const source = JSON.parse(readFileSync(SOURCE_JSON, "utf8")) as Src;
 
-rmSync(DEST_IMAGES, { recursive: true, force: true });
+// La cartella con esattamente le immagini delle due cartelle della pipeline, e
+// senza nessuna delle due non c'e'. Prima si svuotava e si ricopiava; dal 01/12 si
+// toglie il di piu' e si ricopia solo cio' che e' cambiato (MirrorDir di
+// file-ledger.mts, col riprova per Windows), con lo stesso risultato.
+const destination = new MirrorDir(new Ledger("import-account-buff"), DEST_IMAGES, false);
 const copied = new Set<string>();
 for (const folder of ["simboli", "icone"]) {
   const from = resolve(SOURCE_IMAGES, folder);
   if (!existsSync(from)) continue;
-  mkdirSync(resolve(DEST_IMAGES, folder), { recursive: true });
+  destination.dir(folder);
   for (const file of readdirSync(from)) {
-    // su Windows la copia di tanti file piccoli fallisce ogni tanto: un secondo tentativo passa
-    for (let attempt = 0; ; attempt++) {
-      try {
-        copyFileSync(resolve(from, file), resolve(DEST_IMAGES, folder, file));
-        break;
-      } catch (error) {
-        if (attempt >= 2) throw error;
-      }
-    }
+    destination.add(resolve(from, file), `${folder}/${file}`);
     copied.add(`${folder}/${file}`);
   }
 }
+destination.sync();
 
 /* --------------------------------------------------------- statistiche -- */
 

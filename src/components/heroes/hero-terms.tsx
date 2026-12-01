@@ -304,6 +304,7 @@ export function HeroTermPopovers({
       id: hero.id,
       group: hero.group,
       race: c?.race ?? null,
+      extraRace: c?.extraRace?.code ?? null,
       factions: c?.factions ?? [],
       attribute: c?.attribute ?? null,
     };
@@ -384,7 +385,8 @@ export function HeroTermPopovers({
         note: null,
         subtitle: t.razzaSotto,
         inferred: false,
-        rows: members((hero) => member(hero).race === race),
+        // anche chi ha questa razza come aggiuntiva, come la griglia a cui porta `grid`
+        rows: members((hero) => member(hero).race === race || member(hero).extraRace === race),
         effect: false,
         stacking: null,
         grid: grid(`razza=${race}`),

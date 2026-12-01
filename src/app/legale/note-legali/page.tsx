@@ -158,6 +158,8 @@ interface ReleaseFacts {
    * portato l'eroe o la sua skin LR), finche' il foglio non li aggiunge
    */
   gameHeroes: number;
+  /** eroi con l'evoluzione LR datata dalle note ufficiali di un aggiornamento (Hawk, 01/12) */
+  notesHeroes: number;
 }
 
 const TESTI = testi({
@@ -212,9 +214,15 @@ function releaseFacts(calendar: ReleaseCalendar): ReleaseFacts {
   const lrGlobal = lrRows("global");
   let archiveHeroes = 0;
   let gameHeroes = 0;
+  let notesHeroes = 0;
   for (const [id, hero] of Object.entries(calendar.heroes)) {
     if (hero.banner || hero.patch || hero.lrPatch) {
       gameHeroes++;
+      continue;
+    }
+    // ha una riga nel calendario, ma la data non viene dal foglio: si dice a parte
+    if (hero.lrNotes) {
+      notesHeroes++;
       continue;
     }
     const offSheet =
@@ -230,6 +238,7 @@ function releaseFacts(calendar: ReleaseCalendar): ReleaseFacts {
     launch: { jp: launchOf("jp"), global: launchOf("global") },
     archiveHeroes,
     gameHeroes,
+    notesHeroes,
   };
 }
 
@@ -239,7 +248,8 @@ function allFromSheet(releases: ReleaseFacts): boolean {
     releases.launch.jp === 0 &&
     releases.launch.global === 0 &&
     releases.archiveHeroes === 0 &&
-    releases.gameHeroes === 0
+    releases.gameHeroes === 0 &&
+    releases.notesHeroes === 0
   );
 }
 
@@ -509,6 +519,13 @@ function DocIt({ facts }: { facts: Facts }) {
                     Un eroe appena uscito o appena arrivato a LR, finché il foglio non lo aggiunge, ha una data presa dal
                     gioco (il suo stendardo di debutto, o la patch che l&apos;ha portato), e la sua scheda lo dice (oggi
                     succede a {heroCount(releases.gameHeroes, "it")}).
+                  </li>
+                ) : null}
+                {releases.notesHeroes > 0 ? (
+                  <li>
+                    Un&apos;evoluzione LR arrivata prima del nostro archivio delle patch e che il foglio non riporta ha la
+                    data delle note ufficiali dell&apos;aggiornamento che l&apos;ha portata, e la scheda dell&apos;eroe lo
+                    dice (oggi succede a {heroCount(releases.notesHeroes, "it")}).
                   </li>
                 ) : null}
               </ul>
@@ -833,6 +850,13 @@ function DocEn({ facts }: { facts: Facts }) {
                     A hero that has just come out or just reached LR has a date taken from the game (its debut banner,
                     or the patch that brought it) until the spreadsheet adds it, and its page says so (today this applies
                     to {heroCount(releases.gameHeroes, "en")}).
+                  </li>
+                ) : null}
+                {releases.notesHeroes > 0 ? (
+                  <li>
+                    An LR evolution that came before our patch archive and that the spreadsheet does not list has the
+                    date of the official notes of the update that brought it, and the hero&apos;s page says so (today
+                    this applies to {heroCount(releases.notesHeroes, "en")}).
                   </li>
                 ) : null}
               </ul>

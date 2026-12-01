@@ -76,6 +76,8 @@ const TESTI = testi({
     nessunBanner: "Nessun eroe nuovo, nessun banner",
     dalGioco: "Eroi e data presi dal gioco: il foglio non ha ancora questa riga",
     lrDalGioco: "Evoluzione LR e data presi dal gioco (la patch che ha portato la skin LR): il foglio non la riporta ancora",
+    lrDalleNote: (versioni: string) =>
+      `Evoluzione LR e data dalle note ufficiali dell'aggiornamento ${versioni}: il foglio non la riporta`,
     armaUr: "Arma UR",
     reliquia: "Reliquia sacra",
     evoluzioneLr: "Evoluzione LR",
@@ -133,6 +135,8 @@ const TESTI = testi({
     nessunBanner: "No new heroes, no banner",
     dalGioco: "Heroes and date taken from the game: the spreadsheet doesn't have this row yet",
     lrDalGioco: "LR evolution and date taken from the game (the patch that brought the LR skin): the spreadsheet doesn't list it yet",
+    lrDalleNote: (versioni: string) =>
+      `LR evolution and date from the official notes of update ${versioni}: the spreadsheet doesn't list it`,
     armaUr: "UR gear",
     reliquia: "Holy Relic",
     evoluzioneLr: "LR evolution",
@@ -612,13 +616,18 @@ function UpdateNotes({ update, view }: { update: ReleaseUpdate; view: HeroView }
   const note = update.heroes.length > 0 ? update.note : undefined;
   const fromGame = update.heroes.some((hero) => hero.fromClient);
   const lrFromGame = update.lrEvolutions?.some((lr) => lr.fromClient) ?? false;
+  // le versioni degli aggiornamenti dalle cui note vengono le evoluzioni LR della riga (Hawk, 2.101.2)
+  const lrNotes = [...new Set((update.lrEvolutions ?? []).flatMap((lr) => (lr.fromNotes ? [lr.fromNotes] : [])))];
 
-  if (!update.events?.length && rows.length === 0 && !note && !fromGame) return null;
+  if (!update.events?.length && rows.length === 0 && !note && !fromGame && !lrFromGame && lrNotes.length === 0) {
+    return null;
+  }
 
   return (
     <div className="min-w-0 text-[13px]">
       {fromGame ? <p className="m-0 mb-2 text-ink-2">{t.dalGioco}</p> : null}
       {lrFromGame ? <p className="m-0 mb-2 text-ink-2">{t.lrDalGioco}</p> : null}
+      {lrNotes.length > 0 ? <p className="m-0 mb-2 text-ink-2">{t.lrDalleNote(lrNotes.join(", "))}</p> : null}
       {note ? (
         <p lang="en" className="m-0 mb-2 text-ink-2">
           {note}

@@ -77,6 +77,8 @@ export interface TermMember {
   readonly id: string;
   readonly group: string;
   readonly race: number | null;
+  /** la razza aggiuntiva (`HeroContext.extraRace`), dove la lista la vuole: la tendina di una razza */
+  readonly extraRace?: number | null;
   readonly factions: readonly number[];
   readonly attribute: number | null;
 }

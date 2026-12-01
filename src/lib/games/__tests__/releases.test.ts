@@ -207,6 +207,24 @@ describe("calendario di Grand Cross", () => {
   });
 
   /*
+   * Capitano Hawk 1795001 e' arrivato a LR prima dell'archivio delle patch, e il foglio
+   * non lo segna: la data viene dalle note ufficiali dell'aggiornamento 2.101.2, il
+   * 07/05/2026 (LR_DALLE_NOTE in date_uscita.py). Nei due calendari, in quella riga,
+   * segnata con la versione; la scheda lo dice con `lrNotes`.
+   */
+  it("l'evoluzione LR di Hawk ha la data delle note dell'aggiornamento, e lo dice", () => {
+    const hawk = releases?.heroes["1795001"];
+    expect(hawk?.lrNotes).toBe("2.101.2");
+    expect(hawk?.lrGlobal).toBe("2026-05-07");
+    expect(hawk?.lrJp).toBe("2026-05-07");
+    for (const region of regions) {
+      const rows = schedule(region).filter((u) => u.lrEvolutions?.some((lr) => lr.heroId === "1795001"));
+      expect(rows.map((u) => u.date), region).toEqual(["2026-05-07"]);
+      expect(rows[0]?.lrEvolutions?.find((lr) => lr.heroId === "1795001")?.fromNotes, region).toBe("2.101.2");
+    }
+  });
+
+  /*
    * Dall'allineamento il globale riprende le righe giapponesi, lo stesso giorno;
    * solo i rari aggiornamenti arrivati il mercoledi' prima (Odino) hanno una data
    * diversa, un giorno prima, e la tengono in `jpDate`. Se la pipeline cambiasse
