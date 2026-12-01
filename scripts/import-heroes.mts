@@ -2308,6 +2308,57 @@ const ICON_SOURCE = resolve(SOURCE, "7dsgc_estratti/m/Texture2D");
 const STAR_SOURCE = resolve(SOURCE, "stella_carte");
 
 /**
+ * Le icone per lo strumento «Crea un eroe» (01/12): le ritaglia dal client
+ * `python script\\concept_asset.py`, che scrive in `elenco.json` da dove viene
+ * ognuna (codice, prefab, tabella) e la finestra trasparente delle cornici.
+ */
+const CONCEPT_SOURCE = resolve(SOURCE, "concept_asset");
+
+/**
+ * I tipi di carta (`attack_type` 1-7) con le icone del menu di personalizzazione
+ * dell'IA, 128 px: lo stesso disegno del segno sulle carte (`atlas_skillcard`, 50
+ * px), piu' grande. Il gioco disegna Atteggiamento (6) e contrattacco (7) con la
+ * stessa icona, `pose`.
+ */
+const CARD_TYPE_ICONS: readonly [number, string][] = [
+  [1, "ia_atk"],
+  [2, "ia_buff"],
+  [3, "ia_debuff"],
+  [4, "ia_debuff_atk"],
+  [5, "ia_heal"],
+  [6, "ia_pose"],
+  [7, "ia_pose"],
+];
+
+/** Le cornici delle icone: Unica (normale e LR), Comandamento, Grazia, Unita', Talento per tipo. */
+const FRAME_KEYS = [
+  "unica",
+  "unica_lr",
+  "comandamento",
+  "grazia",
+  "unita",
+  ...[10, 11, 12, 13, 14, 15].map((n) => `talento_${n}`),
+];
+
+/** La finestra di ogni cornice, da `concept_asset/elenco.json`; vuoto se la pipeline non c'e'. */
+function conceptFrames(): Record<string, { width: number; height: number; window: { x: number; y: number; width: number; height: number } }> {
+  const list = resolve(CONCEPT_SOURCE, "elenco.json");
+  if (!existsSync(list)) return {};
+  const data = JSON.parse(readFileSync(list, "utf8")) as {
+    immagini: { chiave: string; larghezza: number; altezza: number; finestra?: { x: number; y: number; larghezza: number; altezza: number } }[];
+  };
+  const frames: ReturnType<typeof conceptFrames> = {};
+  for (const image of data.immagini) {
+    const key = image.chiave.replace(/^cornice_/, "");
+    if (!image.chiave.startsWith("cornice_") || !FRAME_KEYS.includes(key)) continue;
+    if (!image.finestra) throw new Error(`concept_asset: la cornice ${image.chiave} non ha la finestra`);
+    const { x, y, larghezza, altezza } = image.finestra;
+    frames[key] = { width: image.larghezza, height: image.altezza, window: { x, y, width: larghezza, height: altezza } };
+  }
+  return frames;
+}
+
+/**
  * Le icone di dove si attiva una passiva, lette dal contesto.
  *
  * Non un elenco scritto qui: i file nel gioco sono dodici, ma le passive degli
@@ -2375,6 +2426,15 @@ const ICONS: readonly { family: string; key: string; file: string; dir?: string 
     key: icon,
     file: `icon_passive_condition_${icon}_64x64.png`,
   })),
+  // «Crea un eroe» (01/12): i tipi di carta, i tipi del Talento e le cornici vuote
+  ...CARD_TYPE_ICONS.map(([code, file]) => ({ family: "tipo", key: String(code), file: `${file}.png`, dir: CONCEPT_SOURCE })),
+  ...[10, 11, 12, 13, 14, 15].map((n) => ({
+    family: "talento",
+    key: String(n),
+    file: `tipo_talento_${n}.png`,
+    dir: CONCEPT_SOURCE,
+  })),
+  ...FRAME_KEYS.map((key) => ({ family: "cornice", key, file: `cornice_${key}.png`, dir: CONCEPT_SOURCE })),
 ];
 
 {
@@ -2418,11 +2478,20 @@ const ICONS: readonly { family: string; key: string; file: string; dir?: string 
  * sola che il rango ripete, e le sei pietre dell'ultimate, una per rango.
  * Sotto \`condizione\` le icone di dove si attiva una passiva, col suffisso del
  * file come chiave (\`start_combat\`, \`sub\`, \`pvp_only\`...).
+ * Sotto \`tipo\` i tipi di carta (attack_type 1-7), sotto \`talento\` i tipi del
+ * Talento (10-15), sotto \`cornice\` le cornici vuote di Unica e abilita' speciali:
+ * le usa «Crea un eroe», con la finestra di ogni cornice in ICON_FRAMES.
  */
+
+import type { IconFrame } from "../types";
 
 export const GAME_ICONS: Readonly<Record<string, readonly string[]>> = {
 ${iconRows.join("\n")}
 };
+
+export const ICON_FRAMES: Readonly<Record<string, IconFrame>> = ${JSON.stringify(
+      Object.fromEntries(Object.entries(conceptFrames()).filter(([key]) => found.cornice?.includes(key))),
+    )};
 `,
     "utf8",
   );

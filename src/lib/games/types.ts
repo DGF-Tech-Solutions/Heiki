@@ -449,6 +449,13 @@ export interface HeroLabel {
   en: string | null;
 }
 
+/** Una cornice del gioco: la misura del file e la finestra trasparente al suo interno, in pixel. */
+export interface IconFrame {
+  width: number;
+  height: number;
+  window: { x: number; y: number; width: number; height: number };
+}
+
 /**
  * Un effetto del gioco, con la sua provenienza e quanto e' sicuro.
  *
@@ -1009,6 +1016,13 @@ export interface GameModule<TBuild extends GameBuildPayload = GameBuildPayload> 
    * invece di un'interfaccia che semplicemente mostra il testo.
    */
   readonly icons?: Readonly<Record<string, readonly string[]>>;
+
+  /**
+   * Le cornici della famiglia `cornice` di `icons` (Unica, abilita' speciali), con la
+   * finestra trasparente dove il gioco mette l'icona: chi disegna un'icona nuova
+   * dentro la cornice (lo strumento «Crea un eroe») sa dove metterla.
+   */
+  readonly iconFrames?: Readonly<Record<string, IconFrame>>;
 
   /**
    * Converte una build salvata in un attore eseguibile dal motore.

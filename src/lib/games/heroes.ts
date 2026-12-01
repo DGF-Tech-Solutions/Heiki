@@ -306,7 +306,17 @@ export function gameItemSrc(gameSlug: string, itemId: string): string {
 }
 
 /** Le famiglie di icone che il gioco usa per etichettare un eroe. */
-export type IconFamily = "razza" | "attributo" | "rarita" | "carta" | "condizione" | "risveglio";
+export type IconFamily =
+  | "razza"
+  | "attributo"
+  | "rarita"
+  | "carta"
+  | "condizione"
+  | "risveglio"
+  // per «Crea un eroe» (01/12): tipi di carta, tipi del Talento, cornici vuote
+  | "tipo"
+  | "talento"
+  | "cornice";
 
 /**
  * Icona del gioco per un valore: `public/eroi/<gioco>/icone/<famiglia>/<chiave>.png`.

@@ -250,6 +250,17 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
         },
         needs: "heroFates",
       },
+      {
+        // 01/12, richiesta dell'utente: lo strumento per i concept, che la community fa
+        // gia' da sola. Il gruppo arriva a quattro voci, il tetto del 10/10.
+        path: "/crea-eroe",
+        label: { it: "Crea un eroe", en: "Hero Creator" },
+        hint: {
+          it: "Inventa un eroe con le icone del gioco, scrivi carte e Unica e scaricalo in PNG",
+          en: "Invent a hero with the game's icons, write its cards and Unique and download it as a PNG",
+        },
+        needs: "roster",
+      },
     ],
   },
   {

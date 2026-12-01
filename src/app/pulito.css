@@ -662,6 +662,10 @@ header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
 .p5-menu-item[href$="/randomizer"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/randomizer.png");
 }
+/* la penna stilografica dell'HUD del gioco (Sprite_FountainPen, icone_menu.py) */
+.p5-menu-item[href$="/crea-eroe"] {
+  --icona-voce: url("/eroi/grand-cross/icone/menu/voci/crea-eroe.png");
+}
 .p5-menu-item[href$="/scontri-finali"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/scontri-finali.png");
 }
