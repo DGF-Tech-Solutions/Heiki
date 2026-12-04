@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeaderGame } from "@/components/header-game";
+import { MarchioPanori } from "@/components/marchio/marchio-panori";
 import { QuickSearch } from "@/components/quick-search";
 import { auth, signOut } from "@/lib/auth";
 import { can, roleLabel } from "@/lib/auth/permissions";
@@ -84,15 +85,12 @@ export async function SiteHeader() {
           e' nella barra in basso (mobile-bar.tsx), dove arriva il pollice.
         */}
 
-        {/* il marchio: HEI in bianco/ink, KI su una lama rossa tagliata */}
-        <Link
-          href="/"
-          className="group flex shrink-0 items-center whitespace-nowrap font-display text-[17px] font-black sm:text-[22px] uppercase tracking-[-0.02em] [font-variation-settings:'wdth'_70]"
-        >
-          <span className="text-ink">Hei</span>
-          <span className="p5-cut ml-0.5 bg-brand px-1.5 text-on-brand sm:px-2 transition-colors group-hover:bg-plate group-hover:text-on-plate">
-            ki
-          </span>
+        {/* il marchio (02/12): il melonpan e «panori» in Unbounded caramello, disegnati in SVG
+            (marchio-panori.tsx); al passaggio il melonpan ruota un poco. Prima: PAN e ORI nel
+            blocco dell'accento, e ancora prima HEI | KI */}
+        <Link href="/" aria-label="Panori, prima pagina" className="group flex shrink-0 items-center">
+          {/* h-5 sul telefono (04/12): a h-6 la fila a destra non ci stava piu' e «Entra» restava tagliato */}
+          <MarchioPanori className="block h-5 w-auto sm:h-[30px]" />
         </Link>
 
         {/* il gioco in cui sei, nelle sue pagine: prima era una striscia sotto l'intestazione (24/10) */}
@@ -183,7 +181,8 @@ export async function SiteHeader() {
                   href="/profilo"
                   aria-label={t.profilo}
                   title={t.profiloOspite}
-                  className="relative grid h-8 w-9 shrink-0 place-items-center text-ink-3 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:text-ink"
+                  // sotto i 380 px non ci sta: il profilo resta nel Menu in basso e nel piede (04/12)
+                  className="relative grid h-8 w-9 shrink-0 place-items-center text-ink-3 transition-colors after:absolute after:inset-x-0 after:-inset-y-1.5 after:content-[''] hover:text-ink max-[379px]:hidden"
                 >
                   <IconUser size={17} />
                 </Link>

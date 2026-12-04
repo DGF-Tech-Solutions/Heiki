@@ -297,8 +297,11 @@ function Finestra({
         // il clic sul fondo (fuori dal riquadro) chiude
         if (event.target === dialog.current) dialog.current?.close();
       }}
+      // `tier-finestra` e non piu' `p5-corner` (04/12): nella direzione nuova `p5-corner` e'
+      // il pannello della pagina, col suo margine interno sopra quello della finestra; e
+      // l'ombra se n'e' andata, come in tutta la direzione (direzione-squadra.css)
       className={cx(
-        "p5-corner m-auto max-w-none border border-rule bg-paper-2 p-0 text-ink shadow-2xl backdrop:bg-black/75",
+        "tier-finestra m-auto max-w-none border border-rule bg-paper-2 p-0 text-ink backdrop:bg-black/75",
         className,
       )}
     >
@@ -865,7 +868,7 @@ export function TierListMaker({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `heiki-tierlists-backup-${backup.username}.json`;
+      a.download = `panori-tierlists-backup-${backup.username}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -941,7 +944,7 @@ export function TierListMaker({
     <div className="grid gap-4">
       {/* La tier list condivisa di un altro: chi e' e cosa si puo' fare */}
       {authorInfo ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-rule bg-paper-2 px-4 py-3">
+        <div className="tier-avviso flex flex-wrap items-center justify-between gap-3 border border-rule bg-paper-2 px-4 py-3">
           <p className="m-0 text-[15px] text-ink">
             {t.visualizzandoDi(authorInfo.username)}: <strong>{title}</strong>
           </p>
@@ -972,7 +975,7 @@ export function TierListMaker({
             placeholder={t.titoloPlaceholder}
             aria-label={t.nomeLista}
             maxLength={TIER_LIST_LIMITS.title}
-            className="h-10 min-w-0 flex-1 basis-32 border border-rule bg-paper px-3 font-display text-[17px] font-extrabold text-ink [font-variation-settings:'wdth'_85] placeholder:font-body placeholder:text-[15px] placeholder:font-normal placeholder:text-ink-3 hover:border-ink-3 focus:border-brand focus:outline-none max-lg:h-11"
+            className="tier-nome h-10 min-w-0 flex-1 basis-32 border border-rule bg-paper px-3 font-display text-[17px] font-extrabold text-ink [font-variation-settings:'wdth'_85] placeholder:font-body placeholder:text-[15px] placeholder:font-normal placeholder:text-ink-3 hover:border-ink-3 focus:border-brand focus:outline-none max-lg:h-11"
           />
           {viewer ? (
             <>
@@ -1148,8 +1151,11 @@ export function TierListMaker({
                     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragOverTierId(null);
                   }}
                   onDrop={() => handleDropOnTier(tier.id)}
+                  // `data-sopra`: lo stesso stato del bordo acceso, per il foglio della direzione
+                  // (04/12), che accende anche l'area tratteggiata della riga vuota
+                  data-sopra={dragOverTierId === tier.id ? "" : undefined}
                   className={cx(
-                    "flex min-h-[84px] border bg-paper-2 transition-colors",
+                    "tier-riga flex min-h-[84px] border bg-paper-2 transition-colors",
                     dragOverTierId === tier.id ? "border-ink" : "border-rule",
                   )}
                 >
@@ -1158,7 +1164,7 @@ export function TierListMaker({
                     prima era sempre bianco con un'ombra (1,4:1 sull'oro).
                   */}
                   <div
-                    className="flex w-[72px] shrink-0 items-center justify-center py-2 pr-3 pl-2 text-center sm:w-24"
+                    className="tier-etichetta flex w-[72px] shrink-0 items-center justify-center py-2 pr-3 pl-2 text-center sm:w-24"
                     style={{ backgroundColor: tier.color, color: ink }}
                   >
                     {isEditing ? (
@@ -1201,7 +1207,9 @@ export function TierListMaker({
                     )}
                   >
                     {tier.heroIds.length === 0 ? (
-                      <p className="m-0 px-1 text-[13px] leading-snug text-ink-3 select-none">
+                      // nella direzione nuova (04/12) un'area tratteggiata che riempie la riga:
+                      // dice dove lasciare l'eroe, e si accende quando lo si trascina sopra
+                      <p className="tier-vuota m-0 px-1 text-[13px] leading-snug text-ink-3 select-none">
                         <span className="lg:hidden">{t.toccaQui}</span>
                         <span className="max-lg:hidden">{t.trascinaQui}</span>
                       </p>
@@ -1222,7 +1230,10 @@ export function TierListMaker({
                               onClick={() => setSelectedHeroForAction({ heroId: hero.id, fromTierId: tier.id })}
                               aria-label={hero.name}
                               title={t.suggerimentoInRiga(hero.name)}
-                              className="block size-full cursor-grab border border-rule-2 bg-paper transition-transform select-none hover:z-10 hover:scale-105 active:cursor-grabbing motion-reduce:transition-none"
+                              // l'anteprima al passaggio (hero-preview.tsx, 04/12): qui l'eroe non e'
+                              // un link alla scheda, e l'attributo gli dice di chi e' la card
+                              data-anteprima-eroe={hero.id}
+                              className="tier-eroe block size-full cursor-grab border border-rule-2 bg-paper transition-transform select-none hover:z-10 hover:scale-105 active:cursor-grabbing motion-reduce:transition-none"
                             >
                               <Image
                                 src={hero.cardSrc}
@@ -1239,7 +1250,7 @@ export function TierListMaker({
                               onClick={() => handleRemoveHero(hero.id)}
                               title={t.rimuoviDalTier}
                               aria-label={t.rimuoviEroe(hero.name)}
-                              className="absolute -top-1.5 -right-1.5 z-20 hidden size-6 cursor-pointer place-items-center bg-plate text-on-plate group-focus-within:grid group-hover:grid hover:bg-brand hover:text-on-brand pointer-coarse:hidden!"
+                              className="tier-togli absolute -top-1.5 -right-1.5 z-20 hidden size-6 cursor-pointer place-items-center bg-plate text-on-plate group-focus-within:grid group-hover:grid hover:bg-brand hover:text-on-brand pointer-coarse:hidden!"
                             >
                               <IconClose size={12} />
                             </button>
@@ -1258,8 +1269,8 @@ export function TierListMaker({
                         if (element) rowMenus.current.set(tier.id, element);
                         else rowMenus.current.delete(tier.id);
                       }}
-                      className="grid size-11 cursor-pointer place-items-center text-ink-3 transition-colors hover:bg-paper-3 hover:text-ink aria-expanded:bg-ink aria-expanded:text-paper"
-                      panelClassName="w-60"
+                      className="tier-menu grid size-11 cursor-pointer place-items-center text-ink-3 transition-colors hover:bg-paper-3 hover:text-ink aria-expanded:bg-ink aria-expanded:text-paper"
+                      panelClassName="tier-menu-pannello w-60"
                     >
                       {(close) => (
                         <>
@@ -1286,7 +1297,7 @@ export function TierListMaker({
                                   aria-label={c.label[locale]}
                                   aria-pressed={tier.color === c.hex}
                                   onClick={() => handleSetColor(tier.id, c.hex)}
-                                  className="grid h-8 cursor-pointer place-items-center border border-white/15 max-lg:h-11 pointer-coarse:h-11"
+                                  className="tier-colore grid h-8 cursor-pointer place-items-center border border-white/15 max-lg:h-11 pointer-coarse:h-11"
                                   style={{ backgroundColor: c.hex, color: labelInk(c.hex) }}
                                 >
                                   {tier.color === c.hex ? <IconCheck size={14} /> : null}
@@ -1388,7 +1399,7 @@ export function TierListMaker({
             onDragOver={(e) => e.preventDefault()}
             onDrop={handleDropOnPool}
             className={cx(
-              "min-w-0 border border-rule bg-paper-2 p-3",
+              "tier-pool min-w-0 border border-rule bg-paper-2 p-3",
               // telefono: ferma in fondo, sopra la barra del sito (58 px, misurata il
               // 24/10): 56 la fa passare 2 px sotto la barra, invece di lasciare una fessura
               "max-lg:sticky max-lg:bottom-[calc(56px+env(safe-area-inset-bottom))] max-lg:z-10 max-lg:border-t-2 max-lg:border-t-mark max-lg:shadow-[0_-10px_24px_rgba(0,0,0,0.55)]",
@@ -1399,7 +1410,7 @@ export function TierListMaker({
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 max-lg:sr-only">
               <h2
                 id={poolHeadingId}
-                className="m-0 font-display text-[15px] font-extrabold tracking-[0.03em] text-ink uppercase [font-variation-settings:'wdth'_82]"
+                className="tier-titolo m-0 font-display text-[15px] font-extrabold tracking-[0.03em] text-ink uppercase [font-variation-settings:'wdth'_82]"
               >
                 {t.poolEroi}
               </h2>
@@ -1493,7 +1504,8 @@ export function TierListMaker({
                         onClick={() => setSelectedHeroForAction({ heroId: hero.id, fromTierId: null })}
                         aria-label={hero.name}
                         title={t.suggerimentoPool(hero.name)}
-                        className="block aspect-square w-full cursor-grab border border-rule-2 bg-paper transition-[border-color,scale] select-none hover:z-10 hover:scale-105 hover:border-ink-3 active:cursor-grabbing motion-reduce:transition-none"
+                        data-anteprima-eroe={hero.id}
+                        className="tier-eroe block aspect-square w-full cursor-grab border border-rule-2 bg-paper transition-[border-color,scale] select-none hover:z-10 hover:scale-105 hover:border-ink-3 active:cursor-grabbing motion-reduce:transition-none"
                       >
                         <Image
                           src={hero.cardSrc}
@@ -1537,7 +1549,7 @@ export function TierListMaker({
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node | null)) armUndoTimer(UNDO_AFTER_PAUSE_MS);
             }}
-            className="pointer-events-auto flex max-w-[34rem] items-center gap-3 border border-rule bg-paper-3 py-1.5 pr-1.5 pl-4 text-[14px] leading-snug text-ink"
+            className="tier-annulla pointer-events-auto flex max-w-[34rem] items-center gap-3 border border-rule bg-paper-3 py-1.5 pr-1.5 pl-4 text-[14px] leading-snug text-ink"
           >
             <span className="min-w-0">{undo.message}</span>
             <button
@@ -1561,7 +1573,7 @@ export function TierListMaker({
         >
           <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3 border-b border-rule-2 pb-3">
-              <h2 className="m-0 font-display text-[20px] font-extrabold uppercase [font-variation-settings:'wdth'_82]">
+              <h2 className="tier-titolo m-0 font-display text-[20px] font-extrabold uppercase [font-variation-settings:'wdth'_82]">
                 {t.titoloLeMieTierList}
               </h2>
               <button
@@ -1582,8 +1594,9 @@ export function TierListMaker({
                 savedLists.map((item) => (
                   <li
                     key={item.id}
+                    data-attuale={item.id === currentId ? "" : undefined}
                     className={cx(
-                      "grid gap-2 border p-3",
+                      "tier-salvata grid gap-2 border p-3",
                       item.id === currentId ? "border-ink bg-paper-3" : "border-rule bg-paper",
                     )}
                   >
@@ -1672,7 +1685,7 @@ export function TierListMaker({
               setShowSaveAsModal(false);
             }}
           >
-            <h2 className="m-0 mb-3 font-display text-[18px] font-extrabold uppercase [font-variation-settings:'wdth'_82]">
+            <h2 className="tier-titolo m-0 mb-3 font-display text-[18px] font-extrabold uppercase [font-variation-settings:'wdth'_82]">
               {t.salvaComeNuova}
             </h2>
             <label className={cx(eyebrow, "mb-1.5 block")} htmlFor="tierlist-salva-come">
@@ -1727,10 +1740,10 @@ export function TierListMaker({
                       width={56}
                       height={56}
                       unoptimized
-                      className="size-14 border border-rule-2"
+                      className="tier-ritratto size-14 border border-rule-2"
                     />
                     <div className="min-w-0">
-                      <h2 className="m-0 font-display text-[18px] leading-tight font-extrabold uppercase [font-variation-settings:'wdth'_82]">
+                      <h2 className="tier-titolo m-0 font-display text-[18px] leading-tight font-extrabold uppercase [font-variation-settings:'wdth'_82]">
                         {hero.name}
                       </h2>
                       {hero.epithet ? <p className="m-0 text-[13px] text-ink-3">{hero.epithet}</p> : null}
@@ -1747,7 +1760,7 @@ export function TierListMaker({
                           type="button"
                           onClick={() => handleAssignHeroToTier(hero.id, tier.id)}
                           aria-pressed={here}
-                          className="p5-cut-sm p5-press flex h-11 min-w-0 cursor-pointer items-center justify-center gap-1 px-2 font-display text-[17px] leading-none font-black [font-variation-settings:'wdth'_80]"
+                          className="tier-scelta-riga p5-cut-sm p5-press flex h-11 min-w-0 cursor-pointer items-center justify-center gap-1 px-2 font-display text-[17px] leading-none font-black [font-variation-settings:'wdth'_80]"
                           style={{ backgroundColor: tier.color, color: labelInk(tier.color) }}
                         >
                           <span className="truncate">{tier.label}</span>

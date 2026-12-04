@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Il gioco in cui sei, nell'intestazione accanto al marchio: «HEIKI / GRAND
+ * Il gioco in cui sei, nell'intestazione accanto al marchio: «PANORI / GRAND
  * CROSS», e il nome porta al menu del gioco.
  *
  * Dal 24/10 (revisione del design) prende il posto della striscia rossa che

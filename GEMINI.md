@@ -1,4 +1,4 @@
-# Heiki — come si lavora in questo progetto
+# Panori — come si lavora in questo progetto
 
 Leggi questo file per intero all'inizio di ogni sessione: vale più delle abitudini generali.
 

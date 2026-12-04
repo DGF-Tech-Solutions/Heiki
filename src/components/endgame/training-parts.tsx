@@ -226,7 +226,8 @@ export function BossSwitcher({
                       aria-current={active ? "page" : undefined}
                       className={cx(
                         "flex min-h-11 items-center gap-2 py-1 pr-3 pl-1 text-[13px] font-semibold whitespace-nowrap transition-colors",
-                        active ? "bg-select text-on-select" : "text-ink-2 hover:bg-piastra hover:text-ink",
+                        // la scelta dello stile del 04/12: fondo piu' chiaro e bordo chiaro, non il blocco bianco
+                        active ? "bg-piastra-forte text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_42%,transparent)]" : "text-ink-2 hover:bg-piastra hover:text-ink",
                       )}
                     >
                       <BossFace boss={boss} scope={scope} size={32} />

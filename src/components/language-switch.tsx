@@ -54,7 +54,9 @@ export function LanguageSwitch() {
           // una trasparenza): il gruppo dice che sta lavorando (aria-busy)
           className={cx(
             "relative min-w-7 px-1.5 py-0.5 transition-colors after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] disabled:cursor-wait pointer-coarse:min-w-11",
-            lingua === locale ? "bg-select text-on-select shadow-[inset_0_0_0_2px_var(--color-ink)]" : "text-ink-3 hover:text-ink",
+            // sul telefono (04/12) resta solo la lingua in cui passare: con tutte e due, larghe 44
+            // al tocco, la fila dell'intestazione non ci stava e «Entra» restava tagliato
+            lingua === locale ? "bg-select text-on-select shadow-[inset_0_0_0_2px_var(--color-ink)] max-sm:hidden" : "text-ink-3 hover:text-ink",
           )}
         >
           {lingua}

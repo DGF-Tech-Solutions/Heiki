@@ -63,7 +63,7 @@ const TESTI = testi({
     condividi: "Copia il risultato",
     copiato: "Copiato!",
     condividiTesto: (modalita: string, giorno: string, n: number) =>
-      `Heiki · Indovina l'eroe (${modalita}) · ${giorno}\nIndovinato in ${n === 1 ? "1 tentativo" : `${n} tentativi`}`,
+      `Panori · Indovina l'eroe (${modalita}) · ${giorno}\nIndovinato in ${n === 1 ? "1 tentativo" : `${n} tentativi`}`,
     ieri: "L'eroe di ieri era",
     giusto: "giusto",
     sbagliato: "sbagliato",
@@ -90,7 +90,7 @@ const TESTI = testi({
     condividi: "Copy the result",
     copiato: "Copied!",
     condividiTesto: (modalita: string, giorno: string, n: number) =>
-      `Heiki · Guess the Hero (${modalita}) · ${giorno}\nFound in ${n === 1 ? "1 guess" : `${n} guesses`}`,
+      `Panori · Guess the Hero (${modalita}) · ${giorno}\nFound in ${n === 1 ? "1 guess" : `${n} guesses`}`,
     ieri: "Yesterday's hero was",
     giusto: "right",
     sbagliato: "wrong",

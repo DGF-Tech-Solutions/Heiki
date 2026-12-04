@@ -45,6 +45,7 @@ describe("handle e nomi", () => {
     expect(displayNameProblem("Mario\u202eissoR")).toBe("invisibile");
     expect(displayNameProblem("Ma\u200brio")).toBe("invisibile");
     expect(displayNameProblem("Amministratore")).toBe("staff");
+    expect(displayNameProblem("Team Panori")).toBe("staff");
     expect(displayNameProblem("Team Heiki")).toBe("staff");
     expect(displayNameProblem("Team GachaZone")).toBe("staff");
     // lettere a larghezza piena che si leggono come quelle normali

@@ -958,7 +958,7 @@ function HeroFacts({
   const t = TESTI[locale];
 
   return (
-    <div className="@container mt-4">
+    <div className="fascia-dati @container mt-4">
       {/*
         Sul telefono i dati stanno in due righe, in fila: in colonne con le etichette
         riempivano il primo schermo, e le schede restavano sotto, da cercare scorrendo.

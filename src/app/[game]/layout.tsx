@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { AccountSync } from "@/components/game-account/account-sync";
 import { GameMenu } from "@/components/game-menu";
@@ -9,9 +8,7 @@ import { accountCopy } from "@/lib/game-account/server";
 import { findGame, gameGroups, isPlayable } from "@/lib/games/catalog";
 import { getGameModule } from "@/lib/games/registry";
 import { getLocale } from "@/lib/i18n/server";
-
-/** Le sezioni del menu chiuse da chi legge, separate da uno spazio (game-sidebar.tsx). */
-const COOKIE_CHIUSE = "menu-chiuse";
+import { HeroPreview } from "@/components/hero-preview";
 
 /**
  * Guscio di tutte le pagine di un gioco.
@@ -44,7 +41,6 @@ export default async function GameLayout({
 
   const locale = await getLocale();
   const groups = gameGroups(game, locale);
-  const chiuse = (await cookies()).get(COOKIE_CHIUSE)?.value.split(" ") ?? [];
 
   // Il tuo account di gioco segue chi e' entrato su ogni dispositivo: la copia del
   // database arriva qui, e AccountSync la confronta con quella del browser.
@@ -56,7 +52,7 @@ export default async function GameLayout({
     <>
       {userId ? <AccountSync gameSlug={game} userId={userId} server={server} /> : null}
       {/* sul telefono la barra laterale non c'e': le stesse voci in un pannello */}
-      <SezioniProvider cookie={COOKIE_CHIUSE} chiuse={chiuse}>
+      <SezioniProvider>
         <GameMenu game={game} title={entry.shortName} groups={groups} />
 
         {/*
@@ -80,6 +76,8 @@ export default async function GameLayout({
         </div>
       </SezioniProvider>
       <MobileBar game={game} hasReleases={Boolean(getGameModule(game)?.releases)} />
+      {/* la piccola scheda di un eroe al passaggio del mouse, per tutte le pagine del gioco */}
+      <HeroPreview game={game} />
     </>
   );
 }

@@ -23,7 +23,6 @@ import {
   buttonClass,
   chipClass,
   cx,
-  Empty,
   eyebrow,
   heroEpithetClass,
   heroNameClass,
@@ -50,7 +49,7 @@ import {
 } from "@/lib/games/heroes";
 import type { HeroEntry, HeroRoster } from "@/lib/games/types";
 import { useLocale } from "@/lib/i18n/client";
-import { testi, type Locale } from "@/lib/i18n/locale";
+import { intlLocale, testi, type Locale } from "@/lib/i18n/locale";
 
 const TESTI = testi({
   it: {
@@ -74,8 +73,21 @@ const TESTI = testi({
     su: "su",
     azzera: "Azzera i filtri",
     azzeraBreve: "Azzera",
-    nessunEroe: "Nessun eroe con questi filtri.",
-    nessunaRicerca: (testo: string) => `Nessun eroe trovato per «${testo}».`,
+    virgolette: (testo: string) => `«${testo}»`,
+    questaRicerca: "questa ricerca",
+    vuoto: (ricerca: string | null, filtri: string | null, quanti: number) => {
+      const con =
+        quanti === 0 ? "" : filtri ? (quanti === 1 ? ` con il filtro ${filtri}` : ` con i filtri ${filtri}`) : ` con questi ${quanti} filtri`;
+      return `Nessun eroe${ricerca ? ` per ${ricerca}` : ""}${con}.`;
+    },
+    consiglioParola: "La ricerca guarda nome, epiteto e personaggio, in italiano e in inglese: prova con una parte del nome.",
+    consiglioParole: "Ogni parola deve comparire nel nome, nell'epiteto o nel personaggio: prova con meno parole.",
+    senzaFiltro: (filtro: string, n: number) => `Senza ${filtro} ${n === 1 ? "c'è 1 eroe" : `ci sono ${n} eroi`}.`,
+    senzaFiltri: (n: number) => `Senza filtri la ricerca trova ${n === 1 ? "1 eroe" : `${n} eroi`}.`,
+    nemmenoSenzaFiltri: "Anche senza filtri la ricerca non trova eroi.",
+    togliFiltri: "Togli i filtri",
+    cancellaRicerca: "Cancella la ricerca",
+    azzeraTutto: "Togli ricerca e filtri",
     togli: (label: string) => `Togli «${label}»`,
     vaiEroi: "Vai agli eroi",
     saltaEroi: "Salta gli eroi",
@@ -102,8 +114,21 @@ const TESTI = testi({
     su: "of",
     azzera: "Clear filters",
     azzeraBreve: "Clear",
-    nessunEroe: "No heroes match these filters.",
-    nessunaRicerca: (text: string) => `No heroes found for “${text}”.`,
+    virgolette: (text: string) => `“${text}”`,
+    questaRicerca: "this search",
+    vuoto: (search: string | null, filters: string | null, count: number) => {
+      const using =
+        count === 0 ? "" : filters ? (count === 1 ? ` with the filter ${filters}` : ` with the filters ${filters}`) : ` with these ${count} filters`;
+      return `No heroes${search ? ` for ${search}` : ""}${using}.`;
+    },
+    consiglioParola: "The search looks at name, epithet and character, in Italian and English: try part of the name.",
+    consiglioParole: "Every word has to appear in the name, the epithet or the character: try fewer words.",
+    senzaFiltro: (filter: string, n: number) => `Without ${filter} there ${n === 1 ? "is 1 hero" : `are ${n} heroes`}.`,
+    senzaFiltri: (n: number) => `Without filters the search finds ${n === 1 ? "1 hero" : `${n} heroes`}.`,
+    nemmenoSenzaFiltri: "Even without filters the search finds no heroes.",
+    togliFiltri: "Remove the filters",
+    cancellaRicerca: "Clear the search",
+    azzeraTutto: "Clear search and filters",
     togli: (label: string) => `Remove “${label}”`,
     vaiEroi: "Go to the heroes",
     saltaEroi: "Skip the heroes",
@@ -371,6 +396,51 @@ export function RosterBrowser({
   const filtered = activeCount > 0 || search !== "";
   const reset = () => setQuery({ ...EMPTY_QUERY, order });
 
+  // Lo stato vuoto (04/12): cosa e' successo, con la ricerca e i filtri se stanno in una
+  // riga, cosa provare e il comando per uscirne. I numeri dei consigli si contano qui,
+  // sugli stessi criteri della griglia: un consiglio che porta a un'altra griglia vuota
+  // sarebbe peggio di nessuno. Solo a griglia vuota, quindi il conto non pesa.
+  const empty = (() => {
+    if (visible.length > 0) return null;
+    const heroesWith = (patch: Partial<RosterQuery>) => {
+      const next = { ...query, ...patch };
+      const having = effectEntries.find((entry) => entry.tags[0] === next.effect)?.heroes;
+      return filterHeroes(roster.heroes, next).filter(
+        (hero) => (!next.mine || !hasBox || ownsHero(box, hero.id)) && (!having || having.includes(hero.id)),
+      ).length;
+    };
+    const text = search.trim();
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const tip = words > 1 ? t.consiglioParole : t.consiglioParola;
+    const list = new Intl.ListFormat(intlLocale(locale), { type: "conjunction" }).format(chosen.map((item) => t.virgolette(item.label)));
+    const sentence = t.vuoto(
+      words === 0 ? null : text.length <= 40 ? t.virgolette(text) : t.questaRicerca,
+      activeCount <= 3 && list.length <= 60 ? list : null,
+      activeCount,
+    );
+    // i filtri si tolgono tutti, la ricerca resta: e' quella che dice cosa si cercava
+    const withoutFilters = { ...EMPTY_QUERY, search, order };
+    if (activeCount === 0) {
+      return { sentence, tips: [tip], action: { label: t.cancellaRicerca, run: () => change({ search: "" }) } };
+    }
+    if (words > 0) {
+      const found = heroesWith(withoutFilters);
+      return found > 0
+        ? { sentence, tips: [t.senzaFiltri(found)], action: { label: t.togliFiltri, run: () => setQuery(withoutFilters) } }
+        : { sentence, tips: [t.nemmenoSenzaFiltri, tip], action: { label: t.azzeraTutto, run: reset } };
+    }
+    // solo filtri: quale, tolto da solo, ridà piu' eroi (con uno solo lo dice gia' il pulsante)
+    const best =
+      activeCount > 1
+        ? chosen.map((item) => ({ label: item.label, found: heroesWith(item.clear) })).reduce((a, b) => (b.found > a.found ? b : a))
+        : null;
+    return {
+      sentence,
+      tips: best && best.found > 0 ? [t.senzaFiltro(t.virgolette(best.label), best.found)] : [],
+      action: { label: t.togliFiltri, run: () => setQuery(withoutFilters) },
+    };
+  })();
+
   // Solo per il telefono. Parte chiuso anche arrivando gia' filtrati (`?razza=3` dalle
   // parole blu): chi arriva cosi' vuole vedere gli eroi, e i tasselli dicono quali filtri ci sono
   const [panelOpen, setPanelOpen] = useState(false);
@@ -609,19 +679,17 @@ export function RosterBrowser({
       ) : null}
 
       <div className="mt-5">
-        {visible.length === 0 ? (
-          <Empty>
-            {/* se c'e' solo la ricerca, «con questi filtri» farebbe cercare un filtro che non c'e' */}
-            {search !== "" && activeCount === 0 ? t.nessunaRicerca(search) : t.nessunEroe}
-            {filtered ? (
-              <span className="mt-4 flex justify-center">
-                <button type="button" onClick={reset} className={buttonClass("outline", "sm")}>
-                  <IconClose size={14} />
-                  {t.azzera}
-                </button>
-              </span>
-            ) : null}
-          </Empty>
+        {empty ? (
+          // il pannello tratteggiato e' di direzione-attese.css; senza, resta il filetto in cima
+          <div className="stato-vuoto grid justify-items-center gap-2 border-t border-rule px-6 py-8 text-center">
+            {/* `wrap-anywhere`: una parola cercata lunga va a capo invece di uscire dai 358 px del telefono */}
+            <p className="stato-vuoto-frase m-0 text-[15px] font-semibold text-ink wrap-anywhere">{empty.sentence}</p>
+            {empty.tips.length > 0 ? <p className="stato-vuoto-consiglio m-0 max-w-[56ch] text-sm text-ink-2">{empty.tips.join(" ")}</p> : null}
+            <button type="button" onClick={empty.action.run} className={buttonClass("outline", "sm", "mt-2")}>
+              <IconClose size={14} />
+              {empty.action.label}
+            </button>
+          </div>
         ) : (
           <>
             <a href="#dopo-gli-eroi" className={SALTO}>

@@ -59,7 +59,7 @@ function inFrase(nomi: readonly string[], congiunzione: string): string {
 const RIESAME = testi({
   it: {
     subject: "Riesame di una decisione di moderazione",
-    body: `Il mio handle su Heiki (se ho un account):
+    body: `Il mio handle su Panori (se ho un account):
 
 La decisione che contesto (per esempio contenuto nascosto, guida respinta, account sospeso, esito di una mia segnalazione):
 
@@ -69,7 +69,7 @@ Perché penso che la decisione sia sbagliata:`,
   },
   en: {
     subject: "Review of a moderation decision",
-    body: `My Heiki handle (if I have an account):
+    body: `My Panori handle (if I have an account):
 
 The decision I am contesting (for example hidden content, rejected guide, suspended account, outcome of a report I made):
 
@@ -99,16 +99,16 @@ function TerminiIt({ oauth }: DocProps) {
   return (
     <>
       <PageHeader title={TERMINI.title.it}>
-        Le regole per usare Heiki: cosa puoi fare, cosa non puoi fare e cosa succede se una regola non viene rispettata.
+        Le regole per usare Panori: cosa puoi fare, cosa non puoi fare e cosa succede se una regola non viene rispettata.
       </PageHeader>
       <LastUpdated document="termini" locale="it" />
 
       <Summary title="In breve">
         <ul>
-          <li>Heiki è un sito di fan, gratuito e non ufficiale: non appartiene a Netmarble né ad altri editori di giochi.</li>
+          <li>Panori è un sito di fan, gratuito e non ufficiale: non appartiene a Netmarble né ad altri editori di giochi.</li>
           <li>Leggere non richiede un account. Per scrivere serve un account, e per aprirlo devi avere almeno {MIN_AGE} anni.</li>
           <li>
-            Quello che pubblichi resta tuo, e ci dai il permesso di mostrarlo su Heiki. Post, commenti e guide restano anche
+            Quello che pubblichi resta tuo, e ci dai il permesso di mostrarlo su Panori. Post, commenti e guide restano anche
             dopo che elimini l&apos;account, con «Account eliminato» al posto del tuo nome.
           </li>
           <li>
@@ -128,16 +128,16 @@ function TerminiIt({ oauth }: DocProps) {
       </Summary>
 
       <h2 id="gestore" className="scroll-mt-24">1. Chi offre il servizio</h2>
-      <p>Heiki è un servizio della società indicata qui sotto. In questi Termini «noi» e «il gestore» vogliono dire questa società.</p>
+      <p>Panori è un servizio della società indicata qui sotto. In questi Termini «noi» e «il gestore» vogliono dire questa società.</p>
       <OperatorDetails locale="it" />
       <p>
-        Questi Termini valgono per chiunque usi Heiki. Quando crei un account li accetti, e da quel momento sono il contratto
+        Questi Termini valgono per chiunque usi Panori. Quando crei un account li accetti, e da quel momento sono il contratto
         fra te e noi. Ci sono in italiano e in inglese, con lo stesso contenuto.
       </p>
 
-      <h2 id="heiki" className="scroll-mt-24">2. Cos&apos;è Heiki</h2>
+      <h2 id="heiki" className="scroll-mt-24">2. Cos&apos;è Panori</h2>
       <p>
-        Heiki è un sito di fan, gratuito e non ufficiale, sui giochi gacha. Oggi c&apos;è un gioco, The Seven Deadly Sins:
+        Panori è un sito di fan, gratuito e non ufficiale, sui giochi gacha. Oggi c&apos;è un gioco, The Seven Deadly Sins:
         Grand Cross di Netmarble; altri sono annunciati nella home, per ora solo con il nome. Trovi le schede degli eroi,
         strumenti di calcolo, tier list, guide e una community dove parlare del gioco.
       </p>
@@ -148,14 +148,14 @@ function TerminiIt({ oauth }: DocProps) {
           <Link href="/grand-cross/uscite">Uscite</Link> dice quale.
         </li>
         <li>
-          Niente di tutto questo è ufficiale. Heiki non è affiliato a Netmarble né agli altri titolari dei giochi, e non è
+          Niente di tutto questo è ufficiale. Panori non è affiliato a Netmarble né agli altri titolari dei giochi, e non è
           sponsorizzato né approvato da loro (<a href="#giochi">sezione 8</a>).
         </li>
       </ul>
 
       <h2 id="account" className="scroll-mt-24">3. Chi può usarlo e l&apos;account</h2>
       <p>
-        Leggere Heiki non richiede un account. Per pubblicare, commentare, votare, segnalare o salvare dati nel tuo profilo
+        Leggere Panori non richiede un account. Per pubblicare, commentare, votare, segnalare o salvare dati nel tuo profilo
         serve un account.
       </p>
       <ul>
@@ -176,9 +176,9 @@ function TerminiIt({ oauth }: DocProps) {
           ne usi una) dalle <Link href="/impostazioni/account">Impostazioni dell&apos;account</Link> e scrivici.
         </li>
         <li>
-          <strong>Il gioco.</strong> Heiki non ti chiede mai la password o i dati di accesso del tuo account del gioco. Per
-          l&apos;account di gioco su Heiki bastano nickname, server e Codice amico, che non servono a entrare nel gioco. Se
-          qualcuno ti chiede le credenziali a nome di Heiki, non siamo noi: non dargliele.
+          <strong>Il gioco.</strong> Panori non ti chiede mai la password o i dati di accesso del tuo account del gioco. Per
+          l&apos;account di gioco su Panori bastano nickname, server e Codice amico, che non servono a entrare nel gioco. Se
+          qualcuno ti chiede le credenziali a nome di Panori, non siamo noi: non dargliele.
         </li>
       </ul>
 
@@ -191,10 +191,10 @@ function TerminiIt({ oauth }: DocProps) {
       <p>Pubblicando ci dai un permesso (una licenza) gratuito e non esclusivo:</p>
       <ul>
         <li>
-          di conservare i tuoi contenuti e di mostrarli su Heiki: nella loro pagina, negli elenchi, nella ricerca, nel tuo
+          di conservare i tuoi contenuti e di mostrarli su Panori: nella loro pagina, negli elenchi, nella ricerca, nel tuo
           profilo e nella home;
         </li>
-        <li>di mostrarne il titolo e le prime righe nelle anteprime dei collegamenti, quando qualcuno condivide un indirizzo di Heiki;</li>
+        <li>di mostrarne il titolo e le prime righe nelle anteprime dei collegamenti, quando qualcuno condivide un indirizzo di Panori;</li>
         <li>
           di continuare a mostrare post, commenti e guide anche dopo che elimini l&apos;account: restano, con «Account
           eliminato» come autore al posto del tuo nome;
@@ -223,7 +223,7 @@ function TerminiIt({ oauth }: DocProps) {
 
       <h2 id="regole" className="scroll-mt-24">5. Regole della community</h2>
       <p>
-        Valgono per tutto quello che scrivi o carichi su Heiki: post, commenti, guide, valutazioni, tier list, profilo, account
+        Valgono per tutto quello che scrivi o carichi su Panori: post, commenti, guide, valutazioni, tier list, profilo, account
         di gioco e schermate per la verifica della classe. Ogni regola ha un numero: se interveniamo, l&apos;avviso dice quale
         regola è stata violata.
       </p>
@@ -261,20 +261,20 @@ function TerminiIt({ oauth }: DocProps) {
 
       <h3 id="r6" className="scroll-mt-24">R6. Niente contenuti illegali o pericolosi</h3>
       <p>
-        Niente truffe e niente richieste di password o dati di accesso (di Heiki, del gioco o di altro). Niente programmi
+        Niente truffe e niente richieste di password o dati di accesso (di Panori, del gioco o di altro). Niente programmi
         dannosi o link che li scaricano. Niente istigazione alla violenza, al terrorismo o al suicidio, niente abusi sui minori
         e nessun altro contenuto vietato dalla legge.
       </p>
 
       <h3 id="r7" className="scroll-mt-24">R7. Niente contenuti per adulti</h3>
       <p>
-        Niente contenuti sessuali espliciti e niente violenza mostrata in modo crudo. Su Heiki ci sono anche ragazzi dai {MIN_AGE} anni.
+        Niente contenuti sessuali espliciti e niente violenza mostrata in modo crudo. Su Panori ci sono anche ragazzi dai {MIN_AGE} anni.
       </p>
 
       <h3 id="r8" className="scroll-mt-24">R8. Un account, il tuo</h3>
       <p>
         Usa un solo account, e usalo solo tu: non darlo ad altri e non usare quello di qualcun altro. Non fingerti
-        un&apos;altra persona, lo staff di Heiki, Netmarble o un altro editore di giochi. Non aprire un altro account per
+        un&apos;altra persona, lo staff di Panori, Netmarble o un altro editore di giochi. Non aprire un altro account per
         aggirare una sospensione.
       </p>
 
@@ -432,7 +432,7 @@ function TerminiIt({ oauth }: DocProps) {
         action="Scrivi la richiesta di riesame"
       />
       <p>
-        Puoi sempre rivolgerti anche a un giudice. Se pensi che Heiki non rispetti il DSA, per esempio perché non hai ricevuto
+        Puoi sempre rivolgerti anche a un giudice. Se pensi che Panori non rispetti il DSA, per esempio perché non hai ricevuto
         l&apos;avviso con il motivo, puoi presentare un reclamo al Coordinatore dei servizi digitali del paese
         dell&apos;Unione europea in cui vivi: è l&apos;autorità che controlla che i siti rispettino il DSA (art. 53 DSA). In
         Italia è l&apos;AGCOM, l&apos;Autorità per le garanzie nelle comunicazioni:{" "}
@@ -469,9 +469,9 @@ function TerminiIt({ oauth }: DocProps) {
 
       <h2 id="giochi" className="scroll-mt-24">8. Contenuti dei giochi</h2>
       <p>
-        Su Heiki trovi immagini, testi e dati di The Seven Deadly Sins: Grand Cross. Non sono nostri: appartengono ai
+        Su Panori trovi immagini, testi e dati di The Seven Deadly Sins: Grand Cross. Non sono nostri: appartengono ai
         rispettivi titolari, cioè Netmarble per il gioco; Nakaba Suzuki e Kodansha per l&apos;opera originale; i comitati di
-        produzione per le serie animate; i titolari delle opere da cui vengono gli eroi delle collaborazioni. Heiki non è
+        produzione per le serie animate; i titolari delle opere da cui vengono gli eroi delle collaborazioni. Panori non è
         affiliato a loro e non è sponsorizzato né approvato da loro.
       </p>
       <p>
@@ -484,7 +484,7 @@ function TerminiIt({ oauth }: DocProps) {
       <h2 id="dati" className="scroll-mt-24">9. Dati e calcoli</h2>
       <p>Facciamo attenzione, ma schede, statistiche, calcoli e date possono essere sbagliati o vecchi:</p>
       <ul>
-        <li>il gioco cambia a ogni aggiornamento, e i dati su Heiki si aggiornano dopo;</li>
+        <li>il gioco cambia a ogni aggiornamento, e i dati su Panori si aggiornano dopo;</li>
         <li>
           leggere i file del gioco può portare a errori, e quando un valore non è nei file e lo mostriamo lo stesso, è una
           stima;
@@ -493,24 +493,24 @@ function TerminiIt({ oauth }: DocProps) {
         <li>le date d&apos;uscita sono quelle del foglio della community e possono cambiare;</li>
         <li>tier list e valutazioni degli utenti sono opinioni.</li>
       </ul>
-      <p>Prima di spendere risorse nel gioco basandoti su Heiki, controlla nel gioco. Se trovi un errore, scrivici.</p>
+      <p>Prima di spendere risorse nel gioco basandoti su Panori, controlla nel gioco. Se trovi un errore, scrivici.</p>
 
       <h2 id="servizio" className="scroll-mt-24">10. Il servizio e i suoi cambiamenti</h2>
       <p>
-        Heiki è gratuito. Cambia nel tempo: aggiungiamo, modifichiamo o togliamo funzioni e giochi, per esempio quando il
+        Panori è gratuito. Cambia nel tempo: aggiungiamo, modifichiamo o togliamo funzioni e giochi, per esempio quando il
         gioco cambia, per un obbligo di legge, per sicurezza o perché una funzione non serve più. Può fermarsi per
         manutenzione o per un guasto, anche senza preavviso.
       </p>
       <p>
-        Se togliamo una funzione in cui hai salvato dei dati, o se chiudiamo Heiki, lo annunciamo prima nel sito, così hai il
+        Se togliamo una funzione in cui hai salvato dei dati, o se chiudiamo Panori, lo annunciamo prima nel sito, così hai il
         tempo di salvare quello che ti serve (per esempio le tue tier list, che puoi scaricare in un file).
       </p>
 
       <h2 id="responsabilita" className="scroll-mt-24">11. Responsabilità</h2>
-      <p>Heiki è gratuito e non garantiamo che sia sempre raggiungibile, senza interruzioni o senza errori.</p>
+      <p>Panori è gratuito e non garantiamo che sia sempre raggiungibile, senza interruzioni o senza errori.</p>
       <p>
-        Di quello che pubblicano gli utenti risponde chi lo pubblica. Heiki non ne risponde finché non sa che un contenuto è
-        illegale; quando lo viene a sapere, anche da una segnalazione precisa, lo toglie senza ritardo (art. 6 DSA). Heiki non
+        Di quello che pubblicano gli utenti risponde chi lo pubblica. Panori non ne risponde finché non sa che un contenuto è
+        illegale; quando lo viene a sapere, anche da una segnalazione precisa, lo toglie senza ritardo (art. 6 DSA). Panori non
         ha l&apos;obbligo di controllare tutto quello che si pubblica (art. 8 DSA). Questo vale solo per i contenuti degli
         utenti: delle schede, dei dati e delle guide della sezione «Guide e rotazioni» rispondiamo noi.
       </p>
@@ -556,7 +556,7 @@ function TerminiIt({ oauth }: DocProps) {
 
       <h2 id="legge" className="scroll-mt-24">14. Legge applicabile e foro</h2>
       <p>
-        Questi Termini seguono la legge italiana. Se sei un consumatore (usi Heiki per te, non per un&apos;attività
+        Questi Termini seguono la legge italiana. Se sei un consumatore (usi Panori per te, non per un&apos;attività
         professionale), restano le tutele del paese in cui vivi che un contratto non può togliere (art. 6 Reg. CE 593/2008).
       </p>
       <p>
@@ -579,19 +579,19 @@ function TerminiEn({ oauth }: DocProps) {
   return (
     <>
       <PageHeader title={TERMINI.title.en}>
-        The rules for using Heiki: what you can do, what you can&apos;t, and what happens when a rule is broken.
+        The rules for using Panori: what you can do, what you can&apos;t, and what happens when a rule is broken.
       </PageHeader>
       <LastUpdated document="termini" locale="en" />
 
       <Summary title="In short">
         <ul>
-          <li>Heiki is a free, unofficial fan site: it doesn&apos;t belong to Netmarble or to any other game publisher.</li>
+          <li>Panori is a free, unofficial fan site: it doesn&apos;t belong to Netmarble or to any other game publisher.</li>
           <li>
             Reading doesn&apos;t require an account. To write you need one, and to open it you must be at least {MIN_AGE} years
             old.
           </li>
           <li>
-            What you publish stays yours, and you give us permission to show it on Heiki. Posts, comments and guides stay even
+            What you publish stays yours, and you give us permission to show it on Panori. Posts, comments and guides stay even
             after you delete your account, with “Account eliminato” (“deleted account”) in place of your name.
           </li>
           <li>
@@ -610,16 +610,16 @@ function TerminiEn({ oauth }: DocProps) {
       </Summary>
 
       <h2 id="gestore" className="scroll-mt-24">1. Who provides the service</h2>
-      <p>Heiki is a service of the company shown below. In these Terms, “we” and “the operator” mean this company.</p>
+      <p>Panori is a service of the company shown below. In these Terms, “we” and “the operator” mean this company.</p>
       <OperatorDetails locale="en" />
       <p>
-        These Terms apply to anyone who uses Heiki. When you create an account you accept them, and from then on they are the
+        These Terms apply to anyone who uses Panori. When you create an account you accept them, and from then on they are the
         contract between you and us. They exist in Italian and in English, with the same content.
       </p>
 
-      <h2 id="heiki" className="scroll-mt-24">2. What Heiki is</h2>
+      <h2 id="heiki" className="scroll-mt-24">2. What Panori is</h2>
       <p>
-        Heiki is a free, unofficial fan site about gacha games. Today it covers one game, The Seven Deadly Sins: Grand Cross by
+        Panori is a free, unofficial fan site about gacha games. Today it covers one game, The Seven Deadly Sins: Grand Cross by
         Netmarble; others are announced on the home page, for now by name only. You&apos;ll find hero pages, calculation tools,
         tier lists, guides and a community where you can talk about the game.
       </p>
@@ -630,14 +630,14 @@ function TerminiEn({ oauth }: DocProps) {
           <Link href="/grand-cross/uscite">Releases</Link> page says which one.
         </li>
         <li>
-          None of this is official. Heiki is not affiliated with Netmarble or with the other rights holders of the games, and
+          None of this is official. Panori is not affiliated with Netmarble or with the other rights holders of the games, and
           is not sponsored or endorsed by them (<a href="#giochi">section 8</a>).
         </li>
       </ul>
 
       <h2 id="account" className="scroll-mt-24">3. Who can use it, and your account</h2>
       <p>
-        Reading Heiki doesn&apos;t require an account. To post, comment, vote, report or save data to your profile you need an
+        Reading Panori doesn&apos;t require an account. To post, comment, vote, report or save data to your profile you need an
         account.
       </p>
       <ul>
@@ -658,9 +658,9 @@ function TerminiEn({ oauth }: DocProps) {
           (if you use one) from <Link href="/impostazioni/account">Account settings</Link> and write to us.
         </li>
         <li>
-          <strong>The game.</strong> Heiki never asks for the password or login details of your game account. For your game
-          account on Heiki, nickname, server and Friend Code are enough, and they can&apos;t be used to log into the game. If
-          someone asks for your login details on Heiki&apos;s behalf, it isn&apos;t us: don&apos;t give them.
+          <strong>The game.</strong> Panori never asks for the password or login details of your game account. For your game
+          account on Panori, nickname, server and Friend Code are enough, and they can&apos;t be used to log into the game. If
+          someone asks for your login details on Panori&apos;s behalf, it isn&apos;t us: don&apos;t give them.
         </li>
       </ul>
 
@@ -673,10 +673,10 @@ function TerminiEn({ oauth }: DocProps) {
       <p>By publishing, you give us a free, non-exclusive permission (a licence):</p>
       <ul>
         <li>
-          to store your content and show it on Heiki: on its own page, in lists, in search, on your profile and on the home
+          to store your content and show it on Panori: on its own page, in lists, in search, on your profile and on the home
           page;
         </li>
-        <li>to show its title and first lines in link previews, when someone shares a Heiki address;</li>
+        <li>to show its title and first lines in link previews, when someone shares a Panori address;</li>
         <li>
           to keep showing posts, comments and guides after you delete your account: they stay, with “Account eliminato”
           (Italian for “deleted account”) as the author instead of your name;
@@ -704,7 +704,7 @@ function TerminiEn({ oauth }: DocProps) {
 
       <h2 id="regole" className="scroll-mt-24">5. Community rules</h2>
       <p>
-        They apply to everything you write or upload on Heiki: posts, comments, guides, ratings, tier lists, your profile, your
+        They apply to everything you write or upload on Panori: posts, comments, guides, ratings, tier lists, your profile, your
         game account and screenshots for the class verification. Each rule has a number: if we act, the notice says which rule
         was broken.
       </p>
@@ -743,20 +743,20 @@ function TerminiEn({ oauth }: DocProps) {
 
       <h3 id="r6" className="scroll-mt-24">R6. No illegal or dangerous content</h3>
       <p>
-        No scams and no requests for passwords or login details (for Heiki, the game or anything else). No malicious software
+        No scams and no requests for passwords or login details (for Panori, the game or anything else). No malicious software
         or links that download it. No incitement to violence, terrorism or suicide, no child abuse, and no other content that
         the law forbids.
       </p>
 
       <h3 id="r7" className="scroll-mt-24">R7. No adult content</h3>
       <p>
-        No explicit sexual content and no graphic violence. Heiki is also used by teenagers from the age of {MIN_AGE}.
+        No explicit sexual content and no graphic violence. Panori is also used by teenagers from the age of {MIN_AGE}.
       </p>
 
       <h3 id="r8" className="scroll-mt-24">R8. One account, your own</h3>
       <p>
         Use only one account, and keep it to yourself: don&apos;t give it to anyone else and don&apos;t use someone
-        else&apos;s. Don&apos;t pretend to be someone else, Heiki&apos;s staff, Netmarble or another game publisher. Don&apos;t
+        else&apos;s. Don&apos;t pretend to be someone else, Panori&apos;s staff, Netmarble or another game publisher. Don&apos;t
         open another account to get around a suspension.
       </p>
 
@@ -916,7 +916,7 @@ function TerminiEn({ oauth }: DocProps) {
         action="Write the review request"
       />
       <p>
-        You can always go to a court as well. If you think Heiki doesn&apos;t comply with the DSA, for example because you
+        You can always go to a court as well. If you think Panori doesn&apos;t comply with the DSA, for example because you
         didn&apos;t get the notice with the reasons, you can file a complaint with the Digital Services Coordinator of the EU
         country you live in: the authority that checks that sites comply with the DSA (Art. 53 DSA). In Italy that is AGCOM,
         the Italian communications authority: <a href="https://www.agcom.it">www.agcom.it</a>. The complaint is about
@@ -952,11 +952,11 @@ function TerminiEn({ oauth }: DocProps) {
 
       <h2 id="giochi" className="scroll-mt-24">8. Game content</h2>
       <p>
-        On Heiki you&apos;ll find images, texts and data from The Seven Deadly Sins: Grand Cross. They aren&apos;t ours: they
+        On Panori you&apos;ll find images, texts and data from The Seven Deadly Sins: Grand Cross. They aren&apos;t ours: they
         belong to their respective rights holders, namely Netmarble for the game; Nakaba Suzuki and Kodansha for the original
         work; the production committees for the anime series; the rights holders of the works the collaboration heroes come
         from.
-        Heiki is not affiliated with them and is not sponsored or endorsed by them.
+        Panori is not affiliated with them and is not sponsored or endorsed by them.
       </p>
       <p>
         So these Terms don&apos;t give you any rights over that content. The{" "}
@@ -969,7 +969,7 @@ function TerminiEn({ oauth }: DocProps) {
       <h2 id="dati" className="scroll-mt-24">9. Data and calculations</h2>
       <p>We are careful, but hero pages, stats, calculations and dates can be wrong or out of date:</p>
       <ul>
-        <li>the game changes with every update, and the data on Heiki is updated afterwards;</li>
+        <li>the game changes with every update, and the data on Panori is updated afterwards;</li>
         <li>
           reading the game&apos;s files can introduce errors, and when a value isn&apos;t in the files and we show it anyway,
           it is an estimate;
@@ -978,24 +978,24 @@ function TerminiEn({ oauth }: DocProps) {
         <li>release dates are those of the community spreadsheet and can change;</li>
         <li>users&apos; tier lists and ratings are opinions.</li>
       </ul>
-      <p>Before spending resources in the game based on Heiki, check in the game. If you find a mistake, write to us.</p>
+      <p>Before spending resources in the game based on Panori, check in the game. If you find a mistake, write to us.</p>
 
       <h2 id="servizio" className="scroll-mt-24">10. The service and how it changes</h2>
       <p>
-        Heiki is free. It changes over time: we add, change or remove features and games, for example when the game changes,
+        Panori is free. It changes over time: we add, change or remove features and games, for example when the game changes,
         because of a legal obligation, for security, or because a feature is no longer needed. It can stop for maintenance or
         because of a fault, even without notice.
       </p>
       <p>
-        If we remove a feature where you have saved data, or if we close Heiki, we announce it on the site beforehand, so you
+        If we remove a feature where you have saved data, or if we close Panori, we announce it on the site beforehand, so you
         have time to save what you need (for example your tier lists, which you can download as a file).
       </p>
 
       <h2 id="responsabilita" className="scroll-mt-24">11. Liability</h2>
-      <p>Heiki is free, and we don&apos;t guarantee that it is always reachable, uninterrupted or free of errors.</p>
+      <p>Panori is free, and we don&apos;t guarantee that it is always reachable, uninterrupted or free of errors.</p>
       <p>
-        Whoever publishes content is responsible for it. Heiki is not liable for users&apos; content until it knows that the
-        content is illegal; once it knows, including from a precise report, it removes it without delay (Art. 6 DSA). Heiki
+        Whoever publishes content is responsible for it. Panori is not liable for users&apos; content until it knows that the
+        content is illegal; once it knows, including from a precise report, it removes it without delay (Art. 6 DSA). Panori
         has no obligation to check everything that is published (Art. 8 DSA). This only applies to users&apos; content: we are
         responsible for the hero pages, the data and the guides in the “Guides and rotations” section.
       </p>
@@ -1043,7 +1043,7 @@ function TerminiEn({ oauth }: DocProps) {
 
       <h2 id="legge" className="scroll-mt-24">14. Governing law and courts</h2>
       <p>
-        These Terms are governed by Italian law. If you are a consumer (you use Heiki for yourself, not for a business or a
+        These Terms are governed by Italian law. If you are a consumer (you use Panori for yourself, not for a business or a
         profession), you keep the protections of the country you live in that a contract cannot take away (Art. 6 of
         Regulation (EC) 593/2008).
       </p>

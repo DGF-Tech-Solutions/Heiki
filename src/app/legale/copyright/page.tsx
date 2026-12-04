@@ -88,7 +88,7 @@ function richiestaTitolariIt(base: string): string {
     "[titolo e tipo: illustrazione, carta, icona, testo, dati, marchio...]",
     "[collegamento all'opera originale, se c'è]",
     "",
-    "Gli indirizzi esatti su Heiki, uno per riga:",
+    "Gli indirizzi esatti su Panori, uno per riga:",
     `${base}/...`,
     `${base}/...`,
     "",
@@ -109,7 +109,7 @@ function segnalazioneIt(base: string): string {
     "Perché è illegale:",
     "[spiega perché pensi che sia illegale, con i fatti che conosci]",
     "",
-    "Gli indirizzi esatti su Heiki, uno per riga:",
+    "Gli indirizzi esatti su Panori, uno per riga:",
     `${base}/...`,
     "[se serve, come trovarlo nella pagina: autore, data, prime parole]",
     "",
@@ -129,7 +129,7 @@ function rightsRequestEn(base: string): string {
     "[title and type: illustration, card, icon, text, data, trademark...]",
     "[link to the original work, if there is one]",
     "",
-    "The exact addresses on Heiki, one per line:",
+    "The exact addresses on Panori, one per line:",
     `${base}/...`,
     `${base}/...`,
     "",
@@ -150,7 +150,7 @@ function reportEn(base: string): string {
     "Why it is illegal:",
     "[explain why you think it is illegal, with the facts you know]",
     "",
-    "The exact addresses on Heiki, one per line:",
+    "The exact addresses on Panori, one per line:",
     `${base}/...`,
     "[if needed, how to find it on the page: author, date, first words]",
     "",
@@ -172,7 +172,7 @@ function CopyrightIt() {
     <>
       <PageHeader title={DOCUMENTO.title.it}>
         <p>
-          Per chi ha diritti su un contenuto pubblicato su Heiki e per chi vuole segnalare un
+          Per chi ha diritti su un contenuto pubblicato su Panori e per chi vuole segnalare un
           contenuto illegale.
         </p>
       </PageHeader>
@@ -181,7 +181,7 @@ function CopyrightIt() {
       <Summary title="In breve">
         <ul>
           <li>
-            Se hai diritti su immagini, testi o dati dei giochi pubblicati su Heiki, scrivici. Se la
+            Se hai diritti su immagini, testi o dati dei giochi pubblicati su Panori, scrivici. Se la
             richiesta è credibile, entro {giorni} li togliamo senza contestarla, o mettiamo una
             versione ridotta (per esempio un&apos;immagine più piccola) se preferisci.
           </li>
@@ -214,10 +214,10 @@ function CopyrightIt() {
       </Summary>
 
       <h2 id="titolari" className="scroll-mt-24">
-        1. Se hai diritti su un contenuto di Heiki
+        1. Se hai diritti su un contenuto di Panori
       </h2>
       <p>
-        Heiki è un sito di fan, gratuito e non ufficiale: non è affiliato, sponsorizzato né approvato
+        Panori è un sito di fan, gratuito e non ufficiale: non è affiliato, sponsorizzato né approvato
         da Netmarble, Kodansha o dagli altri titolari dei diritti. Pubblica materiale di{" "}
         <em>The Seven Deadly Sins: Grand Cross</em> preso dai file del gioco:
       </p>
@@ -231,7 +231,7 @@ function CopyrightIt() {
         <li>dati: statistiche, valori e probabilità ricavati dalle tabelle del gioco.</li>
       </ul>
       <p>
-        Lo usiamo per informare e discutere del gioco. Oggi Heiki non vende niente e non mostra
+        Lo usiamo per informare e discutere del gioco. Oggi Panori non vende niente e non mostra
         pubblicità. I diritti restano ai titolari: Netmarble per il gioco; Nakaba Suzuki e Kodansha
         per l&apos;opera originale; i comitati di produzione delle serie animate; per gli eroi delle
         collaborazioni, i titolari di quelle opere. I crediti completi sono nelle{" "}
@@ -247,7 +247,7 @@ function CopyrightIt() {
         restano nella sua cronologia su GitHub.
       </p>
       <p>
-        Se hai diritti su un altro contenuto di Heiki, per esempio un testo scritto da noi, scrivici
+        Se hai diritti su un altro contenuto di Panori, per esempio un testo scritto da noi, scrivici
         allo stesso modo: lo controlliamo e ti rispondiamo entro {giorni}.
       </p>
 
@@ -255,7 +255,7 @@ function CopyrightIt() {
         2. Se un utente ha pubblicato qualcosa di illegale o che viola i tuoi diritti
       </h2>
       <p>
-        Su Heiki gli utenti scrivono post e commenti, guide (anche dell&apos;Endgame), valutazioni
+        Su Panori gli utenti scrivono post e commenti, guide (anche dell&apos;Endgame), valutazioni
         degli eroi, tier list e profili.
       </p>
       <ul>
@@ -310,7 +310,7 @@ function CopyrightIt() {
       </p>
 
       <h3>Per i titolari dei diritti</h3>
-      <p>Per un contenuto pubblicato da Heiki o da un utente che viola i tuoi diritti.</p>
+      <p>Per un contenuto pubblicato da Panori o da un utente che viola i tuoi diritti.</p>
       <EmailTemplate
         locale="it"
         subject="Richiesta di rimozione: titolare dei diritti"
@@ -351,7 +351,7 @@ function CopyrightIt() {
         <li>
           <strong>Immagini, testi e dati dei giochi.</strong> Se la richiesta è credibile, entro{" "}
           {giorni} togliamo o riduciamo i contenuti, senza contestarla, e ti scriviamo quando è fatto.
-          Per gli altri contenuti di Heiki (per esempio un testo scritto da noi) controlliamo la
+          Per gli altri contenuti di Panori (per esempio un testo scritto da noi) controlliamo la
           richiesta e ti scriviamo cosa abbiamo deciso e perché.
         </li>
         <li>
@@ -397,7 +397,7 @@ function CopyrightIt() {
         </li>
         <li>
           Una segnalazione falsa fatta apposta può far togliere un contenuto in regola. Chi la manda
-          risponde dei danni che causa; se ha un account su Heiki, viola anche la{" "}
+          risponde dei danni che causa; se ha un account su Panori, viola anche la{" "}
           <Link href={`${TERMINI.href}#r10`}>regola R10 dei {TERMINI.title.it}</Link>.
         </li>
         <li>«Segnala» non serve a dire che non sei d&apos;accordo con un contenuto: per quello c&apos;è il voto.</li>
@@ -414,7 +414,7 @@ function CopyrightIt() {
           successive modifiche). Scriverci prima non è obbligatorio.
         </li>
         <li>
-          <strong>Rispetto del DSA.</strong> Se pensi che Heiki non rispetti il Regolamento UE
+          <strong>Rispetto del DSA.</strong> Se pensi che Panori non rispetti il Regolamento UE
           2022/2065, per esempio perché non hai avuto risposta, puoi presentare un reclamo al
           Coordinatore dei servizi digitali del paese in cui vivi o hai sede (art. 53 DSA). In Italia è
           l&apos;AGCOM (art. 15 del D.L. 15 settembre 2023, n. 123, convertito dalla L. 13 novembre
@@ -474,7 +474,7 @@ function CopyrightEn() {
     <>
       <PageHeader title={DOCUMENTO.title.en}>
         <p>
-          For anyone who holds rights in content published on Heiki, and for anyone who wants to
+          For anyone who holds rights in content published on Panori, and for anyone who wants to
           report illegal content.
         </p>
       </PageHeader>
@@ -483,7 +483,7 @@ function CopyrightEn() {
       <Summary title="In short">
         <ul>
           <li>
-            If you hold rights in game images, texts or data published on Heiki, write to us. If the
+            If you hold rights in game images, texts or data published on Panori, write to us. If the
             request is credible, within {days} we remove them without disputing it, or put up a
             reduced version (for example a smaller image) if you prefer.
           </li>
@@ -515,10 +515,10 @@ function CopyrightEn() {
       </Summary>
 
       <h2 id="titolari" className="scroll-mt-24">
-        1. If you hold rights in content on Heiki
+        1. If you hold rights in content on Panori
       </h2>
       <p>
-        Heiki is a free, unofficial fan site: it is not affiliated with, sponsored or endorsed by
+        Panori is a free, unofficial fan site: it is not affiliated with, sponsored or endorsed by
         Netmarble, Kodansha or the other rights holders. It publishes material from{" "}
         <em>The Seven Deadly Sins: Grand Cross</em> taken from the game files:
       </p>
@@ -532,7 +532,7 @@ function CopyrightEn() {
         <li>data: stats, values and probabilities taken from the game&apos;s tables.</li>
       </ul>
       <p>
-        We use it to inform people about the game and to discuss it. Today Heiki sells nothing and
+        We use it to inform people about the game and to discuss it. Today Panori sells nothing and
         shows no ads. The rights remain with their holders: Netmarble for the game; Nakaba Suzuki and
         Kodansha for the original work; the production committees of the anime series; for
         collaboration heroes, the holders of those works. The full credits are in the{" "}
@@ -548,7 +548,7 @@ function CopyrightEn() {
         remain in its history on GitHub.
       </p>
       <p>
-        If you hold rights in other content on Heiki, for example a text we wrote, write to us the
+        If you hold rights in other content on Panori, for example a text we wrote, write to us the
         same way: we check it and reply within {days}.
       </p>
 
@@ -556,7 +556,7 @@ function CopyrightEn() {
         2. If a user has published something illegal or that infringes your rights
       </h2>
       <p>
-        On Heiki, users write posts and comments, guides (Endgame guides included), hero ratings,
+        On Panori, users write posts and comments, guides (Endgame guides included), hero ratings,
         tier lists and profiles.
       </p>
       <ul>
@@ -611,7 +611,7 @@ function CopyrightEn() {
       </p>
 
       <h3>For rights holders</h3>
-      <p>For content published by Heiki or by a user that infringes your rights.</p>
+      <p>For content published by Panori or by a user that infringes your rights.</p>
       <EmailTemplate
         locale="en"
         subject="Removal request: rights holder"
@@ -652,7 +652,7 @@ function CopyrightEn() {
         <li>
           <strong>Game images, texts and data.</strong> If the request is credible, within {days} we
           remove or reduce the content, without disputing the request, and write to you when it is
-          done. For other Heiki content (for example a text we wrote) we check the request and write to
+          done. For other Panori content (for example a text we wrote) we check the request and write to
           you with what we decided and why.
         </li>
         <li>
@@ -698,7 +698,7 @@ function CopyrightEn() {
         </li>
         <li>
           A deliberately false report can get content removed that breaks no rules. Whoever sends it is
-          liable for the damage it causes; if they have a Heiki account, they also break{" "}
+          liable for the damage it causes; if they have a Panori account, they also break{" "}
           <Link href={`${TERMINI.href}#r10`}>rule R10 of the {TERMINI.title.en}</Link>.
         </li>
         <li>“Report” is not for saying you disagree with something: that is what votes are for.</li>
@@ -714,7 +714,7 @@ function CopyrightEn() {
           copyright (resolution 680/13/CONS, as amended). Writing to us first is not required.
         </li>
         <li>
-          <strong>Compliance with the DSA.</strong> If you think Heiki does not comply with Regulation
+          <strong>Compliance with the DSA.</strong> If you think Panori does not comply with Regulation
           (EU) 2022/2065, for example because you got no reply, you can file a complaint with the
           Digital Services Coordinator of the country where you live or are established (Art. 53 DSA).
           In Italy it is AGCOM (Art. 15 of Decree-Law no. 123 of 15 September 2023, converted into law

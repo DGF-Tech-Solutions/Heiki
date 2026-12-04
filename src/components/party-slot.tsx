@@ -17,6 +17,11 @@
  * `stage-*` di globals.css). Lo decide chi usa il posto con `enter`, cosi' una squadra
  * ripresa dall'indirizzo o dal browser non si anima al caricamento; con «riduci
  * movimento» compare e basta.
+ *
+ * Direzione del 04/12 (direzione-squadra.css): le classi `posto*` e gli attributi
+ * `data-vuoto`, `data-sceglibile` e `data-stato` sono gli agganci del foglio. Il posto
+ * vuoto da scegliere diventa un riquadro tratteggiato col «+», e solo quello: il posto
+ * vuoto del Randomizer prima della pesca non si sceglie, e non deve sembrare un comando.
  */
 
 import type { ReactNode } from "react";
@@ -73,9 +78,12 @@ export function PartyPanel({
   return (
     <span
       className={cx(
-        "relative flex h-full min-h-[calc(var(--card-eroe)+6.5rem)] w-full flex-col gap-1.5 p-2.5 transition-colors",
+        "posto relative flex h-full min-h-[calc(var(--card-eroe)+6.5rem)] w-full flex-col gap-1.5 p-2.5 transition-colors",
         state === "active" ? "bg-piastra-forte" : "bg-piastra-fondo group-hover:bg-piastra",
       )}
+      data-vuoto={hero ? undefined : ""}
+      data-sceglibile={empty != null ? "" : undefined}
+      data-stato={state}
     >
       {/*
         La riga in alto, dove a destra sta la croce: il numero, o il nome se il posto e' lo
@@ -109,7 +117,7 @@ export function PartyPanel({
               width={256}
               height={256}
               decoding="async"
-              className={cx("block aspect-square w-[min(var(--card-eroe),72%)] bg-paper-2", enter && ENTER_CARD)}
+              className={cx("posto-ritratto block aspect-square w-[min(var(--card-eroe),72%)] bg-paper-2", enter && ENTER_CARD)}
             />
           </span>
           <span key={`${hero.id}-targa`} className={cx("grid min-w-0 gap-0.5", enter && ENTER_PLATE)}>
@@ -131,16 +139,16 @@ export function PartyPanel({
 /** Il segno del posto vuoto da scegliere: il «+» e la parola. Bianco il posto da cui cominciare. */
 export function ChooseMark({ text, strong }: { text: string; strong: boolean }) {
   return (
-    <span className="grid justify-items-center gap-2">
+    <span className="posto-segno grid justify-items-center gap-2" data-forte={strong ? "" : undefined}>
       <span
         className={cx(
-          "grid h-11 w-14 place-items-center transition-colors",
+          "posto-piu grid h-11 w-14 place-items-center transition-colors",
           strong ? "bg-brand text-on-brand" : "bg-piastra text-ink group-hover:bg-piastra-forte",
         )}
       >
         <IconPlus size={20} />
       </span>
-      <span className="font-display text-[13px] font-medium text-ink-2 group-hover:text-ink">{text}</span>
+      <span className="posto-azione font-display text-[13px] font-medium text-ink-2 group-hover:text-ink">{text}</span>
     </span>
   );
 }
@@ -173,12 +181,17 @@ export function AssociateStrip({
   return (
     <span
       className={cx(
-        "flex h-full min-h-[62px] w-full items-center gap-2 p-1.5 transition-colors sm:gap-2.5",
-        // a destra il posto per la croce che toglie l'eroe (solo dove si sceglie)
-        choosable ? "pr-10" : "pr-2",
+        "posto posto--associato flex h-full min-h-[62px] w-full items-center gap-2 p-1.5 transition-colors sm:gap-2.5",
+        // a destra il posto per la croce che toglie l'eroe: c'e' solo dove si sceglie, e solo
+        // col posto pieno. Da vuoto il testo dell'azione si prende quello spazio (04/12): sul
+        // telefono la striscia e' larga 170px, e «Scegli un eroe» veniva tagliato
+        choosable && hero ? "pr-10" : "pr-2",
         active ? "bg-piastra-forte" : "bg-piastra-fondo",
         (choosable || hero) && !active && "group-hover:bg-piastra",
       )}
+      data-vuoto={hero ? undefined : ""}
+      data-sceglibile={choosable ? "" : undefined}
+      data-stato={active ? "active" : undefined}
     >
       {hero ? (
         // eslint-disable-next-line @next/next/no-img-element -- card gia' pronte in due densita'
@@ -190,12 +203,16 @@ export function AssociateStrip({
           width={48}
           height={48}
           decoding="async"
-          className={cx("h-10 w-10 shrink-0 bg-paper-3 sm:h-12 sm:w-12", enter && ENTER_CARD)}
+          className={cx("posto-ritratto h-10 w-10 shrink-0 bg-paper-3 sm:h-12 sm:w-12", enter && ENTER_CARD)}
         />
       ) : (
         <span
           aria-hidden
-          className="grid h-10 w-10 shrink-0 place-items-center bg-piastra text-ink-2 transition-colors group-hover:text-ink sm:h-12 sm:w-12"
+          className={cx(
+            "grid h-10 w-10 shrink-0 place-items-center bg-piastra text-ink-2 transition-colors group-hover:text-ink sm:h-12 sm:w-12",
+            // il «+» solo dove si sceglie: nel Randomizer prima della pesca resta il quadrato
+            choosable && "posto-piu",
+          )}
         >
           {choosable ? <IconPlus size={16} /> : null}
         </span>
@@ -211,7 +228,7 @@ export function AssociateStrip({
             <span className="line-clamp-2 font-display text-[12px] leading-[1.1] font-semibold sm:text-[13px]">{hero.name}</span>
           </>
         ) : emptyText ? (
-          <span className="mt-0.5 block truncate text-[13px] text-ink-2 group-hover:text-ink">{emptyText}</span>
+          <span className="posto-azione mt-0.5 block truncate text-[13px] text-ink-2 group-hover:text-ink">{emptyText}</span>
         ) : null}
       </span>
     </span>

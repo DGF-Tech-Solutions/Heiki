@@ -153,16 +153,16 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
       <Summary title="In breve">
         <ul>
           <li>
-            Heiki usa solo cookie tecnici, tutti suoi: servono a tenerti collegato al tuo account, a
+            Panori usa solo cookie tecnici, tutti suoi: servono a tenerti collegato al tuo account, a
             proteggere l&apos;accesso e a ricordare la lingua e i colori che scegli. Nessuno serve a
             pubblicità, a statistiche o a seguire quello che fai per capire i tuoi gusti.
           </li>
           <li>Per questi cookie la legge non chiede il consenso: per questo non vedi un avviso sui cookie.</li>
-          <li>Nessun altro sito mette cookie mentre leggi Heiki: le pagine non caricano niente da altri siti.</li>
+          <li>Nessun altro sito mette cookie mentre leggi Panori: le pagine non caricano niente da altri siti.</li>
           <li>
             Il sito salva anche dei dati nel tuo browser, come l&apos;account di gioco, il box e le bozze.
             Non scadono: restano finché non li cancelli tu o li toglie il sito nei casi della{" "}
-            <a href="#browser">sezione 2</a>. Se hai un account Heiki, account di gioco, classe,
+            <a href="#browser">sezione 2</a>. Se hai un account Panori, account di gioco, classe,
             costellazioni e box si copiano anche nell&apos;account.
           </li>
           <li>
@@ -190,7 +190,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         sito a ogni pagina che apri: così il sito si ricorda, per esempio, che sei entrato nel tuo account.
       </p>
       <p>
-        Heiki usa solo i cookie di questa tabella. Li crea tutti il server di Heiki: sono cookie «di prima
+        Panori usa solo i cookie di questa tabella. Li crea tutti il server di Panori: sono cookie «di prima
         parte», cioè del sito che stai visitando. Le pagine non ne creano altri.
       </p>
       <TableScroll>
@@ -233,7 +233,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
               <td>Alla prima pagina che apri, e quando entri</td>
               <td>
                 Ricordare a quale pagina tornare dopo l&apos;accesso o l&apos;uscita. Contiene un indirizzo di
-                Heiki
+                Panori
               </td>
               <td>Finché chiudi il browser</td>
             </tr>
@@ -244,11 +244,11 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
                 </td>
                 <td>Quando scegli di entrare con {fornitori}</td>
                 <td>
-                  Completare l&apos;accesso in sicurezza: lega la partenza verso {fornitori} al ritorno su Heiki.
+                  Completare l&apos;accesso in sicurezza: lega la partenza verso {fornitori} al ritorno su Panori.
                   Contiene un codice casuale
                 </td>
                 <td>
-                  15 minuti al massimo. Se accetti su {fornitori}, si cancella quando torni su Heiki; se
+                  15 minuti al massimo. Se accetti su {fornitori}, si cancella quando torni su Panori; se
                   annulli, scade da solo
                 </td>
               </tr>
@@ -267,14 +267,6 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
               </td>
               <td>Quando scegli i colori del sito (il tema)</td>
               <td>Ricordare i colori che hai scelto. Contiene il nome del tema</td>
-              <td>1 anno dall&apos;ultima scelta</td>
-            </tr>
-            <tr>
-              <td>
-                <code>menu-chiuse</code>
-              </td>
-              <td>Quando apri o chiudi una sezione del menu</td>
-              <td>Ricordare quali sezioni hai chiuso. Contiene i loro indirizzi</td>
               <td>1 anno dall&apos;ultima scelta</td>
             </tr>
           </tbody>
@@ -297,7 +289,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         {oauth ? (
           <li>
             se il tuo account è nato con {fornitori}, l&apos;indirizzo dell&apos;immagine del profilo che
-            avevi lì e, finché non salvi il tuo profilo su Heiki, il nome che avevi lì al posto del nome
+            avevi lì e, finché non salvi il tuo profilo su Panori, il nome che avevi lì al posto del nome
             visualizzato;
           </li>
         ) : null}
@@ -311,7 +303,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
       <p>Smette di valere, e devi entrare di nuovo:</p>
       <ul>
         <li>quando premi «Esci»: lo cancella da quel browser;</li>
-        <li>dopo {SESSION_DAYS} giorni senza aprire una pagina di Heiki;</li>
+        <li>dopo {SESSION_DAYS} giorni senza aprire una pagina di Panori;</li>
         <li>
           {SESSION_ABSOLUTE_MAX_DAYS} giorni dopo l&apos;ultimo accesso{" "}
           <Elenco
@@ -337,11 +329,11 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         Oltre ai cookie, il sito salva dei dati nell&apos;archiviazione locale del browser (
         <code>localStorage</code>): uno spazio del browser dove le pagine di un sito tengono delle
         informazioni. A differenza dei cookie, il browser non li manda al server a ogni pagina: li leggono
-        le pagine di Heiki, sul tuo dispositivo.
+        le pagine di Panori, sul tuo dispositivo.
       </p>
       <p>
         Non hanno una scadenza: restano finché non li cancelli (<a href="#cancellare">sezione 4</a>) o finché
-        il sito non li toglie nei casi scritti nella tabella. Se hai un account Heiki, account di gioco,
+        il sito non li toglie nei casi scritti nella tabella. Se hai un account Panori, account di gioco,
         classe, costellazioni e box si copiano anche nell&apos;account poco dopo ogni modifica, e da lì
         tornano nel browser degli altri dispositivi quando entri e apri una pagina del gioco o di «Il tuo
         profilo». Come li trattiamo lo spiega l&apos;
@@ -386,10 +378,10 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
               </td>
               <td>
                 Nickname, Codice amico e server del tuo account di gioco, per ritrovarli in «Il tuo profilo»,
-                anche senza un account Heiki
+                anche senza un account Panori
               </td>
               <td>
-                Quando in questo browser un account Heiki diverso da quello dell&apos;ultima volta apre una
+                Quando in questo browser un account Panori diverso da quello dell&apos;ultima volta apre una
                 pagina del gioco o di «Il tuo profilo» (vedi la <a href="#cancellare">sezione 4</a>), o quando
                 cancelli i dati del sito. Non quando esci
               </td>
@@ -409,7 +401,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
                 <code>{"heiki:<gioco>:account-owner"}</code>
               </td>
               <td>
-                L&apos;identificativo interno (un codice, non il nome) dell&apos;ultimo account Heiki che ha
+                L&apos;identificativo interno (un codice, non il nome) dell&apos;ultimo account Panori che ha
                 aperto in questo browser una pagina del gioco o di «Il tuo profilo»: serve ad accorgersi se
                 arriva un account diverso
               </td>
@@ -546,9 +538,9 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         3. Niente cookie di altri siti
       </h2>
       <p>
-        Mentre leggi Heiki, nessun altro sito mette cookie nel tuo browser. Le pagine non caricano niente da
+        Mentre leggi Panori, nessun altro sito mette cookie nel tuo browser. Le pagine non caricano niente da
         altri siti: niente pubblicità, statistiche di visita, pulsanti dei social, video, mappe o caratteri
-        presi da altri server. Caratteri e immagini arrivano da Heiki stesso, e una regola di sicurezza che il
+        presi da altri server. Caratteri e immagini arrivano da Panori stesso, e una regola di sicurezza che il
         sito manda al browser (la <code>Content-Security-Policy</code>) gli fa bloccare script, immagini e
         caratteri di altri siti.
       </p>
@@ -580,13 +572,13 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         4. Come cancellarli
       </h2>
       <p>
-        Puoi cancellare i cookie e i dati di Heiki quando vuoi, dalle impostazioni del browser. I nomi delle
+        Puoi cancellare i cookie e i dati di Panori quando vuoi, dalle impostazioni del browser. I nomi delle
         voci cambiano da un browser all&apos;altro, ma la strada è questa:
       </p>
       <ol>
         <li>apri le impostazioni del browser e cerca la parte sulla privacy, o la voce «cookie e dati dei siti»;</li>
         <li>
-          cerca nell&apos;elenco l&apos;indirizzo di Heiki, <code>{host}</code>;
+          cerca nell&apos;elenco l&apos;indirizzo di Panori, <code>{host}</code>;
         </li>
         <li>
           scegli di cancellarne i dati: vanno via insieme i cookie (sezione 1) e i dati salvati nel browser
@@ -594,7 +586,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         </li>
       </ol>
       <p>
-        Sul computer, Chrome, Edge e Firefox hanno anche una scorciatoia: mentre sei su Heiki, premi il
+        Sul computer, Chrome, Edge e Firefox hanno anche una scorciatoia: mentre sei su Panori, premi il
         simbolo a sinistra dell&apos;indirizzo e cerca i cookie e i dati del sito.
       </p>
       <p>Cosa succede dopo:</p>
@@ -605,14 +597,14 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         </li>
         <li>
           senza i dati del sito, dal browser spariscono account di gioco, box, bozze e partite di «Indovina
-          l&apos;eroe». Se hai un account Heiki, account di gioco, classe, costellazioni e box restano
+          l&apos;eroe». Se hai un account Panori, account di gioco, classe, costellazioni e box restano
           nell&apos;account, e tornano nel browser quando rientri e apri una pagina del gioco o di «Il tuo
           profilo».
         </li>
       </ul>
       <p>In una finestra privata (o anonima) il browser cancella da solo cookie e dati del sito quando la chiudi.</p>
       <p>
-        Puoi anche bloccare i cookie e i dati di Heiki dalle impostazioni del browser. Con i cookie bloccati il
+        Puoi anche bloccare i cookie e i dati di Panori dalle impostazioni del browser. Con i cookie bloccati il
         sito si legge lo stesso, ma non puoi restare collegato al tuo account né cambiare la lingua, e il tema
         che scegli si perde quando ricarichi la pagina. Con i dati del sito bloccati le pagine funzionano, ma
         dimenticano account di gioco, box e bozze quando le chiudi.
@@ -624,7 +616,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         squadra, calcolatore, eroi aperti di recente e partite di «Indovina l&apos;eroe».
       </p>
       <p>
-        Il sito segna nel browser l&apos;ultimo account Heiki che ha aperto una pagina del gioco o di «Il tuo
+        Il sito segna nel browser l&apos;ultimo account Panori che ha aperto una pagina del gioco o di «Il tuo
         profilo» (la chiave <code>{"heiki:<gioco>:account-owner"}</code>). Quando lo fa un account diverso, il
         sito toglie account di gioco, classe, costellazioni e box. Il resto non lo toglie mai.
       </p>
@@ -644,7 +636,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
         5. Se un giorno servirà il tuo consenso
       </h2>
       <p>
-        Oggi niente su Heiki chiede il tuo consenso. Se un giorno arriveranno pubblicità o statistiche di
+        Oggi niente su Panori chiede il tuo consenso. Se un giorno arriveranno pubblicità o statistiche di
         visita che non siano anonime, prima di attivarle:
       </p>
       <ul>
@@ -678,16 +670,16 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
       <Summary title="In short">
         <ul>
           <li>
-            Heiki only uses technical cookies, all of them its own: they keep you logged in to your account,
+            Panori only uses technical cookies, all of them its own: they keep you logged in to your account,
             protect logging in, and remember the language and colors you pick. None is used for advertising,
             for statistics or for following what you do to work out what you like.
           </li>
           <li>The law does not require consent for these cookies: that is why you see no cookie notice.</li>
-          <li>No other site sets cookies while you read Heiki: the pages load nothing from other sites.</li>
+          <li>No other site sets cookies while you read Panori: the pages load nothing from other sites.</li>
           <li>
             The site also saves data in your browser, such as your game account, your box and your drafts. It
             does not expire: it stays until you delete it or the site removes it in the cases in{" "}
-            <a href="#browser">section 2</a>. If you have a Heiki account, your game account, class,
+            <a href="#browser">section 2</a>. If you have a Panori account, your game account, class,
             constellations and box are also copied to that account.
           </li>
           <li>
@@ -716,7 +708,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         your account.
       </p>
       <p>
-        Heiki only uses the cookies in this table. Heiki&apos;s server creates all of them: they are
+        Panori only uses the cookies in this table. Panori&apos;s server creates all of them: they are
         “first-party” cookies, meaning they belong to the site you are visiting. The pages do not create any
         others.
       </p>
@@ -761,7 +753,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
                 <code>{cookies.callback}</code>
               </td>
               <td>On the first page you open, and when you log in</td>
-              <td>Remembering which page to go back to after logging in or out. It holds a Heiki address</td>
+              <td>Remembering which page to go back to after logging in or out. It holds a Panori address</td>
               <td>Until you close the browser</td>
             </tr>
             {oauth ? (
@@ -771,11 +763,11 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
                 </td>
                 <td>When you choose to log in with {fornitori}</td>
                 <td>
-                  Completing the login safely: it ties your trip to {fornitori} to your return to Heiki. It
+                  Completing the login safely: it ties your trip to {fornitori} to your return to Panori. It
                   holds a random code
                 </td>
                 <td>
-                  15 minutes at most. If you accept on {fornitori}, it is deleted when you come back to Heiki;
+                  15 minutes at most. If you accept on {fornitori}, it is deleted when you come back to Panori;
                   if you cancel, it expires on its own
                 </td>
               </tr>
@@ -794,14 +786,6 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
               </td>
               <td>When you pick the site&apos;s colors (the theme)</td>
               <td>Remembering the colors you chose. It holds the theme&apos;s name</td>
-              <td>1 year from your last choice</td>
-            </tr>
-            <tr>
-              <td>
-                <code>menu-chiuse</code>
-              </td>
-              <td>When you open or close a menu section</td>
-              <td>Remembering which sections you closed. It holds their addresses</td>
               <td>1 year from your last choice</td>
             </tr>
           </tbody>
@@ -825,7 +809,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         {oauth ? (
           <li>
             if your account was created with {fornitori}, the address of the profile picture you had there
-            and, until you save your profile on Heiki, the name you had there instead of your display name;
+            and, until you save your profile on Panori, the name you had there instead of your display name;
           </li>
         ) : null}
         <li>the time you logged in and the dates used to make it expire;</li>
@@ -838,7 +822,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
       <p>It stops working, and you have to log in again:</p>
       <ul>
         <li>when you press “Log out”: it is deleted from that browser;</li>
-        <li>after {SESSION_DAYS} days without opening a Heiki page;</li>
+        <li>after {SESSION_DAYS} days without opening a Panori page;</li>
         <li>
           {SESSION_ABSOLUTE_MAX_DAYS} days after your last login{" "}
           <Elenco
@@ -867,11 +851,11 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
       <p>
         Besides cookies, the site saves data in the browser&apos;s local storage (<code>localStorage</code>): a
         space in the browser where a site&apos;s pages keep information. Unlike cookies, the browser does not
-        send this data to the server with every page: Heiki&apos;s pages read it, on your device.
+        send this data to the server with every page: Panori&apos;s pages read it, on your device.
       </p>
       <p>
         It has no expiry: it stays until you delete it (<a href="#cancellare">section 4</a>) or until the site
-        removes it in the cases listed in the table. If you have a Heiki account, your game account, class,
+        removes it in the cases listed in the table. If you have a Panori account, your game account, class,
         constellations and box are also copied to that account shortly after each change, and from there they
         come back to the browser on your other devices when you log in and open a game page or a “Your
         profile” page. The{" "}
@@ -924,10 +908,10 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
               </td>
               <td>
                 Nickname, Friend Code and server of your game account, so you find them in “Your profile”, even
-                without a Heiki account
+                without a Panori account
               </td>
               <td>
-                When a Heiki account other than the one from last time opens a game page or a “Your profile” page
+                When a Panori account other than the one from last time opens a game page or a “Your profile” page
                 in this browser (see <a href="#cancellare">section 4</a>), or when you delete the site&apos;s
                 data. Not when you log out
               </td>
@@ -944,7 +928,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
                 <code>{"heiki:<game>:account-owner"}</code>
               </td>
               <td>
-                The internal ID (a code, not the name) of the last Heiki account that opened a game page or a
+                The internal ID (a code, not the name) of the last Panori account that opened a game page or a
                 “Your profile” page in this browser: it is used to notice when a different account arrives
               </td>
               <td>When you delete the site&apos;s data</td>
@@ -1079,9 +1063,9 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         3. No cookies from other sites
       </h2>
       <p>
-        While you read Heiki, no other site sets cookies in your browser. The pages load nothing from other
+        While you read Panori, no other site sets cookies in your browser. The pages load nothing from other
         sites: no ads, visit statistics, social buttons, videos, maps or fonts from other servers. Fonts and
-        images come from Heiki itself, and a security rule the site sends to the browser (the{" "}
+        images come from Panori itself, and a security rule the site sends to the browser (the{" "}
         <code>Content-Security-Policy</code>) makes it block scripts, images and fonts from other sites.
       </p>
       {oauth ? (
@@ -1112,13 +1096,13 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         4. How to delete them
       </h2>
       <p>
-        You can delete Heiki&apos;s cookies and data whenever you like, from your browser settings. The names
+        You can delete Panori&apos;s cookies and data whenever you like, from your browser settings. The names
         of the options change from one browser to another, but the path is this:
       </p>
       <ol>
         <li>open your browser settings and look for the privacy section, or the “cookies and site data” option;</li>
         <li>
-          find Heiki&apos;s address in the list, <code>{host}</code>;
+          find Panori&apos;s address in the list, <code>{host}</code>;
         </li>
         <li>
           choose to delete its data: the cookies (section 1) and the data saved in the browser (section 2) go
@@ -1126,7 +1110,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         </li>
       </ol>
       <p>
-        On a computer, Chrome, Edge and Firefox also have a shortcut: while you are on Heiki, press the symbol
+        On a computer, Chrome, Edge and Firefox also have a shortcut: while you are on Panori, press the symbol
         to the left of the address and look for the site&apos;s cookies and data.
       </p>
       <p>What happens next:</p>
@@ -1137,14 +1121,14 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         </li>
         <li>
           without the site&apos;s data, your game account, box, drafts and “Guess the Hero” games disappear from
-          the browser. If you have a Heiki account, your game account, class, constellations and box stay in
+          the browser. If you have a Panori account, your game account, class, constellations and box stay in
           that account, and come back to the browser when you log in again and open a game page or a “Your
           profile” page.
         </li>
       </ul>
       <p>In a private (or incognito) window the browser deletes cookies and site data by itself when you close it.</p>
       <p>
-        You can also block Heiki&apos;s cookies and data in your browser settings. With cookies blocked you can
+        You can also block Panori&apos;s cookies and data in your browser settings. With cookies blocked you can
         still read the site, but you cannot stay logged in to your account or change the language, and the
         theme you pick is lost when you reload the page. With site data blocked the pages work, but they forget
         your game account, box and drafts when you close them.
@@ -1156,7 +1140,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         team, calculator, recently opened heroes and “Guess the Hero” games.
       </p>
       <p>
-        The site marks in the browser the last Heiki account that opened a game page or a “Your profile” page
+        The site marks in the browser the last Panori account that opened a game page or a “Your profile” page
         (the <code>{"heiki:<game>:account-owner"}</code> key). When a different account does, the site removes
         the game account, class, constellations and box. It never removes the rest.
       </p>
@@ -1176,7 +1160,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
         5. If your consent is ever needed
       </h2>
       <p>
-        Today nothing on Heiki needs your consent. If advertising or visit statistics that are not anonymous
+        Today nothing on Panori needs your consent. If advertising or visit statistics that are not anonymous
         ever arrive, before turning them on:
       </p>
       <ul>

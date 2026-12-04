@@ -103,7 +103,7 @@ export function ProfileTierLists({
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `heiki-backup-tierlists-${username}.json`;
+      a.download = `panori-backup-tierlists-${username}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

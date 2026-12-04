@@ -1,0 +1,779 @@
+/*
+ * Lo stile del sito dal 04/12/2026, verso revenue.ennead.cc (src/lib/direzione.ts, DESIGN.md).
+ * E' nato come prova dietro un interruttore (`?direzione=nuova|oggi`), tolto lo stesso giorno
+ * quando l'utente ha detto «vai finisci». Ogni regola sta ancora sotto
+ * `:root[data-direzione="nuova"]`, attributo ormai sempre acceso sull'<html>: e' quello che
+ * le fa pesare piu' di pulito.css, che resta sotto come base. Con lui i fogli
+ * direzione-ricerca.css (la ricerca rapida), direzione-squadra.css (tier list e Squadra) e
+ * direzione-attese.css (sagome di caricamento e stati vuoti).
+ *
+ * I quattro tratti scelti dall'utente:
+ *   - immagini in testa: il cut-in nitido sfuma ai bordi invece di stare in un quadrato. Lo
+ *     sfondo sfocato col cut-in e la card accanto al nome sono stati provati e tolti il 04/12
+ *   - riquadri arrotondati: i dati in pannelli con bordo sottile, raggio 12, fondo appena
+ *     piu' chiaro della pagina; le immagini 8, i comandi 6
+ *   - titoli calmi: Archivo in tondo, 700, larghezza piena; le etichette dei dati piccole,
+ *     maiuscole e spaziate
+ *   - comandi a pillola: la scelta e' un fondo piu' chiaro con un bordo chiaro, non il
+ *     blocco bianco; il bianco pieno resta all'azione principale
+ *
+ * E gli elementi presi da Collect UI (04/12, domande all'utente): stile «rifinito», la vetrina
+ * delle uscite nella pagina del gioco, l'anteprima degli eroi al passaggio, la barra laterale
+ * con aperto solo il gruppo corrente, stati vuoti e attese disegnati, movimento misurato.
+ *
+ * Resta tutto il resto: nessun colore d'interfaccia (il colore e' dell'arte, delle icone e
+ * dei testi del gioco), niente ombre, le card degli eroi entro i 120 px veri.
+ */
+
+/* ---------------------------------------------------------------- colori -- */
+
+/* solo il Classico: gli altri temi hanno la loro tavolozza, e qui cambiano solo le forme */
+:root[data-direzione="nuova"][data-theme="classico"] {
+  --color-paper: #0a0a0a;
+  --color-paper-2: #0a0a0a;
+  --color-paper-3: #171717;
+  --color-ink: #fafafa;
+  --color-ink-2: #d4d4d4;
+  --color-ink-3: #a3a3a3;
+  --color-rule: #262626;
+  --color-rule-2: #1c1c1c;
+}
+:root[data-direzione="nuova"] {
+  /* il pannello: appena piu' chiaro della pagina, ricavato dal tema come la piastra */
+  --pannello: color-mix(in srgb, var(--color-ink) 3%, var(--color-paper));
+  /* `rounded-card` (campi, griglie dei numeri, immagini incorniciate) */
+  --radius-card: 8px;
+}
+
+/* ----------------------------------------------------------------- testo -- */
+
+:root[data-direzione="nuova"] h1.p5-title {
+  font-size: clamp(30px, 1.6vw + 14px, 44px);
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+  text-transform: none;
+}
+/* i titoli di sezione e dei riquadri: un gradino sotto, sempre in tondo */
+:root[data-direzione="nuova"] .p5-title:not(h1) {
+  font-weight: 700;
+  letter-spacing: -0.016em;
+}
+/*
+ * Le etichette dei dati (`eyebrow` di ui.tsx): piccole, maiuscole, spaziate e grigie, come
+ * nel riferimento («RELEASE DATE»). Dicono di cosa e' il valore sotto, e cosi' non gli fanno
+ * concorrenza. Lo stile pulito le aveva rimesse in tondo: qui il maiuscolo torna, solo per loro
+ */
+:root[data-direzione="nuova"] .uppercase.tracking-\[0\.06em\] {
+  font-size: 11px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- pannelli -- */
+
+/*
+ * I riquadri tornano scatole: bordo sottile, raggio 12, fondo appena piu' chiaro. Nello stile
+ * pulito erano un filetto in cima (e il primo della colonna nemmeno quello)
+ */
+:root[data-direzione="nuova"] .p5-corner:not(.stage),
+:root[data-direzione="nuova"] .p5-corner:not(.stage):first-child,
+:root[data-direzione="nuova"] section.rounded-card {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: var(--pannello);
+}
+/* niente scatole dentro le scatole: dentro un pannello lo stacco torna il filetto */
+:root[data-direzione="nuova"] :is(.p5-corner:not(.stage), section.rounded-card) :is(.p5-corner:not(.stage), section.rounded-card) {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+}
+
+/* ---------------------------------------------------------------- comandi -- */
+
+:root[data-direzione="nuova"] .p5-btn,
+:root[data-direzione="nuova"] .rank-chip {
+  border-radius: 6px;
+}
+/*
+ * La scelta (chipColors di ui.tsx): un fondo piu' chiaro con un bordo chiaro, non il blocco
+ * bianco. Si distingue dal passaggio per il bordo e per il testo pieno
+ */
+:root[data-direzione="nuova"] [class~="shadow-[inset_0_0_0_2px_var(--color-ink)]"] {
+  --btn-bg: var(--color-piastra-forte);
+  --btn-fg: var(--color-ink);
+  --btn-hi: var(--color-piastra-forte);
+  --btn-hi-fg: var(--color-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+}
+/* la stessa scelta dove il blocco bianco e' scritto direttamente: it | en, la barra del telefono */
+:root[data-direzione="nuova"] .bg-select:is([class~="shadow-[inset_0_0_0_2px_var(--color-ink)]"], [aria-current]) {
+  background: var(--color-piastra-forte);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+}
+
+/* -------------------------------------------------------- intestazione -- */
+
+:root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  color: var(--color-ink-2);
+}
+:root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate:hover {
+  background: color-mix(in srgb, var(--color-ink) 11%, transparent);
+}
+:root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate kbd {
+  border-radius: 4px;
+}
+
+/* «Iscriviti»: nell'intestazione non e' il principale (pulito.css), ma il filetto deve vedersi */
+:root[data-direzione="nuova"] header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+/* ------------------------------------------------------- barra laterale -- */
+
+/* dove sei: lo stesso fondo piu' chiaro della scelta, al posto del blocco bianco */
+:root[data-direzione="nuova"] .p5-menu-item::before {
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .p5-menu-item[aria-current="page"] {
+  color: var(--color-ink);
+}
+:root[data-direzione="nuova"] .p5-menu-item[aria-current="page"]::before {
+  background: var(--color-piastra-forte);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+:root[data-direzione="nuova"] .sezione-titolo {
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .sezione-titolo[aria-current],
+:root[data-direzione="nuova"] .sezione-titolo[aria-current]:hover {
+  background: var(--color-piastra-forte);
+  color: var(--color-ink);
+}
+
+/* ------------------------------------------------------ testa della scheda -- */
+
+/*
+ * La testa bassa (04/12, scelta dell'utente fra quattro proposte): il nome sta nel flusso e il
+ * palco lo segue, cosi' sopra il nome non resta il grande vuoto nero che c'era con l'altezza
+ * fissa. Il cut-in sta a sinistra del nome, come l'icona di un gioco nella sua pagina: quadrato,
+ * nitido, angoli da 8, sfumato dove il file e' tagliato. Prima, nello stesso posto, c'era la card
+ * dell'eroe col cut-in grande a destra; l'utente: «cut in a sinistra, deve sostituire il
+ * quadrato». La card e' stata tolta anche dal markup quando la direzione e' diventata il sito.
+ * Sul telefono resta com'era: li' il cut-in sta in cima a tutta larghezza.
+ * Solo la scheda (`article.group/scheda`): gli altri palchi (la home, i compleanni) hanno
+ * l'illustrazione intera e tengono la loro targa sopra la figura.
+ */
+@media (min-width: 640px) {
+  :root[data-direzione="nuova"] article.group\/scheda .stage--hero {
+    --icona-eroe: 168px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 0;
+  }
+  :root[data-direzione="nuova"] article.group\/scheda .stage--hero .stage-plate {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    min-height: calc(var(--icona-eroe) + 34px);
+    max-width: min(94%, 1040px);
+    padding: 20px 0 14px calc(var(--icona-eroe) + 26px);
+    align-content: end;
+  }
+  /* gli LR hanno UR | LR in alto a sinistra: la targa gli lascia il posto */
+  :root[data-direzione="nuova"] header.mb-5 > .relative:has(> .absolute.left-3) .stage--hero .stage-plate {
+    min-height: calc(var(--icona-eroe) + 74px);
+    padding-top: 60px;
+  }
+  /*
+   * Le frecce dell'eroe prima e dopo salgono sulla riga delle briciole, a destra: col cut-in
+   * piccolo gli coprivano un angolo (i capelli, un'elsa)
+   */
+  :root[data-direzione="nuova"] header.mb-5 nav.absolute {
+    top: -42px;
+  }
+  /*
+   * Il cut-in come icona: in basso a sinistra, accanto a epiteto e nome. Senza filetto (04/12:
+   * «non mi piace il bordo»): lo stacco lo fanno gli angoli e l'immagine stessa. I file del gioco
+   * sono tagliati dritti in basso (376 su 381) e spesso a destra (324): senza cornice il taglio si
+   * vedeva sulle figure a sfondo trasparente (Joker), quindi li' l'immagine sfuma nel nero
+   */
+  :root[data-direzione="nuova"] article.group\/scheda .stage--hero .stage-figure--cutin {
+    top: auto;
+    right: auto;
+    bottom: 14px;
+    left: 0;
+    width: var(--icona-eroe);
+    height: var(--icona-eroe);
+    overflow: hidden;
+    border-radius: 8px;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 30%), linear-gradient(to left, transparent, #000 14%);
+    mask-image: linear-gradient(to top, transparent, #000 30%), linear-gradient(to left, transparent, #000 14%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  /* la parola piu' lunga decide ancora la misura: a larghezza piena una lettera e' circa 0,6 em */
+  :root[data-direzione="nuova"] article.group\/scheda .stage--hero .stage-name {
+    font-size: min(clamp(34px, 2.6vw + 12px, 60px), calc((100cqi - var(--icona-eroe) - 60px) / (var(--name-chars) * 0.6)));
+  }
+}
+/* niente base scura sotto il nome: il cut-in sfuma da se' (la maschera qui sotto) */
+:root[data-direzione="nuova"] article.group\/scheda .stage--hero::after {
+  content: none;
+}
+:root[data-direzione="nuova"] article.group\/scheda .stage--hero .stage-figure::before {
+  content: none;
+}
+:root[data-direzione="nuova"] .stage-name {
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  text-transform: none;
+  text-shadow: none;
+}
+:root[data-direzione="nuova"] .stage-epithet {
+  color: var(--color-ink-2);
+  font-size: 16px;
+}
+
+/*
+ * I dati dell'eroe: una riga attaccata al nome, senza riquadro. In un pannello loro (provato e
+ * tolto il 04/12) sotto il nome si impilavano tre strisce staccate da spazi uguali, dati, schede
+ * e pannelli: lo schema delle schede che galleggiano. Le etichette in maiuscolo piccolo bastano
+ * a dire che e' un'altra cosa dal nome
+ */
+:root[data-direzione="nuova"] .fascia-dati {
+  margin-top: 14px;
+}
+/* le schede subito sotto: il filetto della barra chiude la testa, e i pannelli partono vicini */
+:root[data-direzione="nuova"] article.group\/scheda > header {
+  margin-bottom: 12px;
+}
+:root[data-direzione="nuova"] #schede > [role="radiogroup"] {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 639px) {
+  :root[data-direzione="nuova"] .stage-figure--cutin {
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 14%), linear-gradient(to top, transparent, #000 34%);
+    mask-image: linear-gradient(to left, transparent, #000 14%), linear-gradient(to top, transparent, #000 34%);
+  }
+  :root[data-direzione="nuova"] article.group\/scheda .stage--hero .stage-name {
+    font-size: min(clamp(30px, 8vw, 40px), calc((100cqi - 32px) / (var(--name-chars) * 0.6)));
+  }
+}
+
+/*
+ * Gli altri palchi grandi (la home, i compleanni) sul telefono: la targa sta sopra la figura, e
+ * un titolo lungo («Ogni eroe di Grand Cross, con i numeri presi dal gioco», quattro righe)
+ * usciva dal velo scuro (58%, pulito.css) e finiva bianco sulle ali chiare. Il velo sale
+ * quasi fino al volto, che la figura tiene nella parte alta.
+ */
+@media (max-width: 639px) {
+  :root[data-direzione="nuova"] .stage--hero:not(article.group\/scheda .stage--hero)::after {
+    height: 82%;
+    background: linear-gradient(
+      to top,
+      var(--color-paper) 40%,
+      color-mix(in srgb, var(--color-paper) 72%, transparent) 64%,
+      transparent
+    );
+  }
+}
+
+/* ------------------------------------------------- vetrina della pagina del gioco -- */
+
+/*
+ * Le ultime uscite una alla volta (vetrina-uscite.tsx, scelta del 04/12 fra gli elementi di
+ * Collect UI). Il pannello e' quello dei dati: bordo sottile, raggio 12. L'illustrazione
+ * scontornata sta a destra col volto sempre alla stessa altezza (le coordinate del volto
+ * da HeroAssets, come il palco) e sfuma nel fondo in basso e verso il testo. Dietro niente:
+ * l'alone col colore dell'attributo della prima versione e' stato tolto alla revisione finale
+ * (04/12), era della stessa famiglia dell'atmosfera che l'utente aveva fatto togliere.
+ */
+:root[data-direzione="nuova"] .vetrina-titolo {
+  margin: 0 0 16px;
+}
+:root[data-direzione="nuova"] .vetrina {
+  --h: clamp(320px, 15vw + 100px, 420px);
+}
+:root[data-direzione="nuova"] .vetrina-cornice {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+  background: var(--pannello);
+}
+:root[data-direzione="nuova"] .vetrina-binario {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+:root[data-direzione="nuova"] .vetrina-binario::-webkit-scrollbar {
+  display: none;
+}
+:root[data-direzione="nuova"] .vetrina-binario:focus-visible {
+  outline: 2px solid var(--color-ink-3);
+  outline-offset: -2px;
+}
+:root[data-direzione="nuova"] .vetrina-diapositiva {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+:root[data-direzione="nuova"] .vetrina-scena {
+  position: relative;
+  isolation: isolate;
+  height: var(--h);
+  overflow: hidden;
+}
+/* il testo sta sul fondo pulito: l'illustrazione sfuma da quella parte */
+:root[data-direzione="nuova"] .vetrina-scena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, var(--pannello) 20%, color-mix(in srgb, var(--pannello) 70%, transparent) 38%, transparent 60%);
+  pointer-events: none;
+}
+:root[data-direzione="nuova"] .vetrina-figura {
+  position: absolute;
+  z-index: -1;
+  width: calc(var(--h) * 1.4);
+  aspect-ratio: 1;
+  top: calc(var(--h) * 0.3 - var(--fy) * var(--h) * 1.4);
+  left: calc(70% - var(--fx) * var(--h) * 1.4);
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 28%);
+  mask-image: linear-gradient(to top, transparent, #000 28%);
+}
+:root[data-direzione="nuova"] .vetrina-testo {
+  position: absolute;
+  z-index: 1;
+  left: 36px;
+  bottom: 32px;
+  max-width: min(48%, 560px);
+}
+:root[data-direzione="nuova"] .vetrina-data {
+  margin: 0;
+  color: var(--color-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-direzione="nuova"] .vetrina-nome {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  /* mai sopra l'h1 della pagina (44): il titolo e' il gioco, la diapositiva e' una sua uscita */
+  font-size: clamp(30px, 1.6vw + 12px, 42px);
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.02;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+:root[data-direzione="nuova"] .vetrina-epiteto {
+  margin: 8px 0 0;
+  color: var(--color-ink-2);
+  font-size: 16px;
+}
+:root[data-direzione="nuova"] .vetrina-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 20px;
+}
+:root[data-direzione="nuova"] .vetrina-insieme {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-ink-2);
+  font-size: 13px;
+}
+:root[data-direzione="nuova"] .vetrina-insieme ul {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:root[data-direzione="nuova"] .vetrina-insieme a {
+  display: block;
+  border-radius: 6px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-direzione="nuova"] .vetrina-insieme img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root[data-direzione="nuova"] .vetrina-insieme a:hover {
+    transform: translateY(-2px);
+  }
+}
+:root[data-direzione="nuova"] .vetrina-frecce {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+:root[data-direzione="nuova"] .vetrina-conto {
+  margin-right: 8px;
+  color: var(--color-ink-3);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-direzione="nuova"] .vetrina-freccia {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease-out,
+    opacity 160ms ease-out;
+}
+:root[data-direzione="nuova"] .vetrina-freccia:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+:root[data-direzione="nuova"] .vetrina-freccia:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+:root[data-direzione="nuova"] .vetrina-anteprime {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+:root[data-direzione="nuova"] .vetrina-anteprima {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 5px 5px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink-3);
+  cursor: pointer;
+  opacity: 0.55;
+  transition:
+    opacity 160ms ease-out,
+    background-color 160ms ease-out,
+    box-shadow 160ms ease-out;
+}
+:root[data-direzione="nuova"] .vetrina-anteprima:hover {
+  opacity: 0.9;
+}
+:root[data-direzione="nuova"] .vetrina-anteprima[aria-current] {
+  opacity: 1;
+  background: var(--color-piastra-forte);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  color: var(--color-ink);
+}
+:root[data-direzione="nuova"] .vetrina-anteprima:focus-visible {
+  outline: 2px solid var(--color-ink-3);
+  outline-offset: 1px;
+}
+:root[data-direzione="nuova"] .vetrina-anteprima-img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .vetrina-anteprima-data {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+/* sul telefono la figura sta in alto al centro, il testo sotto sul fondo che sale */
+@media (max-width: 639px) {
+  :root[data-direzione="nuova"] .vetrina {
+    --h: 470px;
+  }
+  :root[data-direzione="nuova"] .vetrina-figura {
+    width: calc(var(--h) * 1.05);
+    top: calc(var(--h) * 0.26 - var(--fy) * var(--h) * 1.05);
+    left: calc(50% - var(--fx) * var(--h) * 1.05);
+  }
+  :root[data-direzione="nuova"] .vetrina-scena::after {
+    background: linear-gradient(0deg, var(--pannello) 34%, color-mix(in srgb, var(--pannello) 70%, transparent) 50%, transparent 70%);
+  }
+  :root[data-direzione="nuova"] .vetrina-testo {
+    left: 18px;
+    right: 18px;
+    bottom: 20px;
+    max-width: none;
+  }
+  :root[data-direzione="nuova"] .vetrina-nome {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  :root[data-direzione="nuova"] .vetrina-frecce {
+    top: 14px;
+    right: 14px;
+    bottom: auto;
+  }
+  /* sopra l'arte chiara le frecce hanno un fondo loro, e al pollice 44 px; la posizione la dicono le anteprime */
+  :root[data-direzione="nuova"] .vetrina-freccia {
+    width: 44px;
+    height: 44px;
+    background: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  }
+  :root[data-direzione="nuova"] .vetrina-conto {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- anteprima degli eroi -- */
+
+/*
+ * La piccola scheda al passaggio del mouse (hero-preview.tsx). Galleggia sopra la pagina:
+ * la separa un bordo piu' chiaro e un fondo un gradino sopra il pannello, non un'ombra
+ * (in questa direzione non ce ne sono). Entra scivolando di pochi pixel dalla card.
+ */
+:root[data-direzione="nuova"] .anteprima-eroe {
+  position: fixed;
+  z-index: 30;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 12px;
+  background: var(--color-paper-3, #171717);
+  pointer-events: none;
+  animation: anteprima-entra 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-direzione="nuova"] .anteprima-eroe[data-lato="destra"] {
+  --entrata: -6px;
+}
+:root[data-direzione="nuova"] .anteprima-eroe[data-lato="sinistra"] {
+  --entrata: 6px;
+}
+@keyframes anteprima-entra {
+  from {
+    opacity: 0;
+    translate: var(--entrata, 0) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-direzione="nuova"] .anteprima-eroe {
+    --entrata: 0;
+  }
+}
+:root[data-direzione="nuova"] .anteprima-testa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+:root[data-direzione="nuova"] .anteprima-ritratto {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+}
+:root[data-direzione="nuova"] .anteprima-nome {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.2;
+}
+:root[data-direzione="nuova"] .anteprima-epiteto {
+  margin: 3px 0 0;
+  color: var(--color-ink-2);
+  font-size: 13px;
+  line-height: 1.3;
+}
+:root[data-direzione="nuova"] .anteprima-dati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-rule);
+}
+:root[data-direzione="nuova"] .anteprima-dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-ink);
+  font-size: 13px;
+}
+:root[data-direzione="nuova"] .anteprima-uscita {
+  margin: 8px 0 0;
+  color: var(--color-ink-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-direzione="nuova"] .anteprima-uscita--lr {
+  margin-top: 2px;
+}
+
+/* ------------------------------------------------- niente vetro, niente ombre -- */
+
+/*
+ * Dalla revisione finale del 04/12: restavano tre barre semitrasparenti con la sfocatura dietro
+ * (la barra in basso del telefono, i numeri fermi del calcolatore, la barra dell'editor delle
+ * strategie) e tre ombre (l'ombra dura sfalsata sulla carta artefatto, l'alone sulle stelle
+ * del voto, l'alone rosso sui rombi dei ranghi al passaggio). L'utente ha tolto le sfocature e
+ * la direzione non ha ombre: fondo pieno e filetto neutro; il passaggio sui ranghi resta detto
+ * dal pulsante che si alza e dall'insegna che cresce.
+ */
+:root[data-direzione="nuova"] .backdrop-blur {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: var(--color-paper);
+  border-top-color: var(--color-rule);
+}
+:root[data-direzione="nuova"] [class*="drop-shadow(7px_7px_0"],
+:root[data-direzione="nuova"] [class*="drop-shadow-[0_0_5px"] {
+  filter: none;
+}
+@media (hover: hover) {
+  :root[data-direzione="nuova"] .rank-chip:hover img {
+    filter: none;
+  }
+}
+
+/* sotto un titolo grande di palco (la home) la riga «Ultima uscita» non si attacca alle lettere */
+:root[data-direzione="nuova"] .stage-plate .stage-note {
+  margin-top: 16px;
+}
+@media (max-width: 639px) {
+  :root[data-direzione="nuova"] .stage-plate .stage-note {
+    margin-top: 12px;
+  }
+}
+
+/* ------------------------------------------------------------- endgame -- */
+
+/*
+ * Le card degli indici dell'Endgame (Scontri finali, Bestie, Caverna) e il palco col fondale
+ * (Divinita' Suprema) prendono il pannello della direzione: raggio 12, bordo sottile. La riga
+ * piccola (l'elenco accanto al boss) e' un comando: raggio 8. Dove sei e' la scelta della
+ * direzione, non il blocco bianco.
+ */
+:root[data-direzione="nuova"] .endgame-card {
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+}
+:root[data-direzione="nuova"] .endgame-card--riga {
+  border-radius: 8px;
+}
+:root[data-direzione="nuova"] .endgame-card--riga img {
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .endgame-card.bg-select {
+  background: var(--color-piastra-forte);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  color: var(--color-ink);
+}
+:root[data-direzione="nuova"] .endgame-palco[data-fondale] {
+  border: 1px solid var(--color-rule);
+  border-radius: 12px;
+}
+
+/* ------------------------------------------------------------- movimento -- */
+
+/*
+ * Il movimento «misurato» scelto il 04/12: si muove solo quello che risponde a chi legge.
+ *
+ * Il filo sotto le schede dell'eroe corre da una scheda all'altra (hero-tabs-filo.tsx).
+ * Quando c'e', il filo fermo sotto l'etichetta accesa (pulito.css) si spegne.
+ */
+:root[data-direzione="nuova"] #schede > [role="radiogroup"][data-filo] > label {
+  box-shadow: none;
+}
+:root[data-direzione="nuova"] .schede-filo {
+  display: none;
+}
+:root[data-direzione="nuova"] [data-filo] > .schede-filo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--color-ink);
+  pointer-events: none;
+}
+:root[data-direzione="nuova"] [data-filo] > .schede-filo[data-pronto] {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* sul telefono la barra non e' ferma in alto: il filo si misura da lei */
+@media (max-width: 639px) {
+  :root[data-direzione="nuova"] #schede > [role="radiogroup"][data-filo] {
+    position: relative;
+  }
+}
+
+/*
+ * Cambiando pagina il contenuto nuovo entra con una dissolvenza breve: la <main> della pagina
+ * e' un elemento nuovo, e l'animazione parte da sola. Niente riempimento finale: finita, non
+ * resta niente (un'opacita' ferma creerebbe un contesto di sovrapposizione). Cambiando solo
+ * eroe la pagina resta la stessa <main> e non lampeggia.
+ */
+:root[data-direzione="nuova"] #contenuto main {
+  animation: pagina-entra 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pagina-entra {
+  from {
+    opacity: 0.4;
+  }
+}
+
+/*
+ * I pannelli che si aprono sopra la pagina (il menu del profilo, i temi, le parole blu
+ * delle abilita'): entrano scendendo di 4 px invece di comparire di colpo. Il browser li
+ * apre e li chiude da se' (popover), qui c'e' solo l'entrata.
+ */
+:root[data-direzione="nuova"] [popover]:popover-open {
+  animation: pannello-apre 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes pannello-apre {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-direzione="nuova"] [popover]:popover-open {
+    animation-name: pagina-entra;
+  }
+  :root[data-direzione="nuova"] [data-filo] > .schede-filo[data-pronto] {
+    transition: none;
+  }
+  :root[data-direzione="nuova"] #contenuto main {
+    animation: none;
+  }
+}

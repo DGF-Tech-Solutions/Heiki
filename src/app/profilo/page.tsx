@@ -16,7 +16,7 @@ import { rem } from "@/lib/rem";
 const TESTI = testi({
   it: {
     titoloPagina: "Il tuo profilo",
-    descrizione: "Il tuo profilo su Heiki: i tuoi giochi, l'account di ogni gioco e il box degli eroi.",
+    descrizione: "Il tuo profilo su Panori: i tuoi giochi, l'account di ogni gioco e il box degli eroi.",
     paginaPubblica: "La tua pagina pubblica",
     personalizza: "Personalizza",
     impostazioni: "Impostazioni dell'account",
@@ -36,7 +36,7 @@ const TESTI = testi({
   },
   en: {
     titoloPagina: "Your profile",
-    descrizione: "Your Heiki profile: your games, the account for each game and your hero box.",
+    descrizione: "Your Panori profile: your games, the account for each game and your hero box.",
     paginaPubblica: "Your public page",
     personalizza: "Customize",
     impostazioni: "Account settings",

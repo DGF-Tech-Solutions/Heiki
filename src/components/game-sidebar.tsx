@@ -4,13 +4,15 @@
  * Barra laterale del gioco, con le sezioni che si aprono e si chiudono (06/11).
  *
  * Sostituisce la fila di voci in alto: con i gruppi la navigazione cresce senza
- * essere ripensata. Di partenza tutto aperto: chiudere e' una scelta di chi legge, non
- * del sito.
+ * essere ripensata. Fino al 04/12 di partenza era tutto aperto, e le sezioni chiuse da chi
+ * legge si ricordavano in un cookie: sette gruppi aperti facevano una barra piu' alta della
+ * pagina. Dal 04/12 (scelta dell'utente fra gli elementi di Collect UI, «barra laterale piu'
+ * leggera») e' aperto solo il gruppo della pagina in cui sei; gli altri si aprono con un
+ * clic, e le scelte valgono finche' non cambi pagina: alla pagina dopo torna aperto solo il
+ * suo gruppo. Niente cookie: il gruppo giusto lo sa gia' il primo disegno dal percorso.
  *
- * La scelta sta in SezioniProvider, una sola per la barra del computer e per il menu del
- * telefono, e si ricorda in un cookie invece che nel localStorage: lo legge il layout sul
- * server, e il primo disegno ha gia' le sezioni giuste. Col localStorage a ogni
- * caricamento si vedrebbero tutte aperte e poi le chiuse richiudersi.
+ * Lo stato sta in SezioniProvider, uno solo per la barra del computer e per il menu del
+ * telefono.
  *
  * Una sezione si riconosce dal percorso della sua prima voce: il nome cambia con la
  * lingua, e la posizione con un riordino del menu.
@@ -34,30 +36,43 @@ const TESTI = testi({
   en: { sezioni: "Game sections" },
 });
 
-const SezioniContext = createContext<{ chiuse: ReadonlySet<string>; alterna: (chiave: string) => void }>({
-  chiuse: new Set(),
+const SezioniContext = createContext<{
+  chiusa: (chiave: string, dentro: boolean) => boolean;
+  alterna: (chiave: string, dentro: boolean) => void;
+}>({
+  chiusa: () => false,
   alterna: () => {},
 });
 
-export function SezioniProvider({
-  cookie,
-  chiuse: iniziali,
-  children,
-}: {
-  cookie: string;
-  chiuse: readonly string[];
-  children: React.ReactNode;
-}) {
-  const [chiuse, setChiuse] = useState<ReadonlySet<string>>(() => new Set(iniziali));
+export function SezioniProvider({ children }: { children: React.ReactNode }) {
+  // i gruppi aperti a mano e quello della pagina chiuso a mano, finche' non si cambia pagina
+  const [aperteQui, setAperteQui] = useState<ReadonlySet<string>>(() => new Set());
+  const [chiuseQui, setChiuseQui] = useState<ReadonlySet<string>>(() => new Set());
+  const pathname = usePathname();
+  useEffect(() => {
+    setAperteQui(new Set());
+    setChiuseQui(new Set());
+  }, [pathname]);
 
-  function alterna(chiave: string) {
-    const nuove = new Set(chiuse);
-    if (!nuove.delete(chiave)) nuove.add(chiave);
-    setChiuse(nuove);
-    document.cookie = `${cookie}=${encodeURIComponent([...nuove].join(" "))}; path=/; max-age=31536000; samesite=lax`;
+  function chiusa(chiave: string, dentro: boolean): boolean {
+    return chiuseQui.has(chiave) || (!dentro && !aperteQui.has(chiave));
   }
 
-  return <SezioniContext.Provider value={{ chiuse, alterna }}>{children}</SezioniContext.Provider>;
+  function alterna(chiave: string, dentro: boolean) {
+    const aperte = new Set(aperteQui);
+    const chiuseOra = new Set(chiuseQui);
+    if (chiusa(chiave, dentro)) {
+      aperte.add(chiave);
+      chiuseOra.delete(chiave);
+    } else {
+      aperte.delete(chiave);
+      chiuseOra.add(chiave);
+    }
+    setAperteQui(aperte);
+    setChiuseQui(chiuseOra);
+  }
+
+  return <SezioniContext.Provider value={{ chiusa, alterna }}>{children}</SezioniContext.Provider>;
 }
 
 export function GameSidebar({
@@ -72,7 +87,7 @@ export function GameSidebar({
 }) {
   const pathname = usePathname();
   const t = TESTI[useLocale()];
-  const { chiuse, alterna } = useContext(SezioniContext);
+  const { chiusa: eChiusa, alterna } = useContext(SezioniContext);
   const base = `/${game}`;
   // La voce attiva e' quella col percorso PIU' LUNGO che contiene la pagina: in «I tuoi
   // eroi» anche «Il mio account» ne era l'inizio, e si accendevano tutte e due (10/10). La
@@ -98,8 +113,8 @@ export function GameSidebar({
     <nav ref={nav} aria-label={t.sezioni} className="barra-sezioni">
       {groups.map((group, indice) => {
         const chiave = group.items[0]?.path ?? group.label;
-        const chiusa = chiuse.has(chiave);
         const dentro = group.items.some((item) => item.href === activeHref);
+        const chiusa = eChiusa(chiave, dentro);
         const voci = `${dove}-sezione-${indice}`;
 
         return (
@@ -111,7 +126,7 @@ export function GameSidebar({
               aria-expanded={!chiusa}
               aria-controls={voci}
               aria-current={chiusa && dentro ? "location" : undefined}
-              onClick={() => alterna(chiave)}
+              onClick={() => alterna(chiave, dentro)}
             >
               <span>{group.label}</span>
               <IconChevronDown size={13} className="sezione-freccia" aria-hidden />

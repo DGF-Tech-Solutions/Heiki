@@ -58,7 +58,7 @@ import type { TeamSimLoaded } from "@/lib/games/grand-cross/team-sim-load";
 import type { SimContext } from "@/lib/games/team-sim";
 import type { TeamContent } from "@/lib/games/team-types";
 import { useLocale } from "@/lib/i18n/client";
-import { inLingua } from "@/lib/i18n/locale";
+import { inLingua, testi } from "@/lib/i18n/locale";
 import { TeamReport } from "./team-report";
 import { numberLines, slotLabel, TESTI, type BuilderData, type BuilderHero, type Texts } from "./team-labels";
 import { moveLegacyStorage } from "@/lib/legacy-storage";
@@ -103,6 +103,15 @@ function sentencesOfChange(s: Suggestion, change: PassiveChange): number[] {
   return [...new Set(same.flatMap((c) => c.sentences))];
 }
 
+/*
+ * L'azione dei posti vuoti (04/12, direzione-squadra.css): «Scegli» da solo, sotto un «+»,
+ * non diceva cosa si sceglie. Vale per i posti in campo e per gli associati.
+ */
+const VUOTO = testi({
+  it: { scegliEroe: "Scegli un eroe" },
+  en: { scegliEroe: "Choose a hero" },
+});
+
 type Picking = { readonly kind: "main" | "associate"; readonly slot: number };
 /** l'ultimo eroe messo in un posto: solo lui entra col taglio del palco */
 type Placed = Picking & { readonly hero: string };
@@ -110,6 +119,7 @@ type Placed = Picking & { readonly hero: string };
 export function TeamBuilder({ data }: { data: BuilderData }) {
   const locale = useLocale();
   const t = TESTI[locale];
+  const vuoto = VUOTO[locale];
   // La squadra di partenza dall'indirizzo di adesso, non da un valore passato
   // dalla pagina: fino all'11/10, tornando con Indietro, Next ridisegnava la
   // pagina com'era arrivata dal server, e la squadra di allora si riscriveva
@@ -279,7 +289,7 @@ export function TeamBuilder({ data }: { data: BuilderData }) {
                   hero={main}
                   state={mainActive ? "active" : slot === next ? "next" : undefined}
                   enter={isPlaced("main", slot, main?.id)}
-                  empty={<ChooseMark text={t.scegli} strong={mainActive || slot === next} />}
+                  empty={<ChooseMark text={vuoto.scegliEroe} strong={mainActive || slot === next} />}
                 />
               </Slot>
               <Slot
@@ -295,7 +305,7 @@ export function TeamBuilder({ data }: { data: BuilderData }) {
                   game={data.game}
                   label={t.associato}
                   hero={associate}
-                  emptyText={t.scegli}
+                  emptyText={vuoto.scegliEroe}
                   choosable
                   active={associateActive}
                   enter={isPlaced("associate", slot, associate?.id)}
@@ -499,7 +509,9 @@ function Controls({
 /**
  * Un posto che si sceglie: tutto il posto e' il pulsante (si centra col
  * pollice), e accanto, fuori dal pulsante, la croce per togliere l'eroe.
- * L'aspetto lo da' chi sta dentro (PartyPanel, AssociateStrip).
+ * L'aspetto lo da' chi sta dentro (PartyPanel, AssociateStrip). Col posto pieno
+ * il pulsante porta `data-anteprima-eroe` (04/12): non e' un link alla scheda,
+ * e senza l'attributo l'anteprima al passaggio (hero-preview.tsx) non lo vede.
  */
 function Slot({
   t,
@@ -527,6 +539,7 @@ function Slot({
         onClick={onPick}
         aria-label={hero ? `${t.cambia}: ${hero.name}` : label}
         aria-pressed={active}
+        data-anteprima-eroe={hero?.id}
         className="group block h-full w-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {children}
@@ -702,7 +715,7 @@ function Picker({
       className="p5-corner mt-5 max-w-[1100px] scroll-mt-24 border border-rule border-t-[3px] border-t-mark bg-paper-2 p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="m-0 font-display text-[20px] leading-tight font-black uppercase [font-variation-settings:'wdth'_80]">{title}</h3>
+        <h3 className="squadra-titolo m-0 font-display text-[20px] leading-tight font-black uppercase [font-variation-settings:'wdth'_80]">{title}</h3>
         <button type="button" onClick={onClose} className={buttonClass("ghost", "sm")}>
           <IconClose size={14} />
           {t.chiudi}
@@ -729,19 +742,20 @@ function Picker({
                 const lasting = s.numbersLasting ? numberLines(s.numbersLasting, s.hero, t, locale) : [];
                 const sameLasting = JSON.stringify(lasting) === JSON.stringify(numbers);
                 return (
-                  <li key={s.hero} className="border border-rule bg-paper">
+                  <li key={s.hero} className="squadra-consiglio border border-rule bg-paper">
                     <button
                       type="button"
                       onClick={() => onPlace(s.hero)}
+                      data-anteprima-eroe={hero.id}
                       className="group flex w-full cursor-pointer items-center gap-2.5 p-1.5 text-left text-ink transition-colors hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- card gia' pronte */}
-                      <img src={heroCardSrc(data.game, hero.id)} alt="" width={44} style={{ width: rem(44) }} height={44} className="shrink-0" />
+                      <img src={heroCardSrc(data.game, hero.id)} alt="" width={44} style={{ width: rem(44) }} height={44} className="squadra-ritratto shrink-0" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[12px] text-ink-3" style={hero.color ? { color: hero.color } : undefined}>
                           {hero.epithet}
                         </span>
-                        <span className="block truncate font-display text-[13px] font-black uppercase [font-variation-settings:'wdth'_80] group-hover:text-brand-deep">{hero.name}</span>
+                        <span className="squadra-nome-scelta block truncate font-display text-[13px] font-black uppercase [font-variation-settings:'wdth'_80] group-hover:text-brand-deep">{hero.name}</span>
                       </span>
                     </button>
                     <ul className="m-0 list-none border-t border-rule px-2 py-1.5 text-[12px] leading-snug text-ink-2">
@@ -798,12 +812,13 @@ function Picker({
                     <button
                       type="button"
                       onClick={() => onPlace(id)}
-                      className="group flex w-full cursor-pointer items-center gap-2.5 border border-rule bg-paper p-1.5 text-left text-ink transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2"
+                      data-anteprima-eroe={id}
+                      className="squadra-legame group flex w-full cursor-pointer items-center gap-2.5 border border-rule bg-paper p-1.5 text-left text-ink transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- card gia' pronte */}
-                      <img src={heroCardSrc(data.game, id)} alt="" width={44} style={{ width: rem(44) }} height={44} className="shrink-0" />
+                      <img src={heroCardSrc(data.game, id)} alt="" width={44} style={{ width: rem(44) }} height={44} className="squadra-ritratto shrink-0" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-display text-[13px] font-black uppercase [font-variation-settings:'wdth'_80] group-hover:text-brand-deep">{hero.name}</span>
+                        <span className="squadra-nome-scelta block truncate font-display text-[13px] font-black uppercase [font-variation-settings:'wdth'_80] group-hover:text-brand-deep">{hero.name}</span>
                         <span className="block truncate text-[12px] text-up">
                           {inLingua(data.fates.effects[effect]?.name, locale)}
                           {combined ? ` · ${t.combinato}` : ""}
@@ -850,6 +865,7 @@ function Picker({
             <button
               type="button"
               onClick={() => onPlace(hero.id)}
+              data-anteprima-eroe={hero.id}
               title={`${hero.epithet} ${hero.name}`}
               className="hero-card group block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-ink focus-visible:outline-2 focus-visible:outline-offset-2"
             >

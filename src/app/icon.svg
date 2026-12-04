@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Heiki">
-  <rect width="64" height="64" rx="8" fill="#0a0a0a"/>
-  <polygon points="0,50 42,0 64,0 22,64 0,64" fill="#666666"/>
-  <path d="M16 18h9v10h14V18h9v28h-9V35H25v11h-9V18z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Panori">
+  <defs><clipPath id="c"><circle cx="32.0" cy="32.0" r="22.80"/></clipPath></defs>
+  <circle cx="32.0" cy="32.0" r="30.0" fill="#B8701C"/>
+  <circle cx="32.0" cy="32.0" r="22.80" fill="#F4C552"/>
+  <path clip-path="url(#c)" d="M-36.21 -28.00l120.00 120.00M83.79 -28.00l-120.00 120.00M-19.79 -28.00l120.00 120.00M100.21 -28.00l-120.00 120.00" stroke="#C27A1E" stroke-width="3.90" stroke-linecap="round" fill="none"/>
 </svg>

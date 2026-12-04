@@ -21,7 +21,7 @@ import { getLocale } from "@/lib/i18n/server";
 
 const TESTI = testi({
   it: {
-    titoloPagina: "Heiki: schede, dati e community per i giochi gacha",
+    titoloPagina: "Panori: schede, dati e community per i giochi gacha",
     descrizione: (giochi: string): string =>
       `Schede degli eroi, tier list, squadre e calendario delle uscite di ${giochi}, con i numeri presi dal gioco.`,
     titolo: (giochi: string): string => `Ogni eroe di ${giochi}, con i numeri presi dal gioco`,
@@ -36,7 +36,7 @@ const TESTI = testi({
     community: "Community",
   },
   en: {
-    titoloPagina: "Heiki: hero pages, data and community for gacha games",
+    titoloPagina: "Panori: hero pages, data and community for gacha games",
     descrizione: (giochi: string): string =>
       `Hero pages, tier lists, teams and the release calendar for ${giochi}, with the numbers taken from the game.`,
     titolo: (giochi: string): string => `Every ${giochi} hero, with the numbers taken from the game`,

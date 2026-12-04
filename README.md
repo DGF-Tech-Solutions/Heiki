@@ -1,4 +1,4 @@
-# Heiki
+# Panori
 
 <p align="center">
   <strong>English</strong> · <a href="README.it.md">Italiano</a>
@@ -25,19 +25,19 @@
 
 ## Project Overview
 
-**Heiki** is an open-source, full-stack analytical platform and data engineering framework built to solve the systemic reliability and freshness problems found in competitive gaming wikis and theorycrafting tools.
+**Panori** is an open-source, full-stack analytical platform and data engineering framework built to solve the systemic reliability and freshness problems found in competitive gaming wikis and theorycrafting tools.
 
 In contemporary gacha games, mechanics, formulas, and balance patches are frequently undocumented or obfuscated. Most community resources depend on manual wiki entry, leading to delayed updates, transcription errors, and missing damage ceilings.
 
-Heiki bridges this gap by integrating a **reproducible client decryption and extraction pipeline** directly from the game client (AES-encrypted Unity asset bundles holding binary data tables, obfuscated localization files, and the obfuscated IL2CPP binary, read for table schemas and combat formulas). It transforms over 194,000 localized strings and hundreds of raw entity tables into certified, deterministic mathematical formulas and real-time interactive tools.
+Panori bridges this gap by integrating a **reproducible client decryption and extraction pipeline** directly from the game client (AES-encrypted Unity asset bundles holding binary data tables, obfuscated localization files, and the obfuscated IL2CPP binary, read for table schemas and combat formulas). It transforms over 194,000 localized strings and hundreds of raw entity tables into certified, deterministic mathematical formulas and real-time interactive tools.
 
 ---
 
 ## The Vision: A Unified Hub for Gacha Players
 
-Beyond raw data and datamined formulas, **Heiki is designed to be the ultimate central gathering point and collaborative hub for gacha players**. 
+Beyond raw data and datamined formulas, **Panori is designed to be the ultimate central gathering point and collaborative hub for gacha players**. 
 
-Gacha communities are traditionally fragmented across disparate channels: Discord servers with unsearchable pins, Reddit threads buried by algorithms, outdated static wikis, and scattered spreadsheets. Heiki reunites players under a modern, unified platform where they can:
+Gacha communities are traditionally fragmented across disparate channels: Discord servers with unsearchable pins, Reddit threads buried by algorithms, outdated static wikis, and scattered spreadsheets. Panori reunites players under a modern, unified platform where they can:
 
 - **Connect & Communicate**: Engage in constructive discussions on meta shifts, character potential, and game mechanics with transparent moderation and verified profiles.
 - **Share & Discover Team Compositions**: Publish, analyze, and rate optimal team formations for endgame boss battles, guild raids, and competitive PvP arenas, complete with gear presets, associate linkages, and tactical positioning.
@@ -56,7 +56,7 @@ We are currently finalizing the core feature set and polishing the **The Seven D
 - **Interactive Tooling**: Production-ready Tier List Maker (canvas export, cloud/JSON sync), community dual-mode ratings (PvE/PvP), and local-first Box tracking.
 
 ### Multi-Game Architecture & Upcoming Expansions
-Heiki is built from the ground up as a **multi-tenant, game-agnostic analytical platform**. Each title is encapsulated in its own domain module under `src/lib/games/` while sharing the core UI system, database infrastructure, authentication, and state management.
+Panori is built from the ground up as a **multi-tenant, game-agnostic analytical platform**. Each title is encapsulated in its own domain module under `src/lib/games/` while sharing the core UI system, database infrastructure, authentication, and state management.
 
 Once the 7DSGC module reaches final release stability, planned expansions include:
 1. **HoYoverse Ecosystem**:
@@ -80,7 +80,7 @@ Maintaining high-fidelity game data across live-service titles poses a massive o
 
 ### Automated Ingestion & Maintainer Pipeline (Roadmap)
 
-To sustain and scale this infrastructure without manual bottlenecks, Heiki is developing an **automated ingestion and maintenance pipeline**:
+To sustain and scale this infrastructure without manual bottlenecks, Panori is developing an **automated ingestion and maintenance pipeline**:
 
 - **Natural Language to Deterministic AST**: Parsing multi-paragraph skill texts into formal, typed TypeScript AST definitions, extracting exact buff categories, trigger conditions, and damage scaling formulas.
 - **Automated Client Patch Triage**: Running automated diff analysis on decrypted data tables between patch releases to draft technical changelogs, flag stealth adjustments, and scaffold initial Drizzle ORM schema migrations.

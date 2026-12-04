@@ -1,0 +1,282 @@
+/*
+ * Direzione del 04/12 (src/app/direzione-nuova.css, src/lib/direzione.ts): la parte "squadra".
+ * Ogni regola sotto :root[data-direzione="nuova"], come nel foglio principale.
+ *
+ * Due pagine: Squadra (team-builder.tsx coi posti di party-slot.tsx) e la tier list
+ * (tier-list-maker.tsx). Gli agganci sono classi col nome della cosa (`posto`, `tier-riga`)
+ * accanto alle utility di oggi: queste regole non stanno in un layer, quindi vincono sulle
+ * utility di Tailwind senza toccarle, e a direzione spenta resta tutto com'era.
+ */
+
+/* ================================================================ Squadra -- */
+
+/*
+ * I posti (party-slot.tsx): li usano Squadra, l'editor delle strategie e il Randomizer. Col
+ * raggio dei pannelli, e col bordo sempre, trasparente sui posti pieni: da vuoto a pieno il
+ * posto non cambia misura di un pixel.
+ */
+:root[data-direzione="nuova"] .posto {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/*
+ * il pulsante o il link attorno al posto, e il contenitore del posto: cosi' il fuoco da
+ * tastiera e il tratteggio rosa dell'editor delle strategie (posto con un problema) seguono
+ * gli angoli
+ */
+:root[data-direzione="nuova"] :is(button, a):has(> .posto),
+:root[data-direzione="nuova"] div:has(> button > .posto) {
+  border-radius: 12px;
+}
+/* le card dentro: 8 quella del posto in campo, 6 quella piccola dell'associato */
+:root[data-direzione="nuova"] .posto-ritratto {
+  border-radius: 8px;
+}
+:root[data-direzione="nuova"] .posto--associato .posto-ritratto {
+  border-radius: 6px;
+}
+
+/*
+ * Il posto vuoto da scegliere: un riquadro tratteggiato, non piu' il quadrato grigio. Il
+ * tratteggio dice «qui manca qualcosa» prima ancora di leggere. Solo dove si sceglie: il posto
+ * vuoto del Randomizer prima della pesca non e' un comando. Li' (revisione finale del 04/12)
+ * niente quadrato grigio pieno, che sembrava una sagoma di caricamento: un riquadro col filetto
+ * pieno e senza fondo, che non promette un clic.
+ */
+:root[data-direzione="nuova"] .posto[data-vuoto]:not([data-sceglibile]) {
+  border: 1px solid var(--color-rule);
+  background: transparent;
+}
+:root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  background: transparent;
+}
+/* il primo libero, da cui cominciare: un gradino piu' chiaro; il bianco pieno resta all'azione principale */
+:root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile][data-stato="next"] {
+  border-color: color-mix(in srgb, var(--color-ink) 34%, transparent);
+}
+@media (hover: hover) {
+  :root[data-direzione="nuova"] :is(button, a):hover > .posto[data-vuoto][data-sceglibile]:not([data-stato="active"]) {
+    border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+    background: var(--color-piastra);
+  }
+}
+/* da tastiera lo stesso del passaggio, e in piu' il filetto del fuoco di pulito.css */
+:root[data-direzione="nuova"] :is(button, a):focus-visible > .posto[data-vuoto][data-sceglibile]:not([data-stato="active"]) {
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--color-piastra);
+}
+/* il posto che si sta scegliendo, pieno o vuoto: la scelta del sito, fondo forte e filetto pieno */
+:root[data-direzione="nuova"] .posto[data-stato="active"],
+:root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile][data-stato="active"] {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--color-piastra-forte);
+}
+
+/* il «+»: un quadrato da 40, raggio 8, appena acceso; il bianco di prima era il blocco del principale */
+:root[data-direzione="nuova"] .posto-piu {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
+  color: var(--color-ink-2);
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* l'associato presta le statistiche e non combatte: lo stesso segno, piu' piccolo */
+:root[data-direzione="nuova"] .posto--associato .posto-piu {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .posto-segno[data-forte] .posto-piu {
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  color: var(--color-ink);
+}
+:root[data-direzione="nuova"] .posto-azione {
+  color: var(--color-ink-2);
+  transition: color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-direzione="nuova"] .posto-segno .posto-azione {
+  font-size: 14px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+}
+:root[data-direzione="nuova"] .posto-segno[data-forte] .posto-azione {
+  color: var(--color-ink);
+}
+@media (hover: hover) {
+  :root[data-direzione="nuova"] :is(button, a):hover > .posto .posto-piu {
+    background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+    color: var(--color-ink);
+  }
+  :root[data-direzione="nuova"] :is(button, a):hover > .posto .posto-azione {
+    color: var(--color-ink);
+  }
+}
+:root[data-direzione="nuova"] :is(button, a):focus-visible > .posto .posto-piu {
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  color: var(--color-ink);
+}
+:root[data-direzione="nuova"] :is(button, a):focus-visible > .posto .posto-azione {
+  color: var(--color-ink);
+}
+
+/*
+ * La scelta dell'eroe sotto i posti. Il riquadro e' gia' il pannello di direzione-nuova.css
+ * (`p5-corner`); qui il titolo calmo e le voci dei consigli e dei legami con gli angoli
+ */
+:root[data-direzione="nuova"] .squadra-titolo,
+:root[data-direzione="nuova"] .tier-titolo {
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.012em;
+  text-transform: none;
+}
+/* senza `overflow: hidden`: avrebbe tagliato il filetto del fuoco del pulsante, che sta fuori */
+:root[data-direzione="nuova"] .squadra-consiglio,
+:root[data-direzione="nuova"] .squadra-legame {
+  border-radius: 8px;
+}
+:root[data-direzione="nuova"] .squadra-consiglio > button {
+  border-radius: 7px 7px 0 0;
+}
+:root[data-direzione="nuova"] .squadra-ritratto {
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .squadra-nome-scelta {
+  font-weight: 600;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ============================================================== tier list -- */
+
+/*
+ * Le righe: piccoli pannelli col raggio 8. I colori delle righe (S+ rosso, S arancio...) sono
+ * contenuto e restano; la lettera prende il raggio della riga meno il filetto, cosi' il colore
+ * segue l'angolo senza sbordare
+ */
+:root[data-direzione="nuova"] .tier-riga {
+  border-radius: 8px;
+  background: var(--pannello);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-direzione="nuova"] .tier-riga[data-sopra] {
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+}
+:root[data-direzione="nuova"] .tier-etichetta {
+  border-radius: 7px 0 0 7px;
+}
+
+/*
+ * La riga vuota: un'area tratteggiata che riempie la riga, col testo al centro. Mentre ci si
+ * trascina sopra un eroe si accende (lo stato `data-sopra` della riga, lo stesso del bordo)
+ */
+:root[data-direzione="nuova"] .tier-vuota {
+  display: grid;
+  flex: 1;
+  align-self: stretch;
+  place-items: center;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 1px dashed color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 8px;
+  color: var(--color-ink-3);
+  text-align: center;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-direzione="nuova"] .tier-riga[data-sopra] .tier-vuota {
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--color-piastra);
+}
+
+/* le card degli eroi, nelle righe e nell'elenco: immagini piccole, raggio 6 */
+:root[data-direzione="nuova"] .tier-eroe {
+  overflow: hidden;
+  border-radius: 6px;
+  transition:
+    scale 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-direzione="nuova"] .tier-eroe {
+    transition: none;
+  }
+  :root[data-direzione="nuova"] .tier-eroe:hover {
+    scale: none;
+  }
+}
+:root[data-direzione="nuova"] .tier-togli,
+:root[data-direzione="nuova"] .tier-ritratto,
+:root[data-direzione="nuova"] .tier-colore {
+  border-radius: 6px;
+}
+
+/* i comandi della riga: aperto e' una scelta, non piu' il blocco bianco */
+:root[data-direzione="nuova"] .tier-menu {
+  border-radius: 6px;
+}
+:root[data-direzione="nuova"] .tier-menu[aria-expanded="true"] {
+  background: var(--color-piastra-forte);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  color: var(--color-ink);
+}
+
+/* cio' che galleggia sopra la pagina (menu, finestre, avviso con «Annulla»): bordo piu' chiaro, niente ombra */
+:root[data-direzione="nuova"] .tier-menu-pannello,
+:root[data-direzione="nuova"] .tier-annulla {
+  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 12px;
+}
+:root[data-direzione="nuova"] .tier-finestra {
+  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 12px;
+  background: var(--pannello);
+}
+:root[data-direzione="nuova"] .tier-salvata {
+  border-radius: 8px;
+}
+:root[data-direzione="nuova"] .tier-salvata[data-attuale] {
+  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--color-piastra-forte);
+}
+:root[data-direzione="nuova"] .tier-scelta-riga {
+  border-radius: 8px;
+}
+
+/* il nome della lista e l'avviso della lista di un altro */
+:root[data-direzione="nuova"] .tier-nome {
+  border-radius: 8px;
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
+}
+:root[data-direzione="nuova"] .tier-avviso {
+  border-radius: 12px;
+  background: var(--pannello);
+}
+
+/* «Eroi disponibili»: resta un pannello, col raggio e il fondo dei pannelli */
+:root[data-direzione="nuova"] .tier-pool {
+  border-radius: 12px;
+  background: var(--pannello);
+}
+/*
+ * Sul telefono e' la striscia ferma in fondo, sopra le righe che scorrono: la stacca un bordo
+ * piu' chiaro tutto attorno, al posto dell'ombra e del filetto colorato in cima
+ */
+@media (width < 64rem) {
+  :root[data-direzione="nuova"] .tier-pool {
+    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    box-shadow: none;
+  }
+}

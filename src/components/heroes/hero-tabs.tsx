@@ -22,6 +22,7 @@
 
 import type { ReactNode } from "react";
 import { HeroTabUrl } from "@/components/heroes/hero-tab-url";
+import { HeroTabsFilo } from "@/components/heroes/hero-tabs-filo";
 import { cx } from "@/components/ui";
 
 export interface HeroTab {
@@ -163,6 +164,7 @@ export function HeroTabs({
             {tab.label}
           </label>
         ))}
+        <HeroTabsFilo />
       </div>
 
       {/*

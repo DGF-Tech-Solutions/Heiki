@@ -13,6 +13,10 @@
  *     fuoco dentro e lo restituisce alla chiusura)
  *   - a campo vuoto, gli ultimi eroi aperti (`rememberHero`, dalla scheda)
  *   - in fondo, «cerca anche nelle discussioni» porta alla ricerca di sempre
+ *
+ * L'aspetto dal 04/12 sta in direzione-ricerca.css, agganciato alle classi `ricerca-*`, che
+ * scavalcano le classi di prima rimaste nel markup. Li' ci sono anche il piede coi tasti e la
+ * sagoma del caricamento.
  */
 
 import Link from "next/link";
@@ -36,11 +40,15 @@ const TESTI = testi({
     pagine: "Pagine",
     altro: "Endgame e artefatti",
     recenti: "Aperti di recente",
-    nessuno: "Niente con queste parole.",
+    nessuno: (q: string) => `Niente per «${q}».`,
+    // vero per quick-search.ts: ogni parola deve stare nel nome, nell'epiteto o nel
+    // personaggio, e si guarda nelle due lingue (04/12, era «Niente con queste parole.»)
+    consiglio: "Valgono anche il nome inglese, l'epiteto e il personaggio, ma ogni parola deve comparire: prova con meno parole, o controlla come le hai scritte.",
     caricamento: "Carico l'indice…",
     discussioni: (q: string) => `Cerca «${q}» anche nelle discussioni`,
     tipo: { boss: "Scontro finale", bestia: "Bestia demoniaca", caverna: "Caverna di addestramento", set: "Set artefatto", carta: "Carta artefatto", pagina: "Pagina", eroe: "Eroe" },
     scorciatoia: "Premi / per aprirla da qualunque pagina",
+    piede: { muovi: "per muoverti", invio: "Invio", apri: "per aprire", chiudi: "per chiudere" },
   },
   en: {
     apri: "Search",
@@ -50,11 +58,13 @@ const TESTI = testi({
     pagine: "Pages",
     altro: "Endgame and artifacts",
     recenti: "Recently opened",
-    nessuno: "Nothing matches these words.",
+    nessuno: (q: string) => `Nothing for “${q}”.`,
+    consiglio: "The Italian name, the epithet and the character work too, but every word has to match: try fewer words, or check the spelling.",
     caricamento: "Loading the index…",
     discussioni: (q: string) => `Search “${q}” in the discussions too`,
     tipo: { boss: "Death Match", bestia: "Demonic Beast", caverna: "Training Grotto", set: "Artifact Set", carta: "Artifact Card", pagina: "Page", eroe: "Hero" },
     scorciatoia: "Press / to open it from any page",
+    piede: { muovi: "to move", invio: "Enter", apri: "to open", chiudi: "to close" },
   },
 });
 
@@ -205,9 +215,9 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
           // il clic sul fondo (fuori dal riquadro) chiude
           if (event.target === dialog.current) dialog.current?.close();
         }}
-        className="quick-search m-0 mx-auto mt-[8vh] w-[min(640px,calc(100vw-24px))] max-w-none overflow-hidden border border-rule bg-paper-2 p-0 text-ink backdrop:bg-black/70"
+        className="ricerca-pannello m-0 mx-auto mt-[8vh] w-[min(640px,calc(100vw-24px))] max-w-none overflow-hidden border border-rule bg-paper-2 p-0 text-ink backdrop:bg-black/70"
       >
-        <div className="flex items-center gap-3 border-b-2 border-mark px-4">
+        <div className="ricerca-campo flex items-center gap-3 border-b-2 border-mark px-4">
           <IconSearch size={20} className="shrink-0 text-ink-3" />
           <input
             ref={input}
@@ -233,16 +243,39 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
             aria-label={t.etichetta}
             aria-controls="ricerca-rapida-risultati"
             aria-activedescendant={flat[active] ? `rr-${active}` : undefined}
-            // niente cornice del fuoco: nel pannello il campo e' l'unico, e la linea
-            // rossa sotto lo dice gia'
+            // niente cornice del fuoco: nel pannello il campo e' l'unico, ha il fuoco
+            // appena si apre, e la linea sotto (rossa, o il filetto della direzione) lo dice
             className="h-14 min-w-0 flex-1 border-0 bg-transparent text-[17px] text-ink placeholder:text-ink-3 focus:outline-none focus-visible:shadow-none focus-visible:outline-none"
           />
-          <kbd className="hidden border border-rule px-1.5 font-mono text-[11px] text-ink-3 sm:inline">Esc</kbd>
+          {/* nella direzione del 04/12 Esc sta nel piede coi tasti, e qui si nasconde */}
+          <kbd className="ricerca-esc hidden border border-rule px-1.5 font-mono text-[11px] text-ink-3 sm:inline">Esc</kbd>
         </div>
 
-        <div id="ricerca-rapida-risultati" role="listbox" className="max-h-[min(60vh,520px)] overflow-y-auto p-2">
-          {!index ? <p className="m-0 px-3 py-4 text-sm text-ink-3">{t.caricamento}</p> : null}
-          {index && query.trim() && flat.length === 0 ? <p className="m-0 px-3 py-4 text-sm text-ink-3">{t.nessuno}</p> : null}
+        <div id="ricerca-rapida-risultati" role="listbox" aria-busy={!index} className="max-h-[min(60vh,520px)] overflow-y-auto p-2">
+          {!index ? (
+            <>
+              {/* nella direzione il testo resta solo per il lettore di schermo, e per gli occhi
+                  c'e' la sagoma di quattro righe: ferma, perche' niente si muove da solo */}
+              <p className="ricerca-caricamento m-0 px-3 py-4 text-sm text-ink-3">{t.caricamento}</p>
+              <div className="ricerca-sagoma" aria-hidden="true">
+                {[0, 1, 2, 3].map((n) => (
+                  <div key={n} className="ricerca-sagoma-riga">
+                    <span className="ricerca-sagoma-icona" />
+                    <span className="ricerca-sagoma-testo">
+                      <span />
+                      <span />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : null}
+          {index && query.trim() && flat.length === 0 ? (
+            <div className="px-3 py-4">
+              <p className="m-0 break-words text-sm text-ink-2">{t.nessuno(query.trim())}</p>
+              <p className="m-0 mt-1 text-[13px] text-ink-3">{t.consiglio}</p>
+            </div>
+          ) : null}
           {sections.map((section) => (
             <section key={section.title} className="mb-1.5">
               <p className={cx(eyebrow, "m-0 px-3 pt-2 pb-1")}>{section.title}</p>
@@ -260,15 +293,15 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
                         onMouseEnter={() => setActive(mine)}
                         onClick={() => dialog.current?.close()}
                         className={cx(
-                          "flex min-h-11 items-center gap-3 px-3 py-1.5",
+                          "ricerca-riga flex min-h-11 items-center gap-3 px-3 py-1.5",
                           mine === active ? "bg-brand text-on-brand" : "text-ink hover:bg-paper-3",
                         )}
                       >
                         {result.kind === "eroe" ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
-                          <img src={heroCardSrc(game, result.id)} alt="" width={40} height={40} className="h-10 w-10 shrink-0 bg-paper" loading="lazy" />
+                          <img src={heroCardSrc(game, result.id)} alt="" width={40} height={40} className="ricerca-ritratto h-10 w-10 shrink-0 bg-paper" loading="lazy" />
                         ) : (
-                          <span className={cx("grid h-10 w-10 shrink-0 place-items-center", mine === active ? "text-on-brand" : "text-ink-3")}>
+                          <span className={cx("ricerca-icona grid h-10 w-10 shrink-0 place-items-center", mine === active ? "text-on-brand" : "text-ink-3")}>
                             {result.kind === "boss" || result.kind === "bestia" || result.kind === "caverna" ? (
                               <IconSword size={20} />
                             ) : result.kind === "pagina" ? (
@@ -279,10 +312,10 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
                           </span>
                         )}
                         <span className="min-w-0">
-                          <span className="block truncate font-display text-[15px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_80]">
+                          <span className="ricerca-titolo block truncate font-display text-[15px] font-extrabold uppercase leading-tight [font-variation-settings:'wdth'_80]">
                             {result.title}
                           </span>
-                          <span className={cx("block truncate text-[12px]", mine === active ? "text-on-brand/85" : "text-ink-3")}>
+                          <span className={cx("ricerca-sottotitolo block truncate text-[12px]", mine === active ? "text-on-brand/85" : "text-ink-3")}>
                             {result.subtitle || t.tipo[result.kind]}
                           </span>
                         </span>
@@ -297,7 +330,7 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
             <Link
               href={`/cerca?q=${encodeURIComponent(query.trim())}`}
               onClick={() => dialog.current?.close()}
-              className="group/more mt-1 flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold text-brand-deep hover:underline"
+              className="ricerca-discussioni group/more mt-1 flex items-center gap-1.5 px-3 py-2 text-[13px] font-semibold text-brand-deep hover:underline"
             >
               {/* nella frase c'e' quello che hai scritto: resta nel testo, non nel maiuscolo di MoreLink */}
               <span className="min-w-0 break-words">{t.discussioni(query.trim())}</span>
@@ -305,6 +338,21 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
             </Link>
           ) : null}
         </div>
+
+        {/* i tasti del pannello (direzione del 04/12): fuori dalla scorrevole, cosi' restano in
+            vista; sul telefono no, che le frecce e l'Invio non li ha */}
+        {/* gli spazi fra i tasti e le parole sono veri, per il lettore di schermo */}
+        <p className="ricerca-piede">
+          <span>
+            <kbd>↑</kbd> <kbd>↓</kbd> {t.piede.muovi}
+          </span>
+          <span>
+            <kbd>{t.piede.invio}</kbd> {t.piede.apri}
+          </span>
+          <span>
+            <kbd>Esc</kbd> {t.piede.chiudi}
+          </span>
+        </p>
       </dialog>
     </>
   );

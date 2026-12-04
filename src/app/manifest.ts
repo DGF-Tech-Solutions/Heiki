@@ -13,8 +13,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const locale = await getLocale();
   const colori = THEME_COLORS[await getTheme()];
   return {
-    name: "Heiki",
-    short_name: "Heiki",
+    name: "Panori",
+    short_name: "Panori",
     description: DESCRIZIONE[locale],
     start_url: "/",
     display: "standalone",

@@ -14,13 +14,15 @@ const RESERVED = new Set([
   "admin", "administrator", "amministratore", "amministrazione", "root", "sistema", "system",
   "moderatore", "moderatori", "moderator", "moderators", "mod", "mods", "staff", "team",
   "supporto", "support", "aiuto", "help", "assistenza", "sicurezza", "security",
+  // il nome di oggi (Panori, dal 02/12) e i due di prima: nessuno deve poter sembrare il sito
+  "panori", "panori-app", "panori_app",
   "heiki", "heiki-app", "heiki_app", "gachazone", "gacha-zone", "gacha_zone", "ufficiale", "official", "netmarble",
   "eliminato", "deleted", "anonimo", "anonymous", "utente", "user", "ospite", "guest",
   "null", "undefined", "api", "www", "redazione", "editor", "noreply", "no-reply",
 ]);
 
 /** Prefissi riservati: `eliminato-` e' il segnaposto degli account cancellati. */
-const RESERVED_PREFIXES = ["eliminato-", "deleted-", "admin-", "mod-", "staff-", "heiki-", "gachazone-"];
+const RESERVED_PREFIXES = ["eliminato-", "deleted-", "admin-", "mod-", "staff-", "panori-", "heiki-", "gachazone-"];
 
 export function isReservedHandle(handle: string): boolean {
   const value = handle.trim().toLowerCase();
@@ -34,7 +36,7 @@ export function isReservedHandle(handle: string): boolean {
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u;
 
 /** Parole che fanno sembrare un nome quello dello staff. */
-const STAFF_WORDS = /\b(admin|administrator|amministrat\w*|moderat\w*|staff|heiki|gachazone|supporto|support)\b/i;
+const STAFF_WORDS = /\b(admin|administrator|amministrat\w*|moderat\w*|staff|panori|heiki|gachazone|supporto|support)\b/i;
 
 export type DisplayNameProblem = "invisibile" | "staff";
 

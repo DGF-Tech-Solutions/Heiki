@@ -44,7 +44,7 @@ describe("l'avviso ai moderatori", () => {
     const [url, init] = fetch.mock.calls[0]!;
     expect(url).toBe("https://discord.com/api/webhooks/123/abc");
     const body = JSON.parse(init.body);
-    expect(body.username).toBe("Heiki");
+    expect(body.username).toBe("Panori");
     expect(body.allowed_mentions).toEqual({ parse: [] });
     expect(body.embeds[0].url).toBe("https://heiki.example/moderazione");
     expect(body.attachments).toBeUndefined();

@@ -13,9 +13,15 @@ import { ogLocale, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import { getTheme } from "@/lib/theme/server";
+import { DIREZIONE } from "@/lib/direzione";
 import { THEME_COLORS } from "@/lib/theme/themes";
 import "./globals.css";
 import "./pulito.css";
+// lo stile del sito dal 04/12 (src/lib/direzione.ts): tutte le sue regole stanno sotto `data-direzione`
+import "./direzione-nuova.css";
+import "./direzione-ricerca.css";
+import "./direzione-squadra.css";
+import "./direzione-attese.css";
 
 /**
  * Due ruoli tipografici.
@@ -102,6 +108,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={locale}
       data-theme={theme}
+      data-direzione={DIREZIONE}
       className={`${archivo.variable} ${bodyFace.variable}`}
     >
       <body>

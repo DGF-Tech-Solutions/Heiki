@@ -244,11 +244,11 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
       <Summary title="In breve">
         <ul>
           <li>
-            <strong>Chi decide sui tuoi dati.</strong> È la società che gestisce Heiki, il «titolare del
+            <strong>Chi decide sui tuoi dati.</strong> È la società che gestisce Panori, il «titolare del
             trattamento»: <OperatorName locale="it" />. Per qualsiasi domanda scrivi a <ContactEmail locale="it" />.
           </li>
           <li>
-            <strong>Leggere non chiede dati.</strong> Puoi usare Heiki senza account. Niente pubblicità, niente
+            <strong>Leggere non chiede dati.</strong> Puoi usare Panori senza account. Niente pubblicità, niente
             statistiche sulle visite, niente servizi di altre aziende caricati nella pagina. Come ogni sito, il server
             vede il tuo indirizzo IP (il numero che identifica la tua connessione a internet) e la pagina che apri.
           </li>
@@ -291,7 +291,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
 
       <h2 id="titolare">1. Chi è il titolare</h2>
       <p>
-        Il titolare del trattamento è chi decide perché e come si usano i tuoi dati. Per Heiki è la società che
+        Il titolare del trattamento è chi decide perché e come si usano i tuoi dati. Per Panori è la società che
         gestisce il sito: <strong><OperatorName locale="it" /></strong>, con sede legale in{" "}
         <OperatorOffice locale="it" />.
       </p>
@@ -307,13 +307,13 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
         della società sono nelle <DocLink doc="note-legali" locale="it" />.
       </p>
       <p>
-        Heiki non ha un responsabile della protezione dei dati (DPO): per un sito come questo la legge non lo chiede
+        Panori non ha un responsabile della protezione dei dati (DPO): per un sito come questo la legge non lo chiede
         (art. 37 GDPR).
       </p>
 
       <h2 id="dati">2. Quali dati, perché e su quale base</h2>
       <p>
-        La tabella dice, per ogni cosa che fai su Heiki, quali dati usiamo, a cosa servono e quale regola del GDPR lo
+        La tabella dice, per ogni cosa che fai su Panori, quali dati usiamo, a cosa servono e quale regola del GDPR lo
         permette (la «base giuridica», art. 6 GDPR). Le basi sono tre:
       </p>
       <ul>
@@ -332,7 +332,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
         </li>
       </ul>
       <p>
-        Nessun trattamento si basa sul tuo consenso: oggi non serve, perché Heiki non ha pubblicità, statistiche o
+        Nessun trattamento si basa sul tuo consenso: oggi non serve, perché Panori non ha pubblicità, statistiche o
         newsletter.
       </p>
 
@@ -370,7 +370,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
                   <strong>Accesso con {nomiTutti}</strong>: il collegamento con il tuo account {nomiTutti}, e
                   l&apos;email, il nome e l&apos;immagine del profilo che il fornitore ci manda.
                 </td>
-                <td>Farti entrare senza una password di Heiki.</td>
+                <td>Farti entrare senza una password di Panori.</td>
                 <td>Contratto.</td>
               </tr>
             ) : null}
@@ -531,7 +531,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
             {oauth ? (
               <>
                 <li>
-                  Il fornitore sa che stai entrando in Heiki e tratta i tuoi dati per conto suo, come titolare
+                  Il fornitore sa che stai entrando in Panori e tratta i tuoi dati per conto suo, come titolare
                   autonomo, secondo la sua informativa.
                 </li>
                 <li>Entri solo se il fornitore ha già verificato la tua email.</li>
@@ -621,7 +621,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
       <h2 id="destinatari">5. Chi riceve i dati</h2>
       <ul>
         <li>
-          <strong>Lo staff di Heiki</strong>: persone autorizzate dal gestore, ognuna per il suo compito. I moderatori
+          <strong>Lo staff di Panori</strong>: persone autorizzate dal gestore, ognuna per il suo compito. I moderatori
           vedono le segnalazioni con il nome di chi le ha fatte (chi viene segnalato non lo sa), le schermate delle
           verifiche, le strategie in revisione e le sospensioni. I redattori possono modificare le guide degli altri e
           vederne le bozze. Gli amministratori vedono anche l&apos;elenco degli utenti con l&apos;email, e possono
@@ -641,7 +641,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
         </li>
         <li>
           <strong>Le autorità</strong>, solo quando la legge lo impone: per esempio l&apos;ordine di un giudice, o
-          informazioni su un reato che minaccia la vita o la sicurezza di qualcuno, che Heiki deve segnalare subito
+          informazioni su un reato che minaccia la vita o la sicurezza di qualcuno, che Panori deve segnalare subito
           (art. 18 DSA).
         </li>
         {moderatorAlert ? (
@@ -655,7 +655,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
         ) : null}
         {oauth ? (
           <li>
-            <strong>{nomi}</strong>: il fornitore non riceve dati da Heiki. Sei tu a entrare con il tuo account presso
+            <strong>{nomi}</strong>: il fornitore non riceve dati da Panori. Sei tu a entrare con il tuo account presso
             di lui, ed è lui a mandarci i dati elencati nella <a href="#discord-google">sezione 2</a>.
           </li>
         ) : null}
@@ -709,7 +709,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
         ) : null}
         {oauth ? (
           <li>
-            In ogni caso è il fornitore a mandare i dati a Heiki, non il contrario: Heiki non manda dati personali al
+            In ogni caso è il fornitore a mandare i dati a Panori, non il contrario: Panori non manda dati personali al
             fornitore.
           </li>
         ) : null}
@@ -947,7 +947,7 @@ function PrivacyIt({ providers, linked, moderatorAlert }: DocProps) {
       <ObjectionBox title="Il diritto di opporti">
         <p>
           Puoi opporti in ogni momento, per motivi legati alla tua situazione, ai trattamenti basati sul legittimo
-          interesse (art. 21 GDPR). Su Heiki sono:
+          interesse (art. 21 GDPR). Su Panori sono:
         </p>
         <ul>
           <li>i registri tecnici del server e i limiti di tentativi, per la sicurezza;</li>
@@ -1068,11 +1068,11 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
       <Summary title="In short">
         <ul>
           <li>
-            <strong>Who decides about your data.</strong> It is the company that runs Heiki, the “data
+            <strong>Who decides about your data.</strong> It is the company that runs Panori, the “data
             controller”: <OperatorName locale="en" />. For any question, write to <ContactEmail locale="en" />.
           </li>
           <li>
-            <strong>Reading asks for no data.</strong> You can use Heiki without an account. No advertising, no visit
+            <strong>Reading asks for no data.</strong> You can use Panori without an account. No advertising, no visit
             statistics, no services from other companies loaded in the page. Like any website, the server sees your IP
             address (the number that identifies your internet connection) and the page you open.
           </li>
@@ -1114,7 +1114,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
 
       <h2 id="titolare">1. Who the controller is</h2>
       <p>
-        The data controller is whoever decides why and how your data is used. For Heiki it is the company that runs the
+        The data controller is whoever decides why and how your data is used. For Panori it is the company that runs the
         site: <strong><OperatorName locale="en" /></strong>, with its registered office in{" "}
         <OperatorOffice locale="en" />.
       </p>
@@ -1129,13 +1129,13 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
         company&apos;s other details are in the <DocLink doc="note-legali" locale="en" />.
       </p>
       <p>
-        Heiki has no data protection officer (DPO): for a site like this one the law doesn&apos;t require one (Art. 37
+        Panori has no data protection officer (DPO): for a site like this one the law doesn&apos;t require one (Art. 37
         GDPR).
       </p>
 
       <h2 id="dati">2. What data, why, and on what basis</h2>
       <p>
-        For each thing you do on Heiki, the table says which data we use, what it is for and which GDPR rule allows it
+        For each thing you do on Panori, the table says which data we use, what it is for and which GDPR rule allows it
         (the “legal basis”, Art. 6 GDPR). There are three bases:
       </p>
       <ul>
@@ -1154,7 +1154,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
         </li>
       </ul>
       <p>
-        No processing is based on your consent: today none is needed, because Heiki has no advertising, statistics or
+        No processing is based on your consent: today none is needed, because Panori has no advertising, statistics or
         newsletters.
       </p>
 
@@ -1192,7 +1192,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
                   <strong>Sign-in with {namesAll}</strong>: the link with your {namesAll} account, and the email, name
                   and profile picture the provider sends us.
                 </td>
-                <td>Letting you log in without a Heiki password.</td>
+                <td>Letting you log in without a Panori password.</td>
                 <td>Contract.</td>
               </tr>
             ) : null}
@@ -1356,7 +1356,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
             {oauth ? (
               <>
                 <li>
-                  The provider knows you are signing in to Heiki and handles your data on its own account, as an
+                  The provider knows you are signing in to Panori and handles your data on its own account, as an
                   independent controller, according to its privacy policy.
                 </li>
                 <li>You can only sign in if the provider has already verified your email.</li>
@@ -1448,7 +1448,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
       <h2 id="destinatari">5. Who receives the data</h2>
       <ul>
         <li>
-          <strong>Heiki&apos;s staff</strong>: people authorized by the operator, each for their own task. Moderators see
+          <strong>Panori&apos;s staff</strong>: people authorized by the operator, each for their own task. Moderators see
           reports with the name of whoever made them (the reported person doesn&apos;t learn it), verification
           screenshots, strategies under review and suspensions. Editors can edit other people&apos;s guides and see their
           drafts. Administrators also see the list of users with their email, and can search them by email. Every
@@ -1468,7 +1468,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
         </li>
         <li>
           <strong>Authorities</strong>, only when the law requires it: for example a court order, or information about a
-          crime that threatens someone&apos;s life or safety, which Heiki must report immediately (Art. 18 DSA).
+          crime that threatens someone&apos;s life or safety, which Panori must report immediately (Art. 18 DSA).
         </li>
         {moderatorAlert ? (
           <li>
@@ -1481,7 +1481,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
         ) : null}
         {oauth ? (
           <li>
-            <strong>{names}</strong>: the provider receives no data from Heiki. You are the one signing in with your
+            <strong>{names}</strong>: the provider receives no data from Panori. You are the one signing in with your
             account there, and it is the provider that sends us the data listed in <a href="#discord-google">section 2</a>
             .
           </li>
@@ -1536,7 +1536,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
         ) : null}
         {oauth ? (
           <li>
-            In any case it is the provider that sends the data to Heiki, not the other way round: Heiki sends no personal
+            In any case it is the provider that sends the data to Panori, not the other way round: Panori sends no personal
             data to the provider.
           </li>
         ) : null}
@@ -1772,7 +1772,7 @@ function PrivacyEn({ providers, linked, moderatorAlert }: DocProps) {
       <ObjectionBox title="Your right to object">
         <p>
           You can object at any time, on grounds relating to your situation, to processing based on legitimate interest
-          (Art. 21 GDPR). On Heiki that is:
+          (Art. 21 GDPR). On Panori that is:
         </p>
         <ul>
           <li>technical server logs and attempt limits, for security;</li>

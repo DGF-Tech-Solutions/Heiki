@@ -35,8 +35,8 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
     label: { it: "Termini", en: "Terms" },
     title: { it: "Termini di servizio", en: "Terms of service" },
     description: {
-      it: "Le regole per usare Heiki: account, contenuti che pubblichi, moderazione e responsabilità.",
-      en: "The rules for using Heiki: accounts, the content you publish, moderation and liability.",
+      it: "Le regole per usare Panori: account, contenuti che pubblichi, moderazione e responsabilità.",
+      en: "The rules for using Panori: accounts, the content you publish, moderation and liability.",
     },
     updated: "2026-10-25",
   },
@@ -46,8 +46,8 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
     label: { it: "Privacy", en: "Privacy" },
     title: { it: "Informativa privacy", en: "Privacy policy" },
     description: {
-      it: "Quali dati personali tratta Heiki, perché, per quanto tempo e come esercitare i tuoi diritti.",
-      en: "Which personal data Heiki processes, why, for how long, and how to exercise your rights.",
+      it: "Quali dati personali tratta Panori, perché, per quanto tempo e come esercitare i tuoi diritti.",
+      en: "Which personal data Panori processes, why, for how long, and how to exercise your rights.",
     },
     updated: "2026-10-25",
   },
@@ -57,10 +57,11 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
     label: { it: "Cookie", en: "Cookies" },
     title: { it: "Cookie e dati nel browser", en: "Cookies and browser storage" },
     description: {
-      it: "I cookie tecnici e i dati che Heiki salva nel tuo browser, uno per uno.",
-      en: "The technical cookies and the data Heiki saves in your browser, one by one.",
+      it: "I cookie tecnici e i dati che Panori salva nel tuo browser, uno per uno.",
+      en: "The technical cookies and the data Panori saves in your browser, one by one.",
     },
-    updated: "2026-10-25",
+    // 04/12: via `menu-chiuse`, la barra laterale non ricorda piu' le sezioni chiuse
+    updated: "2026-12-04",
   },
   {
     key: "note-legali",
@@ -68,8 +69,8 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
     label: { it: "Note legali", en: "Legal notice" },
     title: { it: "Note legali", en: "Legal notice" },
     description: {
-      it: "Chi gestisce Heiki, i marchi e i contenuti dei giochi, l'esattezza dei dati e le fonti.",
-      en: "Who runs Heiki, game trademarks and content, data accuracy and sources.",
+      it: "Chi gestisce Panori, i marchi e i contenuti dei giochi, l'esattezza dei dati e le fonti.",
+      en: "Who runs Panori, game trademarks and content, data accuracy and sources.",
     },
     updated: "2026-10-25",
   },

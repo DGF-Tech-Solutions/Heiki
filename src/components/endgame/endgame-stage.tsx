@@ -58,7 +58,10 @@ export function EndgameStage({
 }) {
   const fondale = mode === "backdrop";
   return (
-    <header className="relative isolate mb-6 flex min-h-[360px] items-end overflow-hidden sm:min-h-[400px]">
+    <header
+      className="endgame-palco relative isolate mb-6 flex min-h-[360px] items-end overflow-hidden sm:min-h-[400px]"
+      data-fondale={fondale || undefined}
+    >
       {fondale && image ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img

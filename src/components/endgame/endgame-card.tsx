@@ -53,7 +53,8 @@ export function EndgameCard({
         {/* la card in cui si e' e' il blocco bianco, come «dove sei» nel menu */}
         <span
           className={cx(
-            "flex min-w-0 items-center gap-3 p-2 transition-colors",
+            // `endgame-card`: il gancio della direzione del 04/12 (raggio e bordo, direzione-nuova.css)
+            "endgame-card endgame-card--riga flex min-w-0 items-center gap-3 p-2 transition-colors",
             current ? "bg-select text-on-select" : "bg-piastra-fondo group-hover:bg-piastra",
           )}
         >
@@ -88,7 +89,7 @@ export function EndgameCard({
     <Link href={href} aria-current={current ? "page" : undefined} className={cx("group block h-full min-w-0", FOCUS)}>
       <span
         className={cx(
-          "flex h-full min-w-0 flex-col overflow-hidden transition-colors",
+          "endgame-card flex h-full min-w-0 flex-col overflow-hidden transition-colors",
           current ? "bg-select text-on-select" : "bg-piastra-fondo group-hover:bg-piastra",
         )}
       >

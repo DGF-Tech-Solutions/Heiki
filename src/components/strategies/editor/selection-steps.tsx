@@ -107,13 +107,14 @@ export function ModeChoice({
               className={cx(
                 "flex h-full min-h-[96px] flex-col justify-between gap-3 p-3 transition-colors",
                 RADIO_FOCUS,
-                checked ? "bg-select text-on-select" : "bg-piastra-fondo text-ink group-hover:bg-piastra",
+                // la scelta dello stile del 04/12: fondo piu' chiaro e bordo chiaro, non il blocco bianco
+                checked ? "bg-piastra-forte text-ink shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_42%,transparent)]" : "bg-piastra-fondo text-ink group-hover:bg-piastra",
               )}
             >
               <span className="font-display text-[16px] leading-[1.02] font-black uppercase [font-variation-settings:'wdth'_76] sm:text-[19px]">
                 {mode.name}
               </span>
-              <span className={cx("flex items-center justify-between gap-2 text-[12px]", checked ? "text-on-select" : "text-ink-3")}>
+              <span className={cx("flex items-center justify-between gap-2 text-[12px]", checked ? "text-ink-2" : "text-ink-3")}>
                 {single ? t.difficoltaN(single.levels.length) : t.bersagli(mode.targets.length)}
                 {checked ? <IconCheck size={16} /> : null}
               </span>
