@@ -540,26 +540,18 @@ header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
 .sezione-titolo[aria-current]:hover .sezione-freccia {
   color: inherit;
 }
-.sezione:nth-child(1) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/database.png");
+/*
+ * L'icona di ogni sezione (`--icona-sezione`) la scrive game-sidebar.tsx sulla sezione, dal nome
+ * del gruppo (05/12). Fino ad allora stava qui per posizione (`.sezione:nth-child(N)`): un
+ * elemento in piu' nella barra faceva slittare tutte le icone di uno (Extra restava senza).
+ * Senza il nome la maschera non c'e' e l'icona non si disegna, invece di un quadrato pieno.
+ */
+.sezione-titolo::before {
+  -webkit-mask-image: var(--icona-sezione, none);
+  mask-image: var(--icona-sezione, none);
 }
-.sezione:nth-child(2) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/strumenti.png");
-}
-.sezione:nth-child(3) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/endgame.png");
-}
-.sezione:nth-child(4) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/progressione.png");
-}
-.sezione:nth-child(5) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/community.png");
-}
-.sezione:nth-child(6) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/profilo.png");
-}
-.sezione:nth-child(7) {
-  --icona-sezione: url("/eroi/grand-cross/icone/menu/extra.png");
+.sezione:not([style*="--icona-sezione"]) .sezione-titolo::before {
+  display: none;
 }
 /*
  * Aprire e chiudere: l'altezza segue una riga di griglia, che si anima anche fino al suo

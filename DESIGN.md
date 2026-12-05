@@ -30,39 +30,39 @@ colors:
   marchio: "#e3a440"
 typography:
   display:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(30px, 1.6vw + 14px, 44px)"
     fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-0.024em"
     fontVariation: "'wdth' 100"
   hero-name:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(34px, 2.6vw + 12px, 60px)"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.026em"
     fontVariation: "'wdth' 100"
   showcase-name:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "clamp(30px, 1.6vw + 12px, 42px)"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.026em"
     fontVariation: "'wdth' 100"
   headline:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.02
     letterSpacing: "-0.016em"
   title:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: 1.3
   command:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "14px"
     fontWeight: 500
     letterSpacing: "0"
@@ -72,7 +72,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Mona Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     letterSpacing: "0.08em"
@@ -177,7 +177,7 @@ Il sito rifiuta il nero vuoto con un titolo urlato (la scheda di prima, maiuscol
 
 - Fondo quasi nero (`paper`), dati in pannelli con bordo sottile e raggio 12.
 - Tre raggi: 12 i pannelli, 8 le immagini e i campi, 6 i comandi.
-- Titoli calmi: Archivo 700 in tondo, a larghezza piena. Le etichette dei dati piccole, maiuscole, spaziate.
+- Titoli calmi: Mona Sans 700 in tondo, a larghezza piena. Le etichette dei dati piccole, maiuscole, spaziate.
 - La scelta è un fondo più chiaro con un bordo chiaro; il bianco pieno resta all'azione principale.
 - Interfaccia senza tinta, niente ombre, niente vetro, niente loop.
 - Temi colorati che cambiano solo la tavolozza, mai le forme.
@@ -221,11 +221,11 @@ L'accento del profilo (`--accent`, `--accent-fg`, `Tag tone="accent"`) esiste so
 
 ## Typography
 
-**Display Font:** Archivo, con asse di larghezza (`--font-display`), sempre a larghezza piena (`wdth 100`)
+**Display Font:** Mona Sans, con asse di larghezza (`--font-display`), sempre a larghezza piena (`wdth 100`)
 **Body Font:** Atkinson Hyperlegible Next (`--font-body`)
-**Label/Mono Font:** nessun terzo carattere: `--font-mono` è Archivo con cifre tabulari (`numeric`)
+**Label/Mono Font:** nessun terzo carattere: `--font-mono` è Mona Sans con cifre tabulari (`numeric`)
 
-**Character:** Archivo 700 in tondo per titoli e nomi, a peso medio per comandi e menu; Atkinson per il testo. Le etichette dei dati sono l'unico maiuscolo: piccole e grigie, dicono di cosa è il valore sotto e così non gli fanno concorrenza.
+**Character:** Mona Sans 700 in tondo per titoli e nomi, a peso medio per comandi e menu; Atkinson per il testo. Le etichette dei dati sono l'unico maiuscolo: piccole e grigie, dicono di cosa è il valore sotto e così non gli fanno concorrenza.
 
 ### Hierarchy
 
@@ -240,13 +240,13 @@ L'accento del profilo (`--accent`, `--accent-fg`, `Tag tone="accent"`) esiste so
 
 ### Named Rules
 
-**The Titoli Calmi Rule.** Un solo `h1` per pagina, Archivo 700 in tondo a larghezza piena, senza ombra. Niente torna al 900 stretto e maiuscolo, e niente supera il titolo della pagina tranne il nome dell'eroe, che nella scheda è il titolo.
+**The Titoli Calmi Rule.** Un solo `h1` per pagina, Mona Sans 700 in tondo a larghezza piena, senza ombra. Niente torna al 900 stretto e maiuscolo, e niente supera il titolo della pagina tranne il nome dell'eroe, che nella scheda è il titolo.
 
 **The Classi Annullate Rule.** `pulito.css` sta fuori dai livelli e batte le utility: `uppercase` non mette il maiuscolo, `font-black`, `font-extrabold` e `font-bold` danno 600, `font-semibold` 500, `font-display` riporta la larghezza a 100. Il maiuscolo vive solo nelle etichette dei dati.
 
 ## Layout
 
-Il guscio del gioco è `max-w-shell` (1560 px) con `px-6`: barra laterale da 210 px più contenuto, distanti `gap-9`. Sotto `lg` (1024 px) la barra sparisce e subentrano la barra in basso e il menu `#menu-sezioni`. Le pagine di sola lettura (legale, ricerca, impostazioni) non usano il guscio largo di proposito.
+Il guscio del gioco è `max-w-shell` (1560 px) con `px-6`: barra laterale da 210 px (52 px stretta, dal 05/12) più contenuto, distanti `gap-9`. Sotto `lg` (1024 px) la barra sparisce e subentrano la barra in basso e il menu `#menu-sezioni`. Le pagine di sola lettura (legale, ricerca, impostazioni) non usano il guscio largo di proposito.
 
 **Le misure crescono con lo schermo.** La base è 16 px fino a 1440 di larghezza e sale a 20 px a 2560. Nel CSS si scrive in px e postcss-pxtorem li converte in rem, tranne i valori sotto i 3 px, che restano fili. Nel JavaScript (stili in linea, icone, la larghezza dell'anteprima) le misure passano da `rem()` di `src/lib/rem.ts`. Si prova sempre a 2560, 1920 e 390, nell'ordine in cui l'utente usa lo schermo.
 
@@ -309,7 +309,7 @@ Le card del gioco nella griglia restano come il 06/11: la curva segue la cornice
 | Stato | Comandi e menu | Card del gioco | Posti, righe, anteprime |
 |---|---|---|---|
 | Fermo | niente, o `piastra-fondo` per le scelte | niente | bordo, o tratteggio se vuoto |
-| Passaggio | `piastra` | piastra nel colore dell'attributo, immagine al 105% | `piastra`, bordo al 42% |
+| Passaggio | `piastra` (nella barra laterale un riquadro solo che scivola) | piastra nel colore dell'attributo, una sola per la griglia che scivola da una card all'altra, card al 105% | `piastra`, bordo al 42% |
 | Scelto o «dove sei» | `piastra-forte` + bordo della scelta | nessuno | `piastra-forte` + bordo della scelta |
 
 Fuoco, solo da tastiera: contorno di 2 px `ink-3` a 2 px di distanza; dove le righe si toccano (ricerca, vetrina) il contorno sta dentro (`outline-offset: -2px`).
@@ -340,6 +340,7 @@ Con `prefers-reduced-motion` tutto si riduce a dissolvenza o a niente: il filo s
 - **Style:** `Chip` (`filter-chips.tsx`) o `chipClass(active)`, raggio 6. Fondo `piastra-fondo` anche a riposo, perché si leggano come comandi. 32 px, 34 dentro `.filtri`, 44 sul telefono.
 - **State:** passaggio `piastra-forte`; scelto `piastra-forte` col bordo della scelta e il testo pieno. Dentro `.filtri` il peso resta 500 in ogni stato: col grassetto la parola si allargava e spostava le vicine.
 - **Icone:** a riposo grigie, a colori al passaggio o da scelte; gli attributi restano sempre a colori, perché lì il colore è un dato.
+- **Passaggio che scivola** (dal 05/12, chiesto dall'utente): nella barra laterale (`direzione-barra.css`) e sulle card della griglia Eroi (`PiastraGriglia`, `src/components/momenti/piastra-griglia.tsx`) il passaggio non si accende su ogni elemento: e' un riquadro solo che segue il mouse, 220 ms, e la prima volta compare dove si entra. Sulle card tiene forma e colore del 06/11 (angoli vivi, 4 px oltre, colore dell'attributo che cambia scivolando) e cresce con la card. Solo col mouse e col fuoco da tastiera; sul tocco ogni elemento tiene il suo.
 - **Conteggi:** col mouse il numero esce al passaggio e spinge i successivi con un `transform` (`spingiSuccessivi` in `roster-browser.tsx`): la disposizione non cambia mai.
 
 ### Cards / Containers
@@ -361,7 +362,7 @@ Con `prefers-reduced-motion` tutto si riduce a dissolvenza o a niente: il filo s
 
 - **Intestazione:** ferma, fondo pieno, filetto in basso, nessun pulsante principale. Il campo della ricerca è un comando quieto: inchiostro al 6%, bordo interno al 14%, raggio 8.
 - **Marchio** (`src/components/marchio/marchio-panori.tsx`, dal 02/12): il melonpan visto dall'alto e «panori» in Unbounded 800 minuscolo color caramello, disegnati in SVG coi contorni del carattere (`glifi-unbounded.generated.ts`): il sito non carica Unbounded. Alto 24 px sul telefono e 30 sul computer. Il melonpan da solo è l'icona del sito (`src/app/icon.svg`).
-- **Barra laterale** (`game-sidebar.tsx`, dal 04/12): aperto solo il gruppo della pagina in cui sei; gli altri si aprono con un clic e la scelta vale finché non cambi pagina. Niente cookie: il gruppo giusto lo sa già il primo disegno dal percorso. Prima erano sette gruppi aperti, una barra più alta della pagina. Ogni sezione ha un'icona del gioco a maschera (`--icona-sezione`, `--icona-voce`, `background: currentColor`).
+- **Barra laterale** (`game-sidebar.tsx`, dal 04/12): aperto solo il gruppo della pagina in cui sei; gli altri si aprono con un clic e la scelta vale finché non cambi pagina. Niente cookie: il gruppo giusto lo sa già il primo disegno dal percorso. Prima erano sette gruppi aperti, una barra più alta della pagina. Ogni sezione ha un'icona del gioco a maschera (`--icona-sezione`, `--icona-voce`, `background: currentColor`). Dal 05/12 (`direzione-barra.css`): il passaggio è un riquadro solo, `piastra-fondo`, che scivola da una voce all'altra seguendo il mouse (220 ms), e «dove sei» ha il fondo forte col filetto, così non si confondono; aprendo una sezione le voci entrano in cascata (28 ms l'una, non al primo disegno); in fondo le pagine aperte di recente (`barra-recenti.ts`) e il pulsante della barra stretta: solo le icone delle sezioni, con le voci in un pannello a destra (popover) al passaggio, al clic o da tastiera; la scelta sta nel cookie `barra`, letto dal layout. Le icone delle sezioni le scrive il componente sulla sezione, dal nome del gruppo (`GameSectionGroup.id`, che e' anche il nome del file dell'icona): fino al 05/12 erano per posizione e un elemento in piu' le faceva slittare.
 - **Dove sei:** la voce con la scelta (raggio 6, `piastra-forte`, bordo interno al 18%). Se la sezione è chiusa, la scelta passa al suo titolo (`aria-current="location"`).
 - **Telefono:** barra in basso a fondo pieno e `#menu-sezioni`, righe da 44 px.
 

@@ -112,7 +112,7 @@ const SOFTWARE: readonly { name: string; use: Bilingual; license: string }[] = [
   },
   { name: "Phosphor Icons", use: { it: "le icone", en: "the icons" }, license: "MIT" },
   {
-    name: "Archivo",
+    name: "Mona Sans",
     use: { it: "il carattere dei titoli", en: "the typeface for headings" },
     license: "SIL Open Font License 1.1",
   },

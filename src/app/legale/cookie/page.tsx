@@ -12,6 +12,7 @@ import { getLocale } from "@/lib/i18n/server";
 import { legalDocument } from "@/lib/legal/documents";
 import { siteUrl } from "@/lib/site";
 import { THEME_COOKIE } from "@/lib/theme/themes";
+import { BARRA_COOKIE } from "@/lib/barra";
 
 /**
  * Cookie e dati nel browser, uno per uno (riscritta il 25/10).
@@ -269,6 +270,14 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
               <td>Ricordare i colori che hai scelto. Contiene il nome del tema</td>
               <td>1 anno dall&apos;ultima scelta</td>
             </tr>
+            <tr>
+              <td>
+                <code>{BARRA_COOKIE}</code>
+              </td>
+              <td>Quando stringi la barra laterale di un gioco</td>
+              <td>Ricordare che la vuoi stretta, solo con le icone. Contiene «stretta»; allargandola si cancella</td>
+              <td>1 anno dall&apos;ultima scelta</td>
+            </tr>
           </tbody>
         </table>
       </TableScroll>
@@ -495,6 +504,13 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
             </tr>
             <tr>
               <td>
+                <code>{"heiki:<gioco>:recenti-pagine"}</code>
+              </td>
+              <td>Le ultime 6 pagine del gioco che hai aperto (indirizzo e titolo), per «Aperti di recente» nella barra laterale</td>
+              <td>Quando cancelli i dati del sito</td>
+            </tr>
+            <tr>
+              <td>
                 <code>heiki:profile-draft</code>
               </td>
               <td>
@@ -613,7 +629,7 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
       <p>
         «Esci» chiude il tuo accesso, ma i dati della sezione 2 restano nel browser, e chi lo usa dopo di te
         li può vedere: account di gioco, classe, costellazioni, box, bozze (anche il testo di una strategia),
-        squadra, calcolatore, eroi aperti di recente e partite di «Indovina l&apos;eroe».
+        squadra, calcolatore, eroi e pagine aperti di recente e partite di «Indovina l&apos;eroe».
       </p>
       <p>
         Il sito segna nel browser l&apos;ultimo account Panori che ha aperto una pagina del gioco o di «Il tuo
@@ -786,6 +802,14 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
               </td>
               <td>When you pick the site&apos;s colors (the theme)</td>
               <td>Remembering the colors you chose. It holds the theme&apos;s name</td>
+              <td>1 year from your last choice</td>
+            </tr>
+            <tr>
+              <td>
+                <code>{BARRA_COOKIE}</code>
+              </td>
+              <td>When you collapse a game&apos;s sidebar</td>
+              <td>Remembering that you want it collapsed, icons only. It holds “stretta”; expanding it deletes it</td>
               <td>1 year from your last choice</td>
             </tr>
           </tbody>
@@ -1021,6 +1045,13 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
             </tr>
             <tr>
               <td>
+                <code>{"heiki:<game>:recenti-pagine"}</code>
+              </td>
+              <td>The last 6 game pages you opened (address and title), for “Recently opened” in the sidebar</td>
+              <td>When you delete the site&apos;s data</td>
+            </tr>
+            <tr>
+              <td>
                 <code>heiki:profile-draft</code>
               </td>
               <td>
@@ -1137,7 +1168,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
       <p>
         “Log out” ends your login, but the data in section 2 stays in the browser, and whoever uses it after
         you can see it: game account, class, constellations, box, drafts (including the text of a strategy),
-        team, calculator, recently opened heroes and “Guess the Hero” games.
+        team, calculator, recently opened heroes and pages and “Guess the Hero” games.
       </p>
       <p>
         The site marks in the browser the last Panori account that opened a game page or a “Your profile” page

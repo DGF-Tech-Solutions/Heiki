@@ -17,7 +17,8 @@
 
 import Link from "next/link";
 import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
-import { IconCheck, IconClose } from "@/components/icons";
+import { IconCheck, IconClose, IconCopy } from "@/components/icons";
+import { EsitoAzione } from "@/components/momenti/esito";
 import { buttonClass, chipClass, cx, display, eyebrow, RadioChips } from "@/components/ui";
 import {
   dailyAnswer,
@@ -471,7 +472,12 @@ export function GuessEnd<T extends Playable>({
           </Link>
           {g.mode === "giorno" && g.solved ? (
             <button type="button" onClick={share} className={buttonClass("primary", "sm")}>
-              {copied === copyKey ? t.copiato : t.condividi}
+              <EsitoAzione
+                fatto={copied === copyKey}
+                icona={<IconCopy size={14} />}
+                testo={t.condividi}
+                testoFatto={t.copiato}
+              />
             </button>
           ) : null}
           {g.mode === "libera" ? (

@@ -47,6 +47,7 @@
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.3",
+    "@formkit/auto-animate": "^0.11.0",
     "@phosphor-icons/react": "^2.1.10",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",

@@ -1,0 +1,313 @@
+/*
+ * La barra laterale reattiva (05/12/2026; game-sidebar.tsx). Chiesta dall'utente «piu'
+ * reattiva, meno AI slop, piu' accattivante e funzionale», nello stile di UI Moments: ogni
+ * movimento risponde a un gesto, una volta, e dice qualcosa.
+ *
+ * - Il passaggio: un riquadro solo (`.barra-passaggio`) che scivola da una voce all'altra
+ *   seguendo il mouse. Prima ogni voce accendeva il suo, di colpo, ed era quasi uguale a
+ *   «dove sei»: due voci sembravano scelte. Ora il passaggio e' il fondo leggero
+ *   (piastra-fondo) e «dove sei» il fondo forte col filetto.
+ * - Aprendo una sezione le voci entrano in cascata da sinistra (28 ms l'una).
+ * - La barra stretta: le colonne del guscio passano da 210 a 52 px; le sezioni sono le loro
+ *   icone, e le voci escono in un pannello a destra (popover, sopra tutto).
+ * - In fondo le pagine aperte di recente, e il pulsante per stringere o allargare la barra.
+ *
+ * Le icone delle sezioni restano come sono (scelta dell'utente). Niente ombre, niente aloni.
+ * Le regole stanno sotto `:root[data-direzione="nuova"]` per pesare piu' di pulito.css.
+ */
+
+:root[data-direzione="nuova"] {
+  --barra-esce: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- il guscio: la colonna della barra, larga o stretta ---- */
+
+:root[data-direzione="nuova"] [data-guscio] {
+  --barra-colonna: minmax(0, 210px);
+}
+:root[data-direzione="nuova"] [data-guscio][data-barra-stretta] {
+  --barra-colonna: 52px;
+}
+@media (min-width: 1024px) {
+  :root[data-direzione="nuova"] [data-guscio] {
+    transition: grid-template-columns 260ms var(--barra-esce);
+  }
+}
+
+/* ---- il riquadro del passaggio ---- */
+
+:root[data-direzione="nuova"] .barra-sezioni {
+  position: relative;
+  isolation: isolate;
+}
+.barra-passaggio {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: var(--pw, 0);
+  height: var(--ph, 0);
+  translate: var(--px, 0) var(--py, 0);
+  border-radius: 6px;
+  background: var(--color-piastra-fondo);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 220ms var(--barra-esce),
+    width 220ms var(--barra-esce),
+    height 220ms var(--barra-esce),
+    opacity 160ms ease-out;
+}
+.barra-passaggio[data-visibile] {
+  opacity: 1;
+}
+.barra-passaggio[data-salta] {
+  transition: none;
+}
+
+/* col mouse il passaggio e' il riquadro: le voci non accendono piu' il loro fondo */
+@media (hover: hover) {
+  :root[data-direzione="nuova"] .barra-sezioni[data-dove="barra"] > .sezione .p5-menu-item:not([aria-current]):hover::before {
+    transform: scaleX(0);
+  }
+  :root[data-direzione="nuova"] .barra-sezioni[data-dove="barra"] .sezione-titolo:not([aria-current]):hover {
+    background: transparent;
+  }
+}
+:root[data-direzione="nuova"] .barra-sezioni .p5-menu-item {
+  transition:
+    transform 200ms var(--barra-esce),
+    color 120ms ease-out;
+}
+
+/* «dove sei»: il fondo forte e un filetto piu' chiaro del passaggio, che non ne ha */
+:root[data-direzione="nuova"] .barra-sezioni .p5-menu-item[aria-current="page"]::before,
+:root[data-direzione="nuova"] .barra-volante .p5-menu-item[aria-current="page"]::before {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 26%, transparent);
+}
+
+/* ---- la cascata delle voci di una sezione appena aperta ---- */
+
+@keyframes barra-voce-entra {
+  from {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+.sezione[data-entra] .sezione-voci li {
+  animation: barra-voce-entra 240ms var(--barra-esce) both;
+  animation-delay: calc(var(--i, 0) * 28ms + 40ms);
+}
+
+/* ---- le pagine aperte di recente ---- */
+
+.barra-recenti {
+  margin-top: 14px;
+}
+.barra-recenti-titolo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 0 8px 0 11px;
+  color: var(--color-ink-3);
+  font-size: 14px;
+}
+.barra-recenti ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.barra-recente {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 8px 4px 9px;
+  border-radius: 6px;
+  color: var(--color-ink-2);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition:
+    color 120ms ease-out,
+    transform 200ms var(--barra-esce);
+}
+.barra-recente:hover,
+.barra-recente:focus-visible {
+  color: var(--color-ink);
+}
+.barra-recente:active {
+  transform: translateX(3px) scale(0.98);
+  transition-duration: 50ms;
+}
+.barra-recente:focus-visible {
+  outline: 1px solid var(--color-ink-3);
+  outline-offset: -1px;
+}
+.barra-recente-card {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+.barra-recente-icona {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline: 2px;
+  background: currentColor;
+  opacity: 0.7;
+  -webkit-mask: var(--icona-voce) center / contain no-repeat;
+  mask: var(--icona-voce) center / contain no-repeat;
+}
+.barra-recente-ripiego {
+  flex: none;
+  margin-inline: 2px;
+  opacity: 0.7;
+}
+.barra-recente-nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* sul telefono si tocca col pollice */
+#menu-sezioni .barra-recente {
+  min-height: 44px;
+}
+
+/* ---- il pulsante della barra stretta ---- */
+
+.barra-interruttore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 6px 8px 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-ink-3);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 120ms ease-out,
+    transform 200ms var(--barra-esce);
+}
+.barra-interruttore:hover,
+.barra-interruttore:focus-visible {
+  color: var(--color-ink);
+}
+.barra-interruttore:active {
+  transform: scale(0.97);
+  transition-duration: 50ms;
+}
+.barra-interruttore:focus-visible {
+  outline: 1px solid var(--color-ink-3);
+  outline-offset: -1px;
+}
+.barra-interruttore svg {
+  flex: none;
+  transition: rotate 260ms var(--barra-esce);
+}
+/* stretta, l'icona si gira: indica da che parte si allarga */
+.barra-interruttore[aria-pressed="true"] svg {
+  rotate: 180deg;
+}
+
+/* ---- la barra stretta ---- */
+
+.barra-sezioni[data-stretta] {
+  justify-items: start;
+}
+:root[data-direzione="nuova"] .barra-sezioni[data-stretta] .sezione-titolo {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+/* il nome resta per chi non vede, e nel pannello per chi vede */
+.barra-sezioni[data-stretta] .sezione-titolo > span,
+.barra-sezioni[data-stretta] .barra-recenti-titolo > span,
+.barra-sezioni[data-stretta] .barra-recente-nome,
+.barra-sezioni[data-stretta] .barra-interruttore > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.barra-sezioni[data-stretta] .barra-recenti-titolo {
+  justify-content: center;
+  width: 40px;
+  padding: 0;
+}
+.barra-sezioni[data-stretta] .barra-recente,
+.barra-sezioni[data-stretta] .barra-interruttore {
+  justify-content: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+}
+
+/* il pannello con le voci, a destra dell'icona */
+.barra-volante {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  margin: 0;
+  min-width: 210px;
+  max-width: 260px;
+  padding: 8px 8px 6px;
+  overflow: visible;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  border-radius: 12px;
+  background: var(--color-paper-3, #161616);
+  color: var(--color-ink);
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 140ms ease-out,
+    translate 220ms var(--barra-esce),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+.barra-volante:not(:popover-open) {
+  opacity: 0;
+  translate: -6px 0;
+}
+@starting-style {
+  .barra-volante:popover-open {
+    opacity: 0;
+    translate: -6px 0;
+  }
+}
+.barra-volante-titolo {
+  margin: 0 0 4px;
+  padding: 2px 10px 4px;
+  color: var(--color-ink-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+.barra-volante .sezione-voci ul {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-direzione="nuova"] [data-guscio],
+  .barra-passaggio,
+  .barra-interruttore,
+  .barra-interruttore svg,
+  .barra-recente,
+  .barra-volante {
+    transition: none !important;
+  }
+  .sezione[data-entra] .sezione-voci li {
+    animation: none;
+  }
+}

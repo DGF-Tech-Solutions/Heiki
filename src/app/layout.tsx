@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { Archivo, Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Mona_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { BackToTop } from "@/components/back-to-top";
 import { CookieBanner } from "@/components/cookie-banner";
@@ -22,24 +22,28 @@ import "./direzione-nuova.css";
 import "./direzione-ricerca.css";
 import "./direzione-squadra.css";
 import "./direzione-attese.css";
+import "./direzione-barra.css";
 
 /**
  * Due ruoli tipografici.
  *
- * Archivo ha un asse di larghezza variabile: i titoli si stringono e si fanno
- * pesanti senza cambiare famiglia, mentre comandi e menu restano in tondo a peso
- * medio. Il testo lungo e' in Atkinson Hyperlegible Next, disegnato per la
- * leggibilita' (I, l e 1 non si confondono).
+ * Titoli, comandi, menu, etichette e numeri in Mona Sans (dal 05/12/2026, scelta
+ * dell'utente). Prima era Archivo, preso a fine settembre per i titoli neri, stretti
+ * e maiuscoli dello stile «Persona»: dal 04/12 i titoli sono calmi e a larghezza
+ * piena, e la ragione di Archivo non c'era piu'. Mona Sans fa lo stesso lavoro, piu'
+ * rifinito, e ha anche lui l'asse della larghezza (75-125) per i punti stretti. Il
+ * testo lungo e' in Atkinson Hyperlegible Next, disegnato per la leggibilita' (I, l
+ * e 1 non si confondono).
  *
  * I numeri fino al 06/11 avevano un monospaziato loro (Geist Mono): era un terzo
- * carattere su ogni pagina. Ora sono Archivo con le cifre tabulari, che si incolonnano
- * lo stesso (`--font-mono` in globals.css).
+ * carattere su ogni pagina. Ora sono il carattere dei titoli con le cifre tabulari,
+ * che si incolonnano lo stesso (`--font-mono` in globals.css).
  *
  * `axes: ["wdth"]`: next/font di suo scarica solo il peso, e fino al 10/10 il
  * file servito aveva `font-stretch: 100%`. Tutti i `'wdth' 75-85` dei titoli
  * non stringevano niente: i titoli «stretti» erano larghi quanto il testo.
  */
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap", axes: ["wdth"] });
+const displayFace = Mona_Sans({ subsets: ["latin"], variable: "--font-display-face", display: "swap", axes: ["wdth"] });
 const bodyFace = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   variable: "--font-atkinson",
@@ -109,7 +113,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       data-theme={theme}
       data-direzione={DIREZIONE}
-      className={`${archivo.variable} ${bodyFace.variable}`}
+      className={`${displayFace.variable} ${bodyFace.variable}`}
     >
       <body>
         <LocaleProvider locale={locale}>

@@ -967,9 +967,9 @@ function HeroFacts({
         {/*
           L'attributo con l'icona del gioco: chi gioca la riconosce prima di
           leggere, e il nome accanto la spiega a chi non gioca (l'icona e'
-          decorativa, il nome lo dice il testo). Tristan no - il gioco non ha
-          un'icona per l'attributo doppio - e per lui resta il quadrato
-          bicolore, che il progetto disegna da se'.
+          decorativa, il nome lo dice il testo). Anche Tristan, dal 05/12: la sua
+          icona doppia sta nell'atlante della battaglia (icone_atlanti.py). Il
+          quadrato bicolore resta solo se un attributo non avesse il file.
         */}
         <Fact label={t.attributo}>
           {affinity?.iconKey && hasIcon(icons, "attributo", affinity.iconKey) ? (

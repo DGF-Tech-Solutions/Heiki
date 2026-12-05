@@ -23,6 +23,7 @@ import { Chip } from "@/components/filter-chips";
 import { useHeroBox } from "@/components/game-account/use-hero-box";
 import { RangeField, StarRow, TrueAwakeningRow, UltimateRow } from "@/components/heroes/calculator/controls";
 import { IconClose } from "@/components/icons";
+import { TieniPremuto } from "@/components/momenti/tieni-premuto";
 import { Button, buttonClass, cx, display, Empty, eyebrow, heroNameClass, Input, MoreLink, numeric } from "@/components/ui";
 import {
   boxSize,
@@ -58,6 +59,7 @@ const TESTI = testi({
     togliTutti: (n: number) => `Rimuovi tutti (${n})`,
     confermaTogli: (n: number) => `Togliere ${n} eroi dal box? I loro progressi si perdono.`,
     confermaTogliTutti: (n: number) => `Togliere tutti i ${n} eroi dal box? I loro progressi si perdono.`,
+    tieniPerTogliere: "Tieni premuto per togliere",
     nelBox: "Nel tuo box",
     nonNelBox: "Non nel box",
     aggiungi: "Aggiungi al box",
@@ -101,6 +103,7 @@ const TESTI = testi({
     togliTutti: (n: number) => `Remove all (${n})`,
     confermaTogli: (n: number) => `Remove ${n} heroes from your box? Their progress will be lost.`,
     confermaTogliTutti: (n: number) => `Remove all ${n} heroes from your box? Their progress will be lost.`,
+    tieniPerTogliere: "Hold to remove",
     nelBox: "In your box",
     nonNelBox: "Not in your box",
     aggiungi: "Add to box",
@@ -190,13 +193,14 @@ export function BoxBrowser({
   };
   const removeShown = () => {
     const shown = visible.filter((hero) => ownsHero(box, hero.id));
-    if (shown.length === 0 || !window.confirm(t.confermaTogli(shown.length))) return;
+    // la conferma la chiede TieniPremuto: tenendo premuto, o con la finestra da tastiera
+    if (shown.length === 0) return;
     let next = box;
     for (const hero of shown) next = withHero(next, hero.id, null);
     saveBox(next);
   };
   const removeAll = () => {
-    if (owned === 0 || !window.confirm(t.confermaTogliTutti(owned))) return;
+    if (owned === 0) return;
     saveBox(EMPTY_BOX);
   };
   const hasFilters = Boolean(search || rarity || affinity || show !== "all");
@@ -286,22 +290,31 @@ export function BoxBrowser({
               </Button>
             ) : null}
             {hasFilters && shownOwned > 0 ? (
-              <Button size="sm" variant="ghost" onClick={removeShown} className="text-red-400 hover:text-red-300 hover:bg-red-500/10">
+              <TieniPremuto
+                onConferma={removeShown}
+                conferma={t.confermaTogli(shownOwned)}
+                suggerimento={t.tieniPerTogliere}
+                className={buttonClass("ghost", "sm", "text-red-400 hover:text-red-300 hover:bg-red-500/10")}
+              >
                 {t.togliMostrati(shownOwned)}
-              </Button>
+              </TieniPremuto>
             ) : null}
             {owned > 0 ? (
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={removeAll}
-                className={cx(
-                  "text-red-400 hover:text-red-300 hover:bg-red-500/10",
-                  hasFilters && shownOwned > 0 && "opacity-80 hover:opacity-100",
+              <TieniPremuto
+                onConferma={removeAll}
+                conferma={t.confermaTogliTutti(owned)}
+                suggerimento={t.tieniPerTogliere}
+                className={buttonClass(
+                  "ghost",
+                  "sm",
+                  cx(
+                    "text-red-400 hover:text-red-300 hover:bg-red-500/10",
+                    hasFilters && shownOwned > 0 && "opacity-80 hover:opacity-100",
+                  ),
                 )}
               >
                 {t.togliTutti(owned)}
-              </Button>
+              </TieniPremuto>
             ) : null}
           </div>
         </div>

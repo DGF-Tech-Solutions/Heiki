@@ -23,7 +23,7 @@ import type { IconFrame } from "../types";
 
 export const GAME_ICONS: Readonly<Record<string, readonly string[]>> = {
   "razza": ["1","2","3","4","5","6"],
-  "attributo": ["1","2","3","4","5"],
+  "attributo": ["1","2","3","4","5","6"],
   "rarita": ["R","SR","SSR","UR","LR"],
   "carta": ["stella","pietra_1","pietra_2","pietra_3","pietra_4","pietra_5","pietra_6"],
   "risveglio": ["super_stella","stella","vero_1","vero_2"],

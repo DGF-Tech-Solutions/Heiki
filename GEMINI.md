@@ -97,6 +97,14 @@ regole.
 
 ### Componenti
 
+- **Lo stile reattivo (dal 05/12, scelta dell'utente)**: ogni controllo nuovo risponde al gesto come quelli di UI
+  Moments (https://guanmo-ai.github.io/ui-moments/, MIT). Prima di farne uno si guarda se la libreria ha quello giusto
+  e si riusa o si aggiunge in `src/components/momenti/` (oggi: `EsitoAzione` per copia e simili, `PulsanteScarica`
+  con l'avanzamento vero, `TieniPremuto` per ciò che non si annulla). Adattati sempre a DESIGN.md: una volta per
+  gesto e niente loop, niente molla che rimbalza, i colori del pulsante, movimento ridotto rispettato, tastiera e
+  lettori di schermo con un'alternativa. Per le liste corte che cambiano per un gesto c'e' `useListaAnimata`
+  (auto-animate di FormKit, `src/components/momenti/lista-animata.ts`); altre librerie del post di @kaijucode (Lottie,
+  Rive, Pixi, React Three Fiber, Fabric, D3) sono in riserva: si aggiungono solo quando servono davvero.
 - Da un componente server a uno client passano solo i dati che il client usa: niente elenchi interi, commenti o id di
   utenti, e nessuna funzione fra le props.
 - Nel render di un componente client niente `Date.now()`, date formattate o `localStorage` letto direttamente: danno

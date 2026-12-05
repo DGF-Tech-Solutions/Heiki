@@ -2308,6 +2308,14 @@ const ICON_SOURCE = resolve(SOURCE, "7dsgc_estratti/m/Texture2D");
 const STAR_SOURCE = resolve(SOURCE, "stella_carte");
 
 /**
+ * Le icone che il gioco tiene solo dentro gli atlanti (05/12): le ritaglia una per file
+ * `python script\\icone_atlanti.py`. Oggi l'attributo Luce/Oscurita' (`type_icon_dual_yellow_
+ * purple`, lo stesso disegno delle icone dei filtri 01-05); ci sono gia' anche le icone delle
+ * caratteristiche (`caratteristica_1..9`), che il sito non usa ancora.
+ */
+const ATLAS_ICON_SOURCE = resolve(SOURCE, "icone_atlanti");
+
+/**
  * Le icone per lo strumento «Crea un eroe» (01/12): le ritaglia dal client
  * `python script\\concept_asset.py`, che scrive in `elenco.json` da dove viene
  * ognuna (codice, prefab, tabella) e la finestra trasparente delle cornici.
@@ -2385,6 +2393,22 @@ function passiveConditionIcons(): string[] {
   }
 }
 
+/**
+ * La scena della landing (05/12): `scena.webp` e `protagonista.webp`, due livelli della stessa
+ * misura che la porta del gioco sovrappone (porte-giochi.tsx). Li compone dai pezzi della
+ * schermata di accesso `python script\landing_asset.py`; qui si copiano e basta.
+ */
+{
+  const from = resolve(SOURCE, "landing", "grand-cross");
+  if (existsSync(from)) {
+    for (const file of ["scena.webp", "protagonista.webp"]) {
+      cpSync(resolve(from, file), resolve(DEST_IMAGES, "landing", file));
+    }
+  } else {
+    console.log("  landing/grand-cross/ non trovata: lancia script/landing_asset.py nella pipeline.");
+  }
+}
+
 const ICONS: readonly { family: string; key: string; file: string; dir?: string }[] = [
   ...[1, 2, 3, 4, 5, 6].map((n) => ({
     family: "razza",
@@ -2396,6 +2420,9 @@ const ICONS: readonly { family: string; key: string; file: string; dir?: string 
     key: String(n),
     file: `icon_filter_attribute_0${n}_50x50.png`,
   })),
+  // Luce/Oscurita' (Tristan 1990501): fra le icone dei filtri del gioco non c'e', sta
+  // nell'atlante della battaglia (icone_atlanti.py)
+  { family: "attributo", key: "6", file: "attributo_6.png", dir: ATLAS_ICON_SOURCE },
   ...["R", "SR", "SSR", "UR", "LR"].map((grade) => ({
     family: "rarita",
     key: grade,

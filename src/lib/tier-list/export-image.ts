@@ -56,12 +56,18 @@ export async function exportTierListToImage({
   tiers,
   heroesMap,
   filename = "tierlist.png",
+  onProgress,
 }: {
   title: string;
   subtitle?: string;
   tiers: readonly TierRow[];
   heroesMap: ReadonlyMap<string, TierHeroItem>;
   filename?: string;
+  /**
+   * L'avanzamento vero, da 0 a 1, per l'anello del pulsante (05/12): le miniature caricate
+   * fino all'85%, poi il disegno, poi la codifica del PNG.
+   */
+  onProgress?: (fraction: number) => void;
 }): Promise<void> {
   const rowHeights = tiers.map((tier) => {
     const lines = Math.ceil(tier.heroIds.length / CARDS_PER_ROW);
@@ -110,6 +116,11 @@ export async function exportTierListToImage({
   // Pre-caricamento di tutte le immagini degli eroi usati
   const uniqueHeroIds = Array.from(new Set(tiers.flatMap((t) => t.heroIds)));
   const loadedImages = new Map<string, HTMLImageElement>();
+  let settled = 0;
+  const step = () => {
+    settled += 1;
+    onProgress?.(0.08 + 0.77 * (settled / Math.max(1, uniqueHeroIds.length)));
+  };
 
   await Promise.all(
     uniqueHeroIds.map(async (heroId) => {
@@ -126,6 +137,8 @@ export async function exportTierListToImage({
         loadedImages.set(heroId, img);
       } catch {
         // Se una miniatura fallisce il caricamento, procediamo senza bloccare
+      } finally {
+        step();
       }
     }),
   );
@@ -215,6 +228,8 @@ export async function exportTierListToImage({
   ctx.font = "bold 14px system-ui, sans-serif";
   ctx.textAlign = "right";
   ctx.fillText(SITE_NAME, WIDTH - PADDING, totalHeight - PADDING);
+
+  onProgress?.(0.92);
 
   // 5. Download dell'immagine. toBlob da' null quando il browser non riesce a
   // codificare la tela (troppo grande, memoria): e' un errore, non un «fatto»

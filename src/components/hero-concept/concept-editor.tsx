@@ -14,7 +14,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { readableColor } from "@/components/heroes/game-color";
 import { ChoiceRow, RangeField } from "@/components/heroes/calculator/controls";
-import { IconCopy, IconDownload, IconPlus, IconTrash, IconUndo } from "@/components/icons";
+import { IconCopy, IconPlus, IconTrash, IconUndo } from "@/components/icons";
+import { PulsanteScarica } from "@/components/momenti/pulsante-scarica";
 import { buttonClass, chipClass, cx, display, Input, Notice, RadioChips, Textarea } from "@/components/ui";
 import {
   CARD_IMAGE_SLOT,
@@ -166,6 +167,7 @@ const TESTI = testi({
     ranghiSpiega: "Un testo per rango, come nel gioco. Basta anche solo il rango 3.",
     copia: (n: number) => `Copia il testo del rango ${n}`,
     scarica: "Scarica il PNG",
+    scaricato: "Scaricato",
     preparo: "Preparo l'immagine…",
     ricomincia: "Ricomincia",
     ricominciaConferma: "Cancellare il concept e le sue immagini?",
@@ -238,6 +240,7 @@ const TESTI = testi({
     ranghiSpiega: "One text per rank, like in the game. Rank 3 alone is enough too.",
     copia: (n: number) => `Copy the rank ${n} text`,
     scarica: "Download PNG",
+    scaricato: "Downloaded",
     preparo: "Preparing the image…",
     ricomincia: "Start over",
     ricominciaConferma: "Delete the concept and its images?",
@@ -757,7 +760,6 @@ export function ConceptEditor(props: ConceptEditorProps) {
   const [boxWidth, setBoxWidth] = useState(0);
   // il rango che si sta scrivendo, per carta: di partenza l'ultimo (chi scrive un testo solo scrive quello)
   const [editing, setEditing] = useState<Record<ConceptCardKey, number>>(() => ({ ...CARD_RANKS }));
-  const [busy, setBusy] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -1001,14 +1003,19 @@ export function ConceptEditor(props: ConceptEditorProps) {
     setErrors({});
   };
 
-  const download = async () => {
-    if (!fonts) return;
-    setBusy(true);
+  // L'anello del pulsante (PulsanteScarica) segue i due passi veri: il disegno e la codifica.
+  const download = async (avanza: (frazione: number) => void): Promise<boolean> => {
+    if (!fonts) return false;
     setExportFailed(false);
     try {
       const canvas = document.createElement("canvas");
+      // un fotogramma prima di disegnare: senza, il disegno blocca la pagina prima che
+      // l'anello si veda
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
       drawConcept(canvas, concept, words, art, fonts, { scale: EXPORT_SCALE, preview: false });
+      avanza(0.55);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+      avanza(0.95);
       if (!blob) throw new Error("toBlob");
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -1019,10 +1026,10 @@ export function ConceptEditor(props: ConceptEditorProps) {
       link.remove();
       // Firefox legge l'indirizzo dopo il clic: toglierlo subito annullerebbe lo scaricamento
       window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      return true;
     } catch {
       setExportFailed(true);
-    } finally {
-      setBusy(false);
+      return false;
     }
   };
 
@@ -1333,15 +1340,14 @@ export function ConceptEditor(props: ConceptEditorProps) {
         className="min-w-0 scroll-mt-[76px] lg:sticky lg:top-[76px] lg:max-h-[calc(100dvh-96px)] lg:overflow-y-auto"
       >
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void download()}
-            disabled={busy || !fonts}
+          <PulsanteScarica
+            onScarica={download}
+            disabled={!fonts}
+            testo={t.scarica}
+            testoPrepara={t.preparo}
+            testoFatto={t.scaricato}
             className={buttonClass("primary", "md", "pointer-coarse:min-h-11")}
-          >
-            <IconDownload />
-            {busy ? t.preparo : t.scarica}
-          </button>
+          />
           <button type="button" onClick={reset} className={buttonClass("ghost", "md", "pointer-coarse:min-h-11")}>
             <IconUndo />
             {t.ricomincia}

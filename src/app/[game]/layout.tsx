@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { AccountSync } from "@/components/game-account/account-sync";
 import { GameMenu } from "@/components/game-menu";
@@ -9,6 +10,8 @@ import { findGame, gameGroups, isPlayable } from "@/lib/games/catalog";
 import { getGameModule } from "@/lib/games/registry";
 import { getLocale } from "@/lib/i18n/server";
 import { HeroPreview } from "@/components/hero-preview";
+import { previewVersion } from "@/lib/hero-preview-index";
+import { BARRA_COOKIE, BARRA_STRETTA } from "@/lib/barra";
 
 /**
  * Guscio di tutte le pagine di un gioco.
@@ -41,6 +44,8 @@ export default async function GameLayout({
 
   const locale = await getLocale();
   const groups = gameGroups(game, locale);
+  // la barra stretta (05/12): letta qui, cosi' la pagina nasce gia' con le colonne giuste
+  const stretta = (await cookies()).get(BARRA_COOKIE)?.value === BARRA_STRETTA;
 
   // Il tuo account di gioco segue chi e' entrato su ogni dispositivo: la copia del
   // database arriva qui, e AccountSync la confronta con quella del browser.
@@ -61,14 +66,18 @@ export default async function GameLayout({
           e la barra sembrava staccata dal bordo. Lo spazio recuperato va tutto
           al contenuto, che qui sono griglie di card e schede fitte di dati.
         */}
-        <div className="group/guscio mx-auto grid w-full max-w-shell items-start gap-9 px-6 lg:grid-cols-[minmax(0,210px)_minmax(0,1fr)]">
+        <div
+          data-guscio=""
+          data-barra-stretta={stretta || undefined}
+          className="group/guscio mx-auto grid w-full max-w-shell items-start gap-9 px-6 lg:grid-cols-[var(--barra-colonna)_minmax(0,1fr)]"
+        >
           {/*
             Ferma sotto l'intestazione (61px) e alta al massimo quanto lo schermo,
             con lo scorrimento suo: prima era ferma a 110px e alta ~900, e su uno
             schermo da 900 le ultime voci non si vedevano mai (10/10).
           */}
           <aside className="pt-6 max-lg:hidden lg:sticky lg:top-[61px] lg:max-h-[calc(100dvh-61px)] lg:overflow-x-hidden lg:overflow-y-auto lg:pr-2 lg:pb-6 lg:[scrollbar-color:var(--color-rule)_transparent] lg:[scrollbar-width:thin]">
-            <GameSidebar game={game} groups={groups} dove="barra" />
+            <GameSidebar game={game} groups={groups} dove="barra" stretta={stretta} />
           </aside>
 
           {/* sul telefono la barra in basso: lo spazio sotto il contenuto e' suo */}
@@ -77,7 +86,7 @@ export default async function GameLayout({
       </SezioniProvider>
       <MobileBar game={game} hasReleases={Boolean(getGameModule(game)?.releases)} />
       {/* la piccola scheda di un eroe al passaggio del mouse, per tutte le pagine del gioco */}
-      <HeroPreview game={game} />
+      <HeroPreview game={game} versione={previewVersion(game)} />
     </>
   );
 }

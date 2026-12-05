@@ -1,0 +1,249 @@
+/*
+ * I «momenti»: piccole animazioni che rispondono a un gesto e dicono com'e' andata
+ * (05/12/2026, dalla raccolta UI Moments, MIT: vedi LICENZA-UI-MOMENTS.txt).
+ *
+ * Tutti suonano una volta per gesto, niente loop (DESIGN.md); i colori sono quelli del
+ * pulsante che li contiene (currentColor), niente verde del «fatto» ne' rosso del pericolo:
+ * l'interfaccia resta senza tinta. Col movimento ridotto cambiano stato senza transizioni.
+ */
+
+:root {
+  /* UI Moments usa una molla che supera il punto d'arrivo e torna (0.3, 1.45, 0.5, 1): qui
+     una frenata senza rimbalzo, il movimento misurato di DESIGN.md */
+  --momento-molla: cubic-bezier(0.22, 1, 0.36, 1);
+  --momento-esce: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- l'esito di un'azione: l'icona diventa una spunta disegnata, la scritta scorre ---- */
+
+.momento-icona {
+  display: inline-grid;
+  flex: none;
+}
+
+.momento-icona > * {
+  grid-area: 1 / 1;
+  transition:
+    scale 0.35s var(--momento-molla),
+    opacity 0.2s;
+}
+
+.momento-spunta {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  place-self: center;
+  transition:
+    stroke-dashoffset 0.35s var(--momento-esce) 0.1s,
+    opacity 0.1s;
+}
+
+[data-fatto] > .momento-icona > :first-child {
+  scale: 0.4;
+  opacity: 0;
+}
+
+[data-fatto] > .momento-icona > .momento-spunta {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* le due scritte nella stessa cella: il pulsante e' largo quanto la piu' lunga e non salta */
+.momento-scambio {
+  display: inline-grid;
+  overflow: hidden;
+}
+
+.momento-scambio > * {
+  grid-area: 1 / 1;
+  /* i pulsanti centrano il testo: la scritta piu' corta resterebbe staccata dall'icona */
+  text-align: start;
+  transition:
+    translate 0.4s var(--momento-molla),
+    opacity 0.25s;
+}
+
+.momento-scambio > :last-child {
+  translate: 0 110%;
+  opacity: 0;
+}
+
+[data-fatto] > .momento-scambio > :first-child {
+  translate: 0 -110%;
+  opacity: 0;
+}
+
+[data-fatto] > .momento-scambio > :last-child {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* l'esito sta dentro il pulsante come un pezzo solo: icona e scritta con lo spazio del pulsante */
+.momento-esito {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+/* ---- l'anello dello scaricamento: al posto della freccia mentre l'immagine si prepara ---- */
+
+.momento-anello {
+  width: 1.15em;
+  height: 1.15em;
+  rotate: -90deg;
+  opacity: 0;
+  place-self: center;
+  transition: opacity 0.2s;
+}
+
+.momento-anello circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.momento-anello .traccia {
+  stroke: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.momento-anello .barra {
+  stroke: currentColor;
+  stroke-linecap: round;
+  /* 2 * pi * 13 */
+  stroke-dasharray: 81.7;
+  transition: stroke-dashoffset 0.25s var(--momento-esce);
+}
+
+[data-scarica="prepara"] > .momento-icona > :first-child {
+  scale: 0.4;
+  opacity: 0;
+}
+
+[data-scarica="prepara"] > .momento-icona > .momento-anello {
+  opacity: 1;
+}
+
+/* ---- tieni premuto: il pulsante si riempie da sinistra; lasciato prima, si svuota ---- */
+
+.momento-tieni {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  transition: scale 0.25s var(--momento-molla);
+}
+
+.momento-tieni[data-tiene] {
+  scale: 0.965;
+}
+
+.momento-tieni-riempi {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  transform-origin: left center;
+  scale: 0 1;
+  pointer-events: none;
+}
+
+.momento-tieni-testo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+}
+
+/* il suggerimento sotto il pulsante, quando lo si tocca senza tenerlo */
+.momento-tieni-suggerimento {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  background: var(--color-paper-3, #161616);
+  color: var(--color-ink);
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.momento-tieni-suggerimento[data-mostra] {
+  opacity: 1;
+}
+
+/* ---- la piastra che scivola sulle card di una griglia (piastra-griglia.tsx) ---- */
+
+.piastra-griglia {
+  position: relative;
+  isolation: isolate;
+}
+/* prima delle card nel documento e allo stesso livello: le card stanno sopra, quella
+   sotto il mouse (z-index 1, pulito.css) anche sopra le vicine */
+.piastra-griglia-piastra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: var(--pw, 0);
+  height: var(--ph, 0);
+  translate: var(--px, 0) var(--py, 0);
+  background: color-mix(in srgb, var(--tinta, #8f8f8f) 30%, #0a0a0a);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate 220ms var(--momento-esce),
+    width 220ms var(--momento-esce),
+    height 220ms var(--momento-esce),
+    background-color 220ms ease-out,
+    scale 160ms var(--momento-esce),
+    opacity 140ms ease-out;
+}
+.piastra-griglia-piastra[data-visibile] {
+  opacity: 1;
+}
+/* la prima volta compare li': si animano solo l'ingrandimento e la comparsa */
+.piastra-griglia-piastra[data-salta] {
+  transition:
+    scale 160ms var(--momento-esce),
+    opacity 140ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* cresce del 5% con la card, attorno al suo centro */
+  .piastra-griglia-piastra[data-visibile] {
+    scale: 1.05;
+  }
+}
+/* con la piastra che scivola le card non accendono piu' la loro */
+@media (hover: hover) {
+  .piastra-griglia[data-attiva] .hero-card:is(:hover, :focus-visible) {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .momento-icona > *,
+  .momento-spunta,
+  .momento-scambio > *,
+  .momento-anello,
+  .momento-anello .barra,
+  .momento-tieni,
+  .momento-tieni-suggerimento,
+  .piastra-griglia-piastra {
+    transition: none !important;
+  }
+}

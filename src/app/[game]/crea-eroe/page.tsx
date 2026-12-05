@@ -109,8 +109,9 @@ const TALENT_TYPE_NAMES: Readonly<Record<ConceptTalentType, Bilingual>> = {
 };
 
 /**
- * Gli attributi senza un'icona loro: Luce/Oscurita' (codice 6, Tristan 1990501)
- * si disegna con le due icone affiancate, come fa Indovina l'eroe.
+ * Il ripiego per un attributo senza icona: le icone delle sue parti affiancate. Dal 05/12
+ * Luce/Oscurita' (codice 6, Tristan 1990501) ha la sua (icone_atlanti.py) e il ripiego
+ * scatta solo se mancasse il file.
  */
 const ATTRIBUTE_PARTS: Readonly<Record<number, readonly number[]>> = { 6: [4, 5] };
 

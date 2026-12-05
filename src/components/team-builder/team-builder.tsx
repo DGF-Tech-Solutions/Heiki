@@ -28,7 +28,8 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { Chip } from "@/components/filter-chips";
 import { useAccountSetup } from "@/components/account-buff/use-account-setup";
 import { useHeroBox } from "@/components/game-account/use-hero-box";
-import { IconCheck, IconChevronRight, IconClose, IconLink } from "@/components/icons";
+import { IconChevronRight, IconClose, IconLink } from "@/components/icons";
+import { EsitoAzione } from "@/components/momenti/esito";
 import { AssociateStrip, ChooseMark, PartyPanel, partyGridClass } from "@/components/party-slot";
 import { buttonClass, chipClass, cx, eyebrow, heroNameClass, Input, numeric, RadioChips } from "@/components/ui";
 import { boxSize, ownsHero, type HeroBox } from "@/lib/games/hero-box";
@@ -332,8 +333,7 @@ export function TeamBuilder({ data }: { data: BuilderData }) {
       <div className="mt-4 flex min-h-9 max-w-[1100px] flex-wrap items-center gap-x-3 gap-y-2">
         {filled ? (
           <button type="button" onClick={copyLink} className={buttonClass("outline", "sm")}>
-            {copied ? <IconCheck size={13} /> : <IconLink size={14} />}
-            {copied ? t.copiato : t.copia}
+            <EsitoAzione fatto={copied} icona={<IconLink size={14} />} testo={t.copia} testoFatto={t.copiato} />
           </button>
         ) : null}
         {chosen ? (

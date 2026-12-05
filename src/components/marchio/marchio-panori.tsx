@@ -60,7 +60,12 @@ function posizioni(inizio: number) {
   return { p, a, n, o, r, i, fine: i + GLIFI.i.scatola[2] };
 }
 
-export function MarchioPanori({ className }: { className?: string }) {
+/**
+ * `ritaglio`: l'id del ritaglio dei solchi. Va cambiato quando il marchio compare due volte
+ * nella stessa pagina (la landing lo ha grande sotto quello dell'intestazione): due id uguali
+ * e il secondo melonpan prenderebbe il ritaglio del primo.
+ */
+export function MarchioPanori({ className, ritaglio = "marchio-melonpan" }: { className?: string; ritaglio?: string }) {
   const x = posizioni(D + SPAZIO);
   const sopra = Math.min(GLIFI.i.scatola[1], CY - R) - 6;
   const sotto = Math.max(GLIFI.p.scatola[3], CY + R) + 6;
@@ -76,7 +81,7 @@ export function MarchioPanori({ className }: { className?: string }) {
     >
       {/* il melonpan ruota sul proprio centro: transform-box legato alla sua forma */}
       <g className="origin-center transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] [transform-box:fill-box] group-hover:rotate-[18deg] group-focus-visible:rotate-[18deg] motion-reduce:transition-none motion-reduce:group-hover:rotate-0 motion-reduce:group-focus-visible:rotate-0">
-        <Melonpan id="marchio-melonpan" cx={R} cy={CY} r={R} />
+        <Melonpan id={ritaglio} cx={R} cy={CY} r={R} />
       </g>
       <g fill={CARAMELLO}>
         <path d={GLIFI.p.d} transform={`translate(${x.p} 0)`} />

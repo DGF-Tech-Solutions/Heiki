@@ -249,13 +249,14 @@ export function findLevel(target: TargetSpec, selection: Pick<StrategySelection,
 /* ------------------------------------------------------------ gli eroi -- */
 
 /**
- * I codici d'attributo di un eroe (1-5). Tristan Luce/Oscurita' non ha un'icona
- * sua nel gioco: vale come Luce e come Oscurita'.
+ * I codici d'attributo di un eroe (1-5). Tristan Luce/Oscurita' vale come Luce e come
+ * Oscurita': le regole delle modalita' (attributi ammessi) conoscono solo 1-5. Va guardato
+ * prima dell'icona: dal 05/12 Luce/Oscurita' ha la sua (codice 6), che qui non conta.
  */
 export function heroAttributes(hero: Pick<HeroEntry, "affinity">, affinities: readonly HeroAffinity[]): number[] {
+  if (hero.affinity === "Luce/Oscurita") return [4, 5];
   const affinity = affinities.find((item) => item.id === hero.affinity);
   if (affinity?.iconKey) return [Number(affinity.iconKey)];
-  if (hero.affinity === "Luce/Oscurita") return [4, 5];
   return [];
 }
 

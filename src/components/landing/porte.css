@@ -1,0 +1,178 @@
+/*
+ * Le porte dei giochi della landing (porte-giochi.tsx, 05/12/2026).
+ *
+ * Geometria: la cornice e' un parallelogramma fatto con clip-path; i lati scendono verso
+ * sinistra di --s (una frazione della larghezza). Da ferma la cornice sta un poco dentro il
+ * suo riquadro (in alto di --cima, ai lati dell'1%): al passaggio si apre fino al bordo,
+ * cosi' «si espande» senza spostare niente intorno (solo clip-path e trasformazioni).
+ *
+ * Profondita': due livelli dello stesso disegno, la scena e il protagonista. Da fermi hanno lo
+ * stesso ritaglio e si vedono come un'illustrazione sola. Aperta, la scena si avvicina appena
+ * (1,02) e il protagonista di piu' (1,08, ingrandito dal basso, dove il suo file sfuma), e il
+ * suo ritaglio sale sopra la cornice: la testa esce dal bordo alto. I lati del suo ritaglio
+ * proseguono quelli della cornice (stessa retta), cosi' non escono di lato.
+ *
+ * Niente ombre ne' aloni (DESIGN.md): la profondita' la danno le due scale diverse.
+ */
+
+.porte {
+  display: flex;
+  gap: 28px;
+  /* le immagini ingrandite sporgono di qualche pixel ai lati: senza, sul telefono
+     comparirebbe lo scorrimento orizzontale. In alto resta visibile (la testa esce). */
+  overflow-x: clip;
+}
+
+.porta-voce {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 320ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* con piu' giochi, quello scelto prende piu' posto */
+.porte:has(> .porta-voce:nth-child(2)) > .porta-voce:is(:hover, :focus-within) {
+  flex-grow: 1.6;
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.porta {
+  /* inclinazione dei lati e margine alto della cornice da ferma */
+  --s: 7.5%;
+  --cima: 7%;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.porta-arte {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 3;
+  /* sugli schermi bassi il rettangolo non spinge nome e pulsante sotto la piega: la scena
+     si ritaglia dall'alto (e' ancorata in basso, dove stanno i personaggi) */
+  max-height: max(20rem, calc(100dvh - 21rem));
+}
+
+.porta-fondo,
+.porta-eroe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  clip-path: polygon(calc(var(--s) + 1%) var(--cima), 99% var(--cima), calc(99% - var(--s)) 100%, 1% 100%);
+  transition: clip-path 320ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* il fondo prima che arrivi l'immagine: quello della pagina */
+.porta-fondo {
+  background: var(--color-paper-3);
+}
+
+.porta-arte--senza .porta-fondo {
+  background: var(--color-piastra-fondo, #141414);
+}
+
+.porta-eroe {
+  pointer-events: none;
+}
+
+.porta-img {
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transition: transform 320ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.porta-freccia {
+  transition: transform 320ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* la didascalia sta sotto la cornice: comincia al suo angolo in basso a sinistra e finisce
+   al suo angolo in basso a destra, che e' rientrato di --s */
+.porta-dida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin: 18px calc(1% + var(--s)) 0 1%;
+}
+
+.porta-pagine {
+  margin: 10px calc(1% + var(--s)) 0 1%;
+}
+
+/* ---- aperta: al passaggio, al fuoco, e sempre sugli schermi a tocco ---- */
+
+.porta:is(:hover, :focus-visible) .porta-fondo {
+  clip-path: polygon(var(--s) 2%, 100% 2%, calc(100% - var(--s)) 100%, 0% 100%);
+}
+
+/* la retta del lato sinistro passa per (s, 2%) e (0, 100%): a -14% e' a s * 114/98 */
+.porta:is(:hover, :focus-visible) .porta-eroe {
+  clip-path: polygon(
+    calc(var(--s) * 1.1633) -14%,
+    calc(100% + var(--s) * 0.1633) -14%,
+    calc(100% - var(--s)) 100%,
+    0% 100%
+  );
+}
+
+.porta:is(:hover, :focus-visible) :is(.porta-fondo, .porta-eroe, .porta-img, .porta-freccia) {
+  transition-duration: 520ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.porta:is(:hover, :focus-visible) .porta-fondo .porta-img {
+  transform: scale(1.02);
+}
+
+.porta:is(:hover, :focus-visible) .porta-eroe .porta-img {
+  transform: scale(1.08);
+}
+
+.porta:is(:hover, :focus-visible) .porta-freccia {
+  transform: translateX(3px);
+}
+
+@media (hover: none) {
+  .porta .porta-fondo {
+    clip-path: polygon(var(--s) 2%, 100% 2%, calc(100% - var(--s)) 100%, 0% 100%);
+  }
+  .porta .porta-eroe {
+    clip-path: polygon(
+      calc(var(--s) * 1.1633) -14%,
+      calc(100% + var(--s) * 0.1633) -14%,
+      calc(100% - var(--s)) 100%,
+      0% 100%
+    );
+  }
+  .porta .porta-fondo .porta-img {
+    transform: scale(1.02);
+  }
+  .porta .porta-eroe .porta-img {
+    transform: scale(1.08);
+  }
+}
+
+/* sul telefono il rettangolo e' quadrato (la scena si ritaglia al centro, su Meliodas) e
+   piu' inclinato, se no a quella larghezza i lati sembrano dritti */
+@media (max-width: 639px) {
+  .porta {
+    --s: 11%;
+  }
+  .porta-arte {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .porta-voce,
+  .porta-fondo,
+  .porta-eroe,
+  .porta-img,
+  .porta-freccia {
+    transition: none !important;
+  }
+}

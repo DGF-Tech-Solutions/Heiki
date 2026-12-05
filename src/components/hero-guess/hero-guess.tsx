@@ -282,7 +282,8 @@ function ClueValue({
     case "personaggio":
       return <span className="font-semibold">{hero.group}</span>;
     case "attributo": {
-      const codes = hero.attribute === 6 ? [4, 5] : hero.attribute !== null ? [hero.attribute] : [];
+      // Luce/Oscurita' (6) ha la sua icona dal 05/12: prima le due affiancate
+      const codes = hero.attribute !== null ? [hero.attribute] : [];
       return (
         <>
           <span className="flex gap-0.5">{codes.map((code) => icon("attributo", code))}</span>

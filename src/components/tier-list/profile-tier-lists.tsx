@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IconCheck, IconDownload, IconLink } from "@/components/icons";
+import { IconDownload, IconLink } from "@/components/icons";
+import { EsitoAzione } from "@/components/momenti/esito";
 import { buttonClass, Empty, eyebrow, SectionHead } from "@/components/ui";
 import { heroCardSrc } from "@/lib/games/heroes";
 import type { SavedTierListSummary } from "@/lib/tier-list/types";
@@ -242,12 +243,12 @@ export function ProfileTierLists({
                   onClick={() => handleCopy(item.id, item.game)}
                   className={buttonClass("ghost", "sm")}
                 >
-                  {copied?.id === item.id && copied.ok ? <IconCheck /> : <IconLink />}
-                  {copied?.id === item.id
-                    ? copied.ok
-                      ? t.linkCopiato
-                      : t.copiaFallita
-                    : t.copiaLink}
+                  <EsitoAzione
+                    fatto={copied?.id === item.id && copied.ok}
+                    icona={<IconLink />}
+                    testo={copied?.id === item.id && !copied.ok ? t.copiaFallita : t.copiaLink}
+                    testoFatto={t.linkCopiato}
+                  />
                 </button>
               </div>
             </div>

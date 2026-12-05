@@ -49,6 +49,7 @@ import {
 } from "@/lib/games/heroes";
 import type { HeroEntry, HeroRoster } from "@/lib/games/types";
 import { useLocale } from "@/lib/i18n/client";
+import { PiastraGriglia } from "@/components/momenti/piastra-griglia";
 import { intlLocale, testi, type Locale } from "@/lib/i18n/locale";
 
 const TESTI = testi({
@@ -696,6 +697,8 @@ export function RosterBrowser({
               {t.saltaEroi}
               <span className="block font-normal text-ink-3">{t.frecce}</span>
             </a>
+            {/* la piastra del passaggio scivola da una card all'altra, come nella barra laterale (05/12) */}
+            <PiastraGriglia>
             <ul
               ref={grid}
               id="eroi"
@@ -715,6 +718,7 @@ export function RosterBrowser({
                 />
               ))}
             </ul>
+            </PiastraGriglia>
             <span id="dopo-gli-eroi" tabIndex={-1} />
           </>
         )}

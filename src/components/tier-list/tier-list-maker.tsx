@@ -28,6 +28,10 @@ import {
   IconTrash,
   IconUndo,
 } from "@/components/icons";
+import { EsitoAzione } from "@/components/momenti/esito";
+import { PulsanteScarica } from "@/components/momenti/pulsante-scarica";
+import { TieniPremuto } from "@/components/momenti/tieni-premuto";
+import { useListaAnimata } from "@/components/momenti/lista-animata";
 import { buttonClass, chipClass, cx, eyebrow, Input, Tag } from "@/components/ui";
 import { MenuButton, menuItemClass } from "@/components/tier-list/menu-button";
 import { labelInk } from "@/lib/tier-list/colors";
@@ -72,6 +76,7 @@ const TESTI = testi({
     svuotaRiga: "Svuota riga",
     eliminaRiga: "Elimina riga",
     esportaImmagine: "Scarica immagine",
+    immagineScaricata: "Scaricata",
     esportazioneInCorso: "Creo l'immagine…",
     immagineFallita:
       "L'immagine non si è potuta creare su questo dispositivo. Riprova; se non va, prova da un altro browser o da un computer.",
@@ -125,6 +130,7 @@ const TESTI = testi({
     apri: "Apri",
     copiaLinkDi: (titolo: string) => `Copia il link di ${titolo}`,
     confermaElimina: (titolo: string) => `Eliminare «${titolo}»? Non si può annullare.`,
+    tieniPerEliminare: "Tieni premuto per eliminare",
     eliminazioneFallita: "Non eliminata: il server non ha risposto. Riprova.",
     scaricaBackup: "Scarica backup (JSON)",
     backupFallito: "Backup non scaricato: il server non ha risposto. Riprova.",
@@ -162,6 +168,7 @@ const TESTI = testi({
     svuotaRiga: "Clear row",
     eliminaRiga: "Delete row",
     esportaImmagine: "Download image",
+    immagineScaricata: "Downloaded",
     esportazioneInCorso: "Creating image…",
     immagineFallita:
       "The image couldn't be created on this device. Try again; if it still fails, try another browser or a computer.",
@@ -215,6 +222,7 @@ const TESTI = testi({
     apri: "Open",
     copiaLinkDi: (titolo: string) => `Copy the link to ${titolo}`,
     confermaElimina: (titolo: string) => `Delete “${titolo}”? This can't be undone.`,
+    tieniPerEliminare: "Hold to delete",
     eliminazioneFallita: "Not deleted: the server didn't respond. Try again.",
     scaricaBackup: "Download backup (JSON)",
     backupFallito: "Backup not downloaded: the server didn't respond. Try again.",
@@ -363,6 +371,8 @@ export function TierListMaker({
   // Stato principale della Tier List
   const [currentId, setCurrentId] = useState<string | null>(initialTierList?.id ?? null);
   const [title, setTitle] = useState<string>(initialTierList?.title || t.titoloPredefinito);
+  // gli eroi di una riga scivolano al loro posto quando uno entra o esce (05/12, auto-animate)
+  const rigaAnimata = useListaAnimata<HTMLDivElement>();
   const [tiers, setTiers] = useState<TierRow[]>(() =>
     initialTierList ? initialTierList.tiers : defaultTiers(),
   );
@@ -420,7 +430,6 @@ export function TierListMaker({
     fromTierId: string | null;
   } | null>(null);
 
-  const [isExporting, setIsExporting] = useState<boolean>(false);
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [status, setStatus] = useState<{ message: string; error: boolean } | null>(null);
   const statusTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -832,9 +841,9 @@ export function TierListMaker({
     setShowSavedListsModal(false);
   };
 
-  // Elimina tier list salvata: l'unica cosa che chiede conferma, perche' non si annulla
+  // Elimina tier list salvata: l'unica cosa che chiede conferma, perche' non si annulla. La
+  // chiede il pulsante (TieniPremuto, 05/12): tenendolo premuto, o con la finestra da tastiera.
   const handleDeleteSavedTierList = async (item: SavedTierListSummary) => {
-    if (!window.confirm(t.confermaElimina(item.title))) return;
 
     try {
       const res = await deleteTierListAction(item.id);
@@ -878,9 +887,9 @@ export function TierListMaker({
     }
   };
 
-  // Esportazione Immagine: se il dispositivo non riesce a crearla, lo si dice
-  const handleExportImage = async () => {
-    setIsExporting(true);
+  // Esportazione Immagine: se il dispositivo non riesce a crearla, lo si dice. L'anello del
+  // pulsante (PulsanteScarica) segue le miniature caricate e il disegno.
+  const handleExportImage = async (avanza: (frazione: number) => void): Promise<boolean> => {
     try {
       await exportTierListToImage({
         title: title.trim() || t.tierListDelGioco(gameName),
@@ -888,11 +897,12 @@ export function TierListMaker({
         tiers,
         heroesMap,
         filename: `tierlist-${game}.png`,
+        onProgress: avanza,
       });
+      return true;
     } catch {
       flash(t.immagineFallita, { ms: 8000, error: true });
-    } finally {
-      setIsExporting(false);
+      return false;
     }
   };
 
@@ -1071,18 +1081,21 @@ export function TierListMaker({
             title={t.suggerimentoLink}
             className={buttonClass("ghost", "sm", cx(TOUCH_SQUARE, "max-sm:order-2 max-sm:px-0"))}
           >
-            {linkCopied ? <IconCheck /> : <IconLink />}
-            <span className="max-sm:sr-only">{linkCopied ? t.linkCopiato : t.copiaLink}</span>
+            <EsitoAzione
+              fatto={linkCopied}
+              icona={<IconLink />}
+              testo={t.copiaLink}
+              testoFatto={t.linkCopiato}
+              testoClassName="max-sm:sr-only"
+            />
           </button>
-          <button
-            type="button"
-            disabled={isExporting}
-            onClick={handleExportImage}
+          <PulsanteScarica
+            onScarica={handleExportImage}
+            testo={t.esportaImmagine}
+            testoPrepara={t.esportazioneInCorso}
+            testoFatto={t.immagineScaricata}
             className={buttonClass(exportVariant, "sm", cx(TOUCH, "max-sm:order-1"))}
-          >
-            <IconDownload />
-            {isExporting ? t.esportazioneInCorso : t.esportaImmagine}
-          </button>
+          />
           <div className="max-sm:order-3 max-sm:ml-auto sm:hidden">
             <MenuButton
               label={t.altreAzioni}
@@ -1201,6 +1214,7 @@ export function TierListMaker({
 
                   {/* Gli eroi della riga, che vanno a capo dentro la riga */}
                   <div
+                    ref={rigaAnimata}
                     className={cx(
                       "flex min-w-0 flex-1 flex-wrap gap-1.5 p-2",
                       tier.heroIds.length === 0 ? "items-center" : "content-start items-start",
@@ -1629,15 +1643,16 @@ export function TierListMaker({
                         >
                           <IconLink />
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => handleDeleteSavedTierList(item)}
+                        <TieniPremuto
+                          onConferma={() => void handleDeleteSavedTierList(item)}
+                          conferma={t.confermaElimina(item.title)}
+                          suggerimento={t.tieniPerEliminare}
                           className={buttonClass("ghost", "sm", cx(TOUCH_SQUARE, "px-2.5 text-brand-deep"))}
                           title={t.elimina(item.title)}
-                          aria-label={t.elimina(item.title)}
+                          ariaLabel={t.elimina(item.title)}
                         >
                           <IconTrash />
-                        </button>
+                        </TieniPremuto>
                       </div>
                     </div>
                   </li>

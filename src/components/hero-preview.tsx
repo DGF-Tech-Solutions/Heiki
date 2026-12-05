@@ -24,7 +24,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import type { PreviewIndex } from "@/app/api/anteprima-eroi/route";
+import type { PreviewIndex } from "@/lib/hero-preview-index";
 import { gameIconSrc, heroCardSrc } from "@/lib/games/heroes";
 import { useLocale } from "@/lib/i18n/client";
 import { intlLocale, testi } from "@/lib/i18n/locale";
@@ -38,16 +38,20 @@ const SOSTA_MS = 280;
 const LARGHEZZA = 300;
 const MARGINE = 12;
 
+// `versione`: l'impronta dei dati (hero-preview-index.ts). Nell'indirizzo, cosi' una
+// risposta tenuta in cache dal browser non sopravvive a un cambio dei dati
 const cache = new Map<string, Promise<PreviewIndex>>();
-function loadIndex(game: string): Promise<PreviewIndex> {
-  let promise = cache.get(game);
+function loadIndex(game: string, versione: string | null): Promise<PreviewIndex> {
+  const chiave = `${game}:${versione ?? ""}`;
+  let promise = cache.get(chiave);
   if (!promise) {
-    promise = fetch(`/api/anteprima-eroi?gioco=${encodeURIComponent(game)}`).then((r) => {
+    const v = versione ? `&v=${encodeURIComponent(versione)}` : "";
+    promise = fetch(`/api/anteprima-eroi?gioco=${encodeURIComponent(game)}${v}`).then((r) => {
       if (!r.ok) throw new Error(String(r.status));
       return r.json() as Promise<PreviewIndex>;
     });
-    promise.catch(() => cache.delete(game));
-    cache.set(game, promise);
+    promise.catch(() => cache.delete(chiave));
+    cache.set(chiave, promise);
   }
   return promise;
 }
@@ -60,7 +64,7 @@ interface Aperta {
   lato: "destra" | "sinistra";
 }
 
-export function HeroPreview({ game }: { game: string }) {
+export function HeroPreview({ game, versione }: { game: string; versione: string | null }) {
   const locale = useLocale();
   const t = TESTI[locale];
   const [index, setIndex] = useState<PreviewIndex | null>(null);
@@ -95,7 +99,7 @@ export function HeroPreview({ game }: { game: string }) {
         return;
       }
       sopra = link;
-      loadIndex(game).then(setIndex, () => {});
+      loadIndex(game, versione).then(setIndex, () => {});
       timer = window.setTimeout(() => {
         if (sopra !== link) return;
         const r = link.getBoundingClientRect();
@@ -116,7 +120,7 @@ export function HeroPreview({ game }: { game: string }) {
       window.removeEventListener("scroll", chiudi, true);
       window.removeEventListener("blur", chiudi);
     };
-  }, [game]);
+  }, [game, versione]);
 
   // dentro lo schermo anche in verticale: misurata dopo il disegno
   useEffect(() => {

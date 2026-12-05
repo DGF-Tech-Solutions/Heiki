@@ -130,10 +130,10 @@
   --color-up: #5fd38a;
   --color-down: #ff7a9c;
 
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
-  /* i numeri non sono un terzo carattere: Archivo con le cifre tabulari (pulito.css) */
-  --font-mono: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* i numeri non sono un terzo carattere: Mona Sans con le cifre tabulari (pulito.css) */
+  --font-mono: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
 
   /* spigoli vivi: nel mondo scelto non ci sono angoli arrotondati */
   --radius-card: 0px;

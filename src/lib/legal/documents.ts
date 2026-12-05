@@ -60,8 +60,9 @@ export const LEGAL_DOCUMENTS: readonly LegalDocument[] = [
       it: "I cookie tecnici e i dati che Panori salva nel tuo browser, uno per uno.",
       en: "The technical cookies and the data Panori saves in your browser, one by one.",
     },
-    // 04/12: via `menu-chiuse`, la barra laterale non ricorda piu' le sezioni chiuse
-    updated: "2026-12-04",
+    // 04/12: via `menu-chiuse`, la barra laterale non ricorda piu' le sezioni chiuse.
+    // 05/12: il cookie `barra` (barra stretta) e le pagine recenti della barra nel browser
+    updated: "2026-12-05",
   },
   {
     key: "note-legali",

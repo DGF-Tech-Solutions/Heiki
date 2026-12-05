@@ -125,7 +125,8 @@ export function PuzzleGuess({
       ) : (
         "?"
       );
-    const codes = answer.attribute === 6 ? [4, 5] : answer.attribute !== null ? [answer.attribute] : [];
+    // Luce/Oscurita' (6) ha la sua icona dal 05/12: prima le due affiancate
+    const codes = answer.attribute !== null ? [answer.attribute] : [];
     return (
       <span className="flex items-center gap-1.5">
         {codes.map((code) =>

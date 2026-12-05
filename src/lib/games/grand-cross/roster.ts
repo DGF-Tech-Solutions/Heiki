@@ -30,9 +30,11 @@ export const AFFINITIES: readonly HeroAffinity[] = [
   { id: "Velocita", label: "Velocità", color: "#3B82E0", iconKey: "3" },
   { id: "Luce", label: "Luce", color: "#E8C33A", iconKey: "4" },
   { id: "Oscurita", label: "Oscurità", color: "#8B5CC7", iconKey: "5" },
-  // Un solo eroe lo possiede - Tristan - e ha due colori invece di uno. Il
-  // gioco non gli da' un'icona: resta il quadrato bicolore.
-  { id: "Luce/Oscurita", label: "Luce/Oscurità", color: "#C9A227", colorAlt: "#8B5CC7" },
+  // Un solo eroe lo possiede - Tristan - e ha due colori invece di uno. L'icona c'e',
+  // ma non fra quelle dei filtri: e' `type_icon_dual_yellow_purple` dell'atlante della
+  // battaglia, divisa in diagonale fra Luce e Oscurita' (05/12, icone_atlanti.py). Prima
+  // il sito la disegnava col quadrato bicolore.
+  { id: "Luce/Oscurita", label: "Luce/Oscurità", color: "#C9A227", colorAlt: "#8B5CC7", iconKey: "6" },
 ];
 
 /**

@@ -30,6 +30,8 @@ import { CaretRightIcon } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { CardsThreeIcon } from "@phosphor-icons/react/dist/ssr/CardsThree";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import { CopyIcon } from "@phosphor-icons/react/dist/ssr/Copy";
+import { SidebarSimpleIcon } from "@phosphor-icons/react/dist/ssr/SidebarSimple";
+import { ClockCounterClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ClockCounterClockwise";
 import { DiceFiveIcon } from "@phosphor-icons/react/dist/ssr/DiceFive";
 import { FileTextIcon } from "@phosphor-icons/react/dist/ssr/FileText";
 import { GiftIcon } from "@phosphor-icons/react/dist/ssr/Gift";
@@ -128,3 +130,7 @@ export const IconTrash = /*#__PURE__*/ make(TrashIcon, { size: 16 });
 export const IconUndo = /*#__PURE__*/ make(ArrowUUpLeftIcon, { size: 16 });
 export const IconDownload = /*#__PURE__*/ make(DownloadSimpleIcon, { size: 16 });
 export const IconCopy = /*#__PURE__*/ make(CopyIcon, { size: 16 });
+/** la barra laterale stretta o larga (game-sidebar.tsx, 05/12) */
+export const IconBarra = /*#__PURE__*/ make(SidebarSimpleIcon, { size: 18 });
+/** le pagine aperte di recente nella barra laterale (05/12) */
+export const IconRecenti = /*#__PURE__*/ make(ClockCounterClockwiseIcon, { size: 16 });

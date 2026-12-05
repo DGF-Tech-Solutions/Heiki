@@ -138,6 +138,13 @@ export interface GameSection {
 }
 
 export interface GameSectionGroup {
+  /**
+   * Il nome fisso del gruppo, che non cambia con la lingua: e' anche il nome del file della
+   * sua icona (`icone/menu/<id>.png`, icone_menu.py). Dal 05/12 la barra laterale da'
+   * l'icona per nome: prima la dava pulito.css per posizione (`.sezione:nth-child(N)`), e un
+   * elemento in piu' nella barra, o un gruppo vuoto tolto per un gioco, le faceva slittare.
+   */
+  id: string;
   label: string;
   items: readonly GameSection[];
 }
@@ -154,7 +161,7 @@ interface SectionNames extends Omit<GameSection, "label" | "hint" | "href"> {
 }
 
 /** Le sezioni con i nomi nelle due lingue: le risolve `sections(locale)`. */
-const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = [
+const GROUPS: readonly { id: string; label: Bilingual; items: readonly SectionNames[] }[] = [
   // 24/10, dopo la revisione del design (scelta dell'utente fra due proposte):
   // sette gruppi raccolti per quello che ci fai, nello STESSO ordine ovunque
   // (barra laterale, menu del gioco, menu del telefono, pie' di pagina). Prima il
@@ -174,6 +181,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
   // Cambiamenti e Guide non sono piu' nel menu: le pagine restano, ci si arriva per link.
   // Progressione e Community hanno una voce sola: l'utente pensa di aggiungerne.
   {
+    id: "database",
     label: { it: "Database", en: "Database" },
     items: [
       {
@@ -221,6 +229,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "strumenti",
     label: { it: "Strumenti", en: "Tools" },
     items: [
       {
@@ -264,6 +273,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "endgame",
     label: { it: "Endgame", en: "Endgame" },
     items: [
       {
@@ -316,6 +326,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "progressione",
     label: { it: "Progressione", en: "Progression" },
     items: [
       {
@@ -330,6 +341,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "community",
     label: { it: "Community", en: "Community" },
     items: [
       {
@@ -341,6 +353,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "profilo",
     label: { it: "Il tuo profilo", en: "Your profile" },
     items: [
       {
@@ -366,6 +379,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
     ],
   },
   {
+    id: "extra",
     label: { it: "Extra", en: "Extras" },
     items: [
       {
@@ -392,6 +406,7 @@ const GROUPS: readonly { label: Bilingual; items: readonly SectionNames[] }[] = 
 
 function sections(locale: Locale, slug?: string): GameSectionGroup[] {
   return GROUPS.map((group) => ({
+    id: group.id,
     label: group.label[locale],
     items: group.items.map(({ profile, ...item }) => ({
       ...item,
