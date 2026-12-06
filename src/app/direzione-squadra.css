@@ -40,42 +40,37 @@
 }
 
 /*
- * Il posto vuoto da scegliere: un riquadro tratteggiato, non piu' il quadrato grigio. Il
- * tratteggio dice «qui manca qualcosa» prima ancora di leggere. Solo dove si sceglie: il posto
- * vuoto del Randomizer prima della pesca non e' un comando. Li' (revisione finale del 04/12)
- * niente quadrato grigio pieno, che sembrava una sagoma di caricamento: un riquadro col filetto
- * pieno e senza fondo, che non promette un clic.
+ * Il posto vuoto da scegliere: un riquadro pieno col «+» al centro. Fino al 06/12 era
+ * tratteggiato; senza bordi (scelta dell'utente del 06/12) e' il «+» a dire «qui puoi mettere
+ * un eroe». Il posto vuoto del Randomizer prima della pesca non e' un comando: niente «+», e un
+ * fondo appena piu' scuro, che non promette un clic.
  */
 :root[data-direzione="nuova"] .posto[data-vuoto]:not([data-sceglibile]) {
-  border: 1px solid var(--color-rule);
-  background: transparent;
+  border-color: transparent;
+  background: var(--riquadro);
 }
 :root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile] {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
-  background: transparent;
+  border-color: transparent;
+  background: var(--riquadro-comando);
 }
 /* il primo libero, da cui cominciare: un gradino piu' chiaro; il bianco pieno resta all'azione principale */
 :root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile][data-stato="next"] {
-  border-color: color-mix(in srgb, var(--color-ink) 34%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 @media (hover: hover) {
   :root[data-direzione="nuova"] :is(button, a):hover > .posto[data-vuoto][data-sceglibile]:not([data-stato="active"]) {
-    border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-    background: var(--color-piastra);
+    background: var(--riquadro-passaggio);
   }
 }
 /* da tastiera lo stesso del passaggio, e in piu' il filetto del fuoco di pulito.css */
 :root[data-direzione="nuova"] :is(button, a):focus-visible > .posto[data-vuoto][data-sceglibile]:not([data-stato="active"]) {
-  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-  background: var(--color-piastra);
+  background: var(--riquadro-passaggio);
 }
-/* il posto che si sta scegliendo, pieno o vuoto: la scelta del sito, fondo forte e filetto pieno */
+/* il posto che si sta scegliendo, pieno o vuoto: la scelta del sito, il fondo forte */
 :root[data-direzione="nuova"] .posto[data-stato="active"],
 :root[data-direzione="nuova"] .posto[data-vuoto][data-sceglibile][data-stato="active"] {
-  border-style: solid;
-  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-  background: var(--color-piastra-forte);
+  border-color: transparent;
+  background: var(--riquadro-scelta);
 }
 
 /* il «+»: un quadrato da 40, raggio 8, appena acceso; il bianco di prima era il blocco del principale */
@@ -165,20 +160,23 @@
  * segue l'angolo senza sbordare
  */
 :root[data-direzione="nuova"] .tier-riga {
+  border-color: transparent;
   border-radius: 8px;
   background: var(--pannello);
-  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* mentre ci si trascina sopra un eroe la riga si schiarisce: dal 06/12 il fondo, non il bordo */
 :root[data-direzione="nuova"] .tier-riga[data-sopra] {
-  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 14%, var(--color-paper));
 }
 :root[data-direzione="nuova"] .tier-etichetta {
   border-radius: 7px 0 0 7px;
 }
 
 /*
- * La riga vuota: un'area tratteggiata che riempie la riga, col testo al centro. Mentre ci si
- * trascina sopra un eroe si accende (lo stato `data-sopra` della riga, lo stesso del bordo)
+ * La riga vuota: un'area che riempie la riga, col testo al centro, un gradino sopra la riga.
+ * Fino al 06/12 era tratteggiata. Mentre ci si trascina sopra un eroe si accende (lo stato
+ * `data-sopra` della riga)
  */
 :root[data-direzione="nuova"] .tier-vuota {
   display: grid;
@@ -187,17 +185,14 @@
   place-items: center;
   min-height: 64px;
   padding: 8px 12px;
-  border: 1px dashed color-mix(in srgb, var(--color-ink) 18%, transparent);
   border-radius: 8px;
+  background: var(--riquadro);
   color: var(--color-ink-3);
   text-align: center;
-  transition:
-    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 :root[data-direzione="nuova"] .tier-riga[data-sopra] .tier-vuota {
-  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-  background: var(--color-piastra);
+  background: var(--riquadro-passaggio);
 }
 
 /* le card degli eroi, nelle righe e nell'elenco: immagini piccole, raggio 6 */
@@ -227,28 +222,28 @@
   border-radius: 6px;
 }
 :root[data-direzione="nuova"] .tier-menu[aria-expanded="true"] {
-  background: var(--color-piastra-forte);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--riquadro-scelta);
+  box-shadow: none;
   color: var(--color-ink);
 }
 
-/* cio' che galleggia sopra la pagina (menu, finestre, avviso con «Annulla»): bordo piu' chiaro, niente ombra */
+/*
+ * cio' che galleggia sopra la pagina (menu, finestre, avviso con «Annulla»): pieno e due
+ * gradini sopra il pannello, niente ombra; dal 06/12 nemmeno il bordo chiaro
+ */
 :root[data-direzione="nuova"] .tier-menu-pannello,
-:root[data-direzione="nuova"] .tier-annulla {
-  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
-  border-radius: 12px;
-}
+:root[data-direzione="nuova"] .tier-annulla,
 :root[data-direzione="nuova"] .tier-finestra {
-  border-color: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-color: transparent;
   border-radius: 12px;
-  background: var(--pannello);
+  background: var(--riquadro-sopra);
 }
 :root[data-direzione="nuova"] .tier-salvata {
   border-radius: 8px;
 }
 :root[data-direzione="nuova"] .tier-salvata[data-attuale] {
-  border-color: color-mix(in srgb, var(--color-ink) 42%, transparent);
-  background: var(--color-piastra-forte);
+  border-color: transparent;
+  background: var(--riquadro-scelta);
 }
 :root[data-direzione="nuova"] .tier-scelta-riga {
   border-radius: 8px;
@@ -271,12 +266,14 @@
   background: var(--pannello);
 }
 /*
- * Sul telefono e' la striscia ferma in fondo, sopra le righe che scorrono: la stacca un bordo
- * piu' chiaro tutto attorno, al posto dell'ombra e del filetto colorato in cima
+ * Sul telefono e' la striscia ferma in fondo, sopra le righe che scorrono: la stacca il fondo
+ * pieno di cio' che galleggia, al posto dell'ombra, del filetto colorato in cima e (fino al
+ * 06/12) del bordo chiaro
  */
 @media (width < 64rem) {
   :root[data-direzione="nuova"] .tier-pool {
-    border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+    border-color: transparent;
+    background: var(--riquadro-sopra);
     box-shadow: none;
   }
 }

@@ -39,8 +39,24 @@
   --color-rule-2: #1c1c1c;
 }
 :root[data-direzione="nuova"] {
-  /* il pannello: appena piu' chiaro della pagina, ricavato dal tema come la piastra */
-  --pannello: color-mix(in srgb, var(--color-ink) 3%, var(--color-paper));
+  /*
+   * il pannello: un gradino piu' chiaro della pagina, ricavato dal tema come la piastra. Fino
+   * al 06/12 era al 3% e lo staccava un bordo; senza bordo il riquadro lo fa il fondo, e il 3%
+   * dal nero non si vedeva
+   */
+  --pannello: color-mix(in srgb, var(--color-ink) 6%, var(--color-paper));
+  /*
+   * I riquadri senza bordi (06/12, l'utente: «togliere i bordini bianchi ... usando i colori dei
+   * riquadri stessi per incasellare gli elementi»). Ogni cosa si stacca da quella che ha sotto
+   * per il fondo, un gradino alla volta. Sono inchiostro trasparente e non un grigio fisso: un
+   * comando sulla pagina e lo stesso comando dentro un pannello stanno tutti e due un gradino
+   * sopra il loro fondo. Opaco solo cio' che galleggia sopra altro contenuto
+   */
+  --riquadro: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  --riquadro-comando: color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --riquadro-passaggio: color-mix(in srgb, var(--color-ink) 13%, transparent);
+  --riquadro-scelta: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --riquadro-sopra: color-mix(in srgb, var(--color-ink) 12%, var(--color-paper));
   /* `rounded-card` (campi, griglie dei numeri, immagini incorniciate) */
   --radius-card: 8px;
 }
@@ -76,14 +92,15 @@
 /* --------------------------------------------------------------- pannelli -- */
 
 /*
- * I riquadri tornano scatole: bordo sottile, raggio 12, fondo appena piu' chiaro. Nello stile
- * pulito erano un filetto in cima (e il primo della colonna nemmeno quello)
+ * I riquadri tornano scatole: raggio 12, fondo un gradino piu' chiaro. Nello stile pulito erano
+ * un filetto in cima (e il primo della colonna nemmeno quello). Dal 06/12 senza bordo: il bordo
+ * resta trasparente, cosi' il riquadro non cambia misura di un pixel
  */
 :root[data-direzione="nuova"] .p5-corner:not(.stage),
 :root[data-direzione="nuova"] .p5-corner:not(.stage):first-child,
 :root[data-direzione="nuova"] section.rounded-card {
   padding: 18px 20px 20px;
-  border: 1px solid var(--color-rule);
+  border: 1px solid transparent;
   border-radius: 12px;
   background: var(--pannello);
 }
@@ -103,21 +120,30 @@
   border-radius: 6px;
 }
 /*
- * La scelta (chipColors di ui.tsx): un fondo piu' chiaro con un bordo chiaro, non il blocco
- * bianco. Si distingue dal passaggio per il bordo e per il testo pieno
+ * Le scelte a riposo e al passaggio, coi gradini trasparenti: dentro un pannello restano un
+ * gradino sopra il pannello. Il passaggio (13%) sta lontano dalla scelta (22%): senza il bordo
+ * e' il fondo a distinguerli
+ */
+:root[data-direzione="nuova"] .chip {
+  --btn-bg: var(--riquadro-comando);
+  --btn-hi: var(--riquadro-passaggio);
+}
+/*
+ * La scelta (chipColors di ui.tsx): un fondo due gradini piu' chiaro, non il blocco bianco.
+ * Fino al 06/12 aveva anche un bordo chiaro, ed era il bordo a distinguerla dal passaggio
  */
 :root[data-direzione="nuova"] [class~="shadow-[inset_0_0_0_2px_var(--color-ink)]"] {
-  --btn-bg: var(--color-piastra-forte);
+  --btn-bg: var(--riquadro-scelta);
   --btn-fg: var(--color-ink);
-  --btn-hi: var(--color-piastra-forte);
+  --btn-hi: var(--riquadro-scelta);
   --btn-hi-fg: var(--color-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  box-shadow: none;
 }
 /* la stessa scelta dove il blocco bianco e' scritto direttamente: it | en, la barra del telefono */
 :root[data-direzione="nuova"] .bg-select:is([class~="shadow-[inset_0_0_0_2px_var(--color-ink)]"], [aria-current]) {
-  background: var(--color-piastra-forte);
+  background: var(--riquadro-scelta);
   color: var(--color-ink);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  box-shadow: none;
 }
 
 /*
@@ -130,8 +156,8 @@
  * Ora il fondo non e' ne' del pulsante ne' del numero: e' un riquadro solo, `::before`, sotto
  * tutti e due, largo quanto il pulsante e che al passaggio si allunga della larghezza del
  * numero (32 px, la stessa della spinta dei successivi in pulito.css). Arrotondato sempre sui
- * quattro angoli, all'entrata e all'uscita. Porta anche il filetto della voce scelta. Il
- * numero e' solo testo sopra di lui. Solo col mouse e solo dove il numero c'e' (:has).
+ * quattro angoli, all'entrata e all'uscita, e porta il fondo della voce scelta. Il numero e'
+ * solo testo sopra di lui. Solo col mouse e solo dove il numero c'e' (:has).
  */
 @media (hover: hover) {
   :root[data-direzione="nuova"] .filtri .p5-btn:has(.tabular-nums) {
@@ -168,9 +194,6 @@
       right 160ms cubic-bezier(0.16, 1, 0.3, 1),
       background-color 120ms ease-out;
   }
-  :root[data-direzione="nuova"] .filtri .p5-btn[class~="shadow-[inset_0_0_0_2px_var(--color-ink)]"]:has(.tabular-nums)::before {
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
-  }
   /*
    * Il numero sfuma: all'uscita se ne va prima che il riquadro si richiuda, invece di
    * restare tagliato a meta' cifra sul bordo; all'entrata arriva appena dopo che si apre
@@ -200,27 +223,33 @@
 
 /* -------------------------------------------------------- intestazione -- */
 
+/* la ricerca: un campo pieno, come tutti i campi dal 06/12, senza il contorno */
 :root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate {
   border-radius: 8px;
-  background: color-mix(in srgb, var(--color-ink) 6%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  background: var(--riquadro-comando);
+  box-shadow: none;
   color: var(--color-ink-2);
 }
 :root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate:hover {
-  background: color-mix(in srgb, var(--color-ink) 11%, transparent);
+  background: var(--riquadro-passaggio);
 }
+/* il tasto «/» dentro il campo: un gradino sopra il campo, invece del suo contorno */
 :root[data-direzione="nuova"] header.sticky button.p5-cut.bg-plate kbd {
+  border-color: transparent;
   border-radius: 4px;
+  background: var(--riquadro-comando);
 }
 
-/* «Iscriviti»: nell'intestazione non e' il principale (pulito.css), ma il filetto deve vedersi */
+/* «Iscriviti»: nell'intestazione non e' il principale (pulito.css); un comando pieno invece del filetto */
 :root[data-direzione="nuova"] header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --btn-bg: var(--riquadro-comando);
+  --btn-hi: var(--riquadro-passaggio);
+  box-shadow: none;
 }
 
 /* ------------------------------------------------------- barra laterale -- */
 
-/* dove sei: lo stesso fondo piu' chiaro della scelta, al posto del blocco bianco */
+/* dove sei: lo stesso fondo della scelta, al posto del blocco bianco; dal 06/12 senza filetto */
 :root[data-direzione="nuova"] .p5-menu-item::before {
   border-radius: 6px;
 }
@@ -228,15 +257,15 @@
   color: var(--color-ink);
 }
 :root[data-direzione="nuova"] .p5-menu-item[aria-current="page"]::before {
-  background: var(--color-piastra-forte);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 18%, transparent);
+  background: var(--riquadro-scelta);
+  box-shadow: none;
 }
 :root[data-direzione="nuova"] .sezione-titolo {
   border-radius: 6px;
 }
 :root[data-direzione="nuova"] .sezione-titolo[aria-current],
 :root[data-direzione="nuova"] .sezione-titolo[aria-current]:hover {
-  background: var(--color-piastra-forte);
+  background: var(--riquadro-scelta);
   color: var(--color-ink);
 }
 
@@ -392,7 +421,7 @@
 :root[data-direzione="nuova"] .vetrina-cornice {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--color-rule);
+  border: 1px solid transparent;
   border-radius: 12px;
   background: var(--pannello);
 }
@@ -528,8 +557,7 @@
   height: 40px;
   border: 0;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--color-ink) 7%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+  background: var(--riquadro-comando);
   color: var(--color-ink);
   cursor: pointer;
   transition:
@@ -537,7 +565,7 @@
     opacity 160ms ease-out;
 }
 :root[data-direzione="nuova"] .vetrina-freccia:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--color-ink) 14%, transparent);
+  background: var(--riquadro-passaggio);
 }
 :root[data-direzione="nuova"] .vetrina-freccia:disabled {
   opacity: 0.35;
@@ -573,8 +601,7 @@
 }
 :root[data-direzione="nuova"] .vetrina-anteprima[aria-current] {
   opacity: 1;
-  background: var(--color-piastra-forte);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--riquadro-scelta);
   color: var(--color-ink);
 }
 :root[data-direzione="nuova"] .vetrina-anteprima:focus-visible {
@@ -632,17 +659,17 @@
 /* ------------------------------------------------- anteprima degli eroi -- */
 
 /*
- * La piccola scheda al passaggio del mouse (hero-preview.tsx). Galleggia sopra la pagina:
- * la separa un bordo piu' chiaro e un fondo un gradino sopra il pannello, non un'ombra
- * (in questa direzione non ce ne sono). Entra scivolando di pochi pixel dalla card.
+ * La piccola scheda al passaggio del mouse (hero-preview.tsx). Galleggia sopra la pagina: la
+ * separa il fondo, due gradini sopra il pannello, non un'ombra (in questa direzione non ce ne
+ * sono) e dal 06/12 nemmeno il bordo chiaro. Entra scivolando di pochi pixel dalla card.
  */
 :root[data-direzione="nuova"] .anteprima-eroe {
   position: fixed;
   z-index: 30;
   padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--color-paper-3, #171717);
+  background: var(--riquadro-sopra);
   pointer-events: none;
   animation: anteprima-entra 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -759,7 +786,7 @@
  * direzione, non il blocco bianco.
  */
 :root[data-direzione="nuova"] .endgame-card {
-  border: 1px solid var(--color-rule);
+  border: 1px solid transparent;
   border-radius: 12px;
 }
 :root[data-direzione="nuova"] .endgame-card--riga {
@@ -769,13 +796,173 @@
   border-radius: 6px;
 }
 :root[data-direzione="nuova"] .endgame-card.bg-select {
-  background: var(--color-piastra-forte);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 42%, transparent);
+  background: var(--riquadro-scelta);
+  box-shadow: none;
   color: var(--color-ink);
 }
 :root[data-direzione="nuova"] .endgame-palco[data-fondale] {
-  border: 1px solid var(--color-rule);
+  border: 1px solid transparent;
   border-radius: 12px;
+}
+
+/* -------------------------------------------------- riquadri senza bordi -- */
+
+/*
+ * Il resto dei bordi del sito, tolti il 06/12 (i gradini sono in cima, `--riquadro-*`). Le
+ * scatole scritte nei componenti coi bordi delle utility (`border border-rule`, il tratteggio,
+ * i campi a `rule-strong`) e i filetti interni di pulito.css (il secondario, «Filtri», i
+ * tasselli, la ricerca della griglia) diventano gradini di fondo. Restano i filetti che
+ * separano invece di chiudere: le righe delle tabelle, quello sotto l'intestazione, quello in
+ * cima a un pannello dentro un pannello; e restano il filo sotto le schede e il contorno del
+ * fuoco da tastiera, che sono segnali e non scatole.
+ *
+ * Il bordo resta trasparente: niente cambia misura. Queste regole non stanno in un layer, e
+ * vincono anche sui `hover:border-*` delle utility. Il fondo invece passa dai gettoni dove la
+ * scatola ne scrive uno (`bg-paper-2`, `hover:bg-paper-3`): ridefiniti sulla scatola, il
+ * passaggio scritto nel componente continua a funzionare. Col peso basso di `:where()`: una
+ * regola scritta per un componente (i posti della Squadra, le righe della tier list) vince.
+ */
+:root[data-direzione="nuova"] :where(.border:is(.border-rule, .border-rule-2, .border-dashed):not(.rank-chip)) {
+  border-color: transparent;
+  --color-paper-2: var(--riquadro);
+  --color-paper-3: var(--riquadro-passaggio);
+}
+:root[data-direzione="nuova"] :where(.border:is(.border-rule, .border-rule-2, .border-dashed):not(.rank-chip, [class*="bg-"])) {
+  background-color: var(--riquadro);
+}
+
+/*
+ * I campi (`CONTROL` di ui.tsx, l'ordine e la ricerca della griglia): un fondo pieno al posto
+ * del bordo a 3:1 del 18/11, scelta dell'utente del 06/12. Il campo si riconosce dalla
+ * vaschetta col testo d'esempio dentro; scrivendoci si schiarisce, e col fuoco ha il contorno
+ * di pulito.css
+ */
+:root[data-direzione="nuova"] .border.border-rule-strong,
+:root[data-direzione="nuova"] :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea).border,
+:root[data-direzione="nuova"] select.barra-ordine,
+:root[data-direzione="nuova"] input[type="search"].p5-cut {
+  border-color: transparent;
+  background-color: var(--riquadro-comando);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  :root[data-direzione="nuova"] .border.border-rule-strong:hover,
+  :root[data-direzione="nuova"] :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea).border:hover,
+  :root[data-direzione="nuova"] select.barra-ordine:hover,
+  :root[data-direzione="nuova"] input[type="search"].p5-cut:hover {
+    background-color: var(--riquadro-passaggio);
+  }
+}
+:root[data-direzione="nuova"] .border.border-rule-strong:focus,
+:root[data-direzione="nuova"] :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), textarea).border:focus,
+:root[data-direzione="nuova"] select.barra-ordine:focus,
+:root[data-direzione="nuova"] input[type="search"].p5-cut:focus {
+  border-color: transparent;
+  background-color: var(--riquadro-passaggio);
+  box-shadow: none;
+}
+/* l'elenco che il browser apre sotto una tendina: pieno, non trasparente sopra la pagina */
+/*
+ * la ricerca della griglia ha `bg-plate!` (importante) e pulito.css ne svuota il gettone: il
+ * fondo pieno passa dal gettone, o resterebbe trasparente
+ */
+:root[data-direzione="nuova"] input[type="search"].p5-cut {
+  --color-plate: var(--riquadro-comando);
+}
+@media (hover: hover) {
+  :root[data-direzione="nuova"] input[type="search"].p5-cut:hover {
+    --color-plate: var(--riquadro-passaggio);
+  }
+}
+:root[data-direzione="nuova"] input[type="search"].p5-cut:focus {
+  --color-plate: var(--riquadro-passaggio);
+}
+:root[data-direzione="nuova"] select option {
+  background-color: var(--riquadro-sopra);
+  color: var(--color-ink);
+}
+
+/* il secondario, «Filtri» e i tasselli: un comando pieno al posto del filetto di pulito.css */
+:root[data-direzione="nuova"] .p5-btn[class~="[--btn-bg:var(--color-plate)]"],
+:root[data-direzione="nuova"] .p5-btn.barra-filtri,
+:root[data-direzione="nuova"] .p5-btn.tassello {
+  --btn-bg: var(--riquadro-comando);
+  --btn-hi: var(--riquadro-passaggio);
+  box-shadow: none;
+}
+:root[data-direzione="nuova"] .p5-btn.barra-filtri[aria-expanded="true"] {
+  background: var(--riquadro-scelta);
+}
+
+/*
+ * La scelta scritta nei componenti col filetto al 42% (il boss della Caverna, i livelli dei set
+ * artefatto, i passi dell'editor delle strategie): il filetto va via e il fondo sale al gradino
+ * della scelta. Passa dal gettone perche' nei set il fondo si accende solo a casella spuntata
+ */
+:root[data-direzione="nuova"] [class*="inset_0_0_0_1px_color-mix(in_srgb,var(--color-ink)_42%"] {
+  --color-piastra-forte: var(--riquadro-scelta);
+  box-shadow: none;
+}
+
+/*
+ * Le altre scelte col filo bianco: la riga sotto l'opzione scelta in «Crea un eroe», la barra a
+ * sinistra del compleanno di oggi, la cornice della carta aperta nel suo set. Anche loro
+ * passano al gradino della scelta. La carta ha il fondo che sporge di 6 px, dove stava la
+ * cornice (come il fuoco delle card in pulito.css): e' un fondo, non un'ombra
+ */
+:root[data-direzione="nuova"] [class*="shadow-[inset_0_-2px_0_var(--color-ink)]"]:not(.rank-chip) {
+  --color-piastra-forte: var(--riquadro-scelta);
+  box-shadow: none;
+}
+:root[data-direzione="nuova"] li[data-oggi][class*="inset_3px_0_0"] {
+  background: var(--riquadro-scelta);
+  box-shadow: none;
+}
+:root[data-direzione="nuova"] [aria-current="page"].outline-brand {
+  outline: none;
+  border-radius: 6px;
+  background: var(--riquadro-scelta);
+  box-shadow: 0 0 0 6px var(--riquadro-scelta);
+}
+
+/*
+ * I numeri in fila (`StatGrid` di ui.tsx: Attacco, Difesa, PS): erano celle chiuse da un bordo
+ * e divise da filetti; ora ogni numero ha il suo riquadro, staccato dal vicino da 4 px di pagina
+ */
+:root[data-direzione="nuova"] dl[class*="[&>div]:border-r"] {
+  gap: 4px;
+  border-radius: 8px;
+  background: none;
+}
+:root[data-direzione="nuova"] dl[class*="[&>div]:border-r"] > div {
+  border-color: transparent;
+  border-radius: 8px;
+  background: var(--riquadro);
+}
+
+/*
+ * I pulsanti dei ranghi (stelle, pietre, sfere) e UR | LR: i loro colori li scrivono le
+ * utility, anche quelli della scelta coi radio nascosti (RANK_CLASSES di hero-abilities.tsx).
+ * Qui si ridefiniscono i gettoni che usano: il fondo a riposo e al passaggio, la scelta, e la
+ * lama sotto la scelta (`--color-brand`), che senza il bordo attorno sarebbe rimasta una barra
+ * su un lato solo
+ */
+:root[data-direzione="nuova"] .rank-chip {
+  border-color: transparent;
+  --color-paper-2: var(--riquadro-comando);
+  --color-paper-3: var(--riquadro-passaggio);
+  --color-brand-soft: var(--riquadro-scelta);
+  --color-brand: transparent;
+}
+
+/*
+ * Cio' che si apre sopra la pagina (menu del profilo, tendine delle parole blu, temi): pieno e
+ * due gradini sopra il pannello. Il bordo chiaro che lo staccava non c'e' piu', e trasparente
+ * lascerebbe leggere il testo che ha sotto
+ */
+:root[data-direzione="nuova"] [popover]:is(.border, .tendina) {
+  border-color: transparent;
+  background-color: var(--riquadro-sopra);
 }
 
 /* ------------------------------------------------------------- movimento -- */

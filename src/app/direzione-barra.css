@@ -80,10 +80,14 @@
     color 120ms ease-out;
 }
 
-/* «dove sei»: il fondo forte e un filetto piu' chiaro del passaggio, che non ne ha */
+/*
+ * «dove sei»: il fondo della scelta, due gradini sopra il riquadro del passaggio. Fino al 06/12
+ * aveva anche un filetto chiaro; senza bordi e' la distanza fra i due fondi a distinguerli
+ */
 :root[data-direzione="nuova"] .barra-sezioni .p5-menu-item[aria-current="page"]::before,
 :root[data-direzione="nuova"] .barra-volante .p5-menu-item[aria-current="page"]::before {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 26%, transparent);
+  background: var(--riquadro-scelta);
+  box-shadow: none;
 }
 
 /* ---- la cascata delle voci di una sezione appena aperta ---- */
@@ -265,9 +269,10 @@
   max-width: 260px;
   padding: 8px 8px 6px;
   overflow: visible;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  /* pieno e due gradini sopra la pagina; il bordo chiaro e' stato tolto il 06/12 */
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: var(--color-paper-3, #161616);
+  background: var(--riquadro-sopra, #1f1f1f);
   color: var(--color-ink);
   opacity: 1;
   translate: 0 0;

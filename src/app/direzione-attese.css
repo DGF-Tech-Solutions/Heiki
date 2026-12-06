@@ -102,17 +102,16 @@
 /* ---------------------------------------------------------- stato vuoto -- */
 
 /*
- * Una ricerca che non trova niente (roster-browser.tsx, /cerca): un pannello vuoto, col bordo
- * tratteggiato dove i pannelli coi dati l'hanno pieno, e senza fondo. Dentro, al centro: cosa
- * e' successo (un titolo calmo), cosa provare, il comando per uscirne. Il tratteggio col
- * colore dei filetti sul nero quasi spariva: un passo piu' chiaro
+ * Una ricerca che non trova niente (roster-browser.tsx, /cerca): un riquadro un gradino sopra
+ * la pagina, senza bordo (fino al 06/12 era tratteggiato). Dentro, al centro: cosa e' successo
+ * (un titolo calmo), cosa provare, il comando per uscirne
  */
 :root[data-direzione="nuova"] .stato-vuoto {
   gap: 8px;
   padding: 36px 24px;
-  border: 1px dashed color-mix(in srgb, var(--color-ink) 20%, transparent);
+  border: 1px solid transparent;
   border-radius: 12px;
-  background: none;
+  background: var(--riquadro);
 }
 :root[data-direzione="nuova"] .stato-vuoto-frase {
   max-width: 48ch;
