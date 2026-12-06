@@ -93,6 +93,228 @@ const TESTI = testi({
     rango: (rango: number) => `Rank ${rango}`,
     carta: (slot: string) => `card ${slot}`,
   },
+  fr: {
+    carteAttacco: "Cartes de compétence",
+    testiInInglese: null,
+    ultimate: "Attaque ultime",
+    passiva: "Capacité unique",
+    passivaSenzaTesto: "Pour cette capacité unique, nous avons l'icône du client, pas encore le texte.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "fr");
+      return nome ? `la capacité « ${nome} »` : "la capacité";
+    },
+    soggettoPassiva: "la capacité unique",
+    ultimateAlRango: (rango: number) => `Attaque ultime au rang ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} suit le rang choisi sur la carte de l'attaque ultime`,
+    valoriArancione: " : les valeurs en orange sont celles liées au rang",
+    unicaRanghi: (da: number, a: number) => (da === a ? `Attaque ultime au rang ${da}` : `Attaque ultime aux rangs ${da}-${a}`),
+    unicaCambia: "Choisis le rang ici ou sur la carte de l'attaque ultime",
+    versioniUnica: "Version de la capacité unique selon le rang de l'attaque ultime",
+    rango: (rango: number) => `Rang ${rango}`,
+    carta: (slot: string) => `carte ${slot}`,
+  },
+  de: {
+    carteAttacco: "Fähigkeitskarten",
+    testiInInglese: null,
+    ultimate: "Ultimative Fähigkeit",
+    passiva: "Einzigartige Fähigkeit",
+    passivaSenzaTesto: "Für diese einzigartige Fähigkeit haben wir das Symbol aus dem Client, aber noch nicht den Text.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "de");
+      return nome ? `die Fähigkeit „${nome}“` : "die Fähigkeit";
+    },
+    soggettoPassiva: "die einzigartige Fähigkeit",
+    ultimateAlRango: (rango: number) => `Ultimative Fähigkeit auf Rang ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} folgt dem Rang, der auf der Karte der Ultimativen Fähigkeit gewählt ist`,
+    valoriArancione: ": Die orangefarbenen Werte sind die, die vom Rang abhängen",
+    unicaRanghi: (da: number, a: number) =>
+      da === a ? `Ultimative Fähigkeit auf Rang ${da}` : `Ultimative Fähigkeit auf Rang ${da}-${a}`,
+    unicaCambia: "Wähle den Rang hier oder auf der Karte der Ultimativen Fähigkeit",
+    versioniUnica: "Version der einzigartigen Fähigkeit je nach Rang der Ultimativen Fähigkeit",
+    rango: (rango: number) => `Rang ${rango}`,
+    carta: (slot: string) => `Karte ${slot}`,
+  },
+  ja: {
+    carteAttacco: "スキルカード",
+    testiInInglese: null,
+    ultimate: "必殺技",
+    passiva: "固有能力",
+    passivaSenzaTesto: "この固有能力は、クライアントからアイコンを取得済みですが、テキストはまだありません。",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "ja");
+      return nome ? `「${nome}」` : "この能力";
+    },
+    soggettoPassiva: "固有能力",
+    ultimateAlRango: (rango: number) => `必殺技ランク${rango}`,
+    segueRango: (soggetto: string) => `${soggetto}は必殺技カードで選んだランクに従います`,
+    valoriArancione: "：オレンジ色の数値がランクに連動する値です",
+    unicaRanghi: (da: number, a: number) => (da === a ? `必殺技ランク${da}` : `必殺技ランク${da}-${a}`),
+    unicaCambia: "ランクはここか必殺技カードで選べます",
+    versioniUnica: "必殺技ランクごとの固有能力",
+    rango: (rango: number) => `ランク${rango}`,
+    carta: (slot: string) => `カード${slot}`,
+  },
+  ko: {
+    carteAttacco: "스킬 카드",
+    testiInInglese: null,
+    ultimate: "필살기",
+    passiva: "고유 능력",
+    passivaSenzaTesto: "이 고유 능력은 클라이언트에서 아이콘은 가져왔지만 텍스트는 아직 없습니다.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "ko");
+      return nome ? `'${nome}'` : "이 능력";
+    },
+    soggettoPassiva: "고유 능력",
+    ultimateAlRango: (rango: number) => `필살기 ${rango}랭크`,
+    segueRango: (soggetto: string) => `${soggetto}은(는) 필살기 카드에서 선택한 랭크를 따릅니다`,
+    valoriArancione: ": 주황색 수치가 랭크에 연동된 값입니다",
+    unicaRanghi: (da: number, a: number) => (da === a ? `필살기 ${da}랭크` : `필살기 ${da}-${a}랭크`),
+    unicaCambia: "랭크는 여기나 필살기 카드에서 선택하세요",
+    versioniUnica: "필살기 랭크별 고유 능력",
+    rango: (rango: number) => `${rango}랭크`,
+    carta: (slot: string) => `카드 ${slot}`,
+  },
+  "zh-TW": {
+    carteAttacco: "技能卡",
+    testiInInglese: null,
+    ultimate: "必殺技",
+    passiva: "固有能力",
+    passivaSenzaTesto: "這個固有能力我們已從用戶端取得圖示，但還沒有文字。",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "zh-TW");
+      return nome ? `「${nome}」` : "此能力";
+    },
+    soggettoPassiva: "固有能力",
+    ultimateAlRango: (rango: number) => `必殺技等級${rango}`,
+    segueRango: (soggetto: string) => `${soggetto}依照必殺技卡上選擇的等級`,
+    valoriArancione: "：橘色數值為與等級連動的數值",
+    unicaRanghi: (da: number, a: number) => (da === a ? `必殺技等級${da}` : `必殺技等級${da}-${a}`),
+    unicaCambia: "可在此處或必殺技卡上選擇等級",
+    versioniUnica: "依必殺技等級的固有能力版本",
+    rango: (rango: number) => `等級${rango}`,
+    carta: (slot: string) => `卡牌${slot}`,
+  },
+  es: {
+    carteAttacco: "Cartas de habilidad",
+    testiInInglese: null,
+    ultimate: "Movimiento definitivo",
+    passiva: "Habilidad única",
+    passivaSenzaTesto: "De esta Habilidad única tenemos el icono del cliente, pero aún no el texto.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "es");
+      return nome ? `la habilidad «${nome}»` : "la habilidad";
+    },
+    soggettoPassiva: "la Habilidad única",
+    ultimateAlRango: (rango: number) => `Movimiento definitivo en rango ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} sigue el rango elegido en la carta del Movimiento definitivo`,
+    valoriArancione: ": los valores en naranja son los ligados al rango",
+    unicaRanghi: (da: number, a: number) =>
+      da === a ? `Movimiento definitivo en rango ${da}` : `Movimiento definitivo en rangos ${da}-${a}`,
+    unicaCambia: "Elige el rango aquí o en la carta del Movimiento definitivo",
+    versioniUnica: "Versión de la Habilidad única según el rango del Movimiento definitivo",
+    rango: (rango: number) => `Rango ${rango}`,
+    carta: (slot: string) => `carta ${slot}`,
+  },
+  pt: {
+    carteAttacco: "Cartas de Habilidade",
+    testiInInglese: null,
+    ultimate: "Golpe Final",
+    passiva: "Habilidade Única",
+    passivaSenzaTesto: "Desta Habilidade Única temos o ícone do cliente, mas ainda não o texto.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "pt");
+      return nome ? `a habilidade “${nome}”` : "a habilidade";
+    },
+    soggettoPassiva: "a Habilidade Única",
+    ultimateAlRango: (rango: number) => `Golpe Final no rank ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} segue o rank escolhido na carta do Golpe Final`,
+    valoriArancione: ": os valores em laranja são os ligados ao rank",
+    unicaRanghi: (da: number, a: number) => (da === a ? `Golpe Final no rank ${da}` : `Golpe Final nos ranks ${da}-${a}`),
+    unicaCambia: "Escolha o rank aqui ou na carta do Golpe Final",
+    versioniUnica: "Versão da Habilidade Única conforme o rank do Golpe Final",
+    rango: (rango: number) => `Rank ${rango}`,
+    carta: (slot: string) => `carta ${slot}`,
+  },
+  ru: {
+    carteAttacco: "Карты навыков",
+    testiInInglese: null,
+    ultimate: "Ульта",
+    passiva: "Уникальная способность",
+    passivaSenzaTesto: "Для этой уникальной способности у нас есть значок из клиента, но пока нет текста.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "ru");
+      return nome ? `способность «${nome}»` : "способность";
+    },
+    soggettoPassiva: "уникальная способность",
+    ultimateAlRango: (rango: number) => `Ульта ранга ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} зависит от ранга, выбранного на карте ульты`,
+    valoriArancione: ": оранжевым выделены значения, зависящие от ранга",
+    unicaRanghi: (da: number, a: number) => (da === a ? `Ульта ранга ${da}` : `Ульта рангов ${da}-${a}`),
+    unicaCambia: "Выбери ранг здесь или на карте ульты",
+    versioniUnica: "Версия уникальной способности по рангу ульты",
+    rango: (rango: number) => `Ранг ${rango}`,
+    carta: (slot: string) => `карта ${slot}`,
+  },
+  id: {
+    carteAttacco: "Kartu Skill",
+    testiInInglese: null,
+    ultimate: "Ultimate",
+    passiva: "Kemampuan Unik",
+    passivaSenzaTesto: "Untuk Kemampuan Unik ini kami sudah punya ikonnya dari client, tapi belum teksnya.",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "id");
+      return nome ? `kemampuan “${nome}”` : "kemampuan ini";
+    },
+    soggettoPassiva: "Kemampuan Unik",
+    ultimateAlRango: (rango: number) => `Ultimate di rank ${rango}`,
+    segueRango: (soggetto: string) => `${iniziale(soggetto)} mengikuti rank yang dipilih di kartu Ultimate`,
+    valoriArancione: ": nilai berwarna oranye adalah yang terkait dengan rank",
+    unicaRanghi: (da: number, a: number) => (da === a ? `Ultimate di rank ${da}` : `Ultimate di rank ${da}-${a}`),
+    unicaCambia: "Pilih rank di sini atau di kartu Ultimate",
+    versioniUnica: "Versi Kemampuan Unik menurut rank Ultimate",
+    rango: (rango: number) => `Rank ${rango}`,
+    carta: (slot: string) => `kartu ${slot}`,
+  },
+  th: {
+    carteAttacco: "การ์ดสกิล",
+    testiInInglese: null,
+    ultimate: "ท่าไม้ตาย",
+    passiva: "ความสามารถเฉพาะ",
+    passivaSenzaTesto: "ความสามารถเฉพาะนี้เรามีไอคอนจากไคลเอนต์แล้ว แต่ยังไม่มีข้อความ",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "th");
+      return nome ? `ความสามารถ ${nome}` : "ความสามารถนี้";
+    },
+    soggettoPassiva: "ความสามารถเฉพาะ",
+    ultimateAlRango: (rango: number) => `ท่าไม้ตายแรงก์ ${rango}`,
+    segueRango: (soggetto: string) => `${soggetto} เป็นไปตามแรงก์ที่เลือกบนการ์ดท่าไม้ตาย`,
+    valoriArancione: ": ค่าสีส้มคือค่าที่ผูกกับแรงก์",
+    unicaRanghi: (da: number, a: number) => (da === a ? `ท่าไม้ตายแรงก์ ${da}` : `ท่าไม้ตายแรงก์ ${da}-${a}`),
+    unicaCambia: "เลือกแรงก์ได้ที่นี่หรือบนการ์ดท่าไม้ตาย",
+    versioniUnica: "เวอร์ชันของความสามารถเฉพาะตามแรงก์ท่าไม้ตาย",
+    rango: (rango: number) => `แรงก์ ${rango}`,
+    carta: (slot: string) => `การ์ด ${slot}`,
+  },
+  "zh-CN": {
+    carteAttacco: "技能卡",
+    testiInInglese: null,
+    ultimate: "终极技能",
+    passiva: "专属能力",
+    passivaSenzaTesto: "这个专属能力我们已从客户端取得图标，但还没有文本。",
+    soggettoSpeciale: (_tipo: string, etichetta: HeroLabel | undefined) => {
+      const nome = inLingua(etichetta, "zh-CN");
+      return nome ? `「${nome}」` : "此能力";
+    },
+    soggettoPassiva: "专属能力",
+    ultimateAlRango: (rango: number) => `终极技能等级 ${rango}`,
+    segueRango: (soggetto: string) => `${soggetto}遵循终极技能卡上选择的等级`,
+    valoriArancione: "：橙色数值为与等级联动的数值",
+    unicaRanghi: (da: number, a: number) => (da === a ? `终极技能等级 ${da}` : `终极技能等级 ${da}-${a}`),
+    unicaCambia: "可在此处或终极技能卡上选择等级",
+    versioniUnica: "按终极技能等级区分的专属能力版本",
+    rango: (rango: number) => `等级 ${rango}`,
+    carta: (slot: string) => `卡牌 ${slot}`,
+  },
 });
 
 /** I passi che seguono l'ultimate, col testo gia' nella lingua della pagina. */

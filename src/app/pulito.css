@@ -873,13 +873,6 @@ header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
 
 /* ------------------------------------------------------- testa della scheda -- */
 
-.stage-dots,
-.stage-word,
-.stage-band,
-.stage-band-edge,
-.stage-band-line {
-  display: none;
-}
 /* in fondo la figura sfuma nel nero: un taglio netto sul nero si leggerebbe come un errore */
 .stage::after,
 .stage--hero::after {

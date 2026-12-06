@@ -14,7 +14,7 @@ import { heroCardSrc, heroEpithet, heroName } from "@/lib/games/heroes";
 import { getGameModule } from "@/lib/games/registry";
 import { reportReasonLabel } from "@/lib/moderation/reasons";
 import { relativeTime } from "@/lib/community/ranking";
-import { inLingua, intlLocale, testi } from "@/lib/i18n/locale";
+import { inLingua, intlLocale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { Empty, PageHeader, SectionHead, Tag } from "@/components/ui";
 import { strategyQueue } from "@/lib/strategies/server";
@@ -252,7 +252,7 @@ export default async function ModerationPage() {
       const hero = roster.find((entry) => entry.id === id);
       return hero ? `[${heroEpithet(hero, locale)}] ${heroName(hero, locale)}` : id;
     };
-    const server = isServer(item.server) ? SERVER_NAMES[item.server][locale] : item.server;
+    const server = isServer(item.server) ? perLingua(SERVER_NAMES[item.server], locale) : item.server;
     return {
       id: item.id,
       requester: item.displayName,

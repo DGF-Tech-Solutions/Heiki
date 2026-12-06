@@ -13,7 +13,7 @@ import type { TermIds } from "@/components/heroes/hero-terms";
 import { cx, eyebrow, numeric } from "@/components/ui";
 import { gameItemSrc, heroRelicSrc } from "@/lib/games/heroes";
 import type { HeroLabel, HeroRelic, HeroRelicAmount, HeroRelicsIndex } from "@/lib/games/types";
-import { inLingua, intlLocale, testi, type Bilingual, type Locale } from "@/lib/i18n/locale";
+import { type Bilingual, inLingua, intlLocale, type Locale, perLingua, testi } from "@/lib/i18n/locale";
 
 const TESTI = testi({
   it: {
@@ -42,6 +42,149 @@ const TESTI = testi({
     materiali: "Materials",
     creazione: "Crafting",
   },
+  fr: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Reliques sacrées · ${quante}` : "Relique sacrée"),
+    dueReliquie:
+      "Un héros avec deux reliques en active une à la fois, et leurs effets ne se cumulent pas. Les statistiques comptent la première.",
+    bestia: "Combat de Bête démoniaque :",
+    effettoReliquia: "Effet de Relique sacrée",
+    statistica: "Statistique",
+    base: "Base",
+    potenziamento: (n: number) => `Amélioration ${n}`,
+    totale: "Total",
+    materiali: "Matériaux",
+    creazione: "Fabrication",
+  },
+  de: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Heilige Relikte · ${quante}` : "Heiliges Relikt"),
+    dueReliquie:
+      "Ein Held mit zwei Relikten aktiviert jeweils eines, und ihre Effekte addieren sich nicht. Die Werte zählen das erste.",
+    bestia: "Kampf gegen Dämonenbestie:",
+    effettoReliquia: "Effekt des Heiligen Relikts",
+    statistica: "Wert",
+    base: "Basis",
+    potenziamento: (n: number) => `Verbesserung ${n}`,
+    totale: "Gesamt",
+    materiali: "Materialien",
+    creazione: "Herstellung",
+  },
+  ja: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `聖遺物 · ${quante}` : "聖遺物"),
+    dueReliquie:
+      "聖遺物を2つ持つ英雄は1つずつ発動し、効果は重複しません。ステータスには1つ目を反映しています。",
+    bestia: "魔獣戦：",
+    effettoReliquia: "聖遺物効果",
+    statistica: "ステータス",
+    base: "基本",
+    potenziamento: (n: number) => `強化${n}`,
+    totale: "合計",
+    materiali: "素材",
+    creazione: "製作",
+  },
+  ko: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `성유물 · ${quante}` : "성유물"),
+    dueReliquie:
+      "성유물이 두 개인 영웅은 한 번에 하나씩 발동하며, 효과는 중첩되지 않습니다. 스탯에는 첫 번째가 반영됩니다.",
+    bestia: "마수전:",
+    effettoReliquia: "성유물 효과",
+    statistica: "스탯",
+    base: "기본",
+    potenziamento: (n: number) => `강화 ${n}`,
+    totale: "합계",
+    materiali: "재료",
+    creazione: "제작",
+  },
+  "zh-TW": {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `聖遺物 · ${quante}` : "聖遺物"),
+    dueReliquie:
+      "擁有兩個聖遺物的英雄一次只會啟動一個，效果不會疊加。數值以第一個計算。",
+    bestia: "魔獸戰：",
+    effettoReliquia: "聖遺物效果",
+    statistica: "數值",
+    base: "基礎",
+    potenziamento: (n: number) => `強化 ${n}`,
+    totale: "總計",
+    materiali: "材料",
+    creazione: "製作",
+  },
+  es: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Reliquias sagradas · ${quante}` : "Reliquia sagrada"),
+    dueReliquie:
+      "Un héroe con dos reliquias activa una a la vez, y sus efectos no se acumulan. Las estadísticas cuentan la primera.",
+    bestia: "Batalla contra Bestia demoníaca:",
+    effettoReliquia: "Efecto de Reliquia sagrada",
+    statistica: "Estadística",
+    base: "Base",
+    potenziamento: (n: number) => `Mejora ${n}`,
+    totale: "Total",
+    materiali: "Materiales",
+    creazione: "Fabricación",
+  },
+  pt: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Relíquias Sagradas · ${quante}` : "Relíquia Sagrada"),
+    dueReliquie:
+      "Um herói com duas relíquias ativa uma de cada vez, e os efeitos delas não se acumulam. As estatísticas contam a primeira.",
+    bestia: "Batalha contra Besta Demoníaca:",
+    effettoReliquia: "Efeito da Relíquia Sagrada",
+    statistica: "Estatística",
+    base: "Base",
+    potenziamento: (n: number) => `Aprimoramento ${n}`,
+    totale: "Total",
+    materiali: "Materiais",
+    creazione: "Fabricação",
+  },
+  ru: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Священные реликвии · ${quante}` : "Священная реликвия"),
+    dueReliquie:
+      "Герой с двумя реликвиями активирует их по одной, и их эффекты не складываются. В характеристиках учитывается первая.",
+    bestia: "Бой с Демоническим зверем:",
+    effettoReliquia: "Эффект Священной реликвии",
+    statistica: "Характеристика",
+    base: "База",
+    potenziamento: (n: number) => `Улучшение ${n}`,
+    totale: "Итого",
+    materiali: "Материалы",
+    creazione: "Создание",
+  },
+  id: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `Relik Suci · ${quante}` : "Relik Suci"),
+    dueReliquie:
+      "Hero dengan dua relik mengaktifkan satu per satu, dan efeknya tidak bertumpuk. Stat dihitung dari relik pertama.",
+    bestia: "Pertarungan Demonic Beast:",
+    effettoReliquia: "Efek Relik Suci",
+    statistica: "Stat",
+    base: "Dasar",
+    potenziamento: (n: number) => `Peningkatan ${n}`,
+    totale: "Total",
+    materiali: "Material",
+    creazione: "Pembuatan",
+  },
+  th: {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `เรลิกศักดิ์สิทธิ์ · ${quante}` : "เรลิกศักดิ์สิทธิ์"),
+    dueReliquie:
+      "ฮีโร่ที่มีเรลิก 2 ชิ้นจะเปิดใช้ทีละชิ้น และเอฟเฟกต์ไม่ซ้อนกัน ค่าสถานะคิดจากชิ้นแรก",
+    bestia: "การต่อสู้สัตว์อสูร:",
+    effettoReliquia: "เอฟเฟกต์เรลิกศักดิ์สิทธิ์",
+    statistica: "ค่าสถานะ",
+    base: "พื้นฐาน",
+    potenziamento: (n: number) => `ตีบวก ${n}`,
+    totale: "รวม",
+    materiali: "วัตถุดิบ",
+    creazione: "การสร้าง",
+  },
+  "zh-CN": {
+    reliquiaTitolo: (quante: number) => (quante > 1 ? `圣遗物 · ${quante}` : "圣遗物"),
+    dueReliquie:
+      "拥有两个圣遗物的英雄一次只会激活一个，效果不会叠加。数值以第一个计算。",
+    bestia: "魔兽战：",
+    effettoReliquia: "圣遗物效果",
+    statistica: "数值",
+    base: "基础",
+    potenziamento: (n: number) => `强化 ${n}`,
+    totale: "总计",
+    materiali: "材料",
+    creazione: "制作",
+  },
 });
 
 /**
@@ -55,9 +198,9 @@ const numero = (n: number, locale: Locale) =>
   n.toLocaleString(intlLocale(locale), { useGrouping: "always" });
 
 const RELIC_STATS: readonly { key: string; label: Bilingual }[] = [
-  { key: "atk", label: { it: "Attacco", en: "Attack" } },
-  { key: "def", label: { it: "Difesa", en: "Defense" } },
-  { key: "hp", label: { it: "PS", en: "HP" } },
+  { key: "atk", label: { it: "Attacco", en: "Attack", fr: "Attaque", de: "Angriff", ja: "攻撃力", ko: "공격력", "zh-TW": "攻擊力", es: "Ataque", pt: "Ataque", ru: "Атака", id: "Serangan", th: "พลังโจมตี", "zh-CN": "攻击力" } },
+  { key: "def", label: { it: "Difesa", en: "Defense", fr: "Défense", de: "Verteidigung", ja: "防御力", ko: "방어력", "zh-TW": "防禦力", es: "Defensa", pt: "Defesa", ru: "Защита", id: "Pertahanan", th: "พลังป้องกัน", "zh-CN": "防御力" } },
+  { key: "hp", label: { it: "PS", en: "HP", fr: "PV", de: "LP", ja: "体力", ko: "체력", "zh-TW": "體力", es: "PV", pt: "PV", ru: "ОЗ", id: "HP", th: "HP", "zh-CN": "生命值" } },
 ];
 
 /**
@@ -249,7 +392,7 @@ function RelicCard({
                 <tbody>
                   {rows.map((row) => (
                     <tr key={row.key} className="border-t border-rule/60">
-                      <td className="py-1.5 pr-2.5 text-ink-2">{row.label[locale]}</td>
+                      <td className="py-1.5 pr-2.5 text-ink-2">{perLingua(row.label, locale)}</td>
                       <td className={cell}>{numero(relic.stats[row.key] ?? 0, locale)}</td>
                       {relic.upgrades.map((u, i) => (
                         <td key={i} className={cx(cell, "text-ink-3")}>

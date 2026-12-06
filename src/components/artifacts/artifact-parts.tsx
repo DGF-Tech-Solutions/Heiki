@@ -29,6 +29,61 @@ const TESTI = testi({
     difesa: "Defense",
     ps: "HP",
   },
+  fr: {
+    attacco: "Attaque",
+    difesa: "Défense",
+    ps: "PV",
+  },
+  de: {
+    attacco: "Angriff",
+    difesa: "Verteidigung",
+    ps: "LP",
+  },
+  ja: {
+    attacco: "攻撃力",
+    difesa: "防御力",
+    ps: "体力",
+  },
+  ko: {
+    attacco: "공격력",
+    difesa: "방어력",
+    ps: "체력",
+  },
+  "zh-TW": {
+    attacco: "攻擊力",
+    difesa: "防禦力",
+    ps: "體力",
+  },
+  es: {
+    attacco: "Ataque",
+    difesa: "Defensa",
+    ps: "PV",
+  },
+  pt: {
+    attacco: "Ataque",
+    difesa: "Defesa",
+    ps: "PV",
+  },
+  ru: {
+    attacco: "Атака",
+    difesa: "Защита",
+    ps: "ОЗ",
+  },
+  id: {
+    attacco: "Serangan",
+    difesa: "Pertahanan",
+    ps: "HP",
+  },
+  th: {
+    attacco: "พลังโจมตี",
+    difesa: "พลังป้องกัน",
+    ps: "HP",
+  },
+  "zh-CN": {
+    attacco: "攻击力",
+    difesa: "防御力",
+    ps: "生命值",
+  },
 });
 
 /**

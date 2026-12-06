@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactEmail, EmailTemplate, LastUpdated, Summary } from "@/components/legal/legal-parts";
 import { PageHeader } from "@/components/ui";
-import { testi } from "@/lib/i18n/locale";
+import { perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { RIGHTS_RESPONSE_WORKING_DAYS } from "@/lib/legal/commitments";
 import { legalDocument } from "@/lib/legal/documents";
@@ -49,7 +49,7 @@ const TESTI = testi({
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return { title: DOCUMENTO.title[locale], description: DOCUMENTO.description[locale] };
+  return { title: perLingua(DOCUMENTO.title, locale), description: perLingua(DOCUMENTO.description, locale) };
 }
 
 export default async function CopyrightPage() {

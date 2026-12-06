@@ -20,6 +20,51 @@ const TESTI = testi({
     rispondiPerPrimo: "Be the first to reply",
     risposte: (n: number) => (n === 1 ? "1 reply" : `${n} replies`),
   },
+  fr: {
+    rispondiPerPrimo: "Réponds en premier",
+    risposte: (n: number) => (n === 1 ? "1 réponse" : `${n} réponses`),
+  },
+  de: {
+    rispondiPerPrimo: "Schreib die erste Antwort",
+    risposte: (n: number) => (n === 1 ? "1 Antwort" : `${n} Antworten`),
+  },
+  ja: {
+    rispondiPerPrimo: "最初に返信しよう",
+    risposte: (n: number) => `返信${n}件`,
+  },
+  ko: {
+    rispondiPerPrimo: "첫 답글을 남겨 보세요",
+    risposte: (n: number) => `답글 ${n}개`,
+  },
+  "zh-TW": {
+    rispondiPerPrimo: "搶先回覆",
+    risposte: (n: number) => `${n} 則回覆`,
+  },
+  es: {
+    rispondiPerPrimo: "Sé el primero en responder",
+    risposte: (n: number) => (n === 1 ? "1 respuesta" : `${n} respuestas`),
+  },
+  pt: {
+    rispondiPerPrimo: "Seja o primeiro a responder",
+    risposte: (n: number) => (n === 1 ? "1 resposta" : `${n} respostas`),
+  },
+  ru: {
+    rispondiPerPrimo: "Ответь первым",
+    risposte: (n: number) =>
+      `${n} ${n % 10 === 1 && n % 100 !== 11 ? "ответ" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "ответа" : "ответов"}`,
+  },
+  id: {
+    rispondiPerPrimo: "Jadilah yang pertama membalas",
+    risposte: (n: number) => `${n} balasan`,
+  },
+  th: {
+    rispondiPerPrimo: "ตอบกลับเป็นคนแรก",
+    risposte: (n: number) => `${n} การตอบกลับ`,
+  },
+  "zh-CN": {
+    rispondiPerPrimo: "抢先回复",
+    risposte: (n: number) => `${n} 条回复`,
+  },
 });
 
 /**

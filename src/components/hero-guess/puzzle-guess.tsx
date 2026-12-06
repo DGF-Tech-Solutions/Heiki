@@ -86,6 +86,199 @@ const TESTI = testi({
     nascosto: "??? = the hero's name, hidden",
     mosaico: "Mosaic: the tiles get smaller at every wrong guess",
   },
+  fr: {
+    domanda: {
+      carta: "À qui est cette carte ?",
+      unica: "À qui est cette capacité unique ?",
+      testo: "À qui est cette capacité unique ?",
+    },
+    aiuto: {
+      carta: "La carte",
+      attributo: "Attribut",
+      nome: "Nom de la capacité unique",
+      icona: "Icône de la capacité unique",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Carte ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `agrandie ${volte} fois${mosaico ? ", en mosaïque" : ""} : elle s'élargit à chaque mauvaise réponse`,
+    intera: "la carte entière",
+    nascosto: "??? = le nom du héros, caché",
+    mosaico: "Mosaïque : les carreaux rapetissent à chaque mauvaise réponse",
+  },
+  de: {
+    domanda: {
+      carta: "Wem gehört diese Karte?",
+      unica: "Wem gehört diese einzigartige Fähigkeit?",
+      testo: "Wem gehört diese einzigartige Fähigkeit?",
+    },
+    aiuto: {
+      carta: "Die Karte",
+      attributo: "Attribut",
+      nome: "Name der einzigartigen Fähigkeit",
+      icona: "Symbol der einzigartigen Fähigkeit",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Karte ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `${volte}-fach vergrößert${mosaico ? ", als Mosaik" : ""}: Bei jedem falschen Tipp wird der Ausschnitt größer`,
+    intera: "die ganze Karte",
+    nascosto: "??? = der Name des Helden, verborgen",
+    mosaico: "Mosaik: Die Kacheln werden bei jedem falschen Tipp kleiner",
+  },
+  ja: {
+    domanda: { carta: "これは誰のカード？", unica: "これは誰の固有能力？", testo: "これは誰の固有能力？" },
+    aiuto: {
+      carta: "カード",
+      attributo: "属性",
+      nome: "固有能力の名前",
+      icona: "固有能力のアイコン",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `カード${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `${volte}倍に拡大${mosaico ? "・モザイク" : ""}：不正解のたびに範囲が広がります`,
+    intera: "カード全体",
+    nascosto: "??? = 隠された英雄の名前",
+    mosaico: "モザイク：不正解のたびにマスが小さくなります",
+  },
+  ko: {
+    domanda: { carta: "누구의 카드일까요?", unica: "누구의 고유 능력일까요?", testo: "누구의 고유 능력일까요?" },
+    aiuto: {
+      carta: "카드",
+      attributo: "속성",
+      nome: "고유 능력 이름",
+      icona: "고유 능력 아이콘",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `카드 ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `${volte}배 확대${mosaico ? ", 모자이크" : ""}: 틀릴 때마다 범위가 넓어집니다`,
+    intera: "카드 전체",
+    nascosto: "??? = 숨겨진 영웅 이름",
+    mosaico: "모자이크: 틀릴 때마다 칸이 작아집니다",
+  },
+  "zh-TW": {
+    domanda: { carta: "這是誰的卡片？", unica: "這是誰的固有能力？", testo: "這是誰的固有能力？" },
+    aiuto: {
+      carta: "卡片",
+      attributo: "屬性",
+      nome: "固有能力名稱",
+      icona: "固有能力圖示",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `卡片${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `放大${volte}倍${mosaico ? "，馬賽克" : ""}：每次猜錯都會擴大範圍`,
+    intera: "完整卡片",
+    nascosto: "??? = 被隱藏的英雄名稱",
+    mosaico: "馬賽克：每次猜錯，格子都會變小",
+  },
+  es: {
+    domanda: {
+      carta: "¿De quién es esta carta?",
+      unica: "¿De quién es esta habilidad única?",
+      testo: "¿De quién es esta habilidad única?",
+    },
+    aiuto: {
+      carta: "La carta",
+      attributo: "Atributo",
+      nome: "Nombre de la habilidad única",
+      icona: "Icono de la habilidad única",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Carta ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `ampliada ${volte} veces${mosaico ? ", en mosaico" : ""}: se abre con cada intento fallido`,
+    intera: "la carta entera",
+    nascosto: "??? = el nombre del héroe, oculto",
+    mosaico: "Mosaico: los cuadros se achican con cada intento fallido",
+  },
+  pt: {
+    domanda: {
+      carta: "De quem é esta carta?",
+      unica: "De quem é esta Habilidade Única?",
+      testo: "De quem é esta Habilidade Única?",
+    },
+    aiuto: {
+      carta: "A carta",
+      attributo: "Atributo",
+      nome: "Nome da Habilidade Única",
+      icona: "Ícone da Habilidade Única",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Carta ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `ampliada ${volte} vezes${mosaico ? ", em mosaico" : ""}: ela se abre a cada palpite errado`,
+    intera: "a carta inteira",
+    nascosto: "??? = o nome do herói, escondido",
+    mosaico: "Mosaico: os quadradinhos diminuem a cada palpite errado",
+  },
+  ru: {
+    domanda: {
+      carta: "Чья это карта?",
+      unica: "Чья это уникальная способность?",
+      testo: "Чья это уникальная способность?",
+    },
+    aiuto: {
+      carta: "Карта",
+      attributo: "Атрибут",
+      nome: "Название уникальной способности",
+      icona: "Значок уникальной способности",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Карта ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `увеличение ×${volte}${mosaico ? ", мозаика" : ""}: с каждой ошибкой обзор расширяется`,
+    intera: "карта целиком",
+    nascosto: "??? = скрытое имя героя",
+    mosaico: "Мозаика: квадратики уменьшаются с каждой ошибкой",
+  },
+  id: {
+    domanda: {
+      carta: "Kartu siapa ini?",
+      unica: "Kemampuan Unik siapa ini?",
+      testo: "Kemampuan Unik siapa ini?",
+    },
+    aiuto: {
+      carta: "Kartu",
+      attributo: "Atribut",
+      nome: "Nama Kemampuan Unik",
+      icona: "Ikon Kemampuan Unik",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `Kartu ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `diperbesar ${volte} kali${mosaico ? ", dengan mosaik" : ""}: makin lebar di setiap tebakan salah`,
+    intera: "kartu utuh",
+    nascosto: "??? = nama hero, disembunyikan",
+    mosaico: "Mosaik: kotak-kotaknya mengecil di setiap tebakan salah",
+  },
+  th: {
+    domanda: {
+      carta: "การ์ดใบนี้เป็นของใคร",
+      unica: "ความสามารถเฉพาะนี้เป็นของใคร",
+      testo: "ความสามารถเฉพาะนี้เป็นของใคร",
+    },
+    aiuto: {
+      carta: "การ์ด",
+      attributo: "ธาตุ",
+      nome: "ชื่อความสามารถเฉพาะ",
+      icona: "ไอคอนความสามารถเฉพาะ",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `การ์ด ${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `ขยาย ${volte} เท่า${mosaico ? " แบบโมเสก" : ""} ภาพจะกว้างขึ้นทุกครั้งที่ทายผิด`,
+    intera: "การ์ดทั้งใบ",
+    nascosto: "??? = ชื่อฮีโร่ที่ถูกซ่อนไว้",
+    mosaico: "โมเสก: ช่องสี่เหลี่ยมจะเล็กลงทุกครั้งที่ทายผิด",
+  },
+  "zh-CN": {
+    domanda: { carta: "这是谁的卡牌？", unica: "这是谁的专属能力？", testo: "这是谁的专属能力？" },
+    aiuto: {
+      carta: "卡牌",
+      attributo: "属性",
+      nome: "专属能力名称",
+      icona: "专属能力图标",
+    } satisfies Record<HintKey, string>,
+    cartaSlot: (slot: string) => `卡牌${slot}`,
+    ingrandita: (volte: string, mosaico: boolean) =>
+      `放大${volte}倍${mosaico ? "，马赛克" : ""}：每次猜错都会扩大范围`,
+    intera: "完整卡牌",
+    nascosto: "??? = 被隐藏的英雄名称",
+    mosaico: "马赛克：每次猜错，格子都会变小",
+  },
 });
 
 export function PuzzleGuess({

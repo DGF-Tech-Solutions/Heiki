@@ -31,6 +31,62 @@ const TESTI = testi({
     postRecenti: (n: number) => `${n} recent ${n === 1 ? "post" : "posts"}`,
     nessunPost: "No published posts.",
   },
+  fr: {
+    haScritto: "Publications",
+    postRecenti: (n: number) => `${n} ${n === 1 ? "post récent" : "posts récents"}`,
+    nessunPost: "Aucun post publié.",
+  },
+  de: {
+    haScritto: "Beiträge",
+    postRecenti: (n: number) => `${n} ${n === 1 ? "neuer Beitrag" : "neue Beiträge"}`,
+    nessunPost: "Keine veröffentlichten Beiträge.",
+  },
+  ja: {
+    haScritto: "投稿",
+    postRecenti: (n: number) => `最近の投稿${n}件`,
+    nessunPost: "公開された投稿はありません。",
+  },
+  ko: {
+    haScritto: "작성한 글",
+    postRecenti: (n: number) => `최근 글 ${n}개`,
+    nessunPost: "게시된 글이 없습니다.",
+  },
+  "zh-TW": {
+    haScritto: "發表的文章",
+    postRecenti: (n: number) => `最近 ${n} 篇文章`,
+    nessunPost: "沒有已發布的文章。",
+  },
+  es: {
+    haScritto: "Publicaciones",
+    postRecenti: (n: number) => `${n} ${n === 1 ? "publicación reciente" : "publicaciones recientes"}`,
+    nessunPost: "No hay publicaciones.",
+  },
+  pt: {
+    haScritto: "Posts",
+    postRecenti: (n: number) => `${n} ${n === 1 ? "post recente" : "posts recentes"}`,
+    nessunPost: "Nenhum post publicado.",
+  },
+  ru: {
+    haScritto: "Посты",
+    postRecenti: (n: number) =>
+      `${n} ${n % 10 === 1 && n % 100 !== 11 ? "недавний пост" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "недавних поста" : "недавних постов"}`,
+    nessunPost: "Нет опубликованных постов.",
+  },
+  id: {
+    haScritto: "Postingan",
+    postRecenti: (n: number) => `${n} postingan terbaru`,
+    nessunPost: "Belum ada postingan yang diterbitkan.",
+  },
+  th: {
+    haScritto: "โพสต์",
+    postRecenti: (n: number) => `โพสต์ล่าสุด ${n} รายการ`,
+    nessunPost: "ยังไม่มีโพสต์ที่เผยแพร่",
+  },
+  "zh-CN": {
+    haScritto: "发表的帖子",
+    postRecenti: (n: number) => `最近 ${n} 篇帖子`,
+    nessunPost: "没有已发布的帖子。",
+  },
 });
 
 interface Props {

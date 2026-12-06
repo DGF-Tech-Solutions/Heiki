@@ -1,6 +1,6 @@
 import { SectionTabs } from "@/components/section-tabs";
 import { cx, Notice } from "@/components/ui";
-import { testi } from "@/lib/i18n/locale";
+import { perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { LEGAL_DOCUMENTS } from "@/lib/legal/documents";
 import { MISSING_FIELD_LABELS } from "@/lib/legal/operator";
@@ -47,7 +47,7 @@ export default async function LegalLayout({ children }: { children: React.ReactN
     <main className="mx-auto w-full max-w-[760px] px-6 pt-10 pb-24">
       <SectionTabs
         label={t.documentiLegali}
-        tabs={LEGAL_DOCUMENTS.map((doc) => ({ href: doc.href, label: doc.label[locale] }))}
+        tabs={LEGAL_DOCUMENTS.map((doc) => ({ href: doc.href, label: perLingua(doc.label, locale) }))}
         className="mb-8 flex flex-wrap gap-1.5"
       />
 
@@ -57,11 +57,11 @@ export default async function LegalLayout({ children }: { children: React.ReactN
             <p className="m-0 font-semibold">{t.bozza}</p>
             {readiness.missingFields.length > 0 ? (
               <p className="m-0">
-                {t.mancanoDati(readiness.missingFields.map((field) => MISSING_FIELD_LABELS[field][locale]).join(", "))}
+                {t.mancanoDati(readiness.missingFields.map((field) => perLingua(MISSING_FIELD_LABELS[field], locale)).join(", "))}
               </p>
             ) : null}
             {readiness.pendingFeatures.length > 0 ? (
-              <p className="m-0">{t.mancanoFunzioni(readiness.pendingFeatures.map((item) => item.label[locale]).join("; "))}</p>
+              <p className="m-0">{t.mancanoFunzioni(readiness.pendingFeatures.map((item) => perLingua(item.label, locale)).join("; "))}</p>
             ) : null}
             <p className="m-0">{t.dove}</p>
           </div>

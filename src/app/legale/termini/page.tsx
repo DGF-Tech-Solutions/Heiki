@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui";
 import { DELETE_PHRASES } from "@/lib/auth/account";
 import { enabledOauthProviders } from "@/lib/auth/config";
 import { roleLabel } from "@/lib/auth/permissions";
-import { testi } from "@/lib/i18n/locale";
+import { perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { MIN_AGE, RIGHTS_RESPONSE_WORKING_DAYS } from "@/lib/legal/commitments";
 import { legalDocument } from "@/lib/legal/documents";
@@ -86,7 +86,7 @@ const TESTI = testi({
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  return { title: TERMINI.title[locale], description: TERMINI.description[locale] };
+  return { title: perLingua(TERMINI.title, locale), description: perLingua(TERMINI.description, locale) };
 }
 
 export default async function TermsPage() {

@@ -16,6 +16,7 @@
  * Funzioni pure, provate dai test; la pagina e il browser le usano.
  */
 
+import type { Bilingual } from "@/lib/i18n/locale";
 import type { HeroEntry, HeroContextIndex, HeroSpecialsIndex, ReleaseCalendar } from "./types";
 
 /** Quello che del roster serve al gioco, per un eroe. */
@@ -170,11 +171,11 @@ export const GUESS_VARIANTS = ["classico", "carta", "unica", "testo"] as const;
 export type GuessVariant = (typeof GUESS_VARIANTS)[number];
 
 /** I nomi delle modalita', per le schede e il risultato da condividere. */
-export const VARIANT_LABELS: Readonly<Record<GuessVariant, { readonly it: string; readonly en: string }>> = {
-  classico: { it: "Classico", en: "Classic" },
-  carta: { it: "Carta", en: "Card" },
-  unica: { it: "Unica", en: "Unique" },
-  testo: { it: "Testo", en: "Text" },
+export const VARIANT_LABELS: Readonly<Record<GuessVariant, Bilingual>> = {
+  classico: { it: "Classico", en: "Classic", fr: "Classique", de: "Klassisch", ja: "クラシック", ko: "클래식", "zh-TW": "經典", es: "Clásico", pt: "Clássico", ru: "Классика", id: "Klasik", th: "คลาสสิก", "zh-CN": "经典" },
+  carta: { it: "Carta", en: "Card", fr: "Carte", de: "Karte", ja: "カード", ko: "카드", "zh-TW": "卡片", es: "Carta", pt: "Carta", ru: "Карта", id: "Kartu", th: "การ์ด", "zh-CN": "卡牌" },
+  unica: { it: "Unica", en: "Unique", fr: "Unique", de: "Einzigartig", ja: "固有能力", ko: "고유 능력", "zh-TW": "固有能力", es: "Habilidad única", pt: "Habilidade Única", ru: "Уникальная способность", id: "Kemampuan Unik", th: "ความสามารถเฉพาะ", "zh-CN": "专属能力" },
+  testo: { it: "Testo", en: "Text", fr: "Texte", de: "Text", ja: "テキスト", ko: "텍스트", "zh-TW": "文字", es: "Texto", pt: "Texto", ru: "Текст", id: "Teks", th: "ข้อความ", "zh-CN": "文本" },
 };
 
 /** Un numero da un testo: FNV-1a a 32 bit, come l'impronta dei testi delle parole blu. */

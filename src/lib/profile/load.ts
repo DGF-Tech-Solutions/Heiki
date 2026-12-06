@@ -17,7 +17,7 @@ import { db } from "@/lib/db";
 import { follows, posts, subscriptions, users } from "@/lib/db/schema";
 import { SERVER_NAMES, isServer } from "@/lib/games/game-account";
 import { getGameModule, listGameModules } from "@/lib/games/registry";
-import { testi, type Locale } from "@/lib/i18n/locale";
+import { type Locale, perLingua, testi } from "@/lib/i18n/locale";
 import { normalizeCustomization, readShowcaseChosen } from "./customization";
 import { resolveFavorites, type PickableGame } from "./favorite-heroes";
 import { normalizeFavorites, type RosterOf } from "./favorites";
@@ -25,6 +25,17 @@ import { normalizeFavorites, type RosterOf } from "./favorites";
 const TESTI = testi({
   it: { gioco: "Gioco" },
   en: { gioco: "Game" },
+  fr: { gioco: "Jeu" },
+  de: { gioco: "Spiel" },
+  ja: { gioco: "ゲーム" },
+  ko: { gioco: "게임" },
+  "zh-TW": { gioco: "遊戲" },
+  es: { gioco: "Juego" },
+  pt: { gioco: "Jogo" },
+  ru: { gioco: "Игра" },
+  id: { gioco: "Game" },
+  th: { gioco: "เกม" },
+  "zh-CN": { gioco: "游戏" },
 });
 
 export interface ProfileLookup {
@@ -157,7 +168,7 @@ export async function loadProfile(lookup: ProfileLookup, locale: Locale): Promis
           uid: account.uid,
           nickname: account.nickname,
           trust: account.trust,
-          server: isServer(account.region) ? SERVER_NAMES[account.region][locale] : null,
+          server: isServer(account.region) ? perLingua(SERVER_NAMES[account.region], locale) : null,
           power: account.accountPower,
           verifiedPower: account.verifiedPower,
           verifiedAt: account.verifiedAt?.toISOString() ?? null,

@@ -16,6 +16,17 @@ import { cx, display } from "./ui";
 const TESTI = testi({
   it: { indiceGuida: "Indice della guida", inQuestaGuida: "In questa guida" },
   en: { indiceGuida: "Guide contents", inQuestaGuida: "In this guide" },
+  fr: { indiceGuida: "Sommaire du guide", inQuestaGuida: "Dans ce guide" },
+  de: { indiceGuida: "Inhalt des Guides", inQuestaGuida: "In diesem Guide" },
+  ja: { indiceGuida: "ガイドの目次", inQuestaGuida: "このガイドの内容" },
+  ko: { indiceGuida: "가이드 목차", inQuestaGuida: "이 가이드의 내용" },
+  "zh-TW": { indiceGuida: "指南目錄", inQuestaGuida: "本指南內容" },
+  es: { indiceGuida: "Índice de la guía", inQuestaGuida: "En esta guía" },
+  pt: { indiceGuida: "Índice do guia", inQuestaGuida: "Neste guia" },
+  ru: { indiceGuida: "Содержание гайда", inQuestaGuida: "В этом гайде" },
+  id: { indiceGuida: "Daftar isi panduan", inQuestaGuida: "Di panduan ini" },
+  th: { indiceGuida: "สารบัญไกด์", inQuestaGuida: "ในไกด์นี้" },
+  "zh-CN": { indiceGuida: "指南目录", inQuestaGuida: "本指南内容" },
 });
 
 /**

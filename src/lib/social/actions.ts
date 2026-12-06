@@ -46,6 +46,72 @@ const TESTI = testi({
     nonTeStesso: "You can't follow yourself.",
     sessioneScaduta: "Your session has expired.",
   },
+  fr: {
+    entraPerSeguire: "Connecte-toi pour suivre quelqu'un.",
+    profiloInesistente: "Ce profil n'existe pas.",
+    nonTeStesso: "Tu ne peux pas te suivre toi-même.",
+    sessioneScaduta: "Ta session a expiré.",
+  },
+  de: {
+    entraPerSeguire: "Melde dich an, um jemandem zu folgen.",
+    profiloInesistente: "Dieses Profil existiert nicht.",
+    nonTeStesso: "Du kannst dir nicht selbst folgen.",
+    sessioneScaduta: "Deine Sitzung ist abgelaufen.",
+  },
+  ja: {
+    entraPerSeguire: "フォローするにはログインしてください。",
+    profiloInesistente: "このプロフィールは存在しません。",
+    nonTeStesso: "自分自身はフォローできません。",
+    sessioneScaduta: "セッションの有効期限が切れました。",
+  },
+  ko: {
+    entraPerSeguire: "팔로우하려면 로그인하세요.",
+    profiloInesistente: "존재하지 않는 프로필입니다.",
+    nonTeStesso: "자기 자신은 팔로우할 수 없습니다.",
+    sessioneScaduta: "세션이 만료되었습니다.",
+  },
+  "zh-TW": {
+    entraPerSeguire: "登入後即可追蹤他人。",
+    profiloInesistente: "這個個人檔案不存在。",
+    nonTeStesso: "你不能追蹤自己。",
+    sessioneScaduta: "你的登入階段已過期。",
+  },
+  es: {
+    entraPerSeguire: "Inicia sesión para seguir a alguien.",
+    profiloInesistente: "Este perfil no existe.",
+    nonTeStesso: "No puedes seguirte a ti mismo.",
+    sessioneScaduta: "Tu sesión ha caducado.",
+  },
+  pt: {
+    entraPerSeguire: "Entre para seguir alguém.",
+    profiloInesistente: "Este perfil não existe.",
+    nonTeStesso: "Você não pode seguir a si mesmo.",
+    sessioneScaduta: "Sua sessão expirou.",
+  },
+  ru: {
+    entraPerSeguire: "Войди, чтобы подписаться на кого-нибудь.",
+    profiloInesistente: "Такого профиля не существует.",
+    nonTeStesso: "Нельзя подписаться на самого себя.",
+    sessioneScaduta: "Сессия истекла.",
+  },
+  id: {
+    entraPerSeguire: "Masuk untuk mengikuti seseorang.",
+    profiloInesistente: "Profil ini tidak ada.",
+    nonTeStesso: "Kamu tidak bisa mengikuti dirimu sendiri.",
+    sessioneScaduta: "Sesimu sudah berakhir.",
+  },
+  th: {
+    entraPerSeguire: "เข้าสู่ระบบเพื่อติดตามผู้อื่น",
+    profiloInesistente: "ไม่มีโปรไฟล์นี้",
+    nonTeStesso: "คุณติดตามตัวเองไม่ได้",
+    sessioneScaduta: "เซสชันของคุณหมดอายุแล้ว",
+  },
+  "zh-CN": {
+    entraPerSeguire: "登录后即可关注他人。",
+    profiloInesistente: "该个人资料不存在。",
+    nonTeStesso: "你不能关注自己。",
+    sessioneScaduta: "你的登录会话已过期。",
+  },
 });
 
 /* ------------------------------------------------------------- seguire -- */

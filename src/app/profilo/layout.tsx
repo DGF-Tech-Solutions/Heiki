@@ -11,6 +11,17 @@ import { profileGames } from "@/lib/profile/games";
 const TESTI = testi({
   it: { titolo: "Il tuo profilo", schede: "Sezioni del profilo", panoramica: "Panoramica" },
   en: { titolo: "Your profile", schede: "Profile sections", panoramica: "Overview" },
+  fr: { titolo: "Ton profil", schede: "Sections du profil", panoramica: "Vue d'ensemble" },
+  de: { titolo: "Dein Profil", schede: "Profilbereiche", panoramica: "Übersicht" },
+  ja: { titolo: "あなたのプロフィール", schede: "プロフィールの項目", panoramica: "概要" },
+  ko: { titolo: "내 프로필", schede: "프로필 섹션", panoramica: "개요" },
+  "zh-TW": { titolo: "你的個人檔案", schede: "個人檔案分頁", panoramica: "總覽" },
+  es: { titolo: "Tu perfil", schede: "Secciones del perfil", panoramica: "Resumen" },
+  pt: { titolo: "Seu perfil", schede: "Seções do perfil", panoramica: "Visão geral" },
+  ru: { titolo: "Твой профиль", schede: "Разделы профиля", panoramica: "Обзор" },
+  id: { titolo: "Profilmu", schede: "Bagian profil", panoramica: "Ringkasan" },
+  th: { titolo: "โปรไฟล์ของคุณ", schede: "ส่วนต่างๆของโปรไฟล์", panoramica: "ภาพรวม" },
+  "zh-CN": { titolo: "你的个人资料", schede: "个人资料分区", panoramica: "概览" },
 });
 
 export const metadata: Metadata = {

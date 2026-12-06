@@ -21,6 +21,17 @@ import { testi } from "@/lib/i18n/locale";
 const TESTI = testi({
   it: { menu: (gioco: string) => `${gioco}: menu del gioco` },
   en: { menu: (game: string) => `${game}: game menu` },
+  fr: { menu: (game: string) => `${game} : menu du jeu` },
+  de: { menu: (game: string) => `${game}: Spielmenü` },
+  ja: { menu: (game: string) => `${game}：ゲームメニュー` },
+  ko: { menu: (game: string) => `${game}: 게임 메뉴` },
+  "zh-TW": { menu: (game: string) => `${game}：遊戲選單` },
+  es: { menu: (game: string) => `${game}: menú del juego` },
+  pt: { menu: (game: string) => `${game}: menu do jogo` },
+  ru: { menu: (game: string) => `${game}: меню игры` },
+  id: { menu: (game: string) => `${game}: menu game` },
+  th: { menu: (game: string) => `${game}: เมนูเกม` },
+  "zh-CN": { menu: (game: string) => `${game}：游戏菜单` },
 });
 
 export function HeaderGame({ games }: { games: readonly { slug: string; name: string }[] }) {

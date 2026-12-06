@@ -60,6 +60,204 @@ const TESTI = testi({
     calcolatore: "Try an associate in the calculator",
     finoA: "up to",
   },
+  fr: {
+    suoi: (n: number) => `Ses Associés · ${n}`,
+    suoiNota: (eroe: string) =>
+      `Placés dans l'emplacement Associé de ${eroe}, ils lui donnent en plus l'effet du Lien : la valeur dépend du grade de l'Associé.`,
+    nessunoSuo: "Aucun Lien : avec n'importe quel Associé, seul l'effet commun s'applique.",
+    diAltri: (n: number) => `Associé de · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `Placé dans l'emplacement Associé de ces héros, ${eroe} leur donne l'effet du Lien, avec son grade.`,
+    nessunoAltri: "Il n'est l'Associé de personne.",
+    comune: "Avec n'importe quel héros",
+    comuneTesto: (base: number, per: number) =>
+      `Tout héros dans l'emplacement Associé donne au héros principal ${base} % de son Attaque, de sa Défense et de ses PV, et ${per} % de plus par niveau d'Attaque ultime après le premier : de ${base} % à ${base + 5 * per} %. Cela s'applique en combat, et s'ajoute avant les pourcentages du héros principal.`,
+    combinato: "Attaque combinée",
+    combinatoNota: "avec cet Associé, l'Attaque ultime devient une attaque à deux, et la CC de l'équipe augmente de 1 000",
+    lr: (nome: string) => `en LR : ${nome}`,
+    calcolatore: "Essaie un Associé dans le calculateur",
+    finoA: "jusqu'à",
+  },
+  de: {
+    suoi: (n: number) => `Seine Partner · ${n}`,
+    suoiNota: (eroe: string) =>
+      `Im Partner-Slot von ${eroe} geben sie zusätzlich den Effekt der Bande: Der Wert hängt vom Grad des Partners ab.`,
+    nessunoSuo: "Keine Bande: Mit jedem Partner gilt nur der gemeinsame Effekt.",
+    diAltri: (n: number) => `Partner von · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `Im Partner-Slot dieser Helden gibt ${eroe} ihnen den Effekt der Bande, mit seinem Grad.`,
+    nessunoAltri: "Ist für niemanden Partner.",
+    comune: "Mit jedem Helden",
+    comuneTesto: (base: number, per: number) =>
+      `Jeder Held im Partner-Slot gibt dem Haupthelden ${base} % seines Angriffs, seiner Verteidigung und seiner LP, und ${per} % mehr für jede Stufe seiner Ultimativen Fähigkeit nach der ersten: von ${base} % bis ${base + 5 * per} %. Gilt im Kampf und wird vor den Prozentwerten des Haupthelden addiert.`,
+    combinato: "Kombi-Angriff",
+    combinatoNota: "mit diesem Partner wird die Ultimative Fähigkeit zu einem Angriff zu zweit, und die KK des Teams steigt um 1.000",
+    lr: (nome: string) => `als LR: ${nome}`,
+    calcolatore: "Probiere einen Partner im Rechner aus",
+    finoA: "bis zu",
+  },
+  ja: {
+    suoi: (n: number) => `この英雄のアソシエイト · ${n}`,
+    suoiNota: (eroe: string) =>
+      `${eroe}のアソシエイト枠に配置すると、縁の効果も追加で与えます。効果量はアソシエイトのレアリティで変わります。`,
+    nessunoSuo: "縁なし：どのアソシエイトでも共通効果のみ適用されます。",
+    diAltri: (n: number) => `アソシエイト先 · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `これらの英雄のアソシエイト枠に配置すると、${eroe}は自身のレアリティに応じた縁の効果を与えます。`,
+    nessunoAltri: "どの英雄のアソシエイトでもありません。",
+    comune: "どの英雄でも",
+    comuneTesto: (base: number, per: number) =>
+      `アソシエイト枠の英雄は、メイン英雄に自身の攻撃力・防御力・体力の${base}%を与え、必殺技レベルが1を超えて上がるごとに${per}%追加されます：${base}%から${base + 5 * per}%まで。バトル中に有効で、メイン英雄の割合より先に加算されます。`,
+    combinato: "合体技",
+    combinatoNota: "このアソシエイトと組むと必殺技が2人での攻撃になり、チームの戦闘力が1,000上がります",
+    lr: (nome: string) => `LR時：${nome}`,
+    calcolatore: "計算機でアソシエイトを試す",
+    finoA: "最大",
+  },
+  ko: {
+    suoi: (n: number) => `이 영웅의 어소시에이트 · ${n}`,
+    suoiNota: (eroe: string) =>
+      `${eroe}의 어소시에이트 슬롯에 배치하면 인연 효과도 추가로 줍니다. 수치는 어소시에이트의 등급에 따라 달라집니다.`,
+    nessunoSuo: "인연 없음: 어떤 어소시에이트든 공통 효과만 적용됩니다.",
+    diAltri: (n: number) => `어소시에이트 대상 · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `이 영웅들의 어소시에이트 슬롯에 배치하면 ${eroe}의 등급에 따른 인연 효과를 줍니다.`,
+    nessunoAltri: "어떤 영웅의 어소시에이트도 아닙니다.",
+    comune: "모든 영웅 공통",
+    comuneTesto: (base: number, per: number) =>
+      `어소시에이트 슬롯의 영웅은 메인 영웅에게 자신의 공격력, 방어력, 체력의 ${base}%를 주며, 필살기 레벨이 1을 넘어 오를 때마다 ${per}%씩 추가됩니다: ${base}%에서 ${base + 5 * per}%까지. 전투 중에 적용되며 메인 영웅의 퍼센트보다 먼저 더해집니다.`,
+    combinato: "합체기",
+    combinatoNota: "이 어소시에이트와 함께하면 필살기가 2인 공격이 되고, 팀 전투력이 1,000 올라갑니다",
+    lr: (nome: string) => `LR 시: ${nome}`,
+    calcolatore: "계산기에서 어소시에이트 시험하기",
+    finoA: "최대",
+  },
+  "zh-TW": {
+    suoi: (n: number) => `此英雄的協同英雄 · ${n}`,
+    suoiNota: (eroe: string) =>
+      `放入${eroe}的協同欄位時，還會額外提供羈絆效果：數值取決於協同英雄的稀有度。`,
+    nessunoSuo: "沒有羈絆：任何協同英雄都只有共通效果。",
+    diAltri: (n: number) => `擔任協同英雄的對象 · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `放入這些英雄的協同欄位時，${eroe}會依自身稀有度提供羈絆效果。`,
+    nessunoAltri: "不是任何英雄的協同英雄。",
+    comune: "任何英雄皆適用",
+    comuneTesto: (base: number, per: number) =>
+      `協同欄位中的英雄會將自身攻擊力、防禦力與體力的 ${base}% 提供給主英雄，必殺技從 1 級起每升一級再多 ${per}%：從 ${base}% 到 ${base + 5 * per}%。於戰鬥中生效，並在主英雄的百分比之前加總。`,
+    combinato: "合體技",
+    combinatoNota: "搭配此協同英雄時，必殺技會變成雙人攻擊，隊伍戰鬥力提升 1,000",
+    lr: (nome: string) => `LR 時：${nome}`,
+    calcolatore: "在計算機中試用協同英雄",
+    finoA: "最高",
+  },
+  es: {
+    suoi: (n: number) => `Sus héroes asociados · ${n}`,
+    suoiNota: (eroe: string) =>
+      `Colocados en el espacio de asociado de ${eroe}, le dan además el efecto de vínculo: el valor depende del grado del asociado.`,
+    nessunoSuo: "Sin vínculos: con cualquier asociado solo se aplica el efecto común.",
+    diAltri: (n: number) => `Es héroe asociado de · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `Colocado en el espacio de asociado de estos héroes, ${eroe} les da el efecto de vínculo, según su grado.`,
+    nessunoAltri: "No es héroe asociado de nadie.",
+    comune: "Con cualquier héroe",
+    comuneTesto: (base: number, per: number) =>
+      `Cualquier héroe en el espacio de asociado da al héroe principal el ${base} % de su Ataque, su Defensa y sus PV, y un ${per} % más por cada nivel de su Movimiento definitivo después del primero: del ${base} % al ${base + 5 * per} %. Funciona en combate y se suma antes de los porcentajes del héroe principal.`,
+    combinato: "Ataque combinado",
+    combinatoNota: "con este asociado el Movimiento definitivo se convierte en un ataque a dos, y la Clase de Combate del equipo sube 1000",
+    lr: (nome: string) => `en LR: ${nome}`,
+    calcolatore: "Prueba un asociado en la calculadora",
+    finoA: "hasta",
+  },
+  pt: {
+    suoi: (n: number) => `Seus heróis associados · ${n}`,
+    suoiNota: (eroe: string) =>
+      `Colocados no Espaço de Associação de ${eroe}, dão também o efeito de vínculo: o valor depende do grau do associado.`,
+    nessunoSuo: "Sem vínculos: com qualquer associado vale só o efeito comum.",
+    diAltri: (n: number) => `É herói associado de · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `Colocado no Espaço de Associação destes heróis, ${eroe} dá a eles o efeito de vínculo, conforme o seu grau.`,
+    nessunoAltri: "Não é herói associado de ninguém.",
+    comune: "Com qualquer herói",
+    comuneTesto: (base: number, per: number) =>
+      `Qualquer herói no Espaço de Associação dá ao herói principal ${base}% do seu Ataque, Defesa e PV, e ${per}% a mais por nível do seu Golpe Final depois do primeiro: de ${base}% a ${base + 5 * per}%. Vale em batalha e é somado antes das porcentagens do herói principal.`,
+    combinato: "Ataque Combinado",
+    combinatoNota: "com este associado o Golpe Final vira um ataque em dupla, e a Classe de Combate da equipe sobe 1.000",
+    lr: (nome: string) => `no LR: ${nome}`,
+    calcolatore: "Teste um associado na calculadora",
+    finoA: "até",
+  },
+  ru: {
+    suoi: (n: number) => `Его компаньоны · ${n}`,
+    suoiNota: (eroe: string) =>
+      `В слоте компаньона героя ${eroe} они дают ещё и эффект связи: значение зависит от редкости компаньона.`,
+    nessunoSuo: "Связей нет: с любым компаньоном действует только общий эффект.",
+    diAltri: (n: number) => `Компаньон для героев · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `В слоте компаньона этих героев ${eroe} даёт им эффект связи согласно своей редкости.`,
+    nessunoAltri: "Ни для кого не является компаньоном.",
+    comune: "С любым героем",
+    comuneTesto: (base: number, per: number) =>
+      `Любой герой в слоте компаньона даёт основному герою ${base}% своих атаки, защиты и ОЗ, и ещё ${per}% за каждый уровень своей ульты после первого: от ${base}% до ${base + 5 * per}%. Действует в бою и прибавляется до процентов основного героя.`,
+    combinato: "Комбинированная атака",
+    combinatoNota: "с этим компаньоном ульта становится атакой вдвоём, а боевой класс команды растёт на 1 000",
+    lr: (nome: string) => `на LR: ${nome}`,
+    calcolatore: "Попробовать компаньона в калькуляторе",
+    finoA: "до",
+  },
+  id: {
+    suoi: (n: number) => `Associate hero ini · ${n}`,
+    suoiNota: (eroe: string) =>
+      `Jika ditaruh di Slot Associate ${eroe}, mereka juga memberi efek ikatan: nilainya tergantung grade associate.`,
+    nessunoSuo: "Tidak ada ikatan: dengan associate mana pun hanya efek umum yang berlaku.",
+    diAltri: (n: number) => `Menjadi associate untuk · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `Jika ditaruh di Slot Associate para hero ini, ${eroe} memberi mereka efek ikatan sesuai grade-nya.`,
+    nessunoAltri: "Bukan associate hero mana pun.",
+    comune: "Dengan hero mana pun",
+    comuneTesto: (base: number, per: number) =>
+      `Hero mana pun di Slot Associate memberi hero utama ${base}% dari Serangan, Pertahanan, dan HP-nya, ditambah ${per}% per level Ultimate setelah yang pertama: dari ${base}% sampai ${base + 5 * per}%. Berlaku dalam pertempuran, dan dijumlahkan sebelum persentase hero utama.`,
+    combinato: "Serangan Gabungan",
+    combinatoNota: "dengan associate ini Ultimate menjadi serangan berdua, dan Kelas Tempur tim naik 1.000",
+    lr: (nome: string) => `di LR: ${nome}`,
+    calcolatore: "Coba associate di kalkulator",
+    finoA: "hingga",
+  },
+  th: {
+    suoi: (n: number) => `ผู้ร่วมทางของฮีโร่นี้ · ${n}`,
+    suoiNota: (eroe: string) =>
+      `เมื่อใส่ในช่องผู้ร่วมทางของ ${eroe} จะให้เอฟเฟกต์สายสัมพันธ์เพิ่ม ค่าขึ้นอยู่กับเกรดของผู้ร่วมทาง`,
+    nessunoSuo: "ไม่มีสายสัมพันธ์ ผู้ร่วมทางทุกตัวให้เพียงเอฟเฟกต์ทั่วไป",
+    diAltri: (n: number) => `เป็นผู้ร่วมทางให้ · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `เมื่อใส่ในช่องผู้ร่วมทางของฮีโร่เหล่านี้ ${eroe} จะให้เอฟเฟกต์สายสัมพันธ์ตามเกรดของตัวเอง`,
+    nessunoAltri: "ไม่ได้เป็นผู้ร่วมทางให้ฮีโร่ตัวใด",
+    comune: "กับฮีโร่ทุกตัว",
+    comuneTesto: (base: number, per: number) =>
+      `ฮีโร่ทุกตัวในช่องผู้ร่วมทางให้ฮีโร่หลัก ${base}% ของพลังโจมตี พลังป้องกัน และ HP ของตัวเอง และเพิ่มอีก ${per}% ต่อเลเวลท่าไม้ตายที่เกินเลเวลแรก: จาก ${base}% ถึง ${base + 5 * per}% มีผลในการต่อสู้ และบวกก่อนเปอร์เซ็นต์ของฮีโร่หลัก`,
+    combinato: "ท่าโจมตีร่วม",
+    combinatoNota: "เมื่อใช้ผู้ร่วมทางนี้ ท่าไม้ตายจะกลายเป็นการโจมตีคู่ และคลาสต่อสู้ของทีมเพิ่มขึ้น 1,000",
+    lr: (nome: string) => `เมื่อเป็น LR: ${nome}`,
+    calcolatore: "ลองผู้ร่วมทางในเครื่องคำนวณ",
+    finoA: "สูงสุด",
+  },
+  "zh-CN": {
+    suoi: (n: number) => `此英雄的同伴 · ${n}`,
+    suoiNota: (eroe: string) =>
+      `放入${eroe}的同伴栏位时，还会额外提供羁绊效果：数值取决于同伴的稀有度。`,
+    nessunoSuo: "没有羁绊：任何同伴都只有通用效果。",
+    diAltri: (n: number) => `担任同伴的对象 · ${n}`,
+    diAltriNota: (eroe: string) =>
+      `放入这些英雄的同伴栏位时，${eroe}会按自身稀有度提供羁绊效果。`,
+    nessunoAltri: "不是任何英雄的同伴。",
+    comune: "任何英雄都适用",
+    comuneTesto: (base: number, per: number) =>
+      `同伴栏位中的英雄会将自身攻击力、防御力与生命值的 ${base}% 提供给主英雄，终极技能从 1 级起每升一级再多 ${per}%：从 ${base}% 到 ${base + 5 * per}%。在战斗中生效，并在主英雄的百分比之前相加。`,
+    combinato: "合体技",
+    combinatoNota: "搭配此同伴时，终极技能会变成双人攻击，队伍战力提升 1,000",
+    lr: (nome: string) => `LR 时：${nome}`,
+    calcolatore: "在计算器中试用同伴",
+    finoA: "最高",
+  },
 });
 
 function EffectHead({ effect, locale }: { effect: HeroFateEffect; locale: Locale }) {

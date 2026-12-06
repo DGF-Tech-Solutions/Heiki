@@ -23,6 +23,17 @@ export const OPEN_SEARCH_EVENT = "heiki:apri-ricerca";
 const TESTI = testi({
   it: { eroi: "Eroi", uscite: "Uscite", cerca: "Cerca", menu: "Menu", barra: "Navigazione del gioco" },
   en: { eroi: "Heroes", uscite: "Releases", cerca: "Search", menu: "Menu", barra: "Game navigation" },
+  fr: { eroi: "Héros", uscite: "Sorties", cerca: "Rechercher", menu: "Menu", barra: "Navigation du jeu" },
+  de: { eroi: "Helden", uscite: "Releases", cerca: "Suchen", menu: "Menü", barra: "Spielnavigation" },
+  ja: { eroi: "英雄", uscite: "実装予定", cerca: "検索", menu: "メニュー", barra: "ゲーム内ナビゲーション" },
+  ko: { eroi: "영웅", uscite: "출시", cerca: "검색", menu: "메뉴", barra: "게임 내비게이션" },
+  "zh-TW": { eroi: "英雄", uscite: "上市", cerca: "搜尋", menu: "選單", barra: "遊戲導覽" },
+  es: { eroi: "Héroes", uscite: "Lanzamientos", cerca: "Buscar", menu: "Menú", barra: "Navegación del juego" },
+  pt: { eroi: "Heróis", uscite: "Lançamentos", cerca: "Buscar", menu: "Menu", barra: "Navegação do jogo" },
+  ru: { eroi: "Герои", uscite: "Релизы", cerca: "Поиск", menu: "Меню", barra: "Навигация по игре" },
+  id: { eroi: "Hero", uscite: "Rilis", cerca: "Cari", menu: "Menu", barra: "Navigasi game" },
+  th: { eroi: "ฮีโร่", uscite: "การเปิดตัว", cerca: "ค้นหา", menu: "เมนู", barra: "การนำทางเกม" },
+  "zh-CN": { eroi: "英雄", uscite: "上线日程", cerca: "搜索", menu: "菜单", barra: "游戏导航" },
 });
 
 export function MobileBar({ game, hasReleases }: { game: string; hasReleases: boolean }) {

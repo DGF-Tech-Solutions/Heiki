@@ -5,6 +5,17 @@ import { cx, eyebrow } from "./ui";
 const TESTI = testi({
   it: { daRivedere: " · da rivedere" },
   en: { daRivedere: " · needs review" },
+  fr: { daRivedere: " · à revoir" },
+  de: { daRivedere: " · zu überprüfen" },
+  ja: { daRivedere: " · 要確認" },
+  ko: { daRivedere: " · 검토 필요" },
+  "zh-TW": { daRivedere: " · 待複查" },
+  es: { daRivedere: " · por revisar" },
+  pt: { daRivedere: " · a revisar" },
+  ru: { daRivedere: " · требует проверки" },
+  id: { daRivedere: " · perlu ditinjau" },
+  th: { daRivedere: " · ต้องตรวจสอบ" },
+  "zh-CN": { daRivedere: " · 待复查" },
 });
 
 /**

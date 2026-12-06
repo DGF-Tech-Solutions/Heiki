@@ -32,12 +32,22 @@ export interface QuickResult {
   readonly path: string;
 }
 
+/**
+ * Il testo come si confronta. Fino al 06/12 restavano solo a-z e cifre: con le
+ * lingue nuove sparivano il giapponese, il coreano, il cinese e la ß del tedesco,
+ * e la ricerca non trovava niente. Ora restano le lettere di ogni alfabeto. Gli
+ * accenti si tolgono solo dalle lettere latine («élisabeth» come «elisabeth»):
+ * sulle kana il segno cambia la sillaba (カ e ガ sono due suoni), e NFC lo rimette
+ * sulla sua lettera. NFKD porta anche lettere e cifre «larghe» delle tastiere
+ * giapponesi (Ａ, １) a quelle normali.
+ */
 export function normalizeQuery(value: string): string {
   return value
+    .normalize("NFKD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC")
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, " ")
     .trim();
 }
 

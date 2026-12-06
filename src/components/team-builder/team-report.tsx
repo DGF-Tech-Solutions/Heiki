@@ -35,7 +35,7 @@ import {
   type TotalsOf,
 } from "@/lib/games/team";
 import { useLocale } from "@/lib/i18n/client";
-import { inLingua } from "@/lib/i18n/locale";
+import { inLingua, type Locale } from "@/lib/i18n/locale";
 import {
   conditionLabel,
   describeWho,
@@ -332,7 +332,7 @@ function InfluenceList({
   heroes: ReadonlyMap<string, BuilderHero>;
   list: readonly Influence[];
   side: "from" | "to";
-  locale: "it" | "en";
+  locale: Locale;
 }) {
   if (list.length === 0) return <p className="m-0 text-[12px] text-ink-3">{t.niente}</p>;
   return (

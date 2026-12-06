@@ -120,6 +120,427 @@ const TESTI = testi({
     carte: (n: number) => (n === 1 ? "1 card" : `${n} cards`),
     comeSiCumula: "How buffs stack",
   },
+  fr: {
+    eroi: (n: number) => (n === 1 ? "1 héros" : `${n} héros`),
+    questoEroe: "ce héros",
+    soloQuesto: "Aucun autre héros ne l’a.",
+    conEffetto: (n: number) => (n === 1 ? "1 héros avec cet effet" : `${n} héros avec cet effet`),
+    razzaSotto: "Race : les héros ci-dessous en font partie.",
+    caratteristicaSotto: "Caractéristique : les héros ci-dessous l’ont.",
+    valePer: (chi: string) => `S’applique à : ${chi}`,
+    carta: (slot: string) => `Carte ${slot}`,
+    ultimate: "Attaque ultime",
+    unica: "Unique",
+    reliquia: "Relique sacrée",
+    dalRango: (n: number) => `dès le rang ${n}`,
+    dallUltimate: (n: number) => `avec l’Attaque ultime au rang ${n}`,
+    dedotto: "Rapprochement déduit du vocabulaire du client : le jeu ne définit pas ce terme.",
+    alleati: "Alliés concernés",
+    nemici: "Ennemis concernés",
+    chiudi: "Fermer",
+    nessuno: "Aucun héros ne correspond.",
+    cerca: "Rechercher un héros ou une compétence…",
+    cercaEtichetta: "Rechercher dans cette liste",
+    nessunRisultato: "Personne dans cette liste.",
+    griglia: "Les voir dans la grille Héros",
+    di: "sur",
+    cumulo: "Cumul",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `se cumule jusqu’à ${s.limit} fois, et les valeurs s’additionnent`
+          : "se cumule sans limite, et les valeurs s’additionnent"
+        : s.rule === "piu_basso"
+          ? "la valeur la plus basse reste"
+          : s.rule === "cariche"
+            ? `les charges s’additionnent jusqu’à ${s.limit}`
+            : "le plus fort reste ; à valeur égale, la durée est renouvelée",
+    carte: (n: number) => (n === 1 ? "1 carte" : `${n} cartes`),
+    comeSiCumula: "Comment les buffs se cumulent",
+  },
+  de: {
+    eroi: (n: number) => (n === 1 ? "1 Held" : `${n} Helden`),
+    questoEroe: "dieser Held",
+    soloQuesto: "Kein anderer Held hat das.",
+    conEffetto: (n: number) => (n === 1 ? "1 Held mit diesem Effekt" : `${n} Helden mit diesem Effekt`),
+    razzaSotto: "Rasse: Die Helden unten gehören dazu.",
+    caratteristicaSotto: "Merkmal: Die Helden unten haben es.",
+    valePer: (chi: string) => `Gilt für: ${chi}`,
+    carta: (slot: string) => `Karte ${slot}`,
+    ultimate: "Ultimative Fähigkeit",
+    unica: "Einzigartig",
+    reliquia: "Heiliges Relikt",
+    dalRango: (n: number) => `ab Rang ${n}`,
+    dallUltimate: (n: number) => `mit der Ultimativen Fähigkeit auf Rang ${n}`,
+    dedotto: "Zuordnung aus dem Vokabular des Clients abgeleitet: Das Spiel definiert diesen Begriff nicht.",
+    alleati: "Betroffene Verbündete",
+    nemici: "Betroffene Gegner",
+    chiudi: "Schließen",
+    nessuno: "Kein Held passt.",
+    cerca: "Held oder Fähigkeit suchen…",
+    cercaEtichetta: "In dieser Liste suchen",
+    nessunRisultato: "Niemand in dieser Liste.",
+    griglia: "Im Helden-Raster ansehen",
+    di: "von",
+    cumulo: "Stapeln",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `stapelt bis zu ${s.limit}-mal, und die Werte addieren sich`
+          : "stapelt ohne Obergrenze, und die Werte addieren sich"
+        : s.rule === "piu_basso"
+          ? "der niedrigste Wert bleibt"
+          : s.rule === "cariche"
+            ? `Ladungen addieren sich bis ${s.limit}`
+            : "der stärkste bleibt; bei gleichem Wert wird die Dauer erneuert",
+    carte: (n: number) => (n === 1 ? "1 Karte" : `${n} Karten`),
+    comeSiCumula: "Wie Buffs stapeln",
+  },
+  ja: {
+    eroi: (n: number) => `英雄${n}体`,
+    questoEroe: "この英雄",
+    soloQuesto: "ほかに持っている英雄はいません。",
+    conEffetto: (n: number) => `この効果を持つ英雄${n}体`,
+    razzaSotto: "種族：以下の英雄が該当します。",
+    caratteristicaSotto: "特性：以下の英雄が持っています。",
+    valePer: (chi: string) => `対象：${chi}`,
+    carta: (slot: string) => `カード${slot}`,
+    ultimate: "必殺技",
+    unica: "固有",
+    reliquia: "聖遺物",
+    dalRango: (n: number) => `ランク${n}から`,
+    dallUltimate: (n: number) => `必殺技ランク${n}で`,
+    dedotto: "クライアントの語彙から推定した対応です。ゲームではこの用語は定義されていません。",
+    alleati: "対象の味方",
+    nemici: "対象の敵",
+    chiudi: "閉じる",
+    nessuno: "該当する英雄はいません。",
+    cerca: "英雄やスキルを検索…",
+    cercaEtichetta: "このリストを検索",
+    nessunRisultato: "このリストに該当はありません。",
+    griglia: "英雄一覧で見る",
+    di: "/",
+    cumulo: "重複",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `最大${s.limit}回まで重複し、値は合算されます`
+          : "上限なく重複し、値は合算されます"
+        : s.rule === "piu_basso"
+          ? "最も低い値が残ります"
+          : s.rule === "cariche"
+            ? `チャージは最大${s.limit}まで合算されます`
+            : "最も強いものが残り、同じ値なら持続時間が更新されます",
+    carte: (n: number) => `カード${n}枚`,
+    comeSiCumula: "バフの重複について",
+  },
+  ko: {
+    eroi: (n: number) => `영웅 ${n}명`,
+    questoEroe: "이 영웅",
+    soloQuesto: "다른 영웅은 없습니다.",
+    conEffetto: (n: number) => `이 효과를 가진 영웅 ${n}명`,
+    razzaSotto: "종족: 아래 영웅이 속합니다.",
+    caratteristicaSotto: "특성: 아래 영웅이 가지고 있습니다.",
+    valePer: (chi: string) => `적용 대상: ${chi}`,
+    carta: (slot: string) => `카드 ${slot}`,
+    ultimate: "필살기",
+    unica: "고유",
+    reliquia: "성유물",
+    dalRango: (n: number) => `랭크 ${n}부터`,
+    dallUltimate: (n: number) => `필살기 랭크 ${n}부터`,
+    dedotto: "클라이언트 어휘에서 추정한 연결입니다. 게임은 이 용어를 정의하지 않습니다.",
+    alleati: "적용 대상 아군",
+    nemici: "적용 대상 적",
+    chiudi: "닫기",
+    nessuno: "해당하는 영웅이 없습니다.",
+    cerca: "영웅 또는 스킬 검색…",
+    cercaEtichetta: "이 목록에서 검색",
+    nessunRisultato: "이 목록에 없습니다.",
+    griglia: "영웅 목록에서 보기",
+    di: "/",
+    cumulo: "중첩",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `최대 ${s.limit}회 중첩되며 값이 합산됩니다`
+          : "제한 없이 중첩되며 값이 합산됩니다"
+        : s.rule === "piu_basso"
+          ? "가장 낮은 값이 유지됩니다"
+          : s.rule === "cariche"
+            ? `충전은 최대 ${s.limit}까지 합산됩니다`
+            : "가장 강한 효과가 유지되며, 같은 값이면 지속 시간이 갱신됩니다",
+    carte: (n: number) => `카드 ${n}장`,
+    comeSiCumula: "버프 중첩 방식",
+  },
+  "zh-TW": {
+    eroi: (n: number) => `${n}位英雄`,
+    questoEroe: "此英雄",
+    soloQuesto: "沒有其他英雄擁有。",
+    conEffetto: (n: number) => `${n}位英雄擁有此效果`,
+    razzaSotto: "種族：下方英雄屬於此種族。",
+    caratteristicaSotto: "特性：下方英雄擁有此特性。",
+    valePer: (chi: string) => `適用於：${chi}`,
+    carta: (slot: string) => `卡牌${slot}`,
+    ultimate: "必殺技",
+    unica: "固有",
+    reliquia: "聖遺物",
+    dalRango: (n: number) => `等級${n}起`,
+    dallUltimate: (n: number) => `必殺技等級${n}時`,
+    dedotto: "根據用戶端詞彙推斷的對應：遊戲未定義此用語。",
+    alleati: "適用的我方",
+    nemici: "適用的敵方",
+    chiudi: "關閉",
+    nessuno: "沒有符合的英雄。",
+    cerca: "搜尋英雄或技能…",
+    cercaEtichetta: "在此清單中搜尋",
+    nessunRisultato: "此清單中沒有符合的項目。",
+    griglia: "在英雄列表中查看",
+    di: "/",
+    cumulo: "疊加",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `最多疊加${s.limit}次，數值相加`
+          : "無上限疊加，數值相加"
+        : s.rule === "piu_basso"
+          ? "保留數值最低者"
+          : s.rule === "cariche"
+            ? `充能最多累加至${s.limit}`
+            : "保留最強者；數值相同時刷新持續時間",
+    carte: (n: number) => `${n}張卡牌`,
+    comeSiCumula: "增益如何疊加",
+  },
+  es: {
+    eroi: (n: number) => (n === 1 ? "1 héroe" : `${n} héroes`),
+    questoEroe: "este héroe",
+    soloQuesto: "Ningún otro héroe lo tiene.",
+    conEffetto: (n: number) => (n === 1 ? "1 héroe con este efecto" : `${n} héroes con este efecto`),
+    razzaSotto: "Raza: los héroes de abajo pertenecen a ella.",
+    caratteristicaSotto: "Característica: los héroes de abajo la tienen.",
+    valePer: (chi: string) => `Se aplica a: ${chi}`,
+    carta: (slot: string) => `Carta ${slot}`,
+    ultimate: "Movimiento definitivo",
+    unica: "Habilidad única",
+    reliquia: "Reliquia sagrada",
+    dalRango: (n: number) => `desde el rango ${n}`,
+    dallUltimate: (n: number) => `con el Movimiento definitivo en rango ${n}`,
+    dedotto: "Relación deducida del vocabulario del cliente: el juego no define este término.",
+    alleati: "Aliados aplicables",
+    nemici: "Enemigos aplicables",
+    chiudi: "Cerrar",
+    nessuno: "Ningún héroe coincide.",
+    cerca: "Busca un héroe o una habilidad…",
+    cercaEtichetta: "Buscar en esta lista",
+    nessunRisultato: "Nadie en esta lista.",
+    griglia: "Verlos en la cuadrícula de Héroes",
+    di: "de",
+    cumulo: "Acumulación",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `se acumula hasta ${s.limit} veces y los valores se suman`
+          : "se acumula sin límite y los valores se suman"
+        : s.rule === "piu_basso"
+          ? "se mantiene el valor más bajo"
+          : s.rule === "cariche"
+            ? `las cargas se suman hasta ${s.limit}`
+            : "se mantiene el más fuerte; a igual valor se renueva la duración",
+    carte: (n: number) => (n === 1 ? "1 carta" : `${n} cartas`),
+    comeSiCumula: "Cómo se acumulan las mejoras",
+  },
+  pt: {
+    eroi: (n: number) => (n === 1 ? "1 herói" : `${n} heróis`),
+    questoEroe: "este herói",
+    soloQuesto: "Nenhum outro herói tem isso.",
+    conEffetto: (n: number) => (n === 1 ? "1 herói com este efeito" : `${n} heróis com este efeito`),
+    razzaSotto: "Raça: os heróis abaixo fazem parte dela.",
+    caratteristicaSotto: "Característica: os heróis abaixo a possuem.",
+    valePer: (chi: string) => `Vale para: ${chi}`,
+    carta: (slot: string) => `Carta ${slot}`,
+    ultimate: "Golpe Final",
+    unica: "Habilidade Única",
+    reliquia: "Relíquia Sagrada",
+    dalRango: (n: number) => `a partir do rank ${n}`,
+    dallUltimate: (n: number) => `com o Golpe Final no rank ${n}`,
+    dedotto: "Associação deduzida do vocabulário do cliente: o jogo não define este termo.",
+    alleati: "Aliados aplicáveis",
+    nemici: "Inimigos aplicáveis",
+    chiudi: "Fechar",
+    nessuno: "Nenhum herói corresponde.",
+    cerca: "Busque um herói ou uma habilidade…",
+    cercaEtichetta: "Buscar nesta lista",
+    nessunRisultato: "Ninguém nesta lista.",
+    griglia: "Ver na grade de Heróis",
+    di: "de",
+    cumulo: "Acúmulo",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `acumula até ${s.limit} vezes, e os valores se somam`
+          : "acumula sem limite, e os valores se somam"
+        : s.rule === "piu_basso"
+          ? "fica o valor mais baixo"
+          : s.rule === "cariche"
+            ? `as cargas se somam até ${s.limit}`
+            : "fica o mais forte; com valor igual, a duração é renovada",
+    carte: (n: number) => (n === 1 ? "1 carta" : `${n} cartas`),
+    comeSiCumula: "Como os buffs acumulam",
+  },
+  ru: {
+    eroi: (n: number) =>
+      `${n} ${n % 10 === 1 && n % 100 !== 11 ? "герой" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "героя" : "героев"}`,
+    questoEroe: "этот герой",
+    soloQuesto: "Больше ни у одного героя этого нет.",
+    conEffetto: (n: number) =>
+      `${n} ${n % 10 === 1 && n % 100 !== 11 ? "герой" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "героя" : "героев"} с этим эффектом`,
+    razzaSotto: "Раса: герои ниже к ней относятся.",
+    caratteristicaSotto: "Особенность: она есть у героев ниже.",
+    valePer: (chi: string) => `Действует на: ${chi}`,
+    carta: (slot: string) => `Карта ${slot}`,
+    ultimate: "Ульта",
+    unica: "Уникальная способность",
+    reliquia: "Священная реликвия",
+    dalRango: (n: number) => `с ранга ${n}`,
+    dallUltimate: (n: number) => `при ульте ранга ${n}`,
+    dedotto: "Соответствие выведено из словаря клиента: игра этот термин не определяет.",
+    alleati: "Применимые союзники",
+    nemici: "Применимые враги",
+    chiudi: "Закрыть",
+    nessuno: "Нет подходящих героев.",
+    cerca: "Найди героя или способность…",
+    cercaEtichetta: "Поиск по этому списку",
+    nessunRisultato: "В этом списке никого нет.",
+    griglia: "Посмотреть в сетке героев",
+    di: "из",
+    cumulo: "Наложение",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `складывается до ${s.limit} раз, значения суммируются`
+          : "складывается без ограничения, значения суммируются"
+        : s.rule === "piu_basso"
+          ? "остаётся наименьшее значение"
+          : s.rule === "cariche"
+            ? `заряды суммируются до ${s.limit}`
+            : "остаётся сильнейший; при равном значении длительность обновляется",
+    carte: (n: number) =>
+      `${n} ${n % 10 === 1 && n % 100 !== 11 ? "карта" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "карты" : "карт"}`,
+    comeSiCumula: "Как складываются баффы",
+  },
+  id: {
+    eroi: (n: number) => `${n} hero`,
+    questoEroe: "hero ini",
+    soloQuesto: "Tidak ada hero lain yang memilikinya.",
+    conEffetto: (n: number) => `${n} hero dengan efek ini`,
+    razzaSotto: "Ras: hero di bawah termasuk ras ini.",
+    caratteristicaSotto: "Karakteristik: hero di bawah memilikinya.",
+    valePer: (chi: string) => `Berlaku untuk: ${chi}`,
+    carta: (slot: string) => `Kartu ${slot}`,
+    ultimate: "Ultimate",
+    unica: "Kemampuan Unik",
+    reliquia: "Holy Relic",
+    dalRango: (n: number) => `mulai rank ${n}`,
+    dallUltimate: (n: number) => `dengan Ultimate di rank ${n}`,
+    dedotto: "Kecocokan disimpulkan dari kosakata client: game tidak mendefinisikan istilah ini.",
+    alleati: "Sekutu yang berlaku",
+    nemici: "Musuh yang berlaku",
+    chiudi: "Tutup",
+    nessuno: "Tidak ada hero yang cocok.",
+    cerca: "Cari hero atau skill…",
+    cercaEtichetta: "Cari di daftar ini",
+    nessunRisultato: "Tidak ada di daftar ini.",
+    griglia: "Lihat di grid Hero",
+    di: "dari",
+    cumulo: "Penumpukan",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `menumpuk hingga ${s.limit} kali, dan nilainya dijumlahkan`
+          : "menumpuk tanpa batas, dan nilainya dijumlahkan"
+        : s.rule === "piu_basso"
+          ? "nilai terendah yang berlaku"
+          : s.rule === "cariche"
+            ? `muatan dijumlahkan hingga ${s.limit}`
+            : "yang terkuat yang berlaku; jika nilainya sama, durasinya diperbarui",
+    carte: (n: number) => `${n} kartu`,
+    comeSiCumula: "Cara buff menumpuk",
+  },
+  th: {
+    eroi: (n: number) => `ฮีโร่ ${n} ตัว`,
+    questoEroe: "ฮีโร่ตัวนี้",
+    soloQuesto: "ไม่มีฮีโร่ตัวอื่นที่มี",
+    conEffetto: (n: number) => `ฮีโร่ ${n} ตัวที่มีเอฟเฟกต์นี้`,
+    razzaSotto: "เผ่าพันธุ์: ฮีโร่ด้านล่างอยู่ในเผ่าพันธุ์นี้",
+    caratteristicaSotto: "คุณลักษณะ: ฮีโร่ด้านล่างมีคุณลักษณะนี้",
+    valePer: (chi: string) => `มีผลกับ: ${chi}`,
+    carta: (slot: string) => `การ์ด ${slot}`,
+    ultimate: "ท่าไม้ตาย",
+    unica: "ความสามารถเฉพาะ",
+    reliquia: "เรลิกศักดิ์สิทธิ์",
+    dalRango: (n: number) => `ตั้งแต่แรงก์ ${n}`,
+    dallUltimate: (n: number) => `เมื่อท่าไม้ตายแรงก์ ${n}`,
+    dedotto: "การจับคู่อนุมานจากคำศัพท์ในไคลเอนต์: เกมไม่ได้นิยามคำนี้",
+    alleati: "พันธมิตรที่มีผล",
+    nemici: "ศัตรูที่มีผล",
+    chiudi: "ปิด",
+    nessuno: "ไม่มีฮีโร่ที่ตรงกัน",
+    cerca: "ค้นหาฮีโร่หรือสกิล…",
+    cercaEtichetta: "ค้นหาในรายการนี้",
+    nessunRisultato: "ไม่มีใครในรายการนี้",
+    griglia: "ดูในตารางฮีโร่",
+    di: "/",
+    cumulo: "การซ้อน",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `ซ้อนได้สูงสุด ${s.limit} ครั้ง และค่าจะรวมกัน`
+          : "ซ้อนได้ไม่จำกัด และค่าจะรวมกัน"
+        : s.rule === "piu_basso"
+          ? "คงค่าที่ต่ำที่สุดไว้"
+          : s.rule === "cariche"
+            ? `ชาร์จรวมกันได้สูงสุด ${s.limit}`
+            : "คงตัวที่แรงที่สุดไว้ หากค่าเท่ากันจะรีเฟรชระยะเวลา",
+    carte: (n: number) => `การ์ด ${n} ใบ`,
+    comeSiCumula: "บัฟซ้อนกันอย่างไร",
+  },
+  "zh-CN": {
+    eroi: (n: number) => `${n} 位英雄`,
+    questoEroe: "此英雄",
+    soloQuesto: "没有其他英雄拥有。",
+    conEffetto: (n: number) => `${n} 位英雄拥有此效果`,
+    razzaSotto: "种族：下方英雄属于此种族。",
+    caratteristicaSotto: "特性：下方英雄拥有此特性。",
+    valePer: (chi: string) => `适用于：${chi}`,
+    carta: (slot: string) => `技能卡 ${slot}`,
+    ultimate: "终极技能",
+    unica: "专属能力",
+    reliquia: "圣遗物",
+    dalRango: (n: number) => `等级 ${n} 起`,
+    dallUltimate: (n: number) => `终极技能等级 ${n} 时`,
+    dedotto: "根据客户端词汇推断的对应：游戏未定义此术语。",
+    alleati: "适用的我方",
+    nemici: "适用的敌方",
+    chiudi: "关闭",
+    nessuno: "没有符合的英雄。",
+    cerca: "搜索英雄或技能…",
+    cercaEtichetta: "在此列表中搜索",
+    nessunRisultato: "此列表中没有符合的项目。",
+    griglia: "在英雄列表中查看",
+    di: "/",
+    cumulo: "叠加",
+    regola: (s: MechanicsStacking) =>
+      s.rule === "accumula"
+        ? s.limit
+          ? `最多叠加 ${s.limit} 次，数值相加`
+          : "无上限叠加，数值相加"
+        : s.rule === "piu_basso"
+          ? "保留数值最低者"
+          : s.rule === "cariche"
+            ? `充能最多累加至 ${s.limit}`
+            : "保留最强者；数值相同时刷新持续时间",
+    carte: (n: number) => `${n} 张卡`,
+    comeSiCumula: "增益如何叠加",
+  },
 });
 
 /** Da quante righe un elenco ha la barra di ricerca: sotto, si legge a colpo d'occhio. */

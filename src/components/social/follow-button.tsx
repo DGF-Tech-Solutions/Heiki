@@ -25,6 +25,61 @@ const TESTI = testi({
     seguiGia: "Following",
     segui: "Follow",
   },
+  fr: {
+    nonRiuscito: "L'opération n'a pas pu aboutir.",
+    seguiGia: "Abonné",
+    segui: "Suivre",
+  },
+  de: {
+    nonRiuscito: "Der Vorgang konnte nicht abgeschlossen werden.",
+    seguiGia: "Folge ich",
+    segui: "Folgen",
+  },
+  ja: {
+    nonRiuscito: "操作を完了できませんでした。",
+    seguiGia: "フォロー中",
+    segui: "フォロー",
+  },
+  ko: {
+    nonRiuscito: "작업을 완료할 수 없습니다.",
+    seguiGia: "팔로잉",
+    segui: "팔로우",
+  },
+  "zh-TW": {
+    nonRiuscito: "無法完成操作。",
+    seguiGia: "追蹤中",
+    segui: "追蹤",
+  },
+  es: {
+    nonRiuscito: "No se pudo completar la operación.",
+    seguiGia: "Siguiendo",
+    segui: "Seguir",
+  },
+  pt: {
+    nonRiuscito: "Não foi possível concluir a operação.",
+    seguiGia: "Seguindo",
+    segui: "Seguir",
+  },
+  ru: {
+    nonRiuscito: "Не удалось выполнить операцию.",
+    seguiGia: "Вы подписаны",
+    segui: "Подписаться",
+  },
+  id: {
+    nonRiuscito: "Operasi tidak dapat diselesaikan.",
+    seguiGia: "Mengikuti",
+    segui: "Ikuti",
+  },
+  th: {
+    nonRiuscito: "ไม่สามารถดำเนินการให้เสร็จได้",
+    seguiGia: "กำลังติดตาม",
+    segui: "ติดตาม",
+  },
+  "zh-CN": {
+    nonRiuscito: "无法完成操作。",
+    seguiGia: "已关注",
+    segui: "关注",
+  },
 });
 
 export function FollowButton({

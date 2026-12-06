@@ -46,6 +46,138 @@ const TESTI = testi({
     introduzione:
       "Drag a hero into a row, or tap it and pick where it goes. Each row's menu changes its name, color and position.",
   },
+  fr: {
+    titoloPagina: (gioco: string) => `Tier list · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Classe les héros de ${gioco} du plus fort au plus faible et télécharge le résultat en image.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Tier list de ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `La tier list « ${titolo} » de ${autore} sur ${SITE_NAME}.`,
+    titolo: "Tier list",
+    introduzione:
+      "Fais glisser un héros dans une ligne, ou touche-le et choisis où le placer. Le menu de chaque ligne permet de changer son nom, sa couleur et sa position.",
+  },
+  de: {
+    titoloPagina: (gioco: string) => `Tier-Liste · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Ordne die Helden von ${gioco} vom stärksten bis zum schwächsten und lade das Ergebnis als Bild herunter.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Tier-Liste von ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `„${titolo}“, eine Tier-Liste von ${autore} auf ${SITE_NAME}.`,
+    titolo: "Tier-Liste",
+    introduzione:
+      "Ziehe einen Helden in eine Reihe, oder tippe ihn an und wähle, wohin er kommt. Über das Menü jeder Reihe änderst du Name, Farbe und Position.",
+  },
+  ja: {
+    titoloPagina: (gioco: string) => `ティアリスト · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `${gioco}の英雄を強い順に並べて、結果を画像としてダウンロードできます。`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · ${autore}のティアリスト · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `${SITE_NAME}の${autore}によるティアリスト「${titolo}」。`,
+    titolo: "ティアリスト",
+    introduzione:
+      "英雄を行にドラッグするか、タップして置く場所を選んでください。各行のメニューから、名前、色、順番を変更できます。",
+  },
+  ko: {
+    titoloPagina: (gioco: string) => `티어 리스트 · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `${gioco}의 영웅을 강한 순서대로 정렬하고 결과를 이미지로 다운로드하세요.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · ${autore}의 티어 리스트 · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `${SITE_NAME}에 올라온 ${autore}의 티어 리스트 '${titolo}'.`,
+    titolo: "티어 리스트",
+    introduzione:
+      "영웅을 행으로 드래그하거나, 탭한 뒤 놓을 위치를 선택하세요. 각 행의 메뉴에서 이름, 색상, 순서를 바꿀 수 있습니다.",
+  },
+  "zh-TW": {
+    titoloPagina: (gioco: string) => `強度排行 · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `將${gioco}的英雄由強到弱排序，並將結果下載為圖片。`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · ${autore}的強度排行 · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `${autore}在${SITE_NAME}上的強度排行「${titolo}」。`,
+    titolo: "強度排行",
+    introduzione:
+      "將英雄拖曳到某一列，或點一下再選擇要放的位置。每一列的選單可以更改名稱、顏色與順序。",
+  },
+  es: {
+    titoloPagina: (gioco: string) => `Tier list · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Ordena los héroes de ${gioco} del más fuerte al más débil y descarga el resultado como imagen.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Tier list de ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `«${titolo}», una tier list de ${autore} en ${SITE_NAME}.`,
+    titolo: "Tier list",
+    introduzione:
+      "Arrastra un héroe a una fila, o tócalo y elige dónde ponerlo. El menú de cada fila cambia su nombre, su color y su posición.",
+  },
+  pt: {
+    titoloPagina: (gioco: string) => `Tier list · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Ordene os heróis de ${gioco} do mais forte ao mais fraco e baixe o resultado como imagem.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Tier list de ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `“${titolo}”, uma tier list de ${autore} no ${SITE_NAME}.`,
+    titolo: "Tier list",
+    introduzione:
+      "Arraste um herói para uma linha, ou toque nele e escolha onde colocá-lo. O menu de cada linha muda o nome, a cor e a posição dela.",
+  },
+  ru: {
+    titoloPagina: (gioco: string) => `Тир-лист · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Расставь героев ${gioco} от сильнейшего к слабейшему и скачай результат как изображение.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Тир-лист ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `«${titolo}», тир-лист от ${autore} на ${SITE_NAME}.`,
+    titolo: "Тир-лист",
+    introduzione:
+      "Перетащи героя в строку или коснись его и выбери, куда поставить. В меню каждой строки можно изменить её название, цвет и позицию.",
+  },
+  id: {
+    titoloPagina: (gioco: string) => `Tier list · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `Urutkan hero ${gioco} dari yang terkuat sampai terlemah, lalu unduh hasilnya sebagai gambar.`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · Tier list ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `“${titolo}”, tier list buatan ${autore} di ${SITE_NAME}.`,
+    titolo: "Tier list",
+    introduzione:
+      "Seret hero ke sebuah baris, atau ketuk lalu pilih tempatnya. Menu di tiap baris bisa mengubah nama, warna, dan posisinya.",
+  },
+  th: {
+    titoloPagina: (gioco: string) => `เทียร์ลิสต์ · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `จัดอันดับฮีโร่ของ ${gioco} จากแกร่งที่สุดไปอ่อนที่สุด แล้วดาวน์โหลดผลลัพธ์เป็นรูปภาพ`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · เทียร์ลิสต์ของ ${autore} · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `เทียร์ลิสต์ ${titolo} โดย ${autore} บน ${SITE_NAME}`,
+    titolo: "เทียร์ลิสต์",
+    introduzione:
+      "ลากฮีโร่ไปวางในแถว หรือแตะแล้วเลือกตำแหน่งที่จะวาง เมนูของแต่ละแถวใช้เปลี่ยนชื่อ สี และตำแหน่งของแถวได้",
+  },
+  "zh-CN": {
+    titoloPagina: (gioco: string) => `强度榜 · ${gioco}`,
+    descrizione: (gioco: string) =>
+      `将${gioco}的英雄从强到弱排序，并把结果下载为图片。`,
+    titoloLista: (titolo: string, autore: string, gioco: string) =>
+      `${titolo} · ${autore}的强度榜 · ${gioco}`,
+    descrizioneLista: (titolo: string, autore: string) =>
+      `${autore}在${SITE_NAME}上的强度榜「${titolo}」。`,
+    titolo: "强度榜",
+    introduzione:
+      "把英雄拖到某一行，或点一下再选择放在哪里。每一行的菜单可以更改名称、颜色和位置。",
+  },
 });
 
 interface Props {

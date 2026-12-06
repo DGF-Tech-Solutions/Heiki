@@ -59,7 +59,7 @@ import type { TeamSimLoaded } from "@/lib/games/grand-cross/team-sim-load";
 import type { SimContext } from "@/lib/games/team-sim";
 import type { TeamContent } from "@/lib/games/team-types";
 import { useLocale } from "@/lib/i18n/client";
-import { inLingua, testi } from "@/lib/i18n/locale";
+import { inLingua, perLingua, testi } from "@/lib/i18n/locale";
 import { TeamReport } from "./team-report";
 import { numberLines, slotLabel, TESTI, type BuilderData, type BuilderHero, type Texts } from "./team-labels";
 import { moveLegacyStorage } from "@/lib/legacy-storage";
@@ -111,6 +111,17 @@ function sentencesOfChange(s: Suggestion, change: PassiveChange): number[] {
 const VUOTO = testi({
   it: { scegliEroe: "Scegli un eroe" },
   en: { scegliEroe: "Choose a hero" },
+  fr: { scegliEroe: "Choisis un héros" },
+  de: { scegliEroe: "Wähle einen Helden" },
+  ja: { scegliEroe: "英雄を選択" },
+  ko: { scegliEroe: "영웅 선택" },
+  "zh-TW": { scegliEroe: "選擇英雄" },
+  es: { scegliEroe: "Elige un héroe" },
+  pt: { scegliEroe: "Escolha um herói" },
+  ru: { scegliEroe: "Выбрать героя" },
+  id: { scegliEroe: "Pilih hero" },
+  th: { scegliEroe: "เลือกฮีโร่" },
+  "zh-CN": { scegliEroe: "选择英雄" },
 });
 
 type Picking = { readonly kind: "main" | "associate"; readonly slot: number };
@@ -120,7 +131,7 @@ type Placed = Picking & { readonly hero: string };
 export function TeamBuilder({ data }: { data: BuilderData }) {
   const locale = useLocale();
   const t = TESTI[locale];
-  const vuoto = VUOTO[locale];
+  const vuoto = perLingua(VUOTO, locale);
   // La squadra di partenza dall'indirizzo di adesso, non da un valore passato
   // dalla pagina: fino all'11/10, tornando con Indietro, Next ridisegnava la
   // pagina com'era arrivata dal server, e la squadra di allora si riscriveva

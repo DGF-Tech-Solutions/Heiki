@@ -15,3 +15,14 @@ graphify-out
 .claude
 CLAUDE.md
 backups
+# 06/12: altre cartelle locali di strumenti e agenti, e i dati della pipeline.
+# data/ la leggono solo i test (che girano su GitHub, non nell'immagine): la build
+# e il sito non la aprono, i dataset che servono sono gia' nei *.generated.ts
+.playwright-mcp
+.agents
+.impeccable
+.cache
+.codex
+GEMINI.md
+*.tsbuildinfo
+data

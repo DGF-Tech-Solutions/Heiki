@@ -11,19 +11,21 @@
  */
 
 import type { Locale } from "@/lib/i18n/locale";
+import { type Bilingual } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 import type { FeedPost } from "./types";
 
 export type FeedSort = "hot" | "new" | "top";
 
-const FEED_SORT_NAMES: Readonly<Record<FeedSort, Readonly<Record<Locale, string>>>> = {
-  hot: { it: "Di tendenza", en: "Trending" },
-  new: { it: "Recenti", en: "Latest" },
-  top: { it: "Più votati", en: "Top voted" },
+const FEED_SORT_NAMES: Readonly<Record<FeedSort, Bilingual>> = {
+  hot: { it: "Di tendenza", en: "Trending", fr: "Tendances", de: "Im Trend", ja: "トレンド", ko: "인기", "zh-TW": "熱門", es: "Tendencias", pt: "Em alta", ru: "В тренде", id: "Trending", th: "มาแรง", "zh-CN": "热门" },
+  new: { it: "Recenti", en: "Latest", fr: "Récents", de: "Neueste", ja: "新着", ko: "최신", "zh-TW": "最新", es: "Recientes", pt: "Recentes", ru: "Новые", id: "Terbaru", th: "ล่าสุด", "zh-CN": "最新" },
+  top: { it: "Più votati", en: "Top voted", fr: "Mieux notés", de: "Bestbewertet", ja: "高評価", ko: "추천순", "zh-TW": "最高票", es: "Más votados", pt: "Mais votados", ru: "Лучшие", id: "Vote Terbanyak", th: "โหวตสูงสุด", "zh-CN": "最高票" },
 };
 
 /** Il nome di un ordinamento del feed nella lingua del sito. */
 export function feedSortLabel(sort: FeedSort, locale: Locale): string {
-  return FEED_SORT_NAMES[sort][locale];
+  return perLingua(FEED_SORT_NAMES[sort], locale);
 }
 
 export const FEED_SORTS: readonly { id: FeedSort; label: string }[] = [
@@ -91,7 +93,7 @@ function time(iso: string): number {
 export function relativeTime(iso: string, now: Date = new Date(), locale: Locale = "it"): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return "";
-  const en = locale === "en";
+  const en = locale !== "it";
 
   const seconds = Math.max(0, Math.round((now.getTime() - then) / 1000));
   if (seconds < 60) return en ? "now" : "ora";

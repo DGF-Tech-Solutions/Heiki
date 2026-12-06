@@ -10,6 +10,7 @@
 
 import type { Role } from "@/lib/auth/permissions";
 import type { Bilingual, Locale } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 import type { StrategyBrief } from "@/lib/strategies/types";
 
 export interface Author {
@@ -125,11 +126,11 @@ export function hubName(slug: string): string {
  * questo, per slug.
  */
 const HUB_LABELS: Readonly<Record<string, Bilingual>> = {
-  build: { it: "Build e numeri", en: "Builds and numbers" },
-  rotazioni: { it: "Rotazioni", en: "Rotations" },
-  aiuto: { it: "Aiuto", en: "Help" },
-  endgame: { it: "Endgame", en: "Endgame" },
-  generale: { it: "Generale", en: "General" },
+  build: { it: "Build e numeri", en: "Builds and numbers", fr: "Builds et chiffres", de: "Builds und Zahlen", ja: "ビルドと数値", ko: "빌드와 수치", "zh-TW": "配置與數值", es: "Builds y números", pt: "Builds e números", ru: "Билды и цифры", id: "Build dan angka", th: "บิลด์และตัวเลข", "zh-CN": "配置与数值" },
+  rotazioni: { it: "Rotazioni", en: "Rotations", fr: "Rotations", de: "Rotationen", ja: "ローテーション", ko: "로테이션", "zh-TW": "輪替", es: "Rotaciones", pt: "Rotações", ru: "Ротации", id: "Rotasi", th: "ลำดับสกิล", "zh-CN": "输出循环" },
+  aiuto: { it: "Aiuto", en: "Help", fr: "Aide", de: "Hilfe", ja: "質問・相談", ko: "도움", "zh-TW": "求助", es: "Ayuda", pt: "Ajuda", ru: "Помощь", id: "Bantuan", th: "ขอความช่วยเหลือ", "zh-CN": "求助" },
+  endgame: { it: "Endgame", en: "Endgame", fr: "Endgame", de: "Endgame", ja: "エンドコンテンツ", ko: "엔드 콘텐츠", "zh-TW": "終局內容", es: "Endgame", pt: "Endgame", ru: "Эндгейм", id: "Endgame", th: "เอนด์เกม", "zh-CN": "终局内容" },
+  generale: { it: "Generale", en: "General", fr: "Général", de: "Allgemein", ja: "雑談", ko: "일반", "zh-TW": "綜合", es: "General", pt: "Geral", ru: "Общее", id: "Umum", th: "ทั่วไป", "zh-CN": "综合" },
 };
 
 /**
@@ -137,7 +138,8 @@ const HUB_LABELS: Readonly<Record<string, Bilingual>> = {
  * il nome che arriva dai dati, se c'e'.
  */
 export function hubLabel(slug: string, locale: Locale, fallback?: string): string {
-  return HUB_LABELS[slug]?.[locale] ?? fallback ?? HUB_LABELS.generale![locale];
+  const hub = HUB_LABELS[slug];
+  return (hub ? perLingua(hub, locale) : undefined) ?? fallback ?? perLingua(HUB_LABELS.generale!, locale);
 }
 
 export interface CreatePostInput {

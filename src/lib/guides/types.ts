@@ -8,6 +8,7 @@
  */
 
 import type { Bilingual, Locale } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 import { slugify } from "@/lib/markdown";
 
 export const GUIDE_STATUSES = ["DRAFT", "IN_REVIEW", "PUBLISHED", "ARCHIVED"] as const;
@@ -15,15 +16,15 @@ export const GUIDE_STATUSES = ["DRAFT", "IN_REVIEW", "PUBLISHED", "ARCHIVED"] as
 export type GuideStatus = (typeof GUIDE_STATUSES)[number];
 
 const STATUS_NAMES: Readonly<Record<GuideStatus, Bilingual>> = {
-  DRAFT: { it: "Bozza", en: "Draft" },
-  IN_REVIEW: { it: "In revisione", en: "In review" },
-  PUBLISHED: { it: "Pubblicata", en: "Published" },
-  ARCHIVED: { it: "Archiviata", en: "Archived" },
+  DRAFT: { it: "Bozza", en: "Draft", fr: "Brouillon", de: "Entwurf", ja: "下書き", ko: "초안", "zh-TW": "草稿", es: "Borrador", pt: "Rascunho", ru: "Черновик", id: "Draf", th: "ฉบับร่าง", "zh-CN": "草稿" },
+  IN_REVIEW: { it: "In revisione", en: "In review", fr: "En révision", de: "In Prüfung", ja: "レビュー中", ko: "검토 중", "zh-TW": "審核中", es: "En revisión", pt: "Em revisão", ru: "На проверке", id: "Sedang ditinjau", th: "กำลังตรวจสอบ", "zh-CN": "审核中" },
+  PUBLISHED: { it: "Pubblicata", en: "Published", fr: "Publié", de: "Veröffentlicht", ja: "公開済み", ko: "게시됨", "zh-TW": "已發布", es: "Publicada", pt: "Publicado", ru: "Опубликован", id: "Diterbitkan", th: "เผยแพร่แล้ว", "zh-CN": "已发布" },
+  ARCHIVED: { it: "Archiviata", en: "Archived", fr: "Archivé", de: "Archiviert", ja: "アーカイブ済み", ko: "보관됨", "zh-TW": "已封存", es: "Archivada", pt: "Arquivado", ru: "В архиве", id: "Diarsipkan", th: "เก็บถาวรแล้ว", "zh-CN": "已归档" },
 };
 
 /** Lo stato di una guida nella lingua del sito. */
 export function statusLabel(status: GuideStatus, locale: Locale): string {
-  return STATUS_NAMES[status][locale];
+  return perLingua(STATUS_NAMES[status], locale);
 }
 
 /** I nomi in italiano. Per chi non passa ancora la lingua: usa statusLabel. */

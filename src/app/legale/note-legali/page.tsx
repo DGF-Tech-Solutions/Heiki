@@ -9,7 +9,7 @@ import { listGames, type GameEntry } from "@/lib/games/catalog";
 import { isCollab } from "@/lib/games/randomizer";
 import { getGameModule } from "@/lib/games/registry";
 import type { ReleaseCalendar, ReleaseRegion } from "@/lib/games/types";
-import { intlLocale, testi, type Bilingual, type Locale } from "@/lib/i18n/locale";
+import { type Bilingual, intlLocale, type Locale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { RIGHTS_RESPONSE_WORKING_DAYS } from "@/lib/legal/commitments";
 import { legalDocument, type LegalDocumentKey } from "@/lib/legal/documents";
@@ -91,7 +91,7 @@ const COLLAB_WORKS: readonly (string | Bilingual)[] = [
 ];
 
 function collabWorks(locale: Locale): string[] {
-  return COLLAB_WORKS.map((work) => (typeof work === "string" ? work : work[locale]));
+  return COLLAB_WORKS.map((work) => (typeof work === "string" ? work : perLingua(work, locale)));
 }
 
 /**
@@ -170,7 +170,7 @@ const TESTI = testi({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const { title, description } = legalDocument("note-legali");
-  return { title: title[locale], description: description[locale] };
+  return { title: perLingua(title, locale), description: perLingua(description, locale) };
 }
 
 export default async function LegalNoticePage() {
@@ -939,7 +939,7 @@ function SectionTitle({ id, children }: { id: SectionId; children: ReactNode }) 
 /** Un altro documento legale, col titolo di LEGAL_DOCUMENTS: lo stesso nome delle schede in cima. */
 function DocLink({ doc, locale }: { doc: LegalDocumentKey; locale: Locale }) {
   const { href, title } = legalDocument(doc);
-  return <Link href={href}>{title[locale]}</Link>;
+  return <Link href={href}>{perLingua(title, locale)}</Link>;
 }
 
 /**
@@ -957,7 +957,7 @@ function CopyrightNotice() {
 }
 
 function SoftwareTable({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = locale !== "it";
   return (
     <TableScroll>
       <table>
@@ -972,7 +972,7 @@ function SoftwareTable({ locale }: { locale: Locale }) {
           {SOFTWARE.map((item) => (
             <tr key={item.name}>
               <td>{item.name}</td>
-              <td>{item.use[locale]}</td>
+              <td>{perLingua(item.use, locale)}</td>
               <td>{item.license}</td>
             </tr>
           ))}
@@ -1000,23 +1000,23 @@ function longDate(value: string, locale: Locale): string {
 }
 
 function workingDays(n: number, locale: Locale): string {
-  if (locale === "en") return n === 1 ? "1 working day" : `${n} working days`;
+  if (locale !== "it") return n === 1 ? "1 working day" : `${n} working days`;
   return n === 1 ? "1 giorno lavorativo" : `${n} giorni lavorativi`;
 }
 
 function months(n: number, locale: Locale): string {
-  if (locale === "en") return n === 1 ? "1 month" : `${n} months`;
+  if (locale !== "it") return n === 1 ? "1 month" : `${n} months`;
   return n === 1 ? "1 mese" : `${n} mesi`;
 }
 
 function heroCount(n: number, locale: Locale): string {
-  if (locale === "en") return n === 1 ? "1 hero" : `${n} heroes`;
+  if (locale !== "it") return n === 1 ? "1 hero" : `${n} heroes`;
   return n === 1 ? "1 eroe" : `${n} eroi`;
 }
 
 /** «52 in Giappone e Corea, 60 nel server globale»: solo i calendari che hanno un lancio. */
 function launchCounts(launch: ReleaseFacts["launch"], locale: Locale): string {
-  const en = locale === "en";
+  const en = locale !== "it";
   const parts: string[] = [];
   if (launch.jp > 0) parts.push(en ? `${launch.jp} in Japan and Korea` : `${launch.jp} in Giappone e Corea`);
   if (launch.global > 0) parts.push(en ? `${launch.global} on the global server` : `${launch.global} nel server globale`);

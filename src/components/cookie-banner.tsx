@@ -37,6 +37,94 @@ const TESTI = testi({
     rifiuta: "Decline",
     accetta: "Accept",
   },
+  fr: {
+    sceltaCookie: "Choix des cookies",
+    spiegazione:
+      "Nous utilisons des cookies techniques pour que tu restes connecté. Si tu acceptes, nous pourrons aussi les utiliser à l’avenir pour la publicité. Le site fonctionne exactement pareil si tu refuses.",
+    dettagli: "Détails",
+    rifiuta: "Refuser",
+    accetta: "Accepter",
+  },
+  de: {
+    sceltaCookie: "Cookie-Auswahl",
+    spiegazione:
+      "Wir verwenden technische Cookies, damit du angemeldet bleibst. Wenn du zustimmst, können wir sie künftig auch für Werbung nutzen. Die Seite funktioniert genauso, wenn du ablehnst.",
+    dettagli: "Details",
+    rifiuta: "Ablehnen",
+    accetta: "Akzeptieren",
+  },
+  ja: {
+    sceltaCookie: "Cookieの設定",
+    spiegazione:
+      "ログイン状態を保つために技術的なCookieを使用しています。同意いただくと、今後は広告にも使用する場合があります。拒否してもサイトはまったく同じように使えます。",
+    dettagli: "詳細",
+    rifiuta: "拒否",
+    accetta: "同意",
+  },
+  ko: {
+    sceltaCookie: "쿠키 선택",
+    spiegazione:
+      "로그인 상태를 유지하기 위해 기술적 쿠키를 사용합니다. 동의하시면 앞으로 광고에도 사용할 수 있습니다. 거부해도 사이트는 똑같이 작동합니다.",
+    dettagli: "자세히",
+    rifiuta: "거부",
+    accetta: "동의",
+  },
+  "zh-TW": {
+    sceltaCookie: "Cookie選擇",
+    spiegazione:
+      "我們使用技術性Cookie讓你保持登入。如果你同意，未來我們也可能將其用於廣告。即使拒絕，網站的運作也完全相同。",
+    dettagli: "詳細資訊",
+    rifiuta: "拒絕",
+    accetta: "同意",
+  },
+  es: {
+    sceltaCookie: "Elección de cookies",
+    spiegazione:
+      "Usamos cookies técnicas para que sigas con la sesión iniciada. Si aceptas, en el futuro también podremos usarlas para publicidad. El sitio funciona exactamente igual si las rechazas.",
+    dettagli: "Detalles",
+    rifiuta: "Rechazar",
+    accetta: "Aceptar",
+  },
+  pt: {
+    sceltaCookie: "Escolha de cookies",
+    spiegazione:
+      "Usamos cookies técnicos para manter você conectado. Se você aceitar, no futuro também poderemos usá-los para publicidade. O site funciona exatamente igual se você recusar.",
+    dettagli: "Detalhes",
+    rifiuta: "Recusar",
+    accetta: "Aceitar",
+  },
+  ru: {
+    sceltaCookie: "Выбор файлов cookie",
+    spiegazione:
+      "Мы используем технические cookie, чтобы ты оставался в системе. Если согласишься, в будущем мы сможем использовать их и для рекламы. Если откажешься, сайт будет работать точно так же.",
+    dettagli: "Подробнее",
+    rifiuta: "Отклонить",
+    accetta: "Принять",
+  },
+  id: {
+    sceltaCookie: "Pilihan cookie",
+    spiegazione:
+      "Kami memakai cookie teknis agar kamu tetap masuk. Kalau kamu setuju, ke depannya kami juga bisa memakainya untuk iklan. Situs tetap berfungsi sama persis kalau kamu menolak.",
+    dettagli: "Detail",
+    rifiuta: "Tolak",
+    accetta: "Terima",
+  },
+  th: {
+    sceltaCookie: "การเลือกคุกกี้",
+    spiegazione:
+      "เราใช้คุกกี้ทางเทคนิคเพื่อให้คุณอยู่ในระบบต่อไป หากคุณยอมรับ ในอนาคตเราอาจใช้คุกกี้เพื่อการโฆษณาด้วย เว็บไซต์ยังทำงานเหมือนเดิมทุกอย่างแม้คุณจะปฏิเสธ",
+    dettagli: "รายละเอียด",
+    rifiuta: "ปฏิเสธ",
+    accetta: "ยอมรับ",
+  },
+  "zh-CN": {
+    sceltaCookie: "Cookie 选择",
+    spiegazione:
+      "我们使用技术性 Cookie 让你保持登录。如果你同意，未来我们也可能将其用于广告。即使拒绝，网站的运行也完全相同。",
+    dettagli: "详细信息",
+    rifiuta: "拒绝",
+    accetta: "同意",
+  },
 });
 
 export function CookieBanner() {

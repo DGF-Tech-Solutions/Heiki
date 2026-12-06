@@ -9,6 +9,7 @@
  */
 
 import type { Bilingual, Locale } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 
 /** Parola da digitare per confermare l'eliminazione dell'account. */
 export const DELETE_PHRASE = "ELIMINA";
@@ -21,7 +22,7 @@ export const DELETE_PHRASE = "ELIMINA";
 export const DELETE_PHRASES: Bilingual = { it: DELETE_PHRASE, en: "DELETE" };
 
 export function deletePhrase(locale: Locale): string {
-  return DELETE_PHRASES[locale];
+  return perLingua(DELETE_PHRASES, locale);
 }
 
 /**

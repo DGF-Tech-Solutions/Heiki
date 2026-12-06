@@ -7,6 +7,17 @@ import { rem } from "@/lib/rem";
 const TESTI = testi({
   it: { nessunaValutazione: "Nessuna valutazione" },
   en: { nessunaValutazione: "No ratings yet" },
+  fr: { nessunaValutazione: "Aucune note pour l'instant" },
+  de: { nessunaValutazione: "Noch keine Bewertungen" },
+  ja: { nessunaValutazione: "評価はまだありません" },
+  ko: { nessunaValutazione: "아직 평가가 없습니다" },
+  "zh-TW": { nessunaValutazione: "尚無評分" },
+  es: { nessunaValutazione: "Aún no hay valoraciones" },
+  pt: { nessunaValutazione: "Ainda sem avaliações" },
+  ru: { nessunaValutazione: "Оценок пока нет" },
+  id: { nessunaValutazione: "Belum ada penilaian" },
+  th: { nessunaValutazione: "ยังไม่มีคะแนน" },
+  "zh-CN": { nessunaValutazione: "暂无评分" },
 });
 
 interface AwakenStarProps {

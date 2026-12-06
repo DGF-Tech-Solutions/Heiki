@@ -34,6 +34,83 @@ const TESTI = testi({
     sospeso: (quando: string, motivo: string) =>
       `Your account is suspended ${quando} and can't post.${motivo}`,
   },
+  fr: {
+    finoAl: (data: string) => `jusqu'au ${data}`,
+    aTempoIndeterminato: "pour une durée indéterminée",
+    motivo: (motivo: string) => ` Motif : ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Ton compte est suspendu ${quando} et ne peut pas publier.${motivo}`,
+  },
+  de: {
+    finoAl: (data: string) => `bis ${data}`,
+    aTempoIndeterminato: "auf unbestimmte Zeit",
+    motivo: (motivo: string) => ` Grund: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Dein Konto ist ${quando} gesperrt und kann nichts veröffentlichen.${motivo}`,
+  },
+  ja: {
+    finoAl: (data: string) => `${data}まで`,
+    aTempoIndeterminato: "無期限で",
+    motivo: (motivo: string) => `理由：${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `あなたのアカウントは${quando}停止されているため、投稿できません。${motivo}`,
+  },
+  ko: {
+    finoAl: (data: string) => `${data}까지`,
+    aTempoIndeterminato: "무기한",
+    motivo: (motivo: string) => ` 사유: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `계정이 ${quando} 정지되어 게시할 수 없습니다.${motivo}`,
+  },
+  "zh-TW": {
+    finoAl: (data: string) => `停權至${data}`,
+    aTempoIndeterminato: "已被無限期停權",
+    motivo: (motivo: string) => `原因：${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `你的帳號${quando}，無法發文。${motivo}`,
+  },
+  es: {
+    finoAl: (data: string) => `hasta el ${data}`,
+    aTempoIndeterminato: "de forma indefinida",
+    motivo: (motivo: string) => ` Motivo: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Tu cuenta está suspendida ${quando} y no puede publicar.${motivo}`,
+  },
+  pt: {
+    finoAl: (data: string) => `até ${data}`,
+    aTempoIndeterminato: "por tempo indeterminado",
+    motivo: (motivo: string) => ` Motivo: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Sua conta está suspensa ${quando} e não pode publicar.${motivo}`,
+  },
+  ru: {
+    finoAl: (data: string) => `до ${data}`,
+    aTempoIndeterminato: "бессрочно",
+    motivo: (motivo: string) => ` Причина: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Твой аккаунт заблокирован ${quando} и не может публиковать.${motivo}`,
+  },
+  id: {
+    finoAl: (data: string) => `hingga ${data}`,
+    aTempoIndeterminato: "tanpa batas waktu",
+    motivo: (motivo: string) => ` Alasan: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `Akun kamu ditangguhkan ${quando} dan tidak bisa memposting.${motivo}`,
+  },
+  th: {
+    finoAl: (data: string) => `จนถึง ${data}`,
+    aTempoIndeterminato: "โดยไม่มีกำหนด",
+    motivo: (motivo: string) => ` เหตุผล: ${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `บัญชีของคุณถูกระงับ${quando} และไม่สามารถโพสต์ได้${motivo}`,
+  },
+  "zh-CN": {
+    finoAl: (data: string) => `停用至${data}`,
+    aTempoIndeterminato: "已被无限期停用",
+    motivo: (motivo: string) => `原因：${motivo}`,
+    sospeso: (quando: string, motivo: string) =>
+      `你的账号${quando}，无法发帖。${motivo}`,
+  },
 });
 
 export interface SuspensionState {

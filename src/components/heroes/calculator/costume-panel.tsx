@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import { IconPlus } from "@/components/icons";
 import { cx, numeric } from "@/components/ui";
 import type { Costume, CostumeKind, ItemIconLayers } from "@/lib/games/gear-types";
@@ -64,6 +64,254 @@ const TESTI = testi({
     potenziamentiTitolo: (n: number) => (n === 0 ? "no enhancement" : `${n} enhancements`),
     registrato: "already registered",
   },
+  fr: {
+    titolo: "Costumes enregistrés",
+    partenza: "Les cinq meilleurs, au max",
+    tipo: { body: "Tenue", weapon: "Arme", head: "Couvre-chef" } satisfies Record<CostumeKind, string>,
+    reliquia: "Relique sacrée",
+    posto: (tipo: string, n: number) => `${tipo}, emplacement ${n}`,
+    vuoto: "vide",
+    nota: "Dans le jeu, seuls les costumes enregistrés comptent, jusqu'à cinq par type. Au maximum, ils donnent tous la même valeur (les LR davantage) : les changer modifie surtout les pourcentages.",
+    potenziamento: "Amélioration",
+    livello: (rarita: string, livello: number) => `${rarita} · niv. ${livello}`,
+    togli: "Retirer",
+    alMassimo: "Maximiser",
+    scegli: "Enregistrer un autre costume :",
+    apriPosto: "Clique sur un costume pour le changer.",
+    nessunAltro: "Il n'y a pas d'autres costumes de ce type.",
+    senzaNome: (id: string) => `Costume ${id} (sans nom dans le client)`,
+    nessunaPercentuale: "aucun pourcentage",
+    nessunaReliquia: "Aucune",
+    potenziamenti: "Améliorations",
+    potenziamentiTitolo: (n: number) =>
+      n === 0 ? "aucune amélioration" : n === 1 ? "1 amélioration" : `${n} améliorations`,
+    registrato: "déjà enregistré",
+  },
+  de: {
+    titolo: "Registrierte Kostüme",
+    partenza: "Die fünf besten, maximiert",
+    tipo: { body: "Outfit", weapon: "Waffe", head: "Kopfbedeckung" } satisfies Record<CostumeKind, string>,
+    reliquia: "Heiliges Relikt",
+    posto: (tipo: string, n: number) => `${tipo}, Platz ${n}`,
+    vuoto: "leer",
+    nota: "Im Spiel zählen nur registrierte Kostüme, bis zu fünf pro Typ. Maximiert geben alle denselben Wert (LR mehr): Sie zu wechseln ändert vor allem die Prozentwerte.",
+    potenziamento: "Verstärkung",
+    livello: (rarita: string, livello: number) => `${rarita} · Stufe ${livello}`,
+    togli: "Entfernen",
+    alMassimo: "Maximieren",
+    scegli: "Weiteres Kostüm registrieren:",
+    apriPosto: "Klicke auf ein Kostüm, um es zu wechseln.",
+    nessunAltro: "Es gibt keine weiteren Kostüme dieses Typs.",
+    senzaNome: (id: string) => `Kostüm ${id} (ohne Namen im Client)`,
+    nessunaPercentuale: "keine Prozentwerte",
+    nessunaReliquia: "Keins",
+    potenziamenti: "Verstärkungen",
+    potenziamentiTitolo: (n: number) =>
+      n === 0 ? "keine Verstärkung" : n === 1 ? "1 Verstärkung" : `${n} Verstärkungen`,
+    registrato: "schon registriert",
+  },
+  ja: {
+    titolo: "登録済みコスチューム",
+    partenza: "最強の5着（最大強化）",
+    tipo: { body: "衣装", weapon: "武器", head: "頭部" } satisfies Record<CostumeKind, string>,
+    reliquia: "聖遺物",
+    posto: (tipo: string, n: number) => `${tipo}・枠${n}`,
+    vuoto: "空き",
+    nota: "ゲームでは登録したコスチュームのみが有効で、種類ごとに最大5着です。最大強化ではすべて同じ値になります（LRはより高い）。入れ替えで主に変わるのは％の効果です。",
+    potenziamento: "強化",
+    livello: (rarita: string, livello: number) => `${rarita}・Lv.${livello}`,
+    togli: "外す",
+    alMassimo: "最大強化",
+    scegli: "別のコスチュームを登録：",
+    apriPosto: "コスチュームをクリックすると変更できます。",
+    nessunAltro: "この種類のコスチュームはほかにありません。",
+    senzaNome: (id: string) => `コスチューム${id}（クライアントに名前なし）`,
+    nessunaPercentuale: "％効果なし",
+    nessunaReliquia: "なし",
+    potenziamenti: "強化",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "強化なし" : `強化${n}回`),
+    registrato: "登録済み",
+  },
+  ko: {
+    titolo: "등록된 코스튬",
+    partenza: "최고 5개, 최대 강화",
+    tipo: { body: "의상", weapon: "무기", head: "머리" } satisfies Record<CostumeKind, string>,
+    reliquia: "성유물",
+    posto: (tipo: string, n: number) => `${tipo}, ${n}번 자리`,
+    vuoto: "비어 있음",
+    nota: "게임에서는 등록된 코스튬만 적용되며, 종류별로 최대 5개입니다. 최대 강화 시 모두 같은 수치를 줍니다(LR은 더 높음). 바꾸면 주로 퍼센트 효과가 달라집니다.",
+    potenziamento: "강화",
+    livello: (rarita: string, livello: number) => `${rarita} · Lv. ${livello}`,
+    togli: "빼기",
+    alMassimo: "최대 강화",
+    scegli: "다른 코스튬 등록:",
+    apriPosto: "코스튬을 클릭하면 바꿀 수 있습니다.",
+    nessunAltro: "이 종류의 다른 코스튬이 없습니다.",
+    senzaNome: (id: string) => `코스튬 ${id} (클라이언트에 이름 없음)`,
+    nessunaPercentuale: "퍼센트 효과 없음",
+    nessunaReliquia: "없음",
+    potenziamenti: "강화",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "강화 없음" : `강화 ${n}회`),
+    registrato: "이미 등록됨",
+  },
+  "zh-TW": {
+    titolo: "已登錄的服裝",
+    partenza: "最強五件，強化至滿",
+    tipo: { body: "衣裝", weapon: "武器", head: "頭飾" } satisfies Record<CostumeKind, string>,
+    reliquia: "聖遺物",
+    posto: (tipo: string, n: number) => `${tipo}，位置${n}`,
+    vuoto: "空",
+    nota: "遊戲中只有已登錄的服裝才會生效，每種最多五件。強化至滿時數值都相同（LR更高）：更換主要改變的是百分比加成。",
+    potenziamento: "強化",
+    livello: (rarita: string, livello: number) => `${rarita}·Lv.${livello}`,
+    togli: "移除",
+    alMassimo: "強化至滿",
+    scegli: "登錄其他服裝：",
+    apriPosto: "點擊服裝即可更換。",
+    nessunAltro: "沒有其他此類型的服裝。",
+    senzaNome: (id: string) => `服裝${id}（用戶端中無名稱）`,
+    nessunaPercentuale: "無百分比加成",
+    nessunaReliquia: "無",
+    potenziamenti: "強化",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "未強化" : `強化${n}次`),
+    registrato: "已登錄",
+  },
+  es: {
+    titolo: "Trajes registrados",
+    partenza: "Los cinco mejores, al máximo",
+    tipo: { body: "Atuendo", weapon: "Arma", head: "Cabeza" } satisfies Record<CostumeKind, string>,
+    reliquia: "Reliquia sagrada",
+    posto: (tipo: string, n: number) => `${tipo}, puesto ${n}`,
+    vuoto: "vacío",
+    nota: "En el juego solo cuentan los trajes registrados, hasta cinco por tipo. Al máximo todos dan el mismo valor (los LR más): cambiarlos cambia sobre todo los porcentajes.",
+    potenziamento: "Mejora",
+    livello: (rarita: string, livello: number) => `${rarita} · Nv. ${livello}`,
+    togli: "Quitar",
+    alMassimo: "Al máximo",
+    scegli: "Registra otro traje:",
+    apriPosto: "Haz clic en un traje para cambiarlo.",
+    nessunAltro: "No hay otros trajes de este tipo.",
+    senzaNome: (id: string) => `Traje ${id} (sin nombre en el cliente)`,
+    nessunaPercentuale: "sin porcentajes",
+    nessunaReliquia: "Ninguna",
+    potenziamenti: "Mejoras",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "sin mejoras" : n === 1 ? "1 mejora" : `${n} mejoras`),
+    registrato: "ya registrado",
+  },
+  pt: {
+    titolo: "Trajes registrados",
+    partenza: "Os cinco melhores, no máximo",
+    tipo: { body: "Roupa", weapon: "Arma", head: "Cabeça" } satisfies Record<CostumeKind, string>,
+    reliquia: "Relíquia Sagrada",
+    posto: (tipo: string, n: number) => `${tipo}, posição ${n}`,
+    vuoto: "vazio",
+    nota: "No jogo só contam os trajes registrados, até cinco por tipo. No máximo, todos dão o mesmo valor (os LR dão mais): trocá-los muda principalmente as porcentagens.",
+    potenziamento: "Aprimoramento",
+    livello: (rarita: string, livello: number) => `${rarita} · Nv. ${livello}`,
+    togli: "Remover",
+    alMassimo: "No máximo",
+    scegli: "Registre outro traje:",
+    apriPosto: "Clique em um traje para trocá-lo.",
+    nessunAltro: "Não há outros trajes deste tipo.",
+    senzaNome: (id: string) => `Traje ${id} (sem nome no cliente)`,
+    nessunaPercentuale: "nenhuma porcentagem",
+    nessunaReliquia: "Nenhuma",
+    potenziamenti: "Aprimoramentos",
+    potenziamentiTitolo: (n: number) =>
+      n === 0 ? "nenhum aprimoramento" : n === 1 ? "1 aprimoramento" : `${n} aprimoramentos`,
+    registrato: "já registrado",
+  },
+  ru: {
+    titolo: "Зарегистрированные костюмы",
+    partenza: "Пять лучших, на максимуме",
+    tipo: { body: "Наряд", weapon: "Оружие", head: "Голова" } satisfies Record<CostumeKind, string>,
+    reliquia: "Святая реликвия",
+    posto: (tipo: string, n: number) => `${tipo}, место ${n}`,
+    vuoto: "пусто",
+    nota: "В игре учитываются только зарегистрированные костюмы, до пяти каждого типа. На максимуме все дают одинаковое значение (LR больше): замена меняет в основном проценты.",
+    potenziamento: "Усиление",
+    livello: (rarita: string, livello: number) => `${rarita} · ур. ${livello}`,
+    togli: "Убрать",
+    alMassimo: "На максимум",
+    scegli: "Зарегистрировать другой костюм:",
+    apriPosto: "Нажми на костюм, чтобы заменить его.",
+    nessunAltro: "Других костюмов этого типа нет.",
+    senzaNome: (id: string) => `Костюм ${id} (без названия в клиенте)`,
+    nessunaPercentuale: "без процентов",
+    nessunaReliquia: "Нет",
+    potenziamenti: "Усиления",
+    potenziamentiTitolo: (n: number) =>
+      n === 0
+        ? "без усилений"
+        : `${n} ${n % 10 === 1 && n % 100 !== 11 ? "усиление" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "усиления" : "усилений"}`,
+    registrato: "уже зарегистрирован",
+  },
+  id: {
+    titolo: "Kostum terdaftar",
+    partenza: "Lima terbaik, maksimal",
+    tipo: { body: "Pakaian", weapon: "Senjata", head: "Kepala" } satisfies Record<CostumeKind, string>,
+    reliquia: "Relik Suci",
+    posto: (tipo: string, n: number) => `${tipo}, slot ${n}`,
+    vuoto: "kosong",
+    nota: "Di game hanya kostum terdaftar yang dihitung, sampai lima per jenis. Saat maksimal semuanya memberi nilai yang sama (LR lebih tinggi): menggantinya terutama mengubah persentase.",
+    potenziamento: "Peningkatan",
+    livello: (rarita: string, livello: number) => `${rarita} · Lv. ${livello}`,
+    togli: "Hapus",
+    alMassimo: "Maksimalkan",
+    scegli: "Daftarkan kostum lain:",
+    apriPosto: "Klik kostum untuk menggantinya.",
+    nessunAltro: "Tidak ada kostum lain dengan jenis ini.",
+    senzaNome: (id: string) => `Kostum ${id} (tanpa nama di client)`,
+    nessunaPercentuale: "tanpa persentase",
+    nessunaReliquia: "Tidak ada",
+    potenziamenti: "Peningkatan",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "tanpa peningkatan" : `${n} peningkatan`),
+    registrato: "sudah terdaftar",
+  },
+  th: {
+    titolo: "คอสตูมที่ลงทะเบียน",
+    partenza: "ห้าชุดที่ดีที่สุด แบบสูงสุด",
+    tipo: { body: "ชุด", weapon: "อาวุธ", head: "ศีรษะ" } satisfies Record<CostumeKind, string>,
+    reliquia: "เรลิกศักดิ์สิทธิ์",
+    posto: (tipo: string, n: number) => `${tipo} ช่อง ${n}`,
+    vuoto: "ว่าง",
+    nota: "ในเกมนับเฉพาะคอสตูมที่ลงทะเบียน สูงสุดห้าชุดต่อประเภท เมื่ออัปเกรดสูงสุดทุกชุดให้ค่าเท่ากัน (LR ให้มากกว่า) การเปลี่ยนจึงส่งผลกับค่าเปอร์เซ็นต์เป็นหลัก",
+    potenziamento: "อัปเกรด",
+    livello: (rarita: string, livello: number) => `${rarita} · Lv. ${livello}`,
+    togli: "นำออก",
+    alMassimo: "อัปเกรดสูงสุด",
+    scegli: "ลงทะเบียนคอสตูมอื่น:",
+    apriPosto: "คลิกคอสตูมเพื่อเปลี่ยน",
+    nessunAltro: "ไม่มีคอสตูมประเภทนี้อีก",
+    senzaNome: (id: string) => `คอสตูม ${id} (ไม่มีชื่อในไคลเอนต์)`,
+    nessunaPercentuale: "ไม่มีค่าเปอร์เซ็นต์",
+    nessunaReliquia: "ไม่มี",
+    potenziamenti: "การอัปเกรด",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "ไม่ได้อัปเกรด" : `อัปเกรด ${n} ครั้ง`),
+    registrato: "ลงทะเบียนแล้ว",
+  },
+  "zh-CN": {
+    titolo: "已登记的服装",
+    partenza: "最强五件，强化至满",
+    tipo: { body: "衣装", weapon: "武器", head: "头饰" } satisfies Record<CostumeKind, string>,
+    reliquia: "圣遗物",
+    posto: (tipo: string, n: number) => `${tipo}，位置${n}`,
+    vuoto: "空",
+    nota: "游戏中只有已登记的服装才会生效，每种最多五件。强化至满时数值都相同（LR更高）：更换主要改变的是百分比加成。",
+    potenziamento: "强化",
+    livello: (rarita: string, livello: number) => `${rarita}·Lv.${livello}`,
+    togli: "移除",
+    alMassimo: "强化至满",
+    scegli: "登记其他服装：",
+    apriPosto: "点击服装即可更换。",
+    nessunAltro: "没有其他此类型的服装。",
+    senzaNome: (id: string) => `服装${id}（客户端中无名称）`,
+    nessunaPercentuale: "无百分比加成",
+    nessunaReliquia: "无",
+    potenziamenti: "强化",
+    potenziamentiTitolo: (n: number) => (n === 0 ? "未强化" : `强化${n}次`),
+    registrato: "已登记",
+  },
 });
 
 type Slot = { kind: CostumeKind; index: number } | "relic";
@@ -93,21 +341,29 @@ export function percentsText(costume: Costume, locale: Locale): string {
 }
 
 /**
+ * memo (06/12): riceve solo costumi e reliquia, non tutta la configurazione,
+ * cosi' livello e risvegli non ridisegnano il riquadro.
+ */
+export const CostumePanel = memo(CostumePanelView);
+
+/**
  * I costumi registrati: tanti posti quanti ne da' la skin (5/5/5 e la reliquia),
  * e sotto il posto scelto, col suo potenziamento e l'elenco dei costumi
  * dell'eroe con cui cambiarlo. Si parte dai cinque delle statistiche massime.
  */
-export function CostumePanel({
+function CostumePanelView({
   game,
   icons,
   data,
-  build,
+  costumes,
+  relic,
   onChange,
 }: {
   game: string;
   icons: ItemIconLayers;
   data: CalculatorData;
-  build: HeroBuild;
+  costumes: HeroBuild["costumes"];
+  relic: HeroBuild["relic"];
   onChange: (patch: Pick<HeroBuild, "costumes"> | Pick<HeroBuild, "relic">) => void;
 }) {
   const locale = useLocale();
@@ -119,7 +375,7 @@ export function CostumePanel({
   const setCostumes = (next: CostumeBuild) => onChange({ costumes: next });
 
   const slotButton = (kind: CostumeKind, i: number) => {
-    const choice = build.costumes[kind][i] ?? null;
+    const choice = costumes[kind][i] ?? null;
     const costume = choice ? data.costumes.items[choice.id] : undefined;
     const active = selected !== null && selected !== "relic" && selected.kind === kind && selected.index === i;
     const label = t.posto(t.tipo[kind], i + 1);
@@ -181,7 +437,7 @@ export function CostumePanel({
                 onClick={() => setSelected(selected === "relic" ? null : "relic")}
                 className={slotClass(selected === "relic")}
               >
-                <RelicThumb game={game} data={data} relic={build.relic} label={t.reliquia} empty={t.vuoto} />
+                <RelicThumb game={game} data={data} relic={relic} label={t.reliquia} empty={t.vuoto} />
               </button>
             </div>
           </div>
@@ -192,14 +448,14 @@ export function CostumePanel({
       {selected === null ? (
         <p className="m-0 text-[12px] text-ink-3">{t.apriPosto}</p>
       ) : selected === "relic" ? (
-        <RelicEditor data={data} relic={build.relic} onChange={(relic) => onChange({ relic })} locale={locale} />
+        <RelicEditor data={data} relic={relic} onChange={(next) => onChange({ relic: next })} locale={locale} />
       ) : (
         <CostumeEditor
           key={`${selected.kind}-${selected.index}`}
           game={game}
           icons={icons}
           data={data}
-          build={build.costumes}
+          build={costumes}
           kind={selected.kind}
           slot={selected.index}
           onChange={setCostumes}

@@ -7,7 +7,7 @@ import { enabledOauthProviders, SESSION_ABSOLUTE_MAX_DAYS, SESSION_DAYS } from "
 import { CONSENT_KEY } from "@/lib/consent";
 import { listGames } from "@/lib/games/catalog";
 import { GUESS_VARIANTS, VARIANT_LABELS } from "@/lib/games/hero-guess";
-import { intlLocale, LOCALE_COOKIE, testi, type Locale } from "@/lib/i18n/locale";
+import { intlLocale, type Locale, LOCALE_COOKIE, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { legalDocument } from "@/lib/legal/documents";
 import { siteUrl } from "@/lib/site";
@@ -131,7 +131,7 @@ const TESTI = testi({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const doc = legalDocument("cookie");
-  return { title: doc.title[locale], description: doc.description[locale] };
+  return { title: perLingua(doc.title, locale), description: perLingua(doc.description, locale) };
 }
 
 export default async function CookiePage() {

@@ -17,7 +17,9 @@ import { HERO_FATES } from "../grand-cross/hero-fates.generated";
 import { HERO_RELICS } from "../grand-cross/hero-relics.generated";
 import { HERO_STATS } from "../grand-cross/hero-stats.generated";
 import { HEROES } from "../grand-cross/heroes.generated";
-import { battleWith, calculatorDataFor, computeBuild, defaultBuild, parseBuild } from "../hero-build";
+import { STAT_ROWS } from "@/components/heroes/calculator/stat-rows";
+import { LOCALES } from "@/lib/i18n/locale";
+import { battleWith, calculatorDataFor, computeBuild, defaultBuild, parseBuild, TRUE_AWAKENING_BONUS } from "../hero-build";
 
 const STATS12 = ["atk", "def", "hp", "critPer", "critAtkPer", "fixedAtkPer", "critResPer", "critDefPer", "fixedDefPer", "hpRecoveryPer", "hpStealPer", "hpRegenPer"];
 
@@ -240,5 +242,60 @@ describe("in battaglia", () => {
     const high = link(6)!;
     expect(high.value).toBeGreaterThan(low.value);
     expect(high.effect.grades).toContain(high.value);
+  });
+});
+
+/**
+ * Il Vero risveglio nelle statistiche (06/12): DB_skin_exceed da' a tutti gli
+ * eroi Resistenza ai danni +15 col tipo 1 (Re Demone) e Amplificazione danni +15
+ * col tipo 2 (Divinita' Suprema). Prima il calcolatore li contava solo nella classe.
+ */
+describe("il Vero risveglio nelle statistiche", () => {
+  const data = dataOf("1575001")!;
+  const withSpheres = (trueAwakening: readonly [boolean, boolean]) => computeBuild(data, { ...defaultBuild(data), trueAwakening });
+
+  it("Re Demone: Resistenza ai danni +15; Divinita' Suprema: Amplificazione danni +15; con e senza equipaggiamento", () => {
+    expect(TRUE_AWAKENING_BONUS).toBe(15);
+    expect(withSpheres([false, false]).without).toMatchObject({ dmgRes: 0, dmgInc: 0 });
+    expect(withSpheres([true, false]).without).toMatchObject({ dmgRes: 15, dmgInc: 0 });
+    expect(withSpheres([false, true]).withGear).toMatchObject({ dmgRes: 0, dmgInc: 15 });
+    expect(withSpheres([true, true]).withGear).toMatchObject({ dmgRes: 15, dmgInc: 15 });
+  });
+
+  it("le altre statistiche e la classe di combattimento non cambiano", () => {
+    const none = withSpheres([false, false]);
+    const both = withSpheres([true, true]);
+    for (const key of STATS12) expect(both.withGear[key], key).toBe(none.withGear[key]);
+    // nella classe il Vero risveglio conta coi suoi 1.500 (trueAwakening), le due statistiche pesano 0
+    const options = { ultimateRank: 6, trueAwakening: true };
+    expect(heroCombatClass(both.withGear, ACCOUNT_BUFF.heroPower, options)).toBe(
+      heroCombatClass(none.withGear, ACCOUNT_BUFF.heroPower, options),
+    );
+  });
+
+  it("col Re Demone e' la Resistenza ai danni del massimo di 7dshub, per ogni eroe", () => {
+    let checked = 0;
+    for (const hero of HEROES) {
+      const stats = HERO_STATS[hero.id];
+      const data = dataOf(hero.id);
+      if (!stats?.steps || !data || stats.max.dmgRes === undefined) continue;
+      const result = computeBuild(data, { ...defaultBuild(data), trueAwakening: [true, false] });
+      expect(result.without.dmgRes, hero.id).toBe(stats.max.dmgRes);
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(300);
+  });
+
+  it("in battaglia le costellazioni si sommano anche a queste due", () => {
+    const battle = battleWith(withSpheres([false, true]), null, { dmgRes: 2, dmgInc: 3 });
+    expect(battle).toMatchObject({ dmgRes: 2, dmgInc: 18 });
+  });
+
+  it("le due righe della tabella: percentuali, fra tutte le statistiche, coi nomi in ogni lingua", () => {
+    for (const key of ["dmgRes", "dmgInc"]) {
+      const row = STAT_ROWS.find((r) => r.key === key);
+      expect(row, key).toMatchObject({ percent: true, extra: true });
+      for (const locale of LOCALES) expect(row!.label[locale], `${key} ${locale}`).toBeTruthy();
+    }
   });
 });

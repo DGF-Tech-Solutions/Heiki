@@ -88,7 +88,8 @@ export interface HeroBuild {
   readonly ultimateRank: number;
   /**
    * i due Vero risveglio (exceed_type 1 coi materiali del Re Demone, 2 della
-   * Divinita' Suprema): nella classe contano una volta sola, 1.500 con uno o due
+   * Divinita' Suprema): nella classe contano una volta sola, 1.500 con uno o due;
+   * nelle statistiche ognuno da' la sua (TRUE_AWAKENING_BONUS)
    */
   readonly trueAwakening: readonly [boolean, boolean];
   readonly relic: { readonly id: string; readonly upgrades: number } | null;
@@ -350,12 +351,28 @@ export interface BuildResult {
 }
 
 /**
- * Il conto completo. Senza equipaggiamento: base + livello + risvegli + costumi
- * + reliquia (SkinData.GetTotalStatWithoutPassive); con: in piu' la principale
- * dei pezzi e le passive dei pezzi (GetApplyPassiveStat). L'associato si conta a
- * parte, perche' vale solo in battaglia (battleWith).
+ * Il Vero risveglio nelle statistiche (DB_skin_exceed, 06/12): il tipo 1, coi
+ * materiali del Re Demone, da' Resistenza ai danni +15; il tipo 2, della
+ * Divinita' Suprema, Amplificazione danni +15. Le stesse per tutti i 417 eroi
+ * della tabella, per questo un numero fisso e non un dato per eroe.
  */
-export function computeBuild(data: CalculatorData, build: HeroBuild): BuildResult {
+export const TRUE_AWAKENING_BONUS = 15;
+
+/**
+ * Il conto completo. Senza equipaggiamento: base + livello + risvegli + costumi
+ * + reliquia + Vero risveglio (SkinData.GetTotalStatWithoutPassive); con: in
+ * piu' la principale dei pezzi e le passive dei pezzi (GetApplyPassiveStat).
+ * L'associato si conta a parte, perche' vale solo in battaglia (battleWith).
+ *
+ * `gear` si puo' passare gia' sommato: il calcolatore lo tiene da parte finche'
+ * cambiano solo livello e risvegli, e il riquadro dell'equipaggiamento non si
+ * ridisegna (06/12).
+ */
+export function computeBuild(
+  data: CalculatorData,
+  build: HeroBuild,
+  gear: GearTotals = gearTotals(data.gear, build.gear),
+): BuildResult {
   const hero = statsAt(data.steps, {
     level: build.level,
     awaken: build.awaken,
@@ -364,7 +381,12 @@ export function computeBuild(data: CalculatorData, build: HeroBuild): BuildResul
     costumes: false,
   });
   const without = plus(plus(hero, relicStats(data, build.relic)), costumeTotals(costumeIndexOf(data), build.costumes));
-  const gear = gearTotals(data.gear, build.gear);
+  // Il Vero risveglio entra nel totale senza equipaggiamento, come nel gioco
+  // (EQUIPAGGIAMENTO.md § 4). Assegnate e non con plus(), che salta le chiavi che
+  // l'eroe non ha: nessun eroe le ha nei pezzi. Ci sono sempre, a 0 senza il
+  // Vero risveglio, come nella schermata del gioco; nella classe pesano 0.
+  without.dmgRes = (without.dmgRes ?? 0) + (build.trueAwakening[0] ? TRUE_AWAKENING_BONUS : 0);
+  without.dmgInc = (without.dmgInc ?? 0) + (build.trueAwakening[1] ? TRUE_AWAKENING_BONUS : 0);
   const withGear = applyGear(without, gear);
 
   let fate: BuildResult["fate"] = null;

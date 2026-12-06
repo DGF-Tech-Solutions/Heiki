@@ -68,7 +68,29 @@ export function hasStrategies(module: GameModule | undefined): boolean {
 
 /* ------------------------------------------- bersagli e difficolta' -- */
 
-const PHASE: (n: number) => HeroLabel = (n) => ({ it: `Fase ${n}`, en: `Phase ${n}` });
+const PHASE: (n: number) => HeroLabel = (n) => ({ it: `Fase ${n}`, en: `Phase ${n}`, fr: `Phase ${n}`, de: `Phase ${n}`, ja: `フェーズ${n}`, ko: `페이즈 ${n}`, "zh-TW": `第${n}階段`, es: `Fase ${n}`, pt: `Fase ${n}`, ru: `Фаза ${n}`, id: `Fase ${n}`, th: `เฟส ${n}`, "zh-CN": `第${n}阶段` });
+
+// Le etichette fisse del sito stanno qui e non nei letterali sotto: un HeroLabel scritto
+// sul posto con le lingue in piu' (fr, de...) non passa il controllo dei tipi.
+const FLOORS: (n: number) => HeroLabel = (n) => ({ it: `Piani 1-${n}`, en: `Floors 1-${n}`, fr: `Étages 1-${n}`, de: `Etagen 1-${n}`, ja: `1-${n}階`, ko: `1-${n}층`, "zh-TW": `第1-${n}層`, es: `Pisos 1-${n}`, pt: `Andares 1-${n}`, ru: `Этажи 1-${n}`, id: `Lantai 1-${n}`, th: `ชั้น 1-${n}`, "zh-CN": `第1-${n}层` });
+const TRANSCENDENT = { it: "Trascendente", en: "Transcendent", fr: "Transcendant", de: "Transzendent", ja: "超越", ko: "초월", "zh-TW": "超越", es: "Trascendente", pt: "Transcendente", ru: "Трансцендентный", id: "Transenden", th: "ทรานเซนเดนต์", "zh-CN": "超越" };
+const FINAL_JUDGMENT = { it: "Giudizio finale", en: "Final Judgment", fr: "Jugement final", de: "Letztes Urteil", ja: "最終審判", ko: "최후의 심판", "zh-TW": "最終審判", es: "Juicio final", pt: "Julgamento Final", ru: "Последний приговор", id: "Penghakiman Terakhir", th: "การพิพากษาครั้งสุดท้าย", "zh-CN": "最终审判" };
+const FINAL_JUDGMENT_GROUP = {
+  it: "Il gruppo dipende dalla magia accumulata",
+  en: "The group depends on the magic gathered",
+  fr: "Le groupe dépend de la magie accumulée",
+  de: "Die Gruppe hängt von der gesammelten Magie ab",
+  ja: "グループは蓄積した魔力によって変わります",
+  ko: "그룹은 축적한 마력에 따라 달라집니다",
+  "zh-TW": "組別取決於累積的魔力",
+  es: "El grupo depende de la magia acumulada",
+  pt: "O grupo depende da magia acumulada",
+  ru: "Группа зависит от накопленной магии",
+  id: "Grup tergantung pada sihir yang terkumpul",
+  th: "กลุ่มขึ้นอยู่กับเวทมนตร์ที่สะสมไว้",
+  "zh-CN": "组别取决于累积的魔力",
+};
+const HIDDEN_JUDGMENT = { it: "Giudizio nascosto", en: "Hidden Judgment", fr: "Jugement caché", de: "Verborgenes Urteil", ja: "隠された審判", ko: "숨겨진 심판", "zh-TW": "隱藏審判", es: "Juicio oculto", pt: "Julgamento Oculto", ru: "Скрытый приговор", id: "Penghakiman Tersembunyi", th: "การพิพากษาที่ซ่อนอยู่", "zh-CN": "隐藏审判" };
 
 /** Una difficolta' come la usano il modulo e il controllo, coi testi ancora nelle due lingue. */
 export interface LevelSpec {
@@ -151,7 +173,7 @@ export function targetsFor(module: GameModule, mode: EndgameMode): TargetSpec[] 
           levels.push({
             level: null,
             transcendent: false,
-            name: { it: `Piani 1-${hardest.floor}`, en: `Floors 1-${hardest.floor}` },
+            name: FLOORS(hardest.floor),
             color: hardest.color,
             phases: hardest.phases.map((phase, i) => ({ label: PHASE(i + 1), detail: plain(phase.description) })),
             allowedAttributes: null,
@@ -162,7 +184,7 @@ export function targetsFor(module: GameModule, mode: EndgameMode): TargetSpec[] 
           levels.push({
             level: null,
             transcendent: true,
-            name: { it: "Trascendente", en: "Transcendent" },
+            name: TRANSCENDENT,
             color: transcendent.color,
             phases: transcendent.phases.map((phase, i) => ({ label: PHASE(i + 1), detail: plain(phase.description) })),
             allowedAttributes: null,
@@ -214,13 +236,13 @@ export function targetsFor(module: GameModule, mode: EndgameMode): TargetSpec[] 
                 detail: plain(judgment.group.name),
               })),
               {
-                label: { it: "Giudizio finale", en: "Final Judgment" },
-                detail: { it: "Il gruppo dipende dalla magia accumulata", en: "The group depends on the magic gathered" },
+                label: FINAL_JUDGMENT,
+                detail: FINAL_JUDGMENT_GROUP,
               },
               ...(difficulty.hidden
                 ? [
                     {
-                      label: { it: "Giudizio nascosto", en: "Hidden Judgment" },
+                      label: HIDDEN_JUDGMENT,
                       detail: joined(difficulty.hidden.groups.map((group) => plain(group.name))),
                     },
                   ]
@@ -449,7 +471,7 @@ export function selectionLabel(module: GameModule, selection: StrategySelection,
 /** Il titolo di un consiglio di squadra: lo scrive il sito, nella lingua di chi legge. */
 export function autoTitle(module: GameModule, selection: StrategySelection, locale: Locale): string {
   const label = selectionLabel(module, selection, locale);
-  return locale === "en" ? `Team: ${label}` : `Squadra: ${label}`;
+  return locale !== "it" ? `Team: ${label}` : `Squadra: ${label}`;
 }
 
 /** La pagina dell'Endgame dove sta la strategia, con la difficolta' giusta e l'ancora delle squadre. */

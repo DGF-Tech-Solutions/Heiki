@@ -32,6 +32,17 @@ import { intlLocale, testi } from "@/lib/i18n/locale";
 const TESTI = testi({
   it: { uscita: "Uscita", festival: "Festival", arriva: (r: string) => `arriva a ${r}`, lr: "LR dal" },
   en: { uscita: "Released", festival: "Festival", arriva: (r: string) => `reaches ${r}`, lr: "LR since" },
+  fr: { uscita: "Sorti le", festival: "Festival", arriva: (r: string) => `atteint ${r}`, lr: "LR depuis le" },
+  de: { uscita: "Erschienen am", festival: "Festival", arriva: (r: string) => `erreicht ${r}`, lr: "LR seit dem" },
+  ja: { uscita: "実装日", festival: "フェス", arriva: (r: string) => `最大${r}`, lr: "LR実装日" },
+  ko: { uscita: "출시", festival: "페스티벌", arriva: (r: string) => `최대 ${r}`, lr: "LR 출시" },
+  "zh-TW": { uscita: "上市", festival: "祭典", arriva: (r: string) => `可升至 ${r}`, lr: "LR 上市" },
+  es: { uscita: "Lanzado el", festival: "Festival", arriva: (r: string) => `llega a ${r}`, lr: "LR desde el" },
+  pt: { uscita: "Lançado em", festival: "Festival", arriva: (r: string) => `chega a ${r}`, lr: "LR desde" },
+  ru: { uscita: "Релиз:", festival: "Фестиваль", arriva: (r: string) => `до ${r}`, lr: "LR с" },
+  id: { uscita: "Rilis", festival: "Festival", arriva: (r: string) => `hingga ${r}`, lr: "LR sejak" },
+  th: { uscita: "เปิดตัว", festival: "เฟสติวัล", arriva: (r: string) => `อัปได้ถึง ${r}`, lr: "LR ตั้งแต่" },
+  "zh-CN": { uscita: "上线", festival: "祭典", arriva: (r: string) => `可升至 ${r}`, lr: "LR 上线" },
 });
 
 const SOSTA_MS = 280;

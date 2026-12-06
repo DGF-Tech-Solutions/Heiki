@@ -130,10 +130,11 @@
   --color-up: #5fd38a;
   --color-down: #ff7a9c;
 
-  --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  /* `--font-cjk`, i caratteri di sistema per giapponese, coreano e cinese: in fondo al file */
+  --font-display: var(--font-display-face), ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
+  --font-body: var(--font-atkinson), ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
   /* i numeri non sono un terzo carattere: Mona Sans con le cifre tabulari (pulito.css) */
-  --font-mono: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-display-face), ui-sans-serif, system-ui, var(--font-cjk), sans-serif;
 
   /* spigoli vivi: nel mondo scelto non ci sono angoli arrotondati */
   --radius-card: 0px;
@@ -715,98 +716,6 @@
     }
   }
 
-  .stage-dots {
-    background-image: radial-gradient(color-mix(in srgb, var(--color-mark) 38%, transparent) 0.06875rem, transparent 0.1125rem);
-    background-size: 8px 8px;
-    -webkit-mask-image: linear-gradient(205deg, #000 0%, transparent 70%);
-    mask-image: linear-gradient(205deg, #000 0%, transparent 70%);
-  }
-
-  /*
-   * La fascia: rossa, col primo piano a due toni. Il due toni e' l'illustrazione
-   * in bianco e nero contrastato fusa col rosso (multiply: il bianco diventa
-   * rosso, il nero resta nero), poi un retino nero da stampa. Dietro, la stessa
-   * lama nel colore del testo, sfalsata in alto a sinistra: il bordo che i menu
-   * di Persona stampano sotto ogni forma. Sotto, un filo nel colore
-   * dell'attributo.
-   */
-  .stage-band,
-  .stage-band-edge {
-    clip-path: var(--band);
-  }
-  .stage-band {
-    background: var(--color-brand);
-    isolation: isolate;
-  }
-  .stage-band::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(#000 0.065625rem, transparent 0.1rem);
-    background-size: 6px 6px;
-    opacity: 0.32;
-    mix-blend-mode: multiply;
-    pointer-events: none;
-  }
-  .stage-band-edge {
-    background: var(--color-plate);
-    translate: -7px -8px;
-  }
-  .stage-band-line {
-    background: var(--stage-tint);
-    clip-path: var(--band-line);
-  }
-  /*
-   * Il primo piano: il cut-in della Mossa finale, il primo piano che il gioco fa
-   * entrare con l'ultimate (richiesta dell'utente, 11/10). Il riquadro parte dal
-   * punto del volto e torna indietro di quanto il volto dista dal suo angolo
-   * (`translate` in percentuale si misura sul riquadro stesso).
-   *
-   * Il gioco taglia i cut-in di netto a destra e in basso (286 su 376 da tutte
-   * e due le parti, 77 solo in basso): li' finiscono dentro la sua cornice.
-   * Qui il bordo in basso esce sempre dalla fascia, e quello a destra esce dal
-   * palco quando il primo piano sta a destra; quando sta a sinistra cadrebbe a
-   * meta' fascia, e una sfumatura lo scioglie nel rosso.
-   */
-  .stage-band-art {
-    position: absolute;
-    left: var(--echo-x);
-    top: var(--echo-y);
-    width: var(--echo-size);
-    aspect-ratio: 1;
-    translate: calc(var(--cut-fx) * -100%) calc(var(--cut-fy) * -100%);
-    mix-blend-mode: multiply;
-    -webkit-mask-image: linear-gradient(to left, transparent, #000 22%), linear-gradient(to top, transparent, #000 22%);
-    mask-image: linear-gradient(to left, transparent, #000 22%), linear-gradient(to top, transparent, #000 22%);
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-  }
-  .stage-band-img {
-    filter: grayscale(1) contrast(1.8) brightness(1.02);
-  }
-
-  .stage-word {
-    top: 54%;
-    left: -4%;
-    font-family: var(--font-display);
-    font-weight: 900;
-    font-variation-settings: "wdth" 62;
-    font-size: clamp(88px, 12vw, 170px);
-    line-height: 0.82;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: transparent;
-    -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 14%, transparent);
-    rotate: -9deg;
-    transform-origin: left top;
-    pointer-events: none;
-    user-select: none;
-  }
-  .stage--hero .stage-word {
-    top: 46%;
-    left: 30%;
-  }
-
   /*
    * La figura: un quadrato (le illustrazioni sono 1024x1024) largo `--fig`, col
    * volto all'altezza `--fig-y` del palco e il centro dell'illustrazione a
@@ -866,10 +775,6 @@
     max-width: min(60%, 560px);
   }
   @media (max-width: 639px) {
-    .stage--hero .stage-word {
-      top: 36%;
-      left: -4%;
-    }
     .stage--hero::after {
       inset: auto 0 0 0;
       width: auto;
@@ -1150,10 +1055,10 @@
  * --- trama della testata ---
  *
  * Senza copertina sta dietro l'iniziale e il nome, e sfuma verso il basso. Con
- * la copertina prende il posto del retino rosso del palco (`.stage-dots`, che
- * sfuma gia' da solo): fuori dal palco non si vedrebbe, coperta dalla
- * copertina. Le trame sono nell'accento: il grigio dei fili di prima, sul nero,
- * non si vedeva.
+ * la copertina non c'e': fuori dal palco non si vedrebbe, coperta dalla
+ * copertina (il retino del palco che la sostituiva, `.stage-dots`, nascosto
+ * dallo stile pulito, e' stato tolto il 06/12). Le trame sono nell'accento: il
+ * grigio dei fili di prima, sul nero, non si vedeva.
  */
 
 .profile-canvas[data-background]::before {
@@ -1168,32 +1073,27 @@
 }
 
 .profile-canvas[data-background="plain"]::before,
-.profile-canvas[data-cover]::before,
-.profile-canvas[data-background="plain"] .stage-dots {
+.profile-canvas[data-cover]::before {
   display: none;
 }
 
-.profile-canvas[data-background="grid"]::before,
-.profile-canvas[data-background="grid"] .stage-dots {
+.profile-canvas[data-background="grid"]::before {
   background-image:
     linear-gradient(to right, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
-.profile-canvas[data-background="dots"]::before,
-.profile-canvas[data-background="dots"] .stage-dots {
+.profile-canvas[data-background="dots"]::before {
   background-image: radial-gradient(color-mix(in srgb, var(--accent) 38%, transparent) 0.06875rem, transparent 0.1125rem);
   background-size: 8px 8px;
 }
 
-.profile-canvas[data-background="wash"]::before,
-.profile-canvas[data-background="wash"] .stage-dots {
+.profile-canvas[data-background="wash"]::before {
   background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 26%, transparent), transparent 65%);
 }
 
-.profile-canvas[data-background="stripes"]::before,
-.profile-canvas[data-background="stripes"] .stage-dots {
+.profile-canvas[data-background="stripes"]::before {
   background-image: repeating-linear-gradient(
     -45deg,
     color-mix(in srgb, var(--accent) 16%, transparent) 0 10px,
@@ -1226,4 +1126,43 @@
     transform: none;
     opacity: 1;
   }
+}
+
+/*
+ * Giapponese, coreano e cinese tradizionale (06/12). Mona Sans e Atkinson hanno
+ * solo l'alfabeto latino: per kana, hangul e ideogrammi si scende ai caratteri
+ * di sistema, prima Mac, poi Windows, poi Linux (Noto CJK). Ognuna delle tre
+ * lingue ha la sua lista, perche' lo stesso ideogramma si disegna in modo diverso
+ * in Giappone e a Taiwan: con una lista sola un testo cinese prenderebbe meta'
+ * dei segni da un carattere giapponese. La lista intera resta per le altre
+ * lingue, dove compare solo qualche parola (i nomi delle lingue nel menu).
+ * La variabile sta sulla radice, dove si compongono --font-display e --font-body:
+ * va definita sempre, perche' una var() mancante annullerebbe tutto il font-family.
+ */
+:root {
+  --font-cjk:
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Apple SD Gothic Neo", "Malgun Gothic",
+    "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK TC";
+}
+:root:lang(ja) {
+  --font-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP";
+}
+:root:lang(ko) {
+  --font-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR";
+}
+:root:lang(zh-TW) {
+  --font-cjk: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC";
+}
+
+/*
+ * La spaziatura dei titoli (stretta sui nomi, larga sulle etichette maiuscole) e'
+ * pensata per le lettere latine: sugli ideogrammi, che hanno gia' ognuno il suo
+ * quadrato, li incolla o li allarga. In queste tre lingue torna normale. Le
+ * spaziature arrivano da piu' parti (utility tracking-*, pulito.css, regole di
+ * direzione-nuova.css con peso pari o maggiore, che vengono dopo): !important
+ * qui e' la regola della lingua, non una gara di pesi.
+ */
+:root:is(:lang(ja), :lang(ko), :lang(zh-TW))
+  :is(.p5-title, .stage-name, .stage-epithet, .vetrina-nome, .tier-titolo, [class*="tracking-"]) {
+  letter-spacing: normal !important;
 }

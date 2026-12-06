@@ -22,6 +22,17 @@ import { cx, numeric } from "../ui";
 const TESTI = testi({
   it: { positivo: "Voto positivo", negativo: "Voto negativo" },
   en: { positivo: "Upvote", negativo: "Downvote" },
+  fr: { positivo: "Vote positif", negativo: "Vote négatif" },
+  de: { positivo: "Positiv bewerten", negativo: "Negativ bewerten" },
+  ja: { positivo: "高評価", negativo: "低評価" },
+  ko: { positivo: "추천", negativo: "비추천" },
+  "zh-TW": { positivo: "贊成", negativo: "反對" },
+  es: { positivo: "Voto positivo", negativo: "Voto negativo" },
+  pt: { positivo: "Voto positivo", negativo: "Voto negativo" },
+  ru: { positivo: "Голосовать за", negativo: "Голосовать против" },
+  id: { positivo: "Upvote", negativo: "Downvote" },
+  th: { positivo: "โหวตขึ้น", negativo: "โหวตลง" },
+  "zh-CN": { positivo: "赞", negativo: "踩" },
 });
 
 interface Props {

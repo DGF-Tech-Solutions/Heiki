@@ -1,13 +1,25 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LOCALE, inLingua, intlLocale, isLocale, LOCALES, ogLocale, testi } from "../i18n/locale";
+import { DEFAULT_LOCALE, inLingua, intlLocale, isLocale, LOCALES, nomeLingua, ogLocale, perLingua, testi } from "../i18n/locale";
 
 describe("le lingue del sito", () => {
-  it("sono italiano e inglese, e senza scelta si parte dall'italiano", () => {
-    expect([...LOCALES]).toEqual(["it", "en"]);
+  it("italiano e inglese per primi, poi le altre lingue; senza scelta si parte dall'italiano", () => {
+    expect(LOCALES.slice(0, 2)).toEqual(["it", "en"]);
+    expect(LOCALES.length).toBeGreaterThan(2);
     expect(DEFAULT_LOCALE).toBe("it");
     expect(isLocale("en")).toBe(true);
-    expect(isLocale("fr")).toBe(false);
+    expect(isLocale("xx")).toBe(false);
+    expect(isLocale("toString")).toBe(false);
     expect(isLocale(undefined)).toBe(false);
+    for (const locale of LOCALES) expect(nomeLingua(locale)).toBeTruthy();
+  });
+
+  it("una lingua senza il suo testo legge l'inglese, mai un buco", () => {
+    const altra = LOCALES[2]!;
+    const TESTI = testi({ it: { titolo: "Eroi" }, en: { titolo: "Heroes" } });
+    expect(TESTI[altra].titolo).toBe("Heroes");
+    expect(perLingua({ it: "Velocità", en: "Speed" }, altra)).toBe("Speed");
+    expect(inLingua({ it: "Velocità", en: "Speed" }, altra)).toBe("Speed");
+    expect(inLingua({ it: "Velocità", en: null }, altra)).toBe("Velocità");
   });
 
   it("un'etichetta dei dati esce nella lingua chiesta, e se manca nell'altra", () => {

@@ -23,6 +23,94 @@ const TESTI = testi({
     perAttivare: "To enable accounts:",
     e: "and",
   },
+  fr: {
+    modalita: "Mode démo",
+    spiegazione:
+      "La base de données n'est pas encore lancée, donc les vrais comptes ne fonctionnent pas. Connecte-toi quand même : on te montre un profil d'exemple.",
+    guardaProfilo: "Voir le profil",
+    perAttivare: "Pour activer les comptes :",
+    e: "et",
+  },
+  de: {
+    modalita: "Demo-Modus",
+    spiegazione:
+      "Die Datenbank läuft noch nicht, daher funktionieren echte Konten nicht. Melde dich trotzdem an: Wir zeigen dir ein Beispielprofil.",
+    guardaProfilo: "Profil ansehen",
+    perAttivare: "Um Konten zu aktivieren:",
+    e: "und",
+  },
+  ja: {
+    modalita: "デモモード",
+    spiegazione:
+      "データベースがまだ起動していないため、実際のアカウントは使えません。このままログインすると、サンプルのプロフィールを表示します。",
+    guardaProfilo: "プロフィールを見る",
+    perAttivare: "アカウントを有効にするには：",
+    e: "と",
+  },
+  ko: {
+    modalita: "데모 모드",
+    spiegazione:
+      "데이터베이스가 아직 실행되지 않아 실제 계정은 사용할 수 없습니다. 그래도 로그인하면 예시 프로필을 보여 드립니다.",
+    guardaProfilo: "프로필 보기",
+    perAttivare: "계정을 활성화하려면:",
+    e: "및",
+  },
+  "zh-TW": {
+    modalita: "示範模式",
+    spiegazione:
+      "資料庫尚未啟動，因此真實帳號無法使用。仍可登入：我們會顯示一個範例個人檔案。",
+    guardaProfilo: "查看個人檔案",
+    perAttivare: "啟用帳號：",
+    e: "及",
+  },
+  es: {
+    modalita: "Modo de demostración",
+    spiegazione:
+      "La base de datos aún no está encendida, así que las cuentas reales no funcionan. Entra de todos modos: te mostramos un perfil de ejemplo.",
+    guardaProfilo: "Ver el perfil",
+    perAttivare: "Para activar las cuentas:",
+    e: "y",
+  },
+  pt: {
+    modalita: "Modo de demonstração",
+    spiegazione:
+      "O banco de dados ainda não está ligado, então as contas reais não funcionam. Entre mesmo assim: vamos mostrar um perfil de exemplo.",
+    guardaProfilo: "Ver o perfil",
+    perAttivare: "Para ativar as contas:",
+    e: "e",
+  },
+  ru: {
+    modalita: "Демо-режим",
+    spiegazione:
+      "База данных ещё не запущена, поэтому настоящие аккаунты не работают. Всё равно заходи: мы покажем пример профиля.",
+    guardaProfilo: "Посмотреть профиль",
+    perAttivare: "Чтобы включить аккаунты:",
+    e: "и",
+  },
+  id: {
+    modalita: "Mode demo",
+    spiegazione:
+      "Database belum berjalan, jadi akun sungguhan belum berfungsi. Tetap masuk saja: kami akan menampilkan contoh profil.",
+    guardaProfilo: "Lihat profil",
+    perAttivare: "Untuk mengaktifkan akun:",
+    e: "dan",
+  },
+  th: {
+    modalita: "โหมดสาธิต",
+    spiegazione:
+      "ฐานข้อมูลยังไม่ได้เปิด บัญชีจริงจึงยังใช้ไม่ได้ เข้าสู่ระบบได้เลย เราจะแสดงโปรไฟล์ตัวอย่างให้ดู",
+    guardaProfilo: "ดูโปรไฟล์",
+    perAttivare: "วิธีเปิดใช้บัญชี:",
+    e: "และ",
+  },
+  "zh-CN": {
+    modalita: "演示模式",
+    spiegazione:
+      "数据库尚未启动，因此真实账号无法使用。仍可登录：我们会展示一个示例个人资料。",
+    guardaProfilo: "查看个人资料",
+    perAttivare: "启用账号：",
+    e: "和",
+  },
 });
 
 /**

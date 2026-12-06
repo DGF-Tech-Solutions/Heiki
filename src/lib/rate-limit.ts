@@ -179,11 +179,11 @@ function sweep(now: number): void {
 export function retryMessage(result: RateLimitResult, locale: Locale = "it"): string {
   if (result.retryAfter >= 60) {
     const minutes = Math.ceil(result.retryAfter / 60);
-    return locale === "en"
+    return locale !== "it"
       ? `Too many attempts. Try again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`
       : `Troppi tentativi. Riprova fra ${minutes} ${minutes === 1 ? "minuto" : "minuti"}.`;
   }
-  return locale === "en"
+  return locale !== "it"
     ? `Too many attempts. Try again in ${result.retryAfter} seconds.`
     : `Troppi tentativi. Riprova fra ${result.retryAfter} secondi.`;
 }

@@ -54,18 +54,18 @@ export const TIER_LADDER = [
  * e quale nel PNG.
  */
 export const TIER_COLORS: readonly TierColorOption[] = [
-  { label: { it: "Cremisi", en: "Crimson" }, hex: TIER_LADDER[0] },
-  { label: { it: "Fuoco", en: "Fire" }, hex: TIER_LADDER[1] },
-  { label: { it: "Brace", en: "Ember" }, hex: TIER_LADDER[2] },
-  { label: { it: "Osso", en: "Bone" }, hex: TIER_LADDER[3] },
-  { label: { it: "Cenere", en: "Ash" }, hex: TIER_LADDER[4] },
-  { label: { it: "Carbone", en: "Charcoal" }, hex: TIER_LADDER[5] },
-  { label: { it: "Oro", en: "Gold" }, hex: "#ffd21f" },
-  { label: { it: "Rosa", en: "Pink" }, hex: "#ff4f9a" },
-  { label: { it: "Verde", en: "Green" }, hex: "#5fd38a" },
-  { label: { it: "Giada", en: "Jade" }, hex: "#0b836b" },
-  { label: { it: "Cobalto", en: "Cobalt" }, hex: "#1c64e8" },
-  { label: { it: "Viola", en: "Violet" }, hex: "#8b51ef" },
+  { label: { it: "Cremisi", en: "Crimson", fr: "Cramoisi", de: "Karmesin", ja: "クリムゾン", ko: "크림슨", "zh-TW": "緋紅", es: "Carmesí", pt: "Carmesim", ru: "Багрянец", id: "Merah Tua", th: "แดงเข้ม", "zh-CN": "绯红" }, hex: TIER_LADDER[0] },
+  { label: { it: "Fuoco", en: "Fire", fr: "Feu", de: "Feuer", ja: "ファイア", ko: "파이어", "zh-TW": "火焰", es: "Fuego", pt: "Fogo", ru: "Огонь", id: "Api", th: "ไฟ", "zh-CN": "火焰" }, hex: TIER_LADDER[1] },
+  { label: { it: "Brace", en: "Ember", fr: "Braise", de: "Glut", ja: "エンバー", ko: "불씨", "zh-TW": "餘燼", es: "Brasa", pt: "Brasa", ru: "Жар", id: "Bara", th: "ถ่านไฟ", "zh-CN": "余烬" }, hex: TIER_LADDER[2] },
+  { label: { it: "Osso", en: "Bone", fr: "Os", de: "Knochen", ja: "ボーン", ko: "본", "zh-TW": "骨白", es: "Hueso", pt: "Osso", ru: "Кость", id: "Tulang", th: "สีกระดูก", "zh-CN": "骨白" }, hex: TIER_LADDER[3] },
+  { label: { it: "Cenere", en: "Ash", fr: "Cendre", de: "Asche", ja: "アッシュ", ko: "애시", "zh-TW": "灰燼", es: "Ceniza", pt: "Cinza", ru: "Пепел", id: "Abu", th: "เถ้า", "zh-CN": "灰烬" }, hex: TIER_LADDER[4] },
+  { label: { it: "Carbone", en: "Charcoal", fr: "Charbon", de: "Kohle", ja: "チャコール", ko: "차콜", "zh-TW": "炭黑", es: "Carbón", pt: "Carvão", ru: "Уголь", id: "Arang", th: "ถ่าน", "zh-CN": "炭黑" }, hex: TIER_LADDER[5] },
+  { label: { it: "Oro", en: "Gold", fr: "Or", de: "Gold", ja: "ゴールド", ko: "골드", "zh-TW": "金色", es: "Oro", pt: "Ouro", ru: "Золото", id: "Emas", th: "ทอง", "zh-CN": "金色" }, hex: "#ffd21f" },
+  { label: { it: "Rosa", en: "Pink", fr: "Rose", de: "Rosa", ja: "ピンク", ko: "핑크", "zh-TW": "粉紅", es: "Rosa", pt: "Rosa", ru: "Розовый", id: "Merah Muda", th: "ชมพู", "zh-CN": "粉红" }, hex: "#ff4f9a" },
+  { label: { it: "Verde", en: "Green", fr: "Vert", de: "Grün", ja: "グリーン", ko: "그린", "zh-TW": "綠色", es: "Verde", pt: "Verde", ru: "Зелёный", id: "Hijau", th: "เขียว", "zh-CN": "绿色" }, hex: "#5fd38a" },
+  { label: { it: "Giada", en: "Jade", fr: "Jade", de: "Jade", ja: "ジェイド", ko: "제이드", "zh-TW": "翡翠", es: "Jade", pt: "Jade", ru: "Нефрит", id: "Giok", th: "หยก", "zh-CN": "翡翠" }, hex: "#0b836b" },
+  { label: { it: "Cobalto", en: "Cobalt", fr: "Cobalt", de: "Kobalt", ja: "コバルト", ko: "코발트", "zh-TW": "鈷藍", es: "Cobalto", pt: "Cobalto", ru: "Кобальт", id: "Kobalt", th: "โคบอลต์", "zh-CN": "钴蓝" }, hex: "#1c64e8" },
+  { label: { it: "Viola", en: "Violet", fr: "Violet", de: "Violett", ja: "バイオレット", ko: "바이올렛", "zh-TW": "紫羅蘭", es: "Violeta", pt: "Violeta", ru: "Фиолетовый", id: "Ungu", th: "ม่วง", "zh-CN": "紫罗兰" }, hex: "#8b51ef" },
 ];
 
 /**

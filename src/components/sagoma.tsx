@@ -22,6 +22,17 @@ import { testi, type Locale } from "@/lib/i18n/locale";
 const TESTI = testi({
   it: { caricamento: "Caricamento…" },
   en: { caricamento: "Loading…" },
+  fr: { caricamento: "Chargement…" },
+  de: { caricamento: "Wird geladen…" },
+  ja: { caricamento: "読み込み中…" },
+  ko: { caricamento: "불러오는 중…" },
+  "zh-TW": { caricamento: "載入中…" },
+  es: { caricamento: "Cargando…" },
+  pt: { caricamento: "Carregando…" },
+  ru: { caricamento: "Загрузка…" },
+  id: { caricamento: "Memuat…" },
+  th: { caricamento: "กำลังโหลด…" },
+  "zh-CN": { caricamento: "加载中…" },
 });
 
 /**

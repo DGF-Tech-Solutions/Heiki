@@ -13,12 +13,13 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { chipClass, PageHeader } from "@/components/ui";
 import { GUESS_VARIANTS, VARIANT_LABELS, type GuessVariant } from "@/lib/games/hero-guess";
 import type { Locale } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 
-const TITLE = { it: "Indovina l'eroe", en: "Guess the Hero" } as const;
-const TABS_LABEL = { it: "Modalità", en: "Modes" } as const;
+const TITLE = { it: "Indovina l'eroe", en: "Guess the Hero", fr: "Devine le héros", de: "Errate den Helden", ja: "英雄当てクイズ", ko: "영웅 맞히기", "zh-TW": "猜英雄", es: "Adivina el héroe", pt: "Adivinhe o herói", ru: "Угадай героя", id: "Tebak Hero", th: "ทายฮีโร่", "zh-CN": "猜英雄" } as const;
+const TABS_LABEL = { it: "Modalità", en: "Modes", fr: "Modes", de: "Modi", ja: "モード", ko: "모드", "zh-TW": "模式", es: "Modos", pt: "Modos", ru: "Режимы", id: "Mode", th: "โหมด", "zh-CN": "模式" } as const;
 
 export function guessTitle(locale: Locale): string {
-  return TITLE[locale];
+  return perLingua(TITLE, locale);
 }
 
 export function guessPath(game: string, variant: GuessVariant): string {
@@ -40,20 +41,20 @@ export function GuessHeader({
 }) {
   const crumbs =
     variant === "classico"
-      ? [{ label: shortName, href: `/${game}` }, { label: TITLE[locale] }]
+      ? [{ label: shortName, href: `/${game}` }, { label: perLingua(TITLE, locale) }]
       : [
           { label: shortName, href: `/${game}` },
-          { label: TITLE[locale], href: guessPath(game, "classico") },
-          { label: VARIANT_LABELS[variant][locale] },
+          { label: perLingua(TITLE, locale), href: guessPath(game, "classico") },
+          { label: perLingua(VARIANT_LABELS[variant], locale) },
         ];
   return (
     <>
       <Breadcrumb items={crumbs} />
-      <PageHeader title={TITLE[locale]}>
+      <PageHeader title={perLingua(TITLE, locale)}>
         <p>{intro}</p>
       </PageHeader>
       {/* quieta e non rossa: una modalita' c'e' sempre, non restringe niente */}
-      <nav aria-label={TABS_LABEL[locale]} className="mb-5 flex flex-wrap gap-1.5">
+      <nav aria-label={perLingua(TABS_LABEL, locale)} className="mb-5 flex flex-wrap gap-1.5">
         {GUESS_VARIANTS.map((tab) => (
           <Link
             key={tab}
@@ -61,7 +62,7 @@ export function GuessHeader({
             aria-current={tab === variant ? "page" : undefined}
             className={chipClass(tab === variant, true, "px-4")}
           >
-            {VARIANT_LABELS[tab][locale]}
+            {perLingua(VARIANT_LABELS[tab], locale)}
           </Link>
         ))}
       </nav>

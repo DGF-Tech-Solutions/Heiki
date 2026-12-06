@@ -9,7 +9,7 @@
  * Il Core non sa niente di Grand Cross: legge solo HeroEntry.
  */
 
-import { intlLocale, type Locale } from "@/lib/i18n/locale";
+import { intlLocale, type Locale, testoDelGioco } from "@/lib/i18n/locale";
 import type { HeroEntry } from "./types";
 
 export interface HeroFilter {
@@ -34,12 +34,29 @@ export type HeroFacet = "rarity" | "affinity" | "obtainedAs";
  * fonte italiana resta leggibile, solo in inglese.
  */
 export function heroName(hero: HeroEntry, locale: Locale): string {
-  return locale === "it" ? (hero.nameIt ?? hero.name) : hero.name;
+  if (locale === "it") return hero.nameIt ?? hero.name;
+  if (locale === "en") return hero.name;
+  // nelle altre lingue il nome del client (06/12): gia' messo dal server, o dal suo dizionario
+  return hero.nomeTradotto ?? testoDelGioco(hero.name, locale) ?? hero.name;
 }
 
 /** L'epiteto da mostrare, con la stessa regola del nome. */
 export function heroEpithet(hero: HeroEntry, locale: Locale): string {
-  return locale === "it" ? (hero.epithetIt ?? hero.epithet) : hero.epithet;
+  if (locale === "it") return hero.epithetIt ?? hero.epithet;
+  if (locale === "en") return hero.epithet;
+  return hero.epitetoTradotto ?? testoDelGioco(hero.epithet, locale) ?? hero.epithet;
+}
+
+/**
+ * Sul server, prima di passare un eroe a un componente del browser: nome ed
+ * epiteto gia' nella lingua di chi legge. Nel browser i dizionari del client non
+ * ci sono (pesano megabyte), quindi senza questo passaggio li leggerebbe in inglese.
+ */
+export function eroePerIlBrowser<T extends HeroEntry>(hero: T, locale: Locale): T {
+  const nome = testoDelGioco(hero.name, locale);
+  const epiteto = testoDelGioco(hero.epithet, locale);
+  if (!nome && !epiteto) return hero;
+  return { ...hero, ...(nome ? { nomeTradotto: nome } : {}), ...(epiteto ? { epitetoTradotto: epiteto } : {}) };
 }
 
 /**

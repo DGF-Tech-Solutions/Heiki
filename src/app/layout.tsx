@@ -9,7 +9,7 @@ import { LEGAL_DOCUMENTS } from "@/lib/legal/documents";
 import { OPERATOR } from "@/lib/legal/operator";
 import { gameGroups, listGames } from "@/lib/games/catalog";
 import { LocaleProvider } from "@/lib/i18n/client";
-import { ogLocale, testi } from "@/lib/i18n/locale";
+import { ogLocale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { SITE_NAME, siteUrl } from "@/lib/site";
 import { getTheme } from "@/lib/theme/server";
@@ -49,7 +49,10 @@ const bodyFace = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
   display: "swap",
   adjustFontFallback: false,
-  fallback: ["system-ui", "sans-serif"],
+  // senza `sans-serif` (06/12): il generico in mezzo alla lista e' gia' un carattere
+  // per ogni alfabeto, e i caratteri giapponesi, coreani e cinesi di --font-cjk
+  // (globals.css), che vengono dopo, non sarebbero mai arrivati. Resta in fondo a --font-body.
+  fallback: ["system-ui"],
 });
 const TESTI = testi({
   it: {
@@ -67,6 +70,94 @@ const TESTI = testi({
     collegamenti: "Site links",
     affiliazione: `${SITE_NAME} is a free, unofficial fan site: it is not affiliated with, sponsored or endorsed by Netmarble, Kodansha or the other rights holders of the games mentioned. Game names, trademarks, images and text belong to their respective owners.`,
     partitaIva: "VAT",
+  },
+  fr: {
+    titolo: `${SITE_NAME} : fiches, données et communauté pour les jeux gacha`,
+    descrizione: "Fiches des héros, données et mécaniques lues dans le jeu, et communauté pour les jeux gacha.",
+    salta: "Aller au contenu",
+    collegamenti: "Liens du site",
+    affiliazione: `${SITE_NAME} est un site de fans, gratuit et non officiel : il n'est ni affilié, ni sponsorisé, ni approuvé par Netmarble, Kodansha ou les autres ayants droit des jeux cités. Les noms, marques, images et textes des jeux appartiennent à leurs propriétaires respectifs.`,
+    partitaIva: "N° TVA",
+  },
+  de: {
+    titolo: `${SITE_NAME}: Heldenseiten, Daten und Community für Gacha-Spiele`,
+    descrizione: "Heldenseiten, Daten und Mechaniken direkt aus dem Spiel, und eine Community für Gacha-Spiele.",
+    salta: "Zum Inhalt springen",
+    collegamenti: "Links der Website",
+    affiliazione: `${SITE_NAME} ist eine kostenlose, inoffizielle Fanseite: Sie ist weder mit Netmarble, Kodansha oder den anderen Rechteinhabern der genannten Spiele verbunden noch von ihnen gesponsert oder unterstützt. Spielnamen, Marken, Bilder und Texte gehören ihren jeweiligen Inhabern.`,
+    partitaIva: "USt-IdNr.",
+  },
+  ja: {
+    titolo: `${SITE_NAME}：ガチャゲームの英雄データ、仕組み、コミュニティ`,
+    descrizione: "ゲームから読み取った英雄のページ、データ、仕組みと、ガチャゲームのコミュニティ。",
+    salta: "本文へスキップ",
+    collegamenti: "サイトのリンク",
+    affiliazione: `${SITE_NAME}は無料・非公式のファンサイトです。Netmarble、講談社、その他掲載ゲームの権利者とは提携しておらず、後援や承認も受けていません。ゲームの名称、商標、画像、テキストはそれぞれの権利者に帰属します。`,
+    partitaIva: "VAT番号",
+  },
+  ko: {
+    titolo: `${SITE_NAME}: 가챠 게임 영웅 정보, 데이터, 커뮤니티`,
+    descrizione: "게임에서 읽어 온 영웅 정보, 데이터, 메커니즘과 가챠 게임 커뮤니티.",
+    salta: "본문으로 건너뛰기",
+    collegamenti: "사이트 링크",
+    affiliazione: `${SITE_NAME}은(는) 무료 비공식 팬 사이트입니다. Netmarble, 고단샤 및 언급된 게임의 기타 권리자와 제휴하거나 후원 또는 승인을 받지 않았습니다. 게임의 이름, 상표, 이미지, 텍스트는 각 권리자에게 귀속됩니다.`,
+    partitaIva: "VAT 번호",
+  },
+  "zh-TW": {
+    titolo: `${SITE_NAME}：轉蛋遊戲的英雄資料、數據與社群`,
+    descrizione: "從遊戲中讀取的英雄資料、數據與機制，以及轉蛋遊戲社群。",
+    salta: "跳到主要內容",
+    collegamenti: "網站連結",
+    affiliazione: `${SITE_NAME}是免費的非官方粉絲網站：與 Netmarble、講談社或所提及遊戲的其他權利人無任何關聯，亦未獲其贊助或認可。遊戲名稱、商標、圖片與文字均屬於各自的權利人。`,
+    partitaIva: "增值稅號",
+  },
+  es: {
+    titolo: `${SITE_NAME}: fichas de héroes, datos y comunidad para juegos gacha`,
+    descrizione: "Fichas de héroes, datos y mecánicas leídos del juego, y comunidad para juegos gacha.",
+    salta: "Saltar al contenido",
+    collegamenti: "Enlaces del sitio",
+    affiliazione: `${SITE_NAME} es un sitio de fans, gratuito y no oficial: no está afiliado, patrocinado ni respaldado por Netmarble, Kodansha ni los demás titulares de derechos de los juegos mencionados. Los nombres, marcas, imágenes y textos de los juegos pertenecen a sus respectivos titulares.`,
+    partitaIva: "N.º IVA",
+  },
+  pt: {
+    titolo: `${SITE_NAME}: páginas de heróis, dados e comunidade para jogos gacha`,
+    descrizione: "Páginas de heróis, dados e mecânicas lidos do jogo, e comunidade para jogos gacha.",
+    salta: "Pular para o conteúdo",
+    collegamenti: "Links do site",
+    affiliazione: `${SITE_NAME} é um site de fãs, gratuito e não oficial: não é afiliado, patrocinado nem endossado pela Netmarble, pela Kodansha ou pelos demais detentores dos direitos dos jogos citados. Nomes, marcas, imagens e textos dos jogos pertencem aos seus respectivos donos.`,
+    partitaIva: "Nº IVA",
+  },
+  ru: {
+    titolo: `${SITE_NAME}: страницы героев, данные и сообщество гача-игр`,
+    descrizione: "Страницы героев, данные и механики прямо из игры, а также сообщество гача-игр.",
+    salta: "Перейти к содержимому",
+    collegamenti: "Ссылки сайта",
+    affiliazione: `${SITE_NAME} является бесплатным неофициальным фан-сайтом: он не связан с Netmarble, Kodansha и другими правообладателями упомянутых игр, не спонсируется и не одобрен ими. Названия, товарные знаки, изображения и тексты игр принадлежат их правообладателям.`,
+    partitaIva: "Номер НДС",
+  },
+  id: {
+    titolo: `${SITE_NAME}: halaman hero, data, dan komunitas untuk game gacha`,
+    descrizione: "Halaman hero, data, dan mekanik yang dibaca dari game, plus komunitas untuk game gacha.",
+    salta: "Langsung ke konten",
+    collegamenti: "Tautan situs",
+    affiliazione: `${SITE_NAME} adalah situs penggemar yang gratis dan tidak resmi: tidak berafiliasi dengan, disponsori, atau didukung oleh Netmarble, Kodansha, maupun pemegang hak lain dari game yang disebutkan. Nama, merek dagang, gambar, dan teks game adalah milik pemiliknya masing-masing.`,
+    partitaIva: "No. VAT",
+  },
+  th: {
+    titolo: `${SITE_NAME}: หน้าฮีโร่ ข้อมูล และคอมมูนิตี้สำหรับเกมกาชา`,
+    descrizione: "หน้าฮีโร่ ข้อมูล และกลไกที่อ่านจากตัวเกม พร้อมคอมมูนิตี้สำหรับเกมกาชา",
+    salta: "ข้ามไปยังเนื้อหา",
+    collegamenti: "ลิงก์ของเว็บไซต์",
+    affiliazione: `${SITE_NAME} เป็นเว็บไซต์แฟนคลับที่ไม่เสียค่าใช้จ่ายและไม่เป็นทางการ ไม่มีส่วนเกี่ยวข้อง ไม่ได้รับการสนับสนุนหรือรับรองจาก Netmarble, Kodansha หรือผู้ถือสิทธิ์รายอื่นของเกมที่กล่าวถึง ชื่อ เครื่องหมายการค้า รูปภาพ และข้อความของเกมเป็นของเจ้าของแต่ละราย`,
+    partitaIva: "เลข VAT",
+  },
+  "zh-CN": {
+    titolo: `${SITE_NAME}：抽卡游戏的英雄资料、数据与社区`,
+    descrizione: "从游戏中读取的英雄资料、数据与机制，以及抽卡游戏社区。",
+    salta: "跳到主要内容",
+    collegamenti: "网站链接",
+    affiliazione: `${SITE_NAME}是免费的非官方粉丝网站：与 Netmarble、讲谈社或所提及游戏的其他权利人无任何关联，亦未获其赞助或认可。游戏名称、商标、图片与文字均归各自的权利人所有。`,
+    partitaIva: "增值税号",
   },
 });
 
@@ -167,7 +258,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   // sul telefono ogni voce e' alta 44px: andando a capo, zone di tocco
                   // sovrapposte (tapArea) si ruberebbero il dito fra una riga e l'altra
                   <Link key={doc.href} href={doc.href} className="inline-flex items-center font-medium hover:text-brand-deep pointer-coarse:min-h-11">
-                    {doc.label[locale]}
+                    {perLingua(doc.label, locale)}
                   </Link>
                 ))}
               </nav>

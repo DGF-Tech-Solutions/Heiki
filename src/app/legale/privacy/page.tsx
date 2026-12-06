@@ -8,7 +8,7 @@ import { enabledOauthProviders } from "@/lib/auth/config";
 import { databaseReachable, db } from "@/lib/db";
 import { accounts } from "@/lib/db/schema";
 import { MAX_REROLLS, VERIFICATION_COOLDOWN_DAYS } from "@/lib/games/game-account";
-import { testi, type Locale } from "@/lib/i18n/locale";
+import { type Locale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { BACKUP_COPIES, MIN_AGE, PRIVACY_RESPONSE_MONTHS } from "@/lib/legal/commitments";
 import { legalDocument, type LegalDocumentKey } from "@/lib/legal/documents";
@@ -57,7 +57,7 @@ const TESTI = testi({
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const doc = legalDocument("privacy");
-  return { title: doc.title[locale], description: doc.description[locale] };
+  return { title: perLingua(doc.title, locale), description: perLingua(doc.description, locale) };
 }
 
 export default async function PrivacyPage() {
@@ -133,7 +133,7 @@ function duration(minutes: number): string {
 /** Un altro documento legale, col titolo che ha ovunque (LEGAL_DOCUMENTS). */
 function DocLink({ doc, locale }: { doc: LegalDocumentKey; locale: Locale }) {
   const { href, title } = legalDocument(doc);
-  return <Link href={href}>{title[locale]}</Link>;
+  return <Link href={href}>{perLingua(title, locale)}</Link>;
 }
 
 function OperatorName({ locale }: { locale: Locale }) {
@@ -158,9 +158,9 @@ function MailName({ locale }: { locale: Locale }) {
  * trasferimento, che operator.ts non ha ancora un campo per dire.
  */
 function MailPlace({ locale }: { locale: Locale }) {
-  const en = locale === "en";
+  const en = locale !== "it";
   if (!MAIL_PROVIDER) return <Missing field="mailProvider" locale={locale} />;
-  const where = MAIL_PROVIDER.location ? MAIL_PROVIDER.location[locale] : <Missing field="mailLocation" locale={locale} />;
+  const where = MAIL_PROVIDER.location ? perLingua(MAIL_PROVIDER.location, locale) : <Missing field="mailLocation" locale={locale} />;
   if (!MAIL_PROVIDER.location || !MAIL_PROVIDER.outsideEea) {
     return en ? (
       <>

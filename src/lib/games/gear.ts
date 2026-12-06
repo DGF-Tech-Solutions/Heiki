@@ -8,7 +8,7 @@ import type {
   GearValue,
 } from "./gear-types";
 import type { HeroFate, HeroFateEffect, HeroFatesIndex } from "./hero-fates-types";
-import type { HeroLabel } from "./types";
+import type { Bilingual } from "@/lib/i18n/locale";
 
 /**
  * I conti del calcolatore della scheda eroe: equipaggiamento, costumi,
@@ -239,13 +239,15 @@ export function maxPiece(index: GearIndex, part: number, set: number): GearPiece
  * set da 4 va su Braccialetto, Collana, Cintura e Anello, quello da 2 su
  * Orecchini e Runa, come nell'equipaggiamento preimpostato dell'Arena del Destino
  * (DB_pvp_destiny_weapon_group); dove stanno non cambia i numeri, conta solo
- * quanti pezzi per set. PS/Difesa e' anche il «massimo con equipaggiamento» che
- * usava 7dshub (maxGeared): lo stesso numero per costruzione.
+ * quanti pezzi per set. Il «massimo con equipaggiamento» di 7dshub (maxGeared)
+ * non e' PS/Difesa (correzione del 06/12): e' il massimo piu' la sola principale
+ * dei pezzi, prima delle percentuali, che stanno a parte in atkIncPer, defIncPer e
+ * hpIncPer. PS/Difesa al massimo e' maxGeared per quelle (gear.test.ts).
  */
-export const GEAR_PRESETS: readonly { key: string; name: HeroLabel; four: number; two: number }[] = [
-  { key: "ps-difesa", name: { it: "PS/Difesa", en: "HP/Defense" }, four: 2, two: 7 },
-  { key: "attacco-difesa", name: { it: "Attacco/Difesa", en: "Attack/Defense" }, four: 1, two: 7 },
-  { key: "attacco-critico", name: { it: "Attacco/Critico", en: "Attack/Crit" }, four: 1, two: 8 },
+export const GEAR_PRESETS: readonly { key: string; name: Bilingual; four: number; two: number }[] = [
+  { key: "ps-difesa", name: { it: "PS/Difesa", en: "HP/Defense", fr: "PV/Défense", de: "LP/Verteidigung", ja: "体力/防御力", ko: "체력/방어력", "zh-TW": "體力/防禦力", es: "PV/Defensa", pt: "PV/Defesa", ru: "ОЗ/Защита", id: "HP/Pertahanan", th: "HP/พลังป้องกัน", "zh-CN": "生命值/防御力" }, four: 2, two: 7 },
+  { key: "attacco-difesa", name: { it: "Attacco/Difesa", en: "Attack/Defense", fr: "Attaque/Défense", de: "Angriff/Verteidigung", ja: "攻撃力/防御力", ko: "공격력/방어력", "zh-TW": "攻擊力/防禦力", es: "Ataque/Defensa", pt: "Ataque/Defesa", ru: "Атака/Защита", id: "Serangan/Pertahanan", th: "พลังโจมตี/พลังป้องกัน", "zh-CN": "攻击力/防御力" }, four: 1, two: 7 },
+  { key: "attacco-critico", name: { it: "Attacco/Critico", en: "Attack/Crit", fr: "Attaque/Critique", de: "Angriff/Krit", ja: "攻撃力/会心", ko: "공격력/치명타", "zh-TW": "攻擊力/暴擊", es: "Ataque/Crítico", pt: "Ataque/Crítico", ru: "Атака/Крит", id: "Serangan/Kritis", th: "พลังโจมตี/คริติคอล", "zh-CN": "攻击力/暴击" }, four: 1, two: 8 },
 ];
 export const FOUR_SET_PARTS = [1, 2, 3, 4] as const;
 

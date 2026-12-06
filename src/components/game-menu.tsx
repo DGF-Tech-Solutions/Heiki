@@ -33,6 +33,17 @@ import { buttonColors, cx, display } from "./ui";
 const TESTI = testi({
   it: { chiudi: "Chiudi il menu", cerca: "Cerca eroi, pagine, boss…" },
   en: { chiudi: "Close the menu", cerca: "Search heroes, pages, bosses…" },
+  fr: { chiudi: "Fermer le menu", cerca: "Rechercher des héros, pages, boss…" },
+  de: { chiudi: "Menü schließen", cerca: "Helden, Seiten, Bosse suchen…" },
+  ja: { chiudi: "メニューを閉じる", cerca: "英雄、ページ、ボスを検索…" },
+  ko: { chiudi: "메뉴 닫기", cerca: "영웅, 페이지, 보스 검색…" },
+  "zh-TW": { chiudi: "關閉選單", cerca: "搜尋英雄、頁面、BOSS…" },
+  es: { chiudi: "Cerrar el menú", cerca: "Buscar héroes, páginas, jefes…" },
+  pt: { chiudi: "Fechar o menu", cerca: "Buscar heróis, páginas, chefes…" },
+  ru: { chiudi: "Закрыть меню", cerca: "Поиск героев, страниц, боссов…" },
+  id: { chiudi: "Tutup menu", cerca: "Cari hero, halaman, bos…" },
+  th: { chiudi: "ปิดเมนู", cerca: "ค้นหาฮีโร่ หน้า บอส…" },
+  "zh-CN": { chiudi: "关闭菜单", cerca: "搜索英雄、页面、首领…" },
 });
 
 export function GameMenu({

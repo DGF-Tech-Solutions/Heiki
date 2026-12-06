@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
   // autosufficiente senza node_modules. In sviluppo non cambia nulla.
   output: "standalone",
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // I testi del gioco nelle altre lingue (06/12) li legge il server da file, con
+  // un percorso che contiene la lingua: il tracciamento di standalone non lo
+  // segue da solo, e senza questa riga online i dati resterebbero in inglese.
+  outputFileTracingIncludes: { "/**": ["./src/lib/games/grand-cross/lingue/*.json"] },
   experimental: {
     // Il motore di calcolo gira lato client: niente di esso deve finire nel bundle server.
     optimizePackageImports: ["@/lib/engine"],
@@ -38,8 +42,13 @@ const nextConfig: NextConfig = {
    * in cui puo' usare la copia mentre la rinnova), e una settimana per le copie
    * ridimensionate. Dopo un'importazione che cambia delle immagini si svuota
    * .next/cache/images (o si riparte con un'immagine Docker nuova).
+   *
+   * Dal 06/12 le copie ridimensionate escono in AVIF a chi lo accetta (tutti i
+   * browser di oggi), in WebP agli altri: a parita' di aspetto pesa circa il 20%
+   * in meno, e la pagina delle uscite da sola carica 700 immagini. La prima
+   * codifica AVIF costa di piu' al server, ma resta in cache per la settimana.
    */
-  images: { minimumCacheTTL: 604800 },
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 604800 },
   async headers() {
     return [
       // Le intestazioni di sicurezza su ogni risposta; la CSP, che cambia a

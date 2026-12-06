@@ -106,7 +106,7 @@ export function phasesView(
   return Array.from({ length: count }, (_, i) => {
     const phase = level?.phases[i];
     return {
-      label: phase ? (inLingua(phase.label, locale) ?? "") : locale === "en" ? `Phase ${i + 1}` : `Fase ${i + 1}`,
+      label: phase ? (inLingua(phase.label, locale) ?? "") : locale !== "it" ? `Phase ${i + 1}` : `Fase ${i + 1}`,
       detail: phase?.detail ? inLingua(phase.detail, locale) : null,
       note: notes[i] ?? "",
     };

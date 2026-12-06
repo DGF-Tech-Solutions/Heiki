@@ -6,6 +6,17 @@ import { cx } from "./ui";
 const TESTI = testi({
   it: { percorso: "Percorso" },
   en: { percorso: "Breadcrumb" },
+  fr: { percorso: "Fil d'Ariane" },
+  de: { percorso: "Brotkrumennavigation" },
+  ja: { percorso: "パンくずリスト" },
+  ko: { percorso: "이동 경로" },
+  "zh-TW": { percorso: "導覽路徑" },
+  es: { percorso: "Ruta de navegación" },
+  pt: { percorso: "Trilha de navegação" },
+  ru: { percorso: "Навигационная цепочка" },
+  id: { percorso: "Jejak navigasi" },
+  th: { percorso: "เส้นทางนำทาง" },
+  "zh-CN": { percorso: "导航路径" },
 });
 
 /**

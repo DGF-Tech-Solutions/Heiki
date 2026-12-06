@@ -59,6 +59,72 @@ const TESTI = testi({
     riduci: "Collapse the sidebar",
     allarga: "Expand the sidebar",
   },
+  fr: {
+    sezioni: "Sections du jeu",
+    recenti: "Ouverts récemment",
+    riduci: "Réduire la barre latérale",
+    allarga: "Agrandir la barre latérale",
+  },
+  de: {
+    sezioni: "Spielbereiche",
+    recenti: "Zuletzt geöffnet",
+    riduci: "Seitenleiste einklappen",
+    allarga: "Seitenleiste ausklappen",
+  },
+  ja: {
+    sezioni: "ゲームのメニュー",
+    recenti: "最近開いたページ",
+    riduci: "サイドバーを折りたたむ",
+    allarga: "サイドバーを広げる",
+  },
+  ko: {
+    sezioni: "게임 메뉴",
+    recenti: "최근 연 페이지",
+    riduci: "사이드바 접기",
+    allarga: "사이드바 펼치기",
+  },
+  "zh-TW": {
+    sezioni: "遊戲選單",
+    recenti: "最近開啟",
+    riduci: "收合側邊欄",
+    allarga: "展開側邊欄",
+  },
+  es: {
+    sezioni: "Secciones del juego",
+    recenti: "Abiertos recientemente",
+    riduci: "Contraer la barra lateral",
+    allarga: "Expandir la barra lateral",
+  },
+  pt: {
+    sezioni: "Seções do jogo",
+    recenti: "Abertos recentemente",
+    riduci: "Recolher a barra lateral",
+    allarga: "Expandir a barra lateral",
+  },
+  ru: {
+    sezioni: "Разделы игры",
+    recenti: "Недавно открытые",
+    riduci: "Свернуть боковую панель",
+    allarga: "Развернуть боковую панель",
+  },
+  id: {
+    sezioni: "Bagian game",
+    recenti: "Baru dibuka",
+    riduci: "Ciutkan sidebar",
+    allarga: "Lebarkan sidebar",
+  },
+  th: {
+    sezioni: "เมนูเกม",
+    recenti: "เปิดล่าสุด",
+    riduci: "ยุบแถบด้านข้าง",
+    allarga: "ขยายแถบด้านข้าง",
+  },
+  "zh-CN": {
+    sezioni: "游戏菜单",
+    recenti: "最近打开",
+    riduci: "收起侧边栏",
+    allarga: "展开侧边栏",
+  },
 });
 
 const SezioniContext = createContext<{

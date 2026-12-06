@@ -19,6 +19,61 @@ const TESTI = testi({
     intro:
       "Make changes in the controls, see the result in the preview: it's the real page. It only goes public when you save. Your page is",
   },
+  fr: {
+    titoloPagina: "Personnaliser le profil",
+    intro:
+      "Modifie les réglages et vois le résultat dans l'aperçu : c'est la vraie page. Elle ne devient publique que lorsque tu enregistres. Ta page est",
+  },
+  de: {
+    titoloPagina: "Profil anpassen",
+    intro:
+      "Ändere die Einstellungen und sieh das Ergebnis in der Vorschau: Das ist die echte Seite. Öffentlich wird sie erst, wenn du speicherst. Deine Seite ist",
+  },
+  ja: {
+    titoloPagina: "プロフィールを編集",
+    intro:
+      "設定を変えると、プレビューに結果が表示されます。これが実際のページです。保存するまで公開されません。あなたのページ：",
+  },
+  ko: {
+    titoloPagina: "프로필 꾸미기",
+    intro:
+      "설정을 바꾸면 미리보기에서 결과를 볼 수 있습니다. 실제 페이지 그대로입니다. 저장해야 공개됩니다. 내 페이지:",
+  },
+  "zh-TW": {
+    titoloPagina: "自訂個人檔案",
+    intro:
+      "在控制項中修改，在預覽中查看結果：這就是實際頁面。只有在儲存後才會公開。你的頁面是",
+  },
+  es: {
+    titoloPagina: "Personaliza tu perfil",
+    intro:
+      "Haz cambios en los controles y mira el resultado en la vista previa: es la página real. Solo se hace pública cuando guardas. Tu página es",
+  },
+  pt: {
+    titoloPagina: "Personalize seu perfil",
+    intro:
+      "Faça mudanças nos controles e veja o resultado na prévia: é a página de verdade. Ela só fica pública quando você salva. Sua página é",
+  },
+  ru: {
+    titoloPagina: "Настроить профиль",
+    intro:
+      "Меняй настройки и смотри результат в превью: это настоящая страница. Публичной она станет только после сохранения. Твоя страница:",
+  },
+  id: {
+    titoloPagina: "Sesuaikan profilmu",
+    intro:
+      "Ubah pengaturan dan lihat hasilnya di pratinjau: ini halaman yang sebenarnya. Baru jadi publik setelah kamu menyimpan. Halamanmu ada di",
+  },
+  th: {
+    titoloPagina: "ปรับแต่งโปรไฟล์",
+    intro:
+      "ปรับการตั้งค่าแล้วดูผลลัพธ์ในตัวอย่าง นี่คือหน้าจริง จะเผยแพร่สู่สาธารณะเมื่อคุณบันทึกเท่านั้น หน้าของคุณคือ",
+  },
+  "zh-CN": {
+    titoloPagina: "自定义个人资料",
+    intro:
+      "在控件中修改，在预览中查看效果：这就是实际页面。只有保存后才会公开。你的页面是",
+  },
 });
 
 export async function generateMetadata(): Promise<Metadata> {

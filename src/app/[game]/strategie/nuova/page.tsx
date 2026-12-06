@@ -27,6 +27,72 @@ const TESTI = testi({
     intro:
       "A team for an Endgame boss, beast or battle. The team alone is a suggestion and goes live right away; with some text it becomes a guide, and a moderator reviews it.",
   },
+  fr: {
+    titolo: "Nouvelle stratégie",
+    discussioni: "Discussions",
+    intro:
+      "Une équipe pour un boss, une bête ou un combat de l'Endgame. L'équipe seule est une suggestion et se publie tout de suite ; avec un texte, elle devient un guide et un modérateur la vérifie.",
+  },
+  de: {
+    titolo: "Neue Strategie",
+    discussioni: "Diskussionen",
+    intro:
+      "Ein Team für einen Boss, eine Bestie oder einen Kampf im Endgame. Nur das Team ist ein Vorschlag und geht sofort online; mit einem Text wird es ein Guide, und ein Moderator prüft ihn.",
+  },
+  ja: {
+    titolo: "新しい攻略",
+    discussioni: "掲示板",
+    intro:
+      "エンドコンテンツのボス、魔獣、バトルのための編成です。編成だけならおすすめとしてすぐに公開されます。テキストを付けるとガイドになり、モデレーターが審査します。",
+  },
+  ko: {
+    titolo: "새 공략",
+    discussioni: "토론",
+    intro:
+      "엔드게임 보스, 마수 또는 전투를 위한 팀입니다. 팀만 올리면 추천으로 바로 게시되고, 글을 붙이면 가이드가 되어 운영자가 검토합니다.",
+  },
+  "zh-TW": {
+    titolo: "新攻略",
+    discussioni: "討論",
+    intro:
+      "針對終局內容的 BOSS、魔獸或戰鬥的隊伍。只有隊伍時是推薦，會立即發布；加上文字就成為指南，由管理員審核。",
+  },
+  es: {
+    titolo: "Nueva estrategia",
+    discussioni: "Debates",
+    intro:
+      "Un equipo para un jefe, una bestia o una batalla del Endgame. Solo el equipo es una sugerencia y se publica enseguida; con un texto se convierte en una guía, y un moderador la revisa.",
+  },
+  pt: {
+    titolo: "Nova estratégia",
+    discussioni: "Discussões",
+    intro:
+      "Uma equipe para um chefe, uma besta ou uma batalha do Endgame. Só a equipe é uma sugestão e é publicada na hora; com um texto ela vira um guia, e um moderador a revisa.",
+  },
+  ru: {
+    titolo: "Новая стратегия",
+    discussioni: "Обсуждения",
+    intro:
+      "Команда для босса, зверя или битвы эндгейма. Одна команда — это совет, и она публикуется сразу; с текстом она становится гайдом, и её проверяет модератор.",
+  },
+  id: {
+    titolo: "Strategi baru",
+    discussioni: "Diskusi",
+    intro:
+      "Tim untuk boss, beast, atau pertarungan Endgame. Tim saja dianggap saran dan langsung tayang; dengan teks, tim menjadi panduan dan ditinjau moderator.",
+  },
+  th: {
+    titolo: "กลยุทธ์ใหม่",
+    discussioni: "กระทู้",
+    intro:
+      "ทีมสำหรับบอส สัตว์อสูร หรือการต่อสู้ในเอนด์เกม ถ้ามีแค่ทีมจะถือเป็นคำแนะนำและเผยแพร่ทันที ถ้ามีข้อความด้วยจะกลายเป็นไกด์ และผู้ดูแลจะตรวจสอบ",
+  },
+  "zh-CN": {
+    titolo: "新攻略",
+    discussioni: "讨论",
+    intro:
+      "针对终局内容的首领、魔兽或战斗的队伍。只有队伍时是推荐，会立即发布；加上文字就成为指南，由管理员审核。",
+  },
 });
 
 export async function generateMetadata(): Promise<Metadata> {

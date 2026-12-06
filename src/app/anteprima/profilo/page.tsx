@@ -7,7 +7,7 @@ import { DEFAULT_CUSTOMIZATION } from "@/lib/profile/customization";
 import { resolveFavorites } from "@/lib/profile/favorite-heroes";
 import { SERVER_NAMES } from "@/lib/games/game-account";
 import { pickableGames } from "@/lib/profile/load";
-import { testi } from "@/lib/i18n/locale";
+import { perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 
 const TESTI = testi({
@@ -94,7 +94,7 @@ export default async function ProfilePreviewPage() {
   const sample: ProfileViewData = {
     ...SAMPLE,
     ...resolveFavorites(SAMPLE.favorites, heroes, locale),
-    gameAccounts: SAMPLE.gameAccounts.map((account) => ({ ...account, server: SERVER_NAMES.global[locale] })),
+    gameAccounts: SAMPLE.gameAccounts.map((account) => ({ ...account, server: perLingua(SERVER_NAMES.global, locale) })),
   };
 
   return (

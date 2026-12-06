@@ -33,6 +33,86 @@ const TESTI = testi({
     leggi: "Read the guide",
     discuti: "Discussion",
   },
+  fr: {
+    squadraDi: (chi: string) => `L’équipe de ${chi}`,
+    di: "par",
+    risposte: (n: number) => (n === 0 ? "aucune réponse" : n === 1 ? "1 réponse" : `${n} réponses`),
+    leggi: "Lire le guide",
+    discuti: "Discussion",
+  },
+  de: {
+    squadraDi: (chi: string) => `Das Team von ${chi}`,
+    di: "von",
+    risposte: (n: number) => (n === 0 ? "keine Antworten" : n === 1 ? "1 Antwort" : `${n} Antworten`),
+    leggi: "Guide lesen",
+    discuti: "Diskussion",
+  },
+  ja: {
+    squadraDi: (chi: string) => `${chi}の編成`,
+    di: "投稿者",
+    risposte: (n: number) => (n === 0 ? "返信なし" : `返信${n}件`),
+    leggi: "ガイドを読む",
+    discuti: "スレッド",
+  },
+  ko: {
+    squadraDi: (chi: string) => `${chi}의 팀`,
+    di: "작성자",
+    risposte: (n: number) => (n === 0 ? "답글 없음" : `답글 ${n}개`),
+    leggi: "가이드 읽기",
+    discuti: "토론",
+  },
+  "zh-TW": {
+    squadraDi: (chi: string) => `${chi}的隊伍`,
+    di: "作者",
+    risposte: (n: number) => (n === 0 ? "尚無回覆" : `${n}則回覆`),
+    leggi: "閱讀指南",
+    discuti: "討論",
+  },
+  es: {
+    squadraDi: (chi: string) => `El equipo de ${chi}`,
+    di: "de",
+    risposte: (n: number) => (n === 0 ? "sin respuestas" : n === 1 ? "1 respuesta" : `${n} respuestas`),
+    leggi: "Leer la guía",
+    discuti: "Debate",
+  },
+  pt: {
+    squadraDi: (chi: string) => `A equipe de ${chi}`,
+    di: "por",
+    risposte: (n: number) => (n === 0 ? "nenhuma resposta" : n === 1 ? "1 resposta" : `${n} respostas`),
+    leggi: "Ler o guia",
+    discuti: "Discussão",
+  },
+  ru: {
+    squadraDi: (chi: string) => `Команда ${chi}`,
+    di: "автор:",
+    risposte: (n: number) =>
+      n === 0
+        ? "нет ответов"
+        : `${n} ${n % 10 === 1 && n % 100 !== 11 ? "ответ" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "ответа" : "ответов"}`,
+    leggi: "Читать гайд",
+    discuti: "Обсуждение",
+  },
+  id: {
+    squadraDi: (chi: string) => `Tim ${chi}`,
+    di: "oleh",
+    risposte: (n: number) => (n === 0 ? "belum ada balasan" : `${n} balasan`),
+    leggi: "Baca panduan",
+    discuti: "Diskusi",
+  },
+  th: {
+    squadraDi: (chi: string) => `ทีมของ ${chi}`,
+    di: "โดย",
+    risposte: (n: number) => (n === 0 ? "ยังไม่มีคำตอบ" : `${n} คำตอบ`),
+    leggi: "อ่านไกด์",
+    discuti: "กระทู้",
+  },
+  "zh-CN": {
+    squadraDi: (chi: string) => `${chi}的队伍`,
+    di: "作者",
+    risposte: (n: number) => (n === 0 ? "暂无回复" : `${n}条回复`),
+    leggi: "阅读指南",
+    discuti: "讨论",
+  },
 });
 
 export function StrategyCard({

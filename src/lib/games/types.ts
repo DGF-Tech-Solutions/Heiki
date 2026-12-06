@@ -103,6 +103,13 @@ export interface HeroEntry {
   /** l'epiteto in italiano, gia' ripulito come `epithet` */
   epithetIt?: string;
   /**
+   * Nome ed epiteto nelle altre lingue (06/12), messi dal server prima di passare
+   * l'eroe a un componente del browser (`eroePerIlBrowser`): i dizionari del
+   * client li ha solo il server. Valgono per la lingua della richiesta.
+   */
+  nomeTradotto?: string;
+  epitetoTradotto?: string;
+  /**
    * Razza e caratteristiche, coi codici del contesto (`HeroContextIndex.codes`).
    *
    * Il roster generato non le porta: le aggiunge la pagina della griglia,

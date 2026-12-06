@@ -20,6 +20,72 @@ const TESTI = testi({
     profilo: "Profile",
     account: "Account",
   },
+  fr: {
+    ilTuoAccount: "Ton compte",
+    sezioni: "Sections des paramètres",
+    profilo: "Profil",
+    account: "Compte",
+  },
+  de: {
+    ilTuoAccount: "Dein Konto",
+    sezioni: "Bereiche der Einstellungen",
+    profilo: "Profil",
+    account: "Konto",
+  },
+  ja: {
+    ilTuoAccount: "アカウント",
+    sezioni: "設定の項目",
+    profilo: "プロフィール",
+    account: "アカウント",
+  },
+  ko: {
+    ilTuoAccount: "내 계정",
+    sezioni: "설정 항목",
+    profilo: "프로필",
+    account: "계정",
+  },
+  "zh-TW": {
+    ilTuoAccount: "你的帳號",
+    sezioni: "設定分頁",
+    profilo: "個人檔案",
+    account: "帳號",
+  },
+  es: {
+    ilTuoAccount: "Tu cuenta",
+    sezioni: "Secciones de ajustes",
+    profilo: "Perfil",
+    account: "Cuenta",
+  },
+  pt: {
+    ilTuoAccount: "Sua conta",
+    sezioni: "Seções das configurações",
+    profilo: "Perfil",
+    account: "Conta",
+  },
+  ru: {
+    ilTuoAccount: "Твой аккаунт",
+    sezioni: "Разделы настроек",
+    profilo: "Профиль",
+    account: "Аккаунт",
+  },
+  id: {
+    ilTuoAccount: "Akunmu",
+    sezioni: "Bagian pengaturan",
+    profilo: "Profil",
+    account: "Akun",
+  },
+  th: {
+    ilTuoAccount: "บัญชีของคุณ",
+    sezioni: "ส่วนการตั้งค่า",
+    profilo: "โปรไฟล์",
+    account: "บัญชี",
+  },
+  "zh-CN": {
+    ilTuoAccount: "你的账号",
+    sezioni: "设置分栏",
+    profilo: "个人资料",
+    account: "账号",
+  },
 });
 
 const TABS = [

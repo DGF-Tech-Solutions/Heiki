@@ -10,17 +10,17 @@
 
 import type { ReactNode } from "react";
 import { cx } from "@/components/ui";
-import { intlLocale, type Locale } from "@/lib/i18n/locale";
+import { intlLocale, type Locale, perLingua } from "@/lib/i18n/locale";
 import { mailtoHref } from "@/lib/legal/contact";
 import { legalDocument, type LegalDocumentKey } from "@/lib/legal/documents";
 import { MISSING_FIELD_LABELS, OPERATOR, type MissingField } from "@/lib/legal/operator";
 
 /** Un dato del gestore che non c'e' ancora: si vede, e dice quale manca. */
 export function Missing({ field, locale }: { field: MissingField; locale: Locale }) {
-  const label = MISSING_FIELD_LABELS[field][locale];
+  const label = perLingua(MISSING_FIELD_LABELS[field], locale);
   return (
     <span className="border border-dashed border-gold px-1.5 text-ink">
-      {locale === "en" ? `to be completed: ${label}` : `da completare: ${label}`}
+      {locale !== "it" ? `to be completed: ${label}` : `da completare: ${label}`}
     </span>
   );
 }
@@ -54,7 +54,7 @@ export function LastUpdated({ document, locale }: { document: LegalDocumentKey; 
   }).format(new Date(`${updated}T12:00:00Z`));
   return (
     <p className="text-[13px] text-ink-3!">
-      {locale === "en" ? "Last updated: " : "Ultimo aggiornamento: "}
+      {locale !== "it" ? "Last updated: " : "Ultimo aggiornamento: "}
       <time dateTime={updated}>{text}</time>
     </p>
   );
@@ -92,7 +92,7 @@ export function EmailTemplate({
   /** il testo del collegamento, per esempio «Scrivi la richiesta» */
   action: string;
 }) {
-  const en = locale === "en";
+  const en = locale !== "it";
   return (
     <div className="p5-corner mb-4 border border-rule bg-paper-2">
       <p className="m-0! border-b border-rule-2 px-4 py-2 text-[13px] text-ink-2!">
@@ -125,7 +125,7 @@ export function TableScroll({ children }: { children: ReactNode }) {
  * sociale delle societa' di capitali (art. 2250 c.c.).
  */
 export function OperatorDetails({ locale, className }: { locale: Locale; className?: string }) {
-  const en = locale === "en";
+  const en = locale !== "it";
   const rows: { label: string; value: ReactNode }[] = [
     { label: en ? "Company name" : "Ragione sociale", value: OPERATOR.name ?? <Missing field="name" locale={locale} /> },
     {

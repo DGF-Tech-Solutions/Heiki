@@ -11,6 +11,7 @@
  */
 
 import type { Bilingual, Locale } from "@/lib/i18n/locale";
+import { perLingua } from "@/lib/i18n/locale";
 
 export const ROLES = ["USER", "CONTRIBUTOR", "EDITOR", "MODERATOR", "ADMIN"] as const;
 
@@ -25,16 +26,16 @@ const RANK: Readonly<Record<Role, number>> = {
 };
 
 const ROLE_NAMES: Readonly<Record<Role, Bilingual>> = {
-  USER: { it: "Utente", en: "User" },
-  CONTRIBUTOR: { it: "Collaboratore", en: "Contributor" },
-  EDITOR: { it: "Redattore", en: "Editor" },
-  MODERATOR: { it: "Moderatore", en: "Moderator" },
-  ADMIN: { it: "Amministratore", en: "Administrator" },
+  USER: { it: "Utente", en: "User", fr: "Utilisateur", de: "Benutzer", ja: "ユーザー", ko: "사용자", "zh-TW": "使用者", es: "Usuario", pt: "Usuário", ru: "Пользователь", id: "Pengguna", th: "ผู้ใช้", "zh-CN": "用户" },
+  CONTRIBUTOR: { it: "Collaboratore", en: "Contributor", fr: "Contributeur", de: "Mitwirkender", ja: "コントリビューター", ko: "기여자", "zh-TW": "貢獻者", es: "Colaborador", pt: "Colaborador", ru: "Участник", id: "Kontributor", th: "ผู้ร่วมเขียน", "zh-CN": "贡献者" },
+  EDITOR: { it: "Redattore", en: "Editor", fr: "Rédacteur", de: "Redakteur", ja: "編集者", ko: "편집자", "zh-TW": "編輯", es: "Editor", pt: "Editor", ru: "Редактор", id: "Editor", th: "บรรณาธิการ", "zh-CN": "编辑" },
+  MODERATOR: { it: "Moderatore", en: "Moderator", fr: "Modérateur", de: "Moderator", ja: "モデレーター", ko: "운영자", "zh-TW": "版主", es: "Moderador", pt: "Moderador", ru: "Модератор", id: "Moderator", th: "ผู้ดูแล", "zh-CN": "版主" },
+  ADMIN: { it: "Amministratore", en: "Administrator", fr: "Administrateur", de: "Administrator", ja: "管理者", ko: "관리자", "zh-TW": "管理員", es: "Administrador", pt: "Administrador", ru: "Администратор", id: "Administrator", th: "ผู้ดูแลระบบ", "zh-CN": "管理员" },
 };
 
 /** Il nome di un ruolo nella lingua del sito. */
 export function roleLabel(role: Role, locale: Locale): string {
-  return ROLE_NAMES[role]?.[locale] ?? ROLE_NAMES.USER[locale];
+  return perLingua(ROLE_NAMES[role] ?? ROLE_NAMES.USER, locale);
 }
 
 /** I nomi in italiano. Per chi non passa ancora la lingua: usa roleLabel. */

@@ -6,6 +6,17 @@ import { safeHref } from "@/lib/markdown";
 const TESTI = testi({
   it: { contenuto: "Contenuto sponsorizzato", etichetta: "Sponsorizzato" },
   en: { contenuto: "Sponsored content", etichetta: "Sponsored" },
+  fr: { contenuto: "Contenu sponsorisé", etichetta: "Sponsorisé" },
+  de: { contenuto: "Gesponserter Inhalt", etichetta: "Gesponsert" },
+  ja: { contenuto: "スポンサーコンテンツ", etichetta: "スポンサー" },
+  ko: { contenuto: "스폰서 콘텐츠", etichetta: "스폰서" },
+  "zh-TW": { contenuto: "贊助內容", etichetta: "贊助" },
+  es: { contenuto: "Contenido patrocinado", etichetta: "Patrocinado" },
+  pt: { contenuto: "Conteúdo patrocinado", etichetta: "Patrocinado" },
+  ru: { contenuto: "Спонсорский материал", etichetta: "Реклама" },
+  id: { contenuto: "Konten bersponsor", etichetta: "Bersponsor" },
+  th: { contenuto: "เนื้อหาที่ได้รับการสนับสนุน", etichetta: "ได้รับการสนับสนุน" },
+  "zh-CN": { contenuto: "赞助内容", etichetta: "赞助" },
 });
 
 /**

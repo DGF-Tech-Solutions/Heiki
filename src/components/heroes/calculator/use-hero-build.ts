@@ -14,6 +14,13 @@ import { moveLegacyStorage } from "@/lib/legacy-storage";
  * mancare o rifiutare: allora la configurazione resta in memoria finche' la
  * pagina e' aperta. Quello che si rilegge passa da parseBuild, che toglie cio'
  * che una patch ha reso impossibile.
+ *
+ * Dal 06/12 quello che salva questa scheda non ripassa da JSON.parse e
+ * parseBuild: si tiene l'oggetto appena salvato, cosi' a ogni tacca dello slider
+ * equipaggiamento e costumi restano lo stesso oggetto e i loro riquadri non si
+ * ridisegnano. E il localStorage si scrive al piu' ogni 300 ms mentre si
+ * trascina (e alla chiusura della pagina): fino ad allora il testo nuovo sta in
+ * `pending`, e la scheda legge quello.
  */
 
 const EVENT = "heiki:calcolatore";
@@ -21,7 +28,10 @@ const EVENT = "heiki:calcolatore";
 // configurazioni di prima, coi tiri singoli in `options`, parseBuild le riconosce
 // da quel nome e somma i tiri. Non serve una versione nuova per distinguerle.
 const VERSION = 1;
+const WRITE_EVERY_MS = 300;
 const memory = new Map<string, string | null>();
+const pending = new Map<string, string | null>();
+let timer: ReturnType<typeof setTimeout> | null = null;
 const fallbacks = new WeakMap<CalculatorData, HeroBuild>();
 const parsed = new Map<string, { raw: string | null; data: CalculatorData; value: HeroBuild }>();
 
@@ -39,6 +49,7 @@ function fallbackOf(data: CalculatorData): HeroBuild {
 }
 
 function readRaw(key: string): string | null {
+  if (pending.has(key)) return pending.get(key)!;
   if (memory.has(key)) return memory.get(key)!;
   try {
     moveLegacyStorage();
@@ -46,6 +57,24 @@ function readRaw(key: string): string | null {
   } catch {
     return null;
   }
+}
+
+function store(key: string, raw: string | null) {
+  try {
+    if (raw === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, raw);
+    memory.delete(key);
+  } catch {
+    memory.set(key, raw);
+  }
+}
+
+/** scrive nel localStorage quello che aspetta */
+function flush() {
+  if (timer !== null) clearTimeout(timer);
+  timer = null;
+  for (const [key, raw] of pending) store(key, raw);
+  pending.clear();
 }
 
 function snapshot(key: string, data: CalculatorData): HeroBuild {
@@ -69,9 +98,13 @@ function snapshot(key: string, data: CalculatorData): HeroBuild {
 function subscribe(notify: () => void): () => void {
   window.addEventListener("storage", notify);
   window.addEventListener(EVENT, notify);
+  window.addEventListener("pagehide", flush);
   return () => {
     window.removeEventListener("storage", notify);
     window.removeEventListener(EVENT, notify);
+    window.removeEventListener("pagehide", flush);
+    // uscendo dalla scheda senza ricaricare, quello che aspetta si scrive subito
+    flush();
   };
 }
 
@@ -86,20 +119,22 @@ export function useHeroBuild(
     () => snapshot(key, data),
     () => fallbackOf(data),
   );
-  const write = useCallback(
-    (raw: string | null) => {
-      try {
-        if (raw === null) window.localStorage.removeItem(key);
-        else window.localStorage.setItem(key, raw);
-        memory.delete(key);
-      } catch {
-        memory.set(key, raw);
-      }
+  const save = useCallback(
+    (next: HeroBuild) => {
+      const raw = JSON.stringify({ v: VERSION, build: next });
+      // la configurazione appena scelta e' gia' nei limiti del gioco (i comandi
+      // passano da clampPiece e simili): snapshot la restituisce cosi' com'e'
+      parsed.set(key, { raw, data, value: next });
+      pending.set(key, raw);
+      timer ??= setTimeout(flush, WRITE_EVERY_MS);
       window.dispatchEvent(new Event(EVENT));
     },
-    [key],
+    [key, data],
   );
-  const save = useCallback((next: HeroBuild) => write(JSON.stringify({ v: VERSION, build: next })), [write]);
-  const reset = useCallback(() => write(null), [write]);
+  const reset = useCallback(() => {
+    pending.set(key, null);
+    flush();
+    window.dispatchEvent(new Event(EVENT));
+  }, [key]);
   return [build, save, reset, build !== fallbackOf(data)] as const;
 }

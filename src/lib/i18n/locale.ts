@@ -1,69 +1,160 @@
 /**
- * Le lingue del sito: italiano e inglese.
+ * Le lingue del sito.
  *
  * Scelta dell'utente (16/09): il sito si legge in italiano o in inglese, con
- * tutti gli elementi tradotti. La lingua sta in un cookie e non nell'indirizzo:
- * le pagine si costruiscono gia' a ogni richiesta, perche' l'intestazione legge
- * la sessione, quindi il cookie non toglie niente. Un segmento /en invece
- * avrebbe spostato tutto l'albero delle pagine sotto `[lang]` e riscritto piu'
- * di cento collegamenti, e i percorsi resterebbero comunque in italiano.
- * Senza cookie il sito e' in italiano, come prima.
+ * tutti gli elementi tradotti. Il 06/12 ha chiesto le altre lingue del gioco
+ * (almeno le cinque piu' usate): si aggiungono qui, in `LINGUE`, e il resto
+ * del sito le prende da questa tabella. Il gioco ne ha 13; le cinque scelte
+ * sono quelle dei paesi che spendono di piu' (Sensor Tower, 2019-2024:
+ * Giappone, Corea, Francia, Germania; Taiwan e Hong Kong primi al lancio del
+ * globale). Poi, lo stesso giorno, le altre sei del gioco: spagnolo, portoghese,
+ * russo, indonesiano, thailandese e cinese semplificato. Sono tutte e 13.
+ *
+ * La lingua sta in un cookie e non nell'indirizzo: le pagine si costruiscono
+ * gia' a ogni richiesta, perche' l'intestazione legge la sessione, quindi il
+ * cookie non toglie niente. Un segmento /en invece avrebbe spostato tutto
+ * l'albero delle pagine sotto `[lang]` e riscritto piu' di cento collegamenti,
+ * e i percorsi resterebbero comunque in italiano. Senza cookie il sito e' in
+ * italiano, come prima.
+ *
+ * Italiano e inglese restano le due lingue «piene»: ogni testo le ha tutte e
+ * due, e il typecheck lo controlla. Le altre si aggiungono testo per testo; dove
+ * un testo non c'e' ancora si legge l'inglese, mai un buco. Lo stesso per i dati
+ * del gioco, che oggi arrivano dal client in italiano e in inglese.
  *
  * Questo modulo non importa niente del server ne' del browser: lo usano tutti,
  * pagine, componenti client, azioni e dati.
  */
 
-export const LOCALES = ["it", "en"] as const;
+/**
+ * Ogni lingua: il nome scritto in quella lingua (come lo cerca chi la parla),
+ * il tag per Intl (date, numeri, ordinamenti) e quello di Open Graph.
+ */
+const LINGUE = {
+  it: { nome: "Italiano", intl: "it-IT", og: "it_IT" },
+  en: { nome: "English", intl: "en-US", og: "en_US" },
+  fr: { nome: "Français", intl: "fr-FR", og: "fr_FR" },
+  de: { nome: "Deutsch", intl: "de-DE", og: "de_DE" },
+  es: { nome: "Español", intl: "es-ES", og: "es_ES" },
+  pt: { nome: "Português", intl: "pt-BR", og: "pt_BR" },
+  ru: { nome: "Русский", intl: "ru-RU", og: "ru_RU" },
+  id: { nome: "Bahasa Indonesia", intl: "id-ID", og: "id_ID" },
+  th: { nome: "ไทย", intl: "th-TH", og: "th_TH" },
+  ja: { nome: "日本語", intl: "ja-JP", og: "ja_JP" },
+  ko: { nome: "한국어", intl: "ko-KR", og: "ko_KR" },
+  "zh-TW": { nome: "繁體中文", intl: "zh-TW", og: "zh_TW" },
+  "zh-CN": { nome: "简体中文", intl: "zh-CN", og: "zh_CN" },
+} as const satisfies Record<string, { nome: string; intl: string; og: string }>;
 
-export type Locale = (typeof LOCALES)[number];
+export type Locale = keyof typeof LINGUE;
+
+export const LOCALES = Object.keys(LINGUE) as readonly Locale[];
+
+/** Le lingue oltre alle due piene: i loro testi possono mancare, e allora vale l'inglese. */
+export type ExtraLocale = Exclude<Locale, "it" | "en">;
 
 export const DEFAULT_LOCALE: Locale = "it";
 
-/** Il cookie che ricorda la scelta: tecnico, lo imposta chi legge premendo IT o EN. */
+/** La lingua di ripiego, per un testo che nella lingua scelta non c'e' ancora. */
+export const FALLBACK_LOCALE = "en" satisfies Locale;
+
+/** Il cookie che ricorda la scelta: tecnico, lo imposta chi legge scegliendo la lingua. */
 export const LOCALE_COOKIE = "lingua";
 
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+  return typeof value === "string" && Object.hasOwn(LINGUE, value);
 }
 
-/** Un testo, o qualunque valore, nelle due lingue. */
-export type Bilingual<T = string> = Readonly<Record<Locale, T>>;
+/** Il nome di una lingua scritto in quella lingua: «Deutsch», «日本語». */
+export function nomeLingua(locale: Locale): string {
+  return LINGUE[locale].nome;
+}
 
 /**
- * I testi di un componente nelle due lingue. L'inglese deve avere esattamente
- * le voci dell'italiano: se ne manca una, o ce n'e' una in piu', il typecheck
- * si ferma. Le voci possono essere funzioni, per i testi con dentro un numero.
+ * Un testo, o qualunque valore, nelle lingue del sito: italiano e inglese
+ * sempre, le altre quando ci sono. Si legge con `perLingua(valore, locale)`,
+ * che per una lingua mancante da' l'inglese.
+ */
+export type Bilingual<T = string> = { readonly it: T; readonly en: T } & { readonly [L in ExtraLocale]?: T };
+
+/** Il valore nella lingua chiesta, o in inglese se in quella lingua non c'e'. */
+export function perLingua<T>(valore: Bilingual<T>, locale: Locale): T {
+  return valore[locale] ?? valore[FALLBACK_LOCALE];
+}
+
+/**
+ * I testi di un componente. L'inglese deve avere esattamente le voci
+ * dell'italiano: se ne manca una, o ce n'e' una in piu', il typecheck si ferma.
+ * Le altre lingue sono facoltative, ma se ci sono devono avere tutte le voci.
+ * Le voci possono essere funzioni, per i testi con dentro un numero.
  *
  *   const TESTI = testi({
  *     it: { titolo: "Eroi", quanti: (n: number) => `${n} eroi` },
  *     en: { titolo: "Heroes", quanti: (n: number) => `${n} heroes` },
+ *     de: { titolo: "Helden", quanti: (n: number) => `${n} Helden` },
  *   });
  *   const t = TESTI[locale];
+ *
+ * Il risultato ha tutte le lingue: dove una manca, ci sono i testi inglesi.
  */
-export function testi<T>(valori: { it: T; en: NoInfer<T> }): Bilingual<T> {
-  return valori;
+export function testi<T>(valori: { it: T; en: NoInfer<T> } & { [L in ExtraLocale]?: NoInfer<T> }): Readonly<Record<Locale, T>> {
+  const tutti = {} as Record<Locale, T>;
+  for (const locale of LOCALES) tutti[locale] = valori[locale] ?? valori[FALLBACK_LOCALE];
+  return tutti;
 }
 
 /**
  * Un'etichetta dei dati del gioco, `{it, en}` con null dove la fonte non ce
- * l'ha: nella lingua chiesta, e se manca nell'altra. La decifratura dei testi
- * del client fallisce su righe diverse nelle due lingue, e un nome nell'altra
+ * l'ha (e, piu' avanti, le altre lingue del client): nella lingua chiesta, se
+ * manca in inglese, e per ultimo in italiano. La decifratura dei testi del
+ * client fallisce su righe diverse nelle due lingue, e un nome nell'altra
  * lingua e' meglio di un buco nella pagina.
  */
 export function inLingua(
-  valore: { readonly it: string | null; readonly en: string | null } | null | undefined,
+  valore: ({ readonly it: string | null; readonly en: string | null } & { readonly [L in ExtraLocale]?: string | null }) | null | undefined,
   locale: Locale,
 ): string | null {
   if (!valore) return null;
-  return locale === "en" ? (valore.en ?? valore.it) : (valore.it ?? valore.en);
+  if (locale === "it") return valore.it ?? valore.en;
+  if (locale === "en") return valore.en ?? valore.it;
+  return valore[locale] ?? testoDelGioco(valore.en, locale) ?? valore.en ?? valore.it;
+}
+
+/**
+ * I testi del client nelle altre lingue, «testo inglese -> testo nella lingua»
+ * (scripts/import-game-languages.mts). Li registra il server quando legge la lingua
+ * di chi visita (server.ts); nel browser il registro resta vuoto, apposta: i
+ * dizionari pesano megabyte e i componenti del browser ricevono i dati gia' pronti,
+ * o leggono l'inglese. Una variabile del modulo e non globalThis: il disegno sul
+ * server dei componenti del browser deve vedere lo stesso inglese del browser,
+ * altrimenti l'idratazione non torna.
+ */
+const TESTI_DEL_GIOCO: Partial<Record<ExtraLocale, Readonly<Record<string, string>>>> = {};
+
+export function registraTestiDelGioco(locale: ExtraLocale, dizionario: Readonly<Record<string, string>>): void {
+  TESTI_DEL_GIOCO[locale] = dizionario;
+}
+
+/** Un testo del gioco (dato in inglese) nella lingua chiesta, se il client ce l'ha. */
+export function testoDelGioco(inglese: string | null | undefined, locale: Locale): string | null {
+  if (!inglese || locale === "it" || locale === "en") return null;
+  return TESTI_DEL_GIOCO[locale]?.[inglese] ?? null;
+}
+
+/**
+ * Per i dati che hanno solo italiano e inglese in due campi (`nameIt` accanto a
+ * `name`): l'italiano solo per chi legge in italiano, l'inglese per tutti gli altri.
+ */
+export function italianoOInglese<T>(locale: Locale, italiano: T, inglese: T): T {
+  return locale === "it" ? italiano : inglese;
 }
 
 /** Il tag da passare a Intl, per date, numeri e ordinamenti. */
 export function intlLocale(locale: Locale): string {
-  return locale === "en" ? "en-US" : "it-IT";
+  return LINGUE[locale].intl;
 }
 
 /** Il codice della lingua per Open Graph. */
 export function ogLocale(locale: Locale): string {
-  return locale === "en" ? "en_US" : "it_IT";
+  return LINGUE[locale].og;
 }

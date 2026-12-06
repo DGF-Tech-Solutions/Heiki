@@ -22,9 +22,9 @@ export const SERVERS = ["global", "jp", "kr"] as const;
 export type GameServer = (typeof SERVERS)[number];
 
 export const SERVER_NAMES: Readonly<Record<GameServer, Bilingual>> = {
-  global: { it: "Globale", en: "Global" },
-  jp: { it: "Giappone", en: "Japan" },
-  kr: { it: "Corea", en: "Korea" },
+  global: { it: "Globale", en: "Global", fr: "Global", de: "Global", ja: "グローバル", ko: "글로벌", "zh-TW": "國際", es: "Global", pt: "Global", ru: "Глобальный", id: "Global", th: "โกลบอล", "zh-CN": "国际" },
+  jp: { it: "Giappone", en: "Japan", fr: "Japon", de: "Japan", ja: "日本", ko: "일본", "zh-TW": "日本", es: "Japón", pt: "Japão", ru: "Япония", id: "Jepang", th: "ญี่ปุ่น", "zh-CN": "日本" },
+  kr: { it: "Corea", en: "Korea", fr: "Corée", de: "Korea", ja: "韓国", ko: "한국", "zh-TW": "韓國", es: "Corea", pt: "Coreia", ru: "Корея", id: "Korea", th: "เกาหลี", "zh-CN": "韩国" },
 };
 
 export interface GameAccountProfile {

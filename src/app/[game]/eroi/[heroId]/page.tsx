@@ -50,7 +50,7 @@ import type {
   HeroStats,
 } from "@/lib/games/types";
 import { affinityLabel } from "@/lib/games/grand-cross/roster";
-import { inLingua, intlLocale, testi, type Locale } from "@/lib/i18n/locale";
+import { inLingua, intlLocale, type Locale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 
 const TESTI = testi({
@@ -115,7 +115,7 @@ const TESTI = testi({
       `esce come ${da}, ${puoArrivare ? "può arrivare a" : "arriva a"} ${a}`,
     statisticheTitolo: "Calcolatore delle statistiche",
     statisticheFonte:
-      "Si parte da tutto al massimo, coi cinque costumi migliori per tipo e l’equipaggiamento PS/Difesa. Il Vero risveglio aggiunge resistenza ai danni e non tocca queste righe.",
+      "Si parte da tutto al massimo, coi cinque costumi migliori per tipo e l’equipaggiamento PS/Difesa. Il Vero risveglio aggiunge Resistenza ai danni e Amplificazione danni: si vedono con tutte le statistiche.",
     statisticheFonteMassimo:
       "Calcolate dalle tabelle del client: livello massimo, Risvegli, Super risvegli, Reliquia sacra e i cinque costumi migliori per tipo.",
     schede: "Parti della scheda",
@@ -188,7 +188,7 @@ const TESTI = testi({
       `starts as ${da}, ${puoArrivare ? "can reach" : "reaches"} ${a}`,
     statisticheTitolo: "Stats calculator",
     statisticheFonte:
-      "It starts with everything maxed, the five best costumes of each type and HP/Defense gear. True Awakening adds damage resistance and doesn't touch these rows.",
+      "It starts with everything maxed, the five best costumes of each type and HP/Defense gear. True Awakening adds Damage Resistance and Damage Amplification: they show with all stats.",
     statisticheFonteMassimo:
       "Computed from the client's tables: max level, Awakenings, Super Awakenings, Holy Relic and the five best costumes of each type.",
     schede: "Hero page sections",
@@ -200,6 +200,809 @@ const TESTI = testi({
     schedaInfo: "Info",
     valutazione: "Rating",
     schedaValutazioni: (n: number) => (n > 0 ? `Ratings (${n})` : "Ratings"),
+  },
+  fr: {
+    eroeNonTrovato: "Héros introuvable",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Héros de ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}, héros ${rarita} d'attribut ${attributo} dans ${gioco}.`,
+    eroi: "Héros",
+    altCard: (eroe: string) => `Carte de ${eroe}`,
+    altriEroi: "Autres héros",
+    precedente: "Héros précédent",
+    successivo: "Héros suivant",
+    versioneGruppo: "Version du héros",
+    versioneTitolo: {
+      ur: "Version UR : compétences et cut-in avant l'évolution LR",
+      lr: "Version LR : compétences et cut-in après l'évolution",
+    },
+    versioneUrNota:
+      "Version UR, avant l'évolution LR : cartes, Capacité unique et cut-in du skin UR. Les stats, costumes et relique restent ceux de la version LR.",
+    nelGioco: "En jeu :",
+    attributo: "Attribut",
+    raritaCampo: "Rareté",
+    razza: "Race",
+    razzaAggiuntiva: {
+      always: "race supplémentaire",
+      unique: "race supplémentaire, via la Capacité unique",
+      relic: "race supplémentaire, avec la Relique",
+      uniqueCondition: "race supplémentaire, via la Capacité unique sous condition",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Caractéristiques",
+    personaggio: "Personnage",
+    compleanno: "Anniversaire",
+    compleannoSconosciuto: "Inconnu",
+    compleannoApri: (data: string) => `Le ${data} sur la page Anniversaires`,
+    festaInTaverna: "Fête à la taverne : son cadeau préféré vaut ×10 points d'Affection",
+    versioniPersonaggio: (personaggio: string) => `Toutes les versions de ${personaggio} dans la grille Héros`,
+    uscitaGlobale: "Sortie globale",
+    giapponeCorea: "Japon et Corée",
+    evoluzioneLr: "Évolution LR",
+    nelleUscite: "Dans Sorties",
+    dalloStendardo: "Date de sa bannière de lancement dans le jeu : le tableau des sorties n'a pas encore sa ligne",
+    dallaPatch: "Date du patch qui a ajouté ce héros au jeu : le tableau des sorties n'a pas encore sa ligne",
+    lrDallaPatch:
+      "L'évolution LR porte la date du patch qui a ajouté le skin LR au jeu : le tableau des sorties ne l'indique pas encore",
+    lrDalleNote: (versione: string) =>
+      `L'évolution LR porte la date des notes officielles de la mise à jour ${versione}, qui l'a ajoutée : le tableau des sorties ne l'indique pas`,
+    dateTitolo: "Dates",
+    festival: "Festival",
+    altIllustrazione: (eroe: string) => `Illustration de ${eroe}`,
+    descrizione: "Description",
+    senzaDescrizione:
+      "Le client ne contient aucune description pour ce héros. Restent le nom, la rareté et l'attribut.",
+    identificativo: "ID",
+    spiegaId: "est l'id du jeu : il nomme aussi le fichier de la carte et ses entrées de texte.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Autres versions de ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Les textes et images proviennent du client de ${gioco} et appartiennent à ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `sort en ${da}, ${puoArrivare ? "peut atteindre" : "atteint"} ${a}`,
+    statisticheTitolo: "Calculateur de stats",
+    statisticheFonte:
+      "On part de tout au maximum, avec les cinq meilleurs costumes de chaque type et l'équipement PV/Défense. L'Éveil véritable ajoute la Résistance aux dégâts et l'Amplification des dégâts : elles s'affichent avec toutes les stats.",
+    statisticheFonteMassimo:
+      "Calculées à partir des tables du client : niveau maximum, Éveils, Super éveils, Relique sacrée et les cinq meilleurs costumes de chaque type.",
+    schede: "Sections de la fiche",
+    schedaAbilita: "Compétences",
+    schedaStatistiche: "Stats",
+    schedaReliquia: (quante: number) => (quante > 1 ? "Reliques sacrées" : "Relique sacrée"),
+    schedaCostumi: "Costumes",
+    schedaAssociazioni: "Associés",
+    schedaInfo: "Infos",
+    valutazione: "Note",
+    schedaValutazioni: (n: number) => (n > 0 ? `Notes (${n})` : "Notes"),
+  },
+  de: {
+    eroeNonTrovato: "Held nicht gefunden",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Helden von ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}, ${rarita}-Held mit dem Attribut ${attributo} in ${gioco}.`,
+    eroi: "Helden",
+    altCard: (eroe: string) => `Karte von ${eroe}`,
+    altriEroi: "Weitere Helden",
+    precedente: "Vorheriger Held",
+    successivo: "Nächster Held",
+    versioneGruppo: "Heldenversion",
+    versioneTitolo: {
+      ur: "UR-Version: Fähigkeiten und Cut-in vor der LR-Evolution",
+      lr: "LR-Version: Fähigkeiten und Cut-in nach der Evolution",
+    },
+    versioneUrNota:
+      "UR-Version vor der LR-Evolution: Karten, Einzigartige Fähigkeit und Cut-in des UR-Skins. Werte, Kostüme und Relikt bleiben die der LR-Version.",
+    nelGioco: "Im Spiel:",
+    attributo: "Attribut",
+    raritaCampo: "Seltenheit",
+    razza: "Rasse",
+    razzaAggiuntiva: {
+      always: "zusätzliche Rasse",
+      unique: "zusätzliche Rasse, durch die Einzigartige Fähigkeit",
+      relic: "zusätzliche Rasse, mit dem Relikt",
+      uniqueCondition: "zusätzliche Rasse, durch die Einzigartige Fähigkeit unter einer Bedingung",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Merkmale",
+    personaggio: "Charakter",
+    compleanno: "Geburtstag",
+    compleannoSconosciuto: "Unbekannt",
+    compleannoApri: (data: string) => `${data} auf der Seite Geburtstage`,
+    festaInTaverna: "Feiert in der Taverne: Das Lieblingsgeschenk ist ×10 Zuneigungspunkte wert",
+    versioniPersonaggio: (personaggio: string) => `Alle Versionen von ${personaggio} im Helden-Raster`,
+    uscitaGlobale: "Globale Veröffentlichung",
+    giapponeCorea: "Japan und Korea",
+    evoluzioneLr: "LR-Evolution",
+    nelleUscite: "In Veröffentlichungen",
+    dalloStendardo: "Datum des Debüt-Banners im Spiel: Die Veröffentlichungstabelle hat noch keine Zeile dafür",
+    dallaPatch: "Datum des Patches, der den Helden ins Spiel brachte: Die Veröffentlichungstabelle hat noch keine Zeile dafür",
+    lrDallaPatch:
+      "Die LR-Evolution trägt das Datum des Patches, der den LR-Skin ins Spiel brachte: Die Veröffentlichungstabelle führt sie noch nicht",
+    lrDalleNote: (versione: string) =>
+      `Die LR-Evolution trägt das Datum der offiziellen Notizen zum Update ${versione}, das sie brachte: Die Veröffentlichungstabelle führt sie nicht`,
+    dateTitolo: "Daten",
+    festival: "Festival",
+    altIllustrazione: (eroe: string) => `Illustration von ${eroe}`,
+    descrizione: "Beschreibung",
+    senzaDescrizione:
+      "Der Client enthält keine Beschreibung für diesen Helden. Name, Seltenheit und Attribut bleiben.",
+    identificativo: "ID",
+    spiegaId: "ist die ID im Spiel: Sie benennt auch die Kartendatei und ihre Texteinträge.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Weitere Versionen von ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Texte und Bilder stammen aus dem Client von ${gioco} und gehören ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `erscheint als ${da}, ${puoArrivare ? "aufwertbar bis" : "erreicht"} ${a}`,
+    statisticheTitolo: "Werte-Rechner",
+    statisticheFonte:
+      "Ausgangspunkt ist alles auf Maximum, mit den fünf besten Kostümen je Typ und LP/Verteidigung-Ausrüstung. Die Wahre Erweckung fügt Schadensresistenz und Schadensverstärkung hinzu: Sie erscheinen bei allen Werten.",
+    statisticheFonteMassimo:
+      "Berechnet aus den Tabellen des Clients: Maximalstufe, Erweckungen, Supererweckungen, Heiliges Relikt und die fünf besten Kostüme je Typ.",
+    schede: "Bereiche der Heldenseite",
+    schedaAbilita: "Fähigkeiten",
+    schedaStatistiche: "Werte",
+    schedaReliquia: (quante: number) => (quante > 1 ? "Heilige Relikte" : "Heiliges Relikt"),
+    schedaCostumi: "Kostüme",
+    schedaAssociazioni: "Partner",
+    schedaInfo: "Info",
+    valutazione: "Bewertung",
+    schedaValutazioni: (n: number) => (n > 0 ? `Bewertungen (${n})` : "Bewertungen"),
+  },
+  ja: {
+    eroeNonTrovato: "英雄が見つかりません",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · ${gioco}の英雄`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}：${gioco}の${attributo}属性・${rarita}英雄です。`,
+    eroi: "英雄",
+    altCard: (eroe: string) => `${eroe}のカード`,
+    altriEroi: "ほかの英雄",
+    precedente: "前の英雄",
+    successivo: "次の英雄",
+    versioneGruppo: "英雄のバージョン",
+    versioneTitolo: {
+      ur: "URバージョン：LR進化前のスキルとカットイン",
+      lr: "LRバージョン：LR進化後のスキルとカットイン",
+    },
+    versioneUrNota:
+      "LR進化前のURバージョン：URスキンのカード、固有能力、カットインです。ステータス、コスチューム、聖遺物はLRバージョンのままです。",
+    nelGioco: "ゲーム内：",
+    attributo: "属性",
+    raritaCampo: "レアリティ",
+    razza: "種族",
+    razzaAggiuntiva: {
+      always: "追加種族",
+      unique: "追加種族（固有能力）",
+      relic: "追加種族（聖遺物）",
+      uniqueCondition: "追加種族（固有能力・条件付き）",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "特徴",
+    personaggio: "キャラクター",
+    compleanno: "誕生日",
+    compleannoSconosciuto: "不明",
+    compleannoApri: (data: string) => `誕生日ページの${data}`,
+    festaInTaverna: "酒場でお祝い：好きなプレゼントの好感度が×10になります",
+    versioniPersonaggio: (personaggio: string) => `英雄一覧で${personaggio}の全バージョンを見る`,
+    uscitaGlobale: "グローバル版実装",
+    giapponeCorea: "日本・韓国",
+    evoluzioneLr: "LR進化",
+    nelleUscite: "実装予定で見る",
+    dalloStendardo: "ゲーム内で初登場したピックアップの日付です。実装予定の表にはまだ載っていません",
+    dallaPatch: "この英雄を追加したアップデートの日付です。実装予定の表にはまだ載っていません",
+    lrDallaPatch:
+      "LR進化は、LRスキンを追加したアップデートの日付です。実装予定の表にはまだ載っていません",
+    lrDalleNote: (versione: string) =>
+      `LR進化は、それを追加した${versione}アップデートの公式ノートの日付です。実装予定の表には載っていません`,
+    dateTitolo: "日付",
+    festival: "フェス",
+    altIllustrazione: (eroe: string) => `${eroe}のイラスト`,
+    descrizione: "説明",
+    senzaDescrizione:
+      "この英雄の説明はクライアントにありません。名前、レアリティ、属性のみ表示します。",
+    identificativo: "ID",
+    spiegaId: "ゲーム内のIDです。カードのファイル名やテキスト項目にも使われます。",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `${personaggio}のほかのバージョン · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `テキストと画像は${gioco}のクライアントから取得したもので、権利は${editore}に帰属します。`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `${da}で登場、${a}${puoArrivare ? "まで進化可能" : "まで進化"}`,
+    statisticheTitolo: "ステータス計算機",
+    statisticheFonte:
+      "すべて最大、各タイプ上位5つのコスチューム、体力/防御力の装備から始まります。真覚醒はダメージ耐性とダメージ増幅を加えます。全ステータスを表示すると確認できます。",
+    statisticheFonteMassimo:
+      "クライアントの表から計算：最大レベル、覚醒、超覚醒、聖遺物、各タイプ上位5つのコスチューム。",
+    schede: "英雄ページの項目",
+    schedaAbilita: "スキル",
+    schedaStatistiche: "ステータス",
+    schedaReliquia: (_quante: number) => "聖遺物",
+    schedaCostumi: "コスチューム",
+    schedaAssociazioni: "アソシエイト",
+    schedaInfo: "情報",
+    valutazione: "評価",
+    schedaValutazioni: (n: number) => (n > 0 ? `評価（${n}）` : "評価"),
+  },
+  ko: {
+    eroeNonTrovato: "영웅을 찾을 수 없습니다",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · ${gioco} 영웅`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}: ${gioco}의 ${attributo} 속성 ${rarita} 영웅입니다.`,
+    eroi: "영웅",
+    altCard: (eroe: string) => `${eroe} 카드`,
+    altriEroi: "다른 영웅",
+    precedente: "이전 영웅",
+    successivo: "다음 영웅",
+    versioneGruppo: "영웅 버전",
+    versioneTitolo: {
+      ur: "UR 버전: LR 진화 전 스킬과 컷인",
+      lr: "LR 버전: LR 진화 후 스킬과 컷인",
+    },
+    versioneUrNota:
+      "LR 진화 전 UR 버전: UR 스킨의 카드, 고유 능력, 컷인입니다. 스탯, 코스튬, 성유물은 LR 버전 그대로입니다.",
+    nelGioco: "게임 내:",
+    attributo: "속성",
+    raritaCampo: "등급",
+    razza: "종족",
+    razzaAggiuntiva: {
+      always: "추가 종족",
+      unique: "추가 종족, 고유 능력으로",
+      relic: "추가 종족, 성유물 장착 시",
+      uniqueCondition: "추가 종족, 고유 능력 조건 충족 시",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "특징",
+    personaggio: "캐릭터",
+    compleanno: "생일",
+    compleannoSconosciuto: "불명",
+    compleannoApri: (data: string) => `생일 페이지의 ${data}`,
+    festaInTaverna: "주점에서 축하: 가장 좋아하는 선물의 호감도가 ×10이 됩니다",
+    versioniPersonaggio: (personaggio: string) => `영웅 목록에서 ${personaggio}의 모든 버전 보기`,
+    uscitaGlobale: "글로벌 출시",
+    giapponeCorea: "일본·한국",
+    evoluzioneLr: "LR 진화",
+    nelleUscite: "출시 일정에서 보기",
+    dalloStendardo: "게임 내 첫 픽업 날짜입니다. 출시 표에는 아직 해당 행이 없습니다",
+    dallaPatch: "이 영웅이 추가된 패치 날짜입니다. 출시 표에는 아직 해당 행이 없습니다",
+    lrDallaPatch:
+      "LR 진화는 LR 스킨이 추가된 패치 날짜입니다. 출시 표에는 아직 기재되지 않았습니다",
+    lrDalleNote: (versione: string) =>
+      `LR 진화는 이를 추가한 ${versione} 업데이트 공식 노트의 날짜입니다. 출시 표에는 기재되지 않았습니다`,
+    dateTitolo: "날짜",
+    festival: "페스티벌",
+    altIllustrazione: (eroe: string) => `${eroe} 일러스트`,
+    descrizione: "설명",
+    senzaDescrizione:
+      "클라이언트에 이 영웅의 설명이 없습니다. 이름, 등급, 속성만 표시합니다.",
+    identificativo: "ID",
+    spiegaId: "게임 내 ID입니다. 카드 파일과 텍스트 항목의 이름에도 쓰입니다.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `${personaggio}의 다른 버전 · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `텍스트와 이미지는 ${gioco} 클라이언트에서 가져왔으며 권리는 ${editore}에 있습니다.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `${da} 등급으로 등장, ${a}${puoArrivare ? "까지 진화 가능" : "까지 진화"}`,
+    statisticheTitolo: "스탯 계산기",
+    statisticheFonte:
+      "모든 항목 최대치, 타입별 상위 코스튬 5개, 체력/방어력 장비를 기준으로 시작합니다. 진 각성은 피해 저항과 피해 증폭을 더합니다. 모든 스탯을 펼치면 보입니다.",
+    statisticheFonteMassimo:
+      "클라이언트 표에서 계산: 최대 레벨, 각성, 초월 각성, 성유물, 타입별 상위 코스튬 5개.",
+    schede: "영웅 페이지 항목",
+    schedaAbilita: "스킬",
+    schedaStatistiche: "스탯",
+    schedaReliquia: (_quante: number) => "성유물",
+    schedaCostumi: "코스튬",
+    schedaAssociazioni: "어소시에이트",
+    schedaInfo: "정보",
+    valutazione: "평가",
+    schedaValutazioni: (n: number) => (n > 0 ? `평가 (${n})` : "평가"),
+  },
+  "zh-TW": {
+    eroeNonTrovato: "找不到英雄",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · ${gioco}英雄`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}：${gioco}中的${attributo}屬性 ${rarita} 英雄。`,
+    eroi: "英雄",
+    altCard: (eroe: string) => `${eroe}的卡片`,
+    altriEroi: "其他英雄",
+    precedente: "上一位英雄",
+    successivo: "下一位英雄",
+    versioneGruppo: "英雄版本",
+    versioneTitolo: {
+      ur: "UR 版本：LR 進化前的技能與特寫演出",
+      lr: "LR 版本：LR 進化後的技能與特寫演出",
+    },
+    versioneUrNota:
+      "LR 進化前的 UR 版本：UR 造型的技能卡、固有能力與特寫演出。數值、服裝與聖遺物仍沿用 LR 版本。",
+    nelGioco: "遊戲內：",
+    attributo: "屬性",
+    raritaCampo: "稀有度",
+    razza: "種族",
+    razzaAggiuntiva: {
+      always: "追加種族",
+      unique: "追加種族，來自固有能力",
+      relic: "追加種族，裝備聖遺物時",
+      uniqueCondition: "追加種族，固有能力滿足條件時",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "特徵",
+    personaggio: "角色",
+    compleanno: "生日",
+    compleannoSconosciuto: "不明",
+    compleannoApri: (data: string) => `生日頁面中的${data}`,
+    festaInTaverna: "在酒館慶祝：最喜歡的禮物可獲得×10好感度",
+    versioniPersonaggio: (personaggio: string) => `在英雄列表中查看${personaggio}的所有版本`,
+    uscitaGlobale: "國際版上市",
+    giapponeCorea: "日本與韓國",
+    evoluzioneLr: "LR 進化",
+    nelleUscite: "在上市頁面查看",
+    dalloStendardo: "遊戲內首次登場卡池的日期：上市表格尚未收錄此列",
+    dallaPatch: "將此英雄加入遊戲的更新日期：上市表格尚未收錄此列",
+    lrDallaPatch:
+      "LR 進化採用將 LR 造型加入遊戲的更新日期：上市表格尚未收錄",
+    lrDalleNote: (versione: string) =>
+      `LR 進化採用推出它的 ${versione} 更新官方公告日期：上市表格未收錄`,
+    dateTitolo: "日期",
+    festival: "慶典",
+    altIllustrazione: (eroe: string) => `${eroe}的插圖`,
+    descrizione: "介紹",
+    senzaDescrizione:
+      "用戶端中沒有此英雄的介紹。僅顯示名稱、稀有度與屬性。",
+    identificativo: "ID",
+    spiegaId: "遊戲內的 ID，也用於命名卡片檔案及其文字項目。",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `${personaggio}的其他版本 · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `文字與圖片取自${gioco}用戶端，版權屬於${editore}。`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `以 ${da} 登場，${puoArrivare ? "可進化至" : "進化至"} ${a}`,
+    statisticheTitolo: "數值計算機",
+    statisticheFonte:
+      "從全部最大值開始，搭配各類型最佳的五件服裝與體力/防禦力裝備。真覺醒會增加傷害抗性與傷害增幅，展開所有數值即可看到。",
+    statisticheFonteMassimo:
+      "根據用戶端表格計算：最高等級、覺醒、超覺醒、聖遺物與各類型最佳的五件服裝。",
+    schede: "英雄頁面分頁",
+    schedaAbilita: "技能",
+    schedaStatistiche: "數值",
+    schedaReliquia: (_quante: number) => "聖遺物",
+    schedaCostumi: "服裝",
+    schedaAssociazioni: "協同英雄",
+    schedaInfo: "資訊",
+    valutazione: "評分",
+    schedaValutazioni: (n: number) => (n > 0 ? `評分（${n}）` : "評分"),
+  },
+  es: {
+    eroeNonTrovato: "Héroe no encontrado",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Héroes de ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}, héroe ${rarita} de atributo ${attributo} en ${gioco}.`,
+    eroi: "Héroes",
+    altCard: (eroe: string) => `Carta de ${eroe}`,
+    altriEroi: "Otros héroes",
+    precedente: "Héroe anterior",
+    successivo: "Héroe siguiente",
+    versioneGruppo: "Versión del héroe",
+    versioneTitolo: {
+      ur: "Versión UR: habilidades y cut-in antes de la evolución LR",
+      lr: "Versión LR: habilidades y cut-in después de la evolución",
+    },
+    versioneUrNota:
+      "Versión UR, antes de la evolución LR: cartas, Habilidad única y cut-in de la skin UR. Las estadísticas, los trajes y la reliquia siguen siendo los de la versión LR.",
+    nelGioco: "En el juego:",
+    attributo: "Atributo",
+    raritaCampo: "Rareza",
+    razza: "Raza",
+    razzaAggiuntiva: {
+      always: "raza adicional",
+      unique: "raza adicional, por la Habilidad única",
+      relic: "raza adicional, con la Reliquia",
+      uniqueCondition: "raza adicional, por la Habilidad única con una condición",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Características",
+    personaggio: "Personaje",
+    compleanno: "Cumpleaños",
+    compleannoSconosciuto: "Desconocido",
+    compleannoApri: (data: string) => `${data} en la página de Cumpleaños`,
+    festaInTaverna: "Lo celebra en la taberna: su regalo favorito vale ×10 puntos de Afecto",
+    versioniPersonaggio: (personaggio: string) => `Todas las versiones de ${personaggio} en la cuadrícula de Héroes`,
+    uscitaGlobale: "Lanzamiento global",
+    giapponeCorea: "Japón y Corea",
+    evoluzioneLr: "Evolución LR",
+    nelleUscite: "En Lanzamientos",
+    dalloStendardo: "Fecha de su banner de debut en el juego: la hoja de lanzamientos aún no tiene su fila",
+    dallaPatch: "Fecha del parche que trajo a este héroe al juego: la hoja de lanzamientos aún no tiene su fila",
+    lrDallaPatch:
+      "La evolución LR tiene la fecha del parche que trajo la skin LR al juego: la hoja de lanzamientos aún no la incluye",
+    lrDalleNote: (versione: string) =>
+      `La evolución LR tiene la fecha de las notas oficiales de la actualización ${versione}, que la trajo: la hoja de lanzamientos no la incluye`,
+    dateTitolo: "Fechas",
+    festival: "Festival",
+    altIllustrazione: (eroe: string) => `Ilustración de ${eroe}`,
+    descrizione: "Descripción",
+    senzaDescrizione:
+      "El cliente no tiene descripción para este héroe. Quedan el nombre, la rareza y el atributo.",
+    identificativo: "ID",
+    spiegaId: "es el id del juego: también da nombre al archivo de la carta y a sus entradas de texto.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Otras versiones de ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Los textos y las imágenes provienen del cliente de ${gioco} y pertenecen a ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `sale como ${da}, ${puoArrivare ? "puede llegar a" : "llega a"} ${a}`,
+    statisticheTitolo: "Calculadora de estadísticas",
+    statisticheFonte:
+      "Parte de todo al máximo, con los cinco mejores trajes de cada tipo y el equipo de PV/Defensa. El Despertar verdadero añade Resistencia al daño y Amplificación de daño: se ven con todas las estadísticas.",
+    statisticheFonteMassimo:
+      "Calculadas con las tablas del cliente: nivel máximo, Despertares, Superdespertares, Reliquia sagrada y los cinco mejores trajes de cada tipo.",
+    schede: "Secciones de la ficha del héroe",
+    schedaAbilita: "Habilidades",
+    schedaStatistiche: "Estadísticas",
+    schedaReliquia: (quante: number) => (quante > 1 ? "Reliquias sagradas" : "Reliquia sagrada"),
+    schedaCostumi: "Trajes",
+    schedaAssociazioni: "Asociados",
+    schedaInfo: "Info",
+    valutazione: "Valoración",
+    schedaValutazioni: (n: number) => (n > 0 ? `Valoraciones (${n})` : "Valoraciones"),
+  },
+  pt: {
+    eroeNonTrovato: "Herói não encontrado",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Heróis de ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}, herói ${rarita} de atributo ${attributo} em ${gioco}.`,
+    eroi: "Heróis",
+    altCard: (eroe: string) => `Carta de ${eroe}`,
+    altriEroi: "Outros heróis",
+    precedente: "Herói anterior",
+    successivo: "Próximo herói",
+    versioneGruppo: "Versão do herói",
+    versioneTitolo: {
+      ur: "Versão UR: habilidades e cut-in antes da evolução LR",
+      lr: "Versão LR: habilidades e cut-in depois da evolução",
+    },
+    versioneUrNota:
+      "Versão UR, antes da evolução LR: cartas, Habilidade Única e cut-in da skin UR. Estatísticas, trajes e relíquia continuam sendo os da versão LR.",
+    nelGioco: "No jogo:",
+    attributo: "Atributo",
+    raritaCampo: "Raridade",
+    razza: "Raça",
+    razzaAggiuntiva: {
+      always: "raça adicional",
+      unique: "raça adicional, pela Habilidade Única",
+      relic: "raça adicional, com a Relíquia",
+      uniqueCondition: "raça adicional, pela Habilidade Única sob uma condição",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Características",
+    personaggio: "Personagem",
+    compleanno: "Aniversário",
+    compleannoSconosciuto: "Desconhecido",
+    compleannoApri: (data: string) => `${data} na página de Aniversários`,
+    festaInTaverna: "Comemora na taverna: o presente favorito vale ×10 pontos de Afeição",
+    versioniPersonaggio: (personaggio: string) => `Todas as versões de ${personaggio} na grade de Heróis`,
+    uscitaGlobale: "Lançamento global",
+    giapponeCorea: "Japão e Coreia",
+    evoluzioneLr: "Evolução LR",
+    nelleUscite: "Em Lançamentos",
+    dalloStendardo: "Data do banner de estreia no jogo: a planilha de lançamentos ainda não tem a linha dele",
+    dallaPatch: "Data do patch que trouxe este herói ao jogo: a planilha de lançamentos ainda não tem a linha dele",
+    lrDallaPatch:
+      "A evolução LR tem a data do patch que trouxe a skin LR ao jogo: a planilha de lançamentos ainda não a inclui",
+    lrDalleNote: (versione: string) =>
+      `A evolução LR tem a data das notas oficiais da atualização ${versione}, que a trouxe: a planilha de lançamentos não a inclui`,
+    dateTitolo: "Datas",
+    festival: "Festival",
+    altIllustrazione: (eroe: string) => `Ilustração de ${eroe}`,
+    descrizione: "Descrição",
+    senzaDescrizione:
+      "O cliente não tem descrição para este herói. Restam nome, raridade e atributo.",
+    identificativo: "ID",
+    spiegaId: "é o id do jogo: também dá nome ao arquivo da carta e às suas entradas de texto.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Outras versões de ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Textos e imagens vêm do cliente de ${gioco} e pertencem a ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `sai como ${da}, ${puoArrivare ? "pode chegar a" : "chega a"} ${a}`,
+    statisticheTitolo: "Calculadora de estatísticas",
+    statisticheFonte:
+      "Começa com tudo no máximo, os cinco melhores trajes de cada tipo e equipamento de PV/Defesa. O Despertar Verdadeiro adiciona Resistência a Dano e Amplificação de Dano: aparecem com todas as estatísticas.",
+    statisticheFonteMassimo:
+      "Calculadas a partir das tabelas do cliente: nível máximo, Despertares, Superdespertares, Relíquia Sagrada e os cinco melhores trajes de cada tipo.",
+    schede: "Seções da página do herói",
+    schedaAbilita: "Habilidades",
+    schedaStatistiche: "Estatísticas",
+    schedaReliquia: (quante: number) => (quante > 1 ? "Relíquias Sagradas" : "Relíquia Sagrada"),
+    schedaCostumi: "Trajes",
+    schedaAssociazioni: "Associados",
+    schedaInfo: "Info",
+    valutazione: "Avaliação",
+    schedaValutazioni: (n: number) => (n > 0 ? `Avaliações (${n})` : "Avaliações"),
+  },
+  ru: {
+    eroeNonTrovato: "Герой не найден",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Герои ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}: герой ${rarita} с атрибутом ${attributo} в ${gioco}.`,
+    eroi: "Герои",
+    altCard: (eroe: string) => `Карта: ${eroe}`,
+    altriEroi: "Другие герои",
+    precedente: "Предыдущий герой",
+    successivo: "Следующий герой",
+    versioneGruppo: "Версия героя",
+    versioneTitolo: {
+      ur: "Версия UR: навыки и кат-ин до эволюции в LR",
+      lr: "Версия LR: навыки и кат-ин после эволюции",
+    },
+    versioneUrNota:
+      "Версия UR, до эволюции в LR: карты, уникальная способность и кат-ин скина UR. Характеристики, костюмы и реликвия остаются от версии LR.",
+    nelGioco: "В игре:",
+    attributo: "Атрибут",
+    raritaCampo: "Редкость",
+    razza: "Раса",
+    razzaAggiuntiva: {
+      always: "дополнительная раса",
+      unique: "дополнительная раса, от уникальной способности",
+      relic: "дополнительная раса, с реликвией",
+      uniqueCondition: "дополнительная раса, от уникальной способности при условии",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Особенности",
+    personaggio: "Персонаж",
+    compleanno: "День рождения",
+    compleannoSconosciuto: "Неизвестно",
+    compleannoApri: (data: string) => `${data} на странице «Дни рождения»`,
+    festaInTaverna: "Празднует в таверне: любимый подарок даёт ×10 очков симпатии",
+    versioniPersonaggio: (personaggio: string) => `Все версии ${personaggio} в сетке героев`,
+    uscitaGlobale: "Глобальный релиз",
+    giapponeCorea: "Япония и Корея",
+    evoluzioneLr: "Эволюция в LR",
+    nelleUscite: "В «Релизах»",
+    dalloStendardo: "Дата дебютного баннера в игре: в таблице релизов пока нет его строки",
+    dallaPatch: "Дата патча, добавившего героя в игру: в таблице релизов пока нет его строки",
+    lrDallaPatch:
+      "У эволюции в LR дата патча, добавившего скин LR в игру: в таблице релизов её пока нет",
+    lrDalleNote: (versione: string) =>
+      `У эволюции в LR дата официальных заметок к обновлению ${versione}, которое её добавило: в таблице релизов её нет`,
+    dateTitolo: "Даты",
+    festival: "Фестиваль",
+    altIllustrazione: (eroe: string) => `Иллюстрация: ${eroe}`,
+    descrizione: "Описание",
+    senzaDescrizione:
+      "В клиенте нет описания этого героя. Остаются имя, редкость и атрибут.",
+    identificativo: "ID",
+    spiegaId: "это id в игре: по нему также названы файл карты и её текстовые записи.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Другие версии ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Тексты и изображения взяты из клиента ${gioco} и принадлежат ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `выходит как ${da}, ${puoArrivare ? "может дойти до" : "доходит до"} ${a}`,
+    statisticheTitolo: "Калькулятор характеристик",
+    statisticheFonte:
+      "Отсчёт идёт от максимума: пять лучших костюмов каждого типа и снаряжение на ОЗ/защиту. Истинное пробуждение добавляет сопротивление урону и усиление урона: они видны в полном списке характеристик.",
+    statisticheFonteMassimo:
+      "Рассчитано по таблицам клиента: максимальный уровень, пробуждения, супер-пробуждения, священная реликвия и пять лучших костюмов каждого типа.",
+    schede: "Разделы страницы героя",
+    schedaAbilita: "Навыки",
+    schedaStatistiche: "Характеристики",
+    schedaReliquia: (quante: number) => (quante > 1 ? "Священные реликвии" : "Священная реликвия"),
+    schedaCostumi: "Костюмы",
+    schedaAssociazioni: "Компаньоны",
+    schedaInfo: "Инфо",
+    valutazione: "Оценка",
+    schedaValutazioni: (n: number) => (n > 0 ? `Оценки (${n})` : "Оценки"),
+  },
+  id: {
+    eroeNonTrovato: "Hero tidak ditemukan",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · Hero ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}, hero ${rarita} beratribut ${attributo} di ${gioco}.`,
+    eroi: "Hero",
+    altCard: (eroe: string) => `Kartu ${eroe}`,
+    altriEroi: "Hero lainnya",
+    precedente: "Hero sebelumnya",
+    successivo: "Hero berikutnya",
+    versioneGruppo: "Versi hero",
+    versioneTitolo: {
+      ur: "Versi UR: skill dan cut-in sebelum evolusi LR",
+      lr: "Versi LR: skill dan cut-in setelah evolusi",
+    },
+    versioneUrNota:
+      "Versi UR, sebelum evolusi LR: kartu, Kemampuan Unik, dan cut-in skin UR. Stat, kostum, dan Holy Relic tetap mengikuti versi LR.",
+    nelGioco: "Di game:",
+    attributo: "Atribut",
+    raritaCampo: "Kelangkaan",
+    razza: "Ras",
+    razzaAggiuntiva: {
+      always: "ras tambahan",
+      unique: "ras tambahan, dari Kemampuan Unik",
+      relic: "ras tambahan, dengan Holy Relic",
+      uniqueCondition: "ras tambahan, dari Kemampuan Unik dengan syarat",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "Karakteristik",
+    personaggio: "Karakter",
+    compleanno: "Ulang tahun",
+    compleannoSconosciuto: "Tidak diketahui",
+    compleannoApri: (data: string) => `${data} di halaman Ulang Tahun`,
+    festaInTaverna: "Merayakan di kedai: hadiah favoritnya bernilai ×10 poin Afeksi",
+    versioniPersonaggio: (personaggio: string) => `Semua versi ${personaggio} di grid Hero`,
+    uscitaGlobale: "Rilis global",
+    giapponeCorea: "Jepang dan Korea",
+    evoluzioneLr: "Evolusi LR",
+    nelleUscite: "Di Rilis",
+    dalloStendardo: "Tanggal banner debutnya di game: spreadsheet rilis belum punya barisnya",
+    dallaPatch: "Tanggal patch yang membawa hero ini ke game: spreadsheet rilis belum punya barisnya",
+    lrDallaPatch:
+      "Evolusi LR memakai tanggal patch yang membawa skin LR ke game: spreadsheet rilis belum mencantumkannya",
+    lrDalleNote: (versione: string) =>
+      `Evolusi LR memakai tanggal catatan resmi update ${versione} yang membawanya: spreadsheet rilis tidak mencantumkannya`,
+    dateTitolo: "Tanggal",
+    festival: "Festival",
+    altIllustrazione: (eroe: string) => `Ilustrasi ${eroe}`,
+    descrizione: "Deskripsi",
+    senzaDescrizione:
+      "Client tidak punya deskripsi untuk hero ini. Yang tersisa nama, kelangkaan, dan atribut.",
+    identificativo: "ID",
+    spiegaId: "adalah id di game: juga menamai file kartu dan entri teksnya.",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `Versi lain ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `Teks dan gambar berasal dari client ${gioco} dan milik ${editore}.`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `rilis sebagai ${da}, ${puoArrivare ? "bisa mencapai" : "mencapai"} ${a}`,
+    statisticheTitolo: "Kalkulator stat",
+    statisticheFonte:
+      "Dimulai dari semua maksimal, dengan lima kostum terbaik tiap tipe dan gear HP/Pertahanan. True Awakening menambah Resistansi Damage dan Amplifikasi Damage: terlihat bersama semua stat.",
+    statisticheFonteMassimo:
+      "Dihitung dari tabel client: level maksimal, Awakening, Super Awakening, Holy Relic, dan lima kostum terbaik tiap tipe.",
+    schede: "Bagian halaman hero",
+    schedaAbilita: "Skill",
+    schedaStatistiche: "Stat",
+    schedaReliquia: (_quante: number) => "Holy Relic",
+    schedaCostumi: "Kostum",
+    schedaAssociazioni: "Associate",
+    schedaInfo: "Info",
+    valutazione: "Penilaian",
+    schedaValutazioni: (n: number) => (n > 0 ? `Penilaian (${n})` : "Penilaian"),
+  },
+  th: {
+    eroeNonTrovato: "ไม่พบฮีโร่",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · ฮีโร่ ${gioco}`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe} ฮีโร่ ${rarita} ธาตุ${attributo} ใน ${gioco}`,
+    eroi: "ฮีโร่",
+    altCard: (eroe: string) => `การ์ดของ ${eroe}`,
+    altriEroi: "ฮีโร่อื่นๆ",
+    precedente: "ฮีโร่ก่อนหน้า",
+    successivo: "ฮีโร่ถัดไป",
+    versioneGruppo: "เวอร์ชันฮีโร่",
+    versioneTitolo: {
+      ur: "เวอร์ชัน UR: สกิลและคัตอินก่อนวิวัฒนาการ LR",
+      lr: "เวอร์ชัน LR: สกิลและคัตอินหลังวิวัฒนาการ",
+    },
+    versioneUrNota:
+      "เวอร์ชัน UR ก่อนวิวัฒนาการ LR: การ์ด ความสามารถเฉพาะ และคัตอินของสกิน UR ส่วนค่าสถานะ คอสตูม และโฮลีเรลิกยังเป็นของเวอร์ชัน LR",
+    nelGioco: "ในเกม:",
+    attributo: "ธาตุ",
+    raritaCampo: "ความหายาก",
+    razza: "เผ่าพันธุ์",
+    razzaAggiuntiva: {
+      always: "เผ่าพันธุ์เพิ่มเติม",
+      unique: "เผ่าพันธุ์เพิ่มเติม จากความสามารถเฉพาะ",
+      relic: "เผ่าพันธุ์เพิ่มเติม เมื่อมีโฮลีเรลิก",
+      uniqueCondition: "เผ่าพันธุ์เพิ่มเติม จากความสามารถเฉพาะเมื่อเข้าเงื่อนไข",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "คุณลักษณะ",
+    personaggio: "ตัวละคร",
+    compleanno: "วันเกิด",
+    compleannoSconosciuto: "ไม่ทราบ",
+    compleannoApri: (data: string) => `${data} ในหน้าวันเกิด`,
+    festaInTaverna: "ฉลองที่โรงเตี๊ยม: ของขวัญที่ชอบที่สุดให้แต้มความชอบพอ ×10",
+    versioniPersonaggio: (personaggio: string) => `ทุกเวอร์ชันของ ${personaggio} ในตารางฮีโร่`,
+    uscitaGlobale: "เปิดตัวโกลบอล",
+    giapponeCorea: "ญี่ปุ่นและเกาหลี",
+    evoluzioneLr: "วิวัฒนาการ LR",
+    nelleUscite: "ในหน้าการเปิดตัว",
+    dalloStendardo: "วันที่ของแบนเนอร์เปิดตัวในเกม: ตารางการเปิดตัวยังไม่มีแถวของฮีโร่นี้",
+    dallaPatch: "วันที่ของแพตช์ที่นำฮีโร่นี้เข้าเกม: ตารางการเปิดตัวยังไม่มีแถวของฮีโร่นี้",
+    lrDallaPatch:
+      "วิวัฒนาการ LR ใช้วันที่ของแพตช์ที่นำสกิน LR เข้าเกม: ตารางการเปิดตัวยังไม่ได้ระบุไว้",
+    lrDalleNote: (versione: string) =>
+      `วิวัฒนาการ LR ใช้วันที่ของประกาศอย่างเป็นทางการของอัปเดต ${versione} ที่นำเข้ามา: ตารางการเปิดตัวไม่ได้ระบุไว้`,
+    dateTitolo: "วันที่",
+    festival: "เทศกาล",
+    altIllustrazione: (eroe: string) => `ภาพประกอบของ ${eroe}`,
+    descrizione: "คำอธิบาย",
+    senzaDescrizione:
+      "ไคลเอนต์ไม่มีคำอธิบายของฮีโร่นี้ เหลือเพียงชื่อ ความหายาก และธาตุ",
+    identificativo: "ID",
+    spiegaId: "คือ id ในเกม ใช้ตั้งชื่อไฟล์การ์ดและรายการข้อความของการ์ดด้วย",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `เวอร์ชันอื่นของ ${personaggio} · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `ข้อความและรูปภาพมาจากไคลเอนต์ของ ${gioco} และเป็นลิขสิทธิ์ของ ${editore}`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `เริ่มที่ ${da} ${puoArrivare ? "ไปได้ถึง" : "ไปถึง"} ${a}`,
+    statisticheTitolo: "เครื่องคำนวณค่าสถานะ",
+    statisticheFonte:
+      "เริ่มจากทุกอย่างสูงสุด พร้อมคอสตูมที่ดีที่สุด 5 ชุดของแต่ละประเภทและอุปกรณ์ HP/พลังป้องกัน ปลุกพลังที่แท้จริงจะเพิ่มต้านทานความเสียหายและเพิ่มความเสียหาย ดูได้เมื่อแสดงค่าสถานะทั้งหมด",
+    statisticheFonteMassimo:
+      "คำนวณจากตารางในไคลเอนต์: เลเวลสูงสุด ปลุกพลัง ซูเปอร์ปลุกพลัง โฮลีเรลิก และคอสตูมที่ดีที่สุด 5 ชุดของแต่ละประเภท",
+    schede: "ส่วนต่างๆ ของหน้าฮีโร่",
+    schedaAbilita: "สกิล",
+    schedaStatistiche: "ค่าสถานะ",
+    schedaReliquia: (_quante: number) => "โฮลีเรลิก",
+    schedaCostumi: "คอสตูม",
+    schedaAssociazioni: "ผู้ร่วมทาง",
+    schedaInfo: "ข้อมูล",
+    valutazione: "คะแนน",
+    schedaValutazioni: (n: number) => (n > 0 ? `คะแนน (${n})` : "คะแนน"),
+  },
+  "zh-CN": {
+    eroeNonTrovato: "找不到英雄",
+    titoloPagina: (eroe: string, gioco: string) => `${eroe} · ${gioco}英雄`,
+    descrizionePagina: (eroe: string, rarita: string, attributo: string, gioco: string) =>
+      `${eroe}：${gioco}中的${attributo}属性 ${rarita} 英雄。`,
+    eroi: "英雄",
+    altCard: (eroe: string) => `${eroe}的卡片`,
+    altriEroi: "其他英雄",
+    precedente: "上一位英雄",
+    successivo: "下一位英雄",
+    versioneGruppo: "英雄版本",
+    versioneTitolo: {
+      ur: "UR 版本：LR 进化前的技能与特写演出",
+      lr: "LR 版本：LR 进化后的技能与特写演出",
+    },
+    versioneUrNota:
+      "LR 进化前的 UR 版本：UR 造型的技能卡、专属能力与特写演出。数值、服装与圣遗物仍沿用 LR 版本。",
+    nelGioco: "游戏内：",
+    attributo: "属性",
+    raritaCampo: "稀有度",
+    razza: "种族",
+    razzaAggiuntiva: {
+      always: "追加种族",
+      unique: "追加种族，来自专属能力",
+      relic: "追加种族，装备圣遗物时",
+      uniqueCondition: "追加种族，专属能力满足条件时",
+    } satisfies Record<HeroExtraRace["when"], string>,
+    caratteristiche: "特征",
+    personaggio: "角色",
+    compleanno: "生日",
+    compleannoSconosciuto: "未知",
+    compleannoApri: (data: string) => `生日页面中的${data}`,
+    festaInTaverna: "在酒馆庆祝：最喜欢的礼物可获得×10好感度",
+    versioniPersonaggio: (personaggio: string) => `在英雄列表中查看${personaggio}的所有版本`,
+    uscitaGlobale: "国际服上线",
+    giapponeCorea: "日本与韩国",
+    evoluzioneLr: "LR 进化",
+    nelleUscite: "在上线日程中查看",
+    dalloStendardo: "游戏内首次登场卡池的日期：上线表格尚未收录此行",
+    dallaPatch: "将此英雄加入游戏的版本更新日期：上线表格尚未收录此行",
+    lrDallaPatch:
+      "LR 进化采用将 LR 造型加入游戏的版本更新日期：上线表格尚未收录",
+    lrDalleNote: (versione: string) =>
+      `LR 进化采用推出它的 ${versione} 版本更新官方公告日期：上线表格未收录`,
+    dateTitolo: "日期",
+    festival: "庆典",
+    altIllustrazione: (eroe: string) => `${eroe}的立绘`,
+    descrizione: "介绍",
+    senzaDescrizione:
+      "客户端中没有此英雄的介绍。仅显示名称、稀有度与属性。",
+    identificativo: "ID",
+    spiegaId: "游戏内的 ID，也用于命名卡片文件及其文本条目。",
+    altreVersioni: (personaggio: string, quante: number) =>
+      `${personaggio}的其他版本 · ${quante}`,
+    crediti: (gioco: string, editore: string) =>
+      `文字与图片取自${gioco}客户端，版权归${editore}所有。`,
+    percorsoRarita: (da: string, a: string, puoArrivare: boolean) =>
+      `以 ${da} 登场，${puoArrivare ? "可进化至" : "进化至"} ${a}`,
+    statisticheTitolo: "数值计算器",
+    statisticheFonte:
+      "从全部满级开始，搭配各类型最佳的五件服装与生命值/防御力装备。真觉醒会增加伤害抗性与伤害增幅，展开全部数值即可看到。",
+    statisticheFonteMassimo:
+      "根据客户端数据表计算：最高等级、觉醒、超觉醒、圣遗物与各类型最佳的五件服装。",
+    schede: "英雄页面分栏",
+    schedaAbilita: "技能",
+    schedaStatistiche: "数值",
+    schedaReliquia: (_quante: number) => "圣遗物",
+    schedaCostumi: "服装",
+    schedaAssociazioni: "同伴",
+    schedaInfo: "信息",
+    valutazione: "评分",
+    schedaValutazioni: (n: number) => (n > 0 ? `评分（${n}）` : "评分"),
   },
 });
 
@@ -1355,7 +2158,10 @@ function AffinityTag({
  *
  * La colonna con l'equipaggiamento era stata tolta il 15/09: allora era lo stesso
  * pacchetto per tutti gli eroi (quello di 7dshub), e non diceva niente dell'eroe.
- * Ora l'equipaggiamento si sceglie, e PS/Difesa al massimo ridà quel numero.
+ * Ora l'equipaggiamento si sceglie. Quel numero (`maxGeared`) non e' il PS/Difesa
+ * al massimo, come diceva questo commento fino al 06/12: e' il massimo piu' la
+ * sola principale dei pezzi, prima delle percentuali, che 7dshub teneva a parte
+ * (`atkIncPer`...); moltiplicato per quelle ridà il PS/Difesa del calcolatore.
  *
  * Stava in fondo alla pagina, dopo reliquia e altre versioni: sul telefono a
  * 5.000px dall'alto. Dal 26/09 e' la seconda scheda, subito dopo le abilita',
@@ -1426,7 +2232,7 @@ function MaxTable({ max, locale }: { max: Readonly<Record<string, number>>; loca
       <tbody>
         {STAT_ROWS.filter((row) => !row.extra && max[row.key] !== undefined).map((row) => (
           <tr key={row.key} className="border-b border-rule/60">
-            <td className="py-1.5 pr-3 text-ink-2">{row.label[locale]}</td>
+            <td className="py-1.5 pr-3 text-ink-2">{perLingua(row.label, locale)}</td>
             <td className={cx(numeric, "py-1.5 text-right font-medium")}>
               {formatStat(max[row.key]!, locale)}
               {row.percent ? "%" : ""}

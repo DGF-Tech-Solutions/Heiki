@@ -1,5 +1,35 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { cookies } from "next/headers";
-import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./locale";
+import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, registraTestiDelGioco, type ExtraLocale, type Locale } from "./locale";
+
+const caricate = new Set<Locale>();
+
+/**
+ * Il client globale non ha il cinese semplificato (06/12: nessuna cartella `zhsl`
+ * fra le lingue scaricate). Per i dati del gioco chi legge in semplificato vede il
+ * tradizionale, che legge molto meglio dell'inglese; i testi del sito restano suoi.
+ */
+const SOSTITUTI: Partial<Record<Locale, Locale>> = { "zh-CN": "zh-TW" };
+
+/**
+ * I testi del client nella lingua scelta (nomi, carte, passive...), letti una volta
+ * sola per processo da src/lib/games/grand-cross/lingue/<lingua>.json, che scrive
+ * scripts/import-game-languages.mts. Se il file non c'e' si resta sull'inglese.
+ */
+function caricaTestiDelGioco(locale: Locale): void {
+  if (locale === "it" || locale === "en" || caricate.has(locale)) return;
+  caricate.add(locale);
+  const cartella = path.join(process.cwd(), "src/lib/games/grand-cross/lingue");
+  const sostituto = SOSTITUTI[locale];
+  const file = [locale, ...(sostituto ? [sostituto] : [])].map((l) => path.join(cartella, `${l}.json`)).find((f) => existsSync(f));
+  if (!file) return;
+  try {
+    registraTestiDelGioco(locale as ExtraLocale, JSON.parse(readFileSync(file, "utf8")) as Record<string, string>);
+  } catch {
+    // un file rotto lascia l'inglese, non la pagina rotta
+  }
+}
 
 /**
  * La lingua di chi legge, dal cookie: per pagine, layout, metadati e azioni.
@@ -10,5 +40,7 @@ import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, type Locale } from "./locale";
  */
 export async function getLocale(): Promise<Locale> {
   const valore = (await cookies()).get(LOCALE_COOKIE)?.value;
-  return isLocale(valore) ? valore : DEFAULT_LOCALE;
+  const locale = isLocale(valore) ? valore : DEFAULT_LOCALE;
+  caricaTestiDelGioco(locale);
+  return locale;
 }
