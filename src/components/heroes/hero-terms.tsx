@@ -572,7 +572,9 @@ export function termResolver(index: HeroTermsIndex | undefined): {
     if (!targets) return undefined;
     const asIds = targets.map((target) => (target ? targetId(target) : null));
     if (shown === en) return asIds;
-    const link = index?.italian[`${enKey}:${textKey(shown)}`];
+    const pairKey = `${enKey}:${textKey(shown)}`;
+    // l'italiano, o dal 07/12 le altre lingue del client: il testo tradotto li distingue
+    const link = index?.italian[pairKey] ?? index?.others[pairKey];
     // il conteggio deve tornare: un testo mostrato diverso da quello importato
     // (una patch a meta') non si lega a caso
     if (!link || link.length !== termWords(shown).length) return undefined;
@@ -830,7 +832,10 @@ export function HeroTermPopovers({
       if (!group) continue;
       const rule = label(group.definition);
       out.push({
-        title: group.enemies ? t.nemici : t.alleati,
+        // la parola del gioco nella lingua, se l'import l'ha trovata; se no il testo del sito
+        title:
+          (locale === "it" || locale === "en" ? null : index.applicable[group.enemies ? "enemies" : "allies"][locale]) ??
+          (group.enemies ? t.nemici : t.alleati),
         note: null,
         subtitle: rule ? t.valePer(rule) : null,
         inferred: false,

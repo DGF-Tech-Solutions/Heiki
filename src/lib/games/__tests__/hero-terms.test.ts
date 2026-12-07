@@ -9,6 +9,8 @@
  * vedrebbe subito se fosse sbagliato.
  */
 
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { grandCrossModule } from "../grand-cross";
 import { groupTerms, parseHeroText, termWords } from "../hero-markup";
@@ -258,5 +260,47 @@ describe("i dati di Grand Cross", () => {
     const group = terms.groups.find((g) => g.definition.en === "Goddesses, Megumin, Darkness");
     expect(group?.characters).toEqual(["Darkness", "Megumin"]);
     expect(group?.races).toEqual([5]);
+  });
+});
+
+describe("le parole blu nelle altre lingue (07/12)", () => {
+  /** Il dizionario di una lingua, come lo legge il server: il testo mostrato e' la sua voce. */
+  const dictionary = (locale: string): Record<string, string> =>
+    JSON.parse(readFileSync(resolve(process.cwd(), `src/lib/games/grand-cross/lingue/${locale}.json`), "utf8")) as Record<string, string>;
+
+  it.each(["ja", "fr", "ko"])("%s: un legame per parola blu del testo tradotto, verso parole inglesi dello stesso testo", (locale) => {
+    const dict = dictionary(locale);
+    let checked = 0;
+    for (const hero of Object.values(abilities)) {
+      for (const rank of hero.cards.flatMap((card) => card.ranks)) {
+        const shown = dict[rank.text];
+        if (!shown) continue;
+        const link = terms.others[`${textKey(rank.text)}:${textKey(shown)}`];
+        if (!link) continue;
+        expect(link).toHaveLength(termWords(shown).length);
+        const n = termWords(rank.text).length;
+        for (const j of link) expect(j >= -1 && j < n).toBe(true);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(1000);
+  });
+
+  it("ja: Escanor Cavaliere Sacro, «特定の味方» apre gli alleati applicabili, «人間族、〈七つの大罪〉»", () => {
+    const passive = abilities["1475002"]!.passive!.text!;
+    const shown = dictionary("ja")[passive]!;
+    const targets = terms.texts[textKey(passive)]!;
+    const link = terms.others[`${textKey(passive)}:${textKey(shown)}`]!;
+    const words = termWords(shown);
+    const i = words.findIndex((word) => word.includes("特定の味方"));
+    expect(i).toBeGreaterThanOrEqual(0);
+    const target = targets[link[i]!]!;
+    const group = terms.groups[parseTarget(target).groups[0]!]!;
+    expect(group.definition.ja).toBe("人間族、〈七つの大罪〉");
+  });
+
+  it("i concetti hanno il nome delle note nella lingua: Evasion, 回避", () => {
+    expect(terms.concepts.evasion?.label.ja).toBe("回避");
+    expect(terms.concepts.evasion?.label.fr).toBe("Évitement");
   });
 });

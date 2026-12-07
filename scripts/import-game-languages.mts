@@ -42,6 +42,8 @@
  * sua voce, `chiaveEroe(id, campo)`, che heroName e heroEpithet leggono per prima.
  *
  * Gira in fondo a `npm run eroi:import`: legge i dati generati dagli altri import.
+ * Dopo di lui gira ancora import-hero-terms.mts, che lega le parole blu dei testi
+ * tradotti a quelle inglesi usando questi dizionari (07/12).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";

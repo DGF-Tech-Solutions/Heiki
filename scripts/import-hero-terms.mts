@@ -2,7 +2,8 @@
  * Importazione delle parole blu di Grand Cross: cosa c'e' dietro ogni parola blu
  * della scheda eroe, e quali eroi hanno la stessa cosa.
  *
- *   npm run parole:import    (lo lancia anche npm run eroi:import, dopo gli eroi)
+ *   npm run parole:import    (lo lancia anche npm run eroi:import, dopo gli eroi,
+ *                             e di nuovo in fondo, dopo i dizionari delle lingue)
  *
  * Legge dalla pipeline di estrazione (fuori dal repo, dentro _7dsgc):
  *
@@ -36,10 +37,10 @@ import { HERO_CONTEXT } from "../src/lib/games/grand-cross/hero-context.generate
 import { HERO_RELICS } from "../src/lib/games/grand-cross/hero-relics.generated";
 import { HERO_SPECIALS } from "../src/lib/games/grand-cross/hero-specials.generated";
 import { HEROES } from "../src/lib/games/grand-cross/heroes.generated";
-import { splitHeroNotes, termWords } from "../src/lib/games/hero-markup";
+import { heroNotes, splitHeroNotes, termWords } from "../src/lib/games/hero-markup";
 import { textKey } from "../src/lib/games/hero-terms";
-import type { HeroTermConcept, HeroTermGroup, HeroTermPlace } from "../src/lib/games/hero-terms-types";
-import type { HeroLabel } from "../src/lib/games/types";
+import type { HeroTermConcept, HeroTermGroup, HeroTermLabel, HeroTermPlace } from "../src/lib/games/hero-terms-types";
+import { LOCALES, type ExtraLocale } from "../src/lib/i18n/locale";
 
 const SOURCE = process.env.GC_ASSETS ?? "C:/Users/franc/Desktop/All/Ougi/Video/GC/_7dsgc";
 const ROOT = process.cwd();
@@ -132,7 +133,8 @@ for (const hero of HEROES) {
 
 /* ------------------------------------------------- le note, per l'italiano -- */
 
-const NOTE_HEAD = /^[※*]\s*([^:]{1,60}?)\s*:\s*(.+)$/;
+// anche i due punti larghi delle lingue asiatiche, «※特定の味方：...» (07/12)
+const NOTE_HEAD = /^[※*]\s*([^:：]{1,60}?)\s*[:：]\s*(.+)$/;
 const plain = (line: readonly { text: string }[]) =>
   line
     .map((segment) => segment.text)
@@ -430,6 +432,48 @@ function namesTarget(word: string, target: string | null | undefined): boolean {
   });
 }
 
+/**
+ * A quale parola inglese va ogni parola blu del testo tradotto (-1: nessuna): prima
+ * quelle con una prova (una prova sola prima, poi le altre, alla parola piu' vicina
+ * di posto), poi, a parita' di numero, la posizione per quelle che non hanno prove
+ * e verso cui nessuno ne ha. La usano l'italiano e, dal 07/12, le altre lingue.
+ */
+function assign(
+  enWords: readonly string[],
+  trWords: readonly string[],
+  targets: readonly (string | null)[],
+  proof: (i: number, j: number) => boolean,
+): { link: number[]; byProof: number; byPosition: number } {
+  const candidates = trWords.map((_, i) => enWords.map((_, j) => j).filter((j) => targets[j] && proof(i, j)));
+  const proofTo = new Set(candidates.flat());
+  const link = trWords.map(() => -1);
+  const used = new Set<number>();
+  let byProof = 0;
+  let byPosition = 0;
+  // prima le parole con una prova sola, poi le altre, la piu' vicina di posto
+  const order = trWords.map((_, i) => i).sort((a, b) => candidates[a]!.length - candidates[b]!.length || a - b);
+  for (const i of order) {
+    const free = candidates[i]!.filter((j) => !used.has(j));
+    if (free.length === 0) continue;
+    const here = trWords.length > 1 ? i / (trWords.length - 1) : 0;
+    const there = (j: number) => (enWords.length > 1 ? j / (enWords.length - 1) : 0);
+    const j = free.sort((a, b) => Math.abs(there(a) - here) - Math.abs(there(b) - here) || a - b)[0]!;
+    link[i] = j;
+    used.add(j);
+    byProof++;
+  }
+  if (trWords.length === enWords.length) {
+    trWords.forEach((_, i) => {
+      if (link[i] !== -1 || used.has(i) || !targets[i]) return;
+      if (candidates[i]!.length > 0 || proofTo.has(i)) return;
+      link[i] = i;
+      used.add(i);
+      byPosition++;
+    });
+  }
+  return { link, byProof, byPosition };
+}
+
 // per ogni testo italiano, a quale parola inglese va ogni sua parola blu (-1: nessuna)
 const italian = new Map<string, number[]>();
 let italianWords = 0;
@@ -451,31 +495,9 @@ for (const [pairKey, pair] of italianPairs) {
     if (note && lower(note) === lower(it)) return true;
     return namesTarget(it, targets[j]);
   };
-  const candidates = itWords.map((_, i) => enWords.map((_, j) => j).filter((j) => targets[j] && proof(i, j)));
-  const proofTo = new Set(candidates.flat());
-  const link = itWords.map(() => -1);
-  const used = new Set<number>();
-  // prima le parole con una prova sola, poi le altre, la piu' vicina di posto
-  const order = itWords.map((_, i) => i).sort((a, b) => candidates[a]!.length - candidates[b]!.length || a - b);
-  for (const i of order) {
-    const free = candidates[i]!.filter((j) => !used.has(j));
-    if (free.length === 0) continue;
-    const here = itWords.length > 1 ? i / (itWords.length - 1) : 0;
-    const there = (j: number) => (enWords.length > 1 ? j / (enWords.length - 1) : 0);
-    const j = free.sort((a, b) => Math.abs(there(a) - here) - Math.abs(there(b) - here) || a - b)[0]!;
-    link[i] = j;
-    used.add(j);
-    italianByProof++;
-  }
-  if (itWords.length === enWords.length) {
-    itWords.forEach((_, i) => {
-      if (link[i] !== -1 || used.has(i) || !targets[i]) return;
-      if (candidates[i]!.length > 0 || proofTo.has(i)) return;
-      link[i] = i;
-      used.add(i);
-      italianByPosition++;
-    });
-  }
+  const { link, byProof, byPosition } = assign(enWords, itWords, targets, proof);
+  italianByProof += byProof;
+  italianByPosition += byPosition;
   if (itWords.length === enWords.length && link.some((j, i) => targets[i] !== (j >= 0 ? targets[j] : null))) italianChanged++;
   if (link.some((j) => j >= 0)) {
     italianAligned++;
@@ -504,6 +526,189 @@ for (const [pairKey, pair] of italianPairs) {
     const i = before[0] + (j - before[1]);
     if (i >= 0 && i < itWords.length && link[i] === -1) bump(itWordNear, target.slice(2), normalize(itWords[i]!));
   });
+}
+
+/* ---------------------------------------- le parole blu delle altre lingue -- */
+
+/*
+ * Dal 07/12 le tendine si aprono anche nelle lingue nuove. Il testo mostrato e' la
+ * voce del dizionario della lingua (src/lib/games/grand-cross/lingue/<lingua>.json,
+ * scritto da import-game-languages.mts, che gira DOPO questo import: per questo
+ * `npm run eroi:import` rifa' questo import in fondo). Le parole blu tradotte si
+ * legano a quelle inglesi con le stesse prove dell'italiano: la stessa parola, la
+ * traduzione che torna negli altri testi, il nome della nota appaiata, il nome del
+ * bersaglio nella lingua (per un concetto il nome della sua nota in quella lingua,
+ * se no la voce del dizionario; per razze e caratteristiche la voce del
+ * dizionario; per gli «applicabili» il nome della loro nota). Le scritture senza
+ * spazi fra le parole (cinese, giapponese, thailandese, e il coreano con le
+ * particelle attaccate) cercano il nome dentro la parola.
+ *
+ * Dalle stesse note appaiate vengono, nella lingua, il nome e la definizione dei
+ * concetti e la frase dei gruppi «applicabili» («※特定の味方：人間族、〈七つの大罪〉»):
+ * prima la tendina in giapponese diceva «対象：Humans and [The Seven Deadly Sins]».
+ */
+const DIZIONARI = resolve(ROOT, "src/lib/games/grand-cross/lingue");
+const OTHER_LOCALES = LOCALES.filter((locale): locale is ExtraLocale => locale !== "it" && locale !== "en");
+
+/** Lettere e cifre di ogni scrittura, minuscole e senza accenti. */
+const looseAny = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+const NO_SPACES = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Hangul}]/u;
+/** Come `sayed`, per ogni scrittura: senza spazi il nome si cerca dentro la parola (e la parola nel nome). */
+function sayedIn(word: string, name: string | null | undefined): boolean {
+  if (!name) return false;
+  const w = looseAny(word);
+  const n = looseAny(name);
+  if (!w || !n) return false;
+  if (` ${w} `.includes(` ${n} `) || ` ${n} `.includes(` ${w} `)) return true;
+  if (NO_SPACES.test(n) && n.length >= 2 && (w.includes(n) || (w.length >= 2 && n.includes(w)))) return true;
+  const stems = (s: string) => s.split(" ").filter((t) => t.length >= 5).map((t) => t.slice(0, 4));
+  const ns = stems(n);
+  return ns.length > 0 && ns.every((stem) => stems(w).includes(stem));
+}
+
+/** Scritture e segni che vanno attaccati quando una riga continua: niente spazio a capo. */
+const TIGHT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}　-〿＀-￯]/u;
+/**
+ * Le note di un testo per le altre lingue, con le righe che le continuano: il client
+ * giapponese e thailandese va a capo ogni venti caratteri anche dentro una nota, e
+ * `noteHeads` (che per l'italiano prende la riga del nome) ne darebbe solo un pezzo
+ * («自分を除く他の味方が存在している場合、»). Le righe si riattaccano senza spazio
+ * fra caratteri cinesi, giapponesi e thailandesi.
+ */
+function notesOf(text: string): { name: string; definition: string }[] {
+  return heroNotes(text).map((note) => ({
+    name: normalize(note.name),
+    definition: note.lines
+      .map(plain)
+      .reduce((out, line) => (!out ? line : !line ? out : out + (TIGHT.test(out.at(-1)!) || TIGHT.test(line[0]!) ? "" : " ") + line), ""),
+  }));
+}
+
+const others = new Map<string, number[]>();
+// lingua -> nome inglese di una nota (minuscolo) -> nome e definizione nella lingua, per voto
+const noteNameIn = new Map<ExtraLocale, Map<string, Map<string, number>>>();
+const noteDefinitionIn = new Map<ExtraLocale, Map<string, Map<string, number>>>();
+// lingua -> gruppo «applicabili» -> la sua frase nella lingua, per voto
+const groupDefinitionIn = new Map<ExtraLocale, Map<string, Map<string, number>>>();
+const otherReport: string[] = [];
+
+for (const locale of OTHER_LOCALES) {
+  const file = resolve(DIZIONARI, `${locale}.json`);
+  if (!existsSync(file)) continue;
+  const dictionary = JSON.parse(readFileSync(file, "utf8")) as Record<string, string>;
+  const names = new Map<string, Map<string, number>>();
+  const definitions = new Map<string, Map<string, number>>();
+  const groupDefinitions = new Map<string, Map<string, number>>();
+  noteNameIn.set(locale, names);
+  noteDefinitionIn.set(locale, definitions);
+  groupDefinitionIn.set(locale, groupDefinitions);
+
+  const pairs = new Map<string, { enKey: string; enWords: string[]; trWords: string[] }>();
+  for (const text of pageTexts) {
+    const shown = dictionary[text.en];
+    if (!shown || shown === text.en) continue;
+    const enKey = textKey(text.en);
+    const pairKey = `${enKey}:${textKey(shown)}`;
+    if (pairs.has(pairKey)) continue;
+    pairs.set(pairKey, { enKey, enWords: termWords(text.en), trWords: termWords(shown) });
+    // le note, appaiate per posizione come per l'italiano
+    const enNotes = notesOf(text.en);
+    const trNotes = notesOf(shown);
+    if (enNotes.length === 0 || enNotes.length !== trNotes.length) continue;
+    enNotes.forEach((note, index) => {
+      bump(names, note.name.toLowerCase(), trNotes[index]!.name);
+      bump(definitions, note.name.toLowerCase(), trNotes[index]!.definition);
+    });
+    for (const target of texts.get(enKey) ?? []) {
+      for (const part of target?.split("|") ?? []) {
+        if (!part.startsWith("g:")) continue;
+        const group = groups[Number(part.slice(2))];
+        const index = enNotes.findIndex((note) => /applicable/i.test(note.name) && /enem/i.test(note.name) === group?.enemies);
+        if (index >= 0) bump(groupDefinitions, part.slice(2), trNotes[index]!.definition);
+      }
+    }
+  }
+
+  // le traduzioni del gioco, per voto, come per l'italiano
+  const votes = new Map<string, Map<string, number>>();
+  const seen = new Set<string>();
+  for (const pair of pairs.values()) {
+    if (pair.enWords.length === 0 || pair.enWords.length !== pair.trWords.length) continue;
+    const signature = `${pair.enWords.join("|")}\u0000${pair.trWords.join("|")}`.replace(/\d+/g, "#");
+    if (seen.has(signature)) continue;
+    seen.add(signature);
+    pair.enWords.forEach((en, index) => bump(votes, lower(en), lower(pair.trWords[index]!)));
+  }
+  const translatesIn = (en: string, tr: string): boolean => {
+    const counts = votes.get(lower(en));
+    const count = counts?.get(lower(tr)) ?? 0;
+    if (count < 2) return false;
+    const total = [...counts!.values()].reduce((sum, n) => sum + n, 0);
+    return count * 3 >= total;
+  };
+
+  const conceptName = (concept: string) => {
+    const en = source.concetti[concept]?.etichetta.en;
+    return en ? (mostCommon(names.get(en.toLowerCase())) ?? dictionary[en] ?? null) : null;
+  };
+  const codeName = (label: { en: string | null } | undefined) => (label?.en ? (dictionary[label.en] ?? null) : null);
+  const applicableNames = [...names].filter(([name]) => /applicable/.test(name)).map(([, counts]) => mostCommon(counts));
+  const namesTargetIn = (word: string, target: string | null | undefined): boolean =>
+    !!target &&
+    target.split("|").some((part) => {
+      const value = part.slice(2);
+      if (part.startsWith("c:")) return sayedIn(word, conceptName(value));
+      if (part.startsWith("r:")) return sayedIn(word, codeName(HERO_CONTEXT.codes.race[value]));
+      if (part.startsWith("f:")) return sayedIn(word, codeName(HERO_CONTEXT.codes.faction[value]));
+      if (part.startsWith("g:")) return applicableNames.some((name) => sayedIn(word, name));
+      return false;
+    });
+
+  let linkedTexts = 0;
+  let total = 0;
+  let byProofAll = 0;
+  let byPositionAll = 0;
+  for (const [pairKey, pair] of pairs) {
+    const targets = texts.get(pair.enKey);
+    if (!targets?.some((target) => target !== null)) continue;
+    const { enWords, trWords } = pair;
+    total += trWords.length;
+    const proof = (i: number, j: number) => {
+      const tr = trWords[i]!;
+      const en = enWords[j]!;
+      if (lower(tr) === lower(en)) return true;
+      if (translatesIn(en, tr)) return true;
+      const note = mostCommon(names.get(lower(en)));
+      if (note && lower(note) === lower(tr)) return true;
+      return namesTargetIn(tr, targets[j]);
+    };
+    const { link, byProof, byPosition } = assign(enWords, trWords, targets, proof);
+    byProofAll += byProof;
+    byPositionAll += byPosition;
+    if (link.some((j) => j >= 0)) {
+      others.set(pairKey, link);
+      linkedTexts++;
+    }
+  }
+  otherReport.push(
+    `${locale}: ${linkedTexts} testi su ${pairs.size}; parole ${total}: con una prova ${byProofAll}, per posizione ${byPositionAll}, senza legame ${total - byProofAll - byPositionAll}`,
+  );
+}
+
+/** Il nome o la frase in ogni lingua che le note dicono, da aggiungere a un'etichetta it/en. */
+function inOtherLanguages(votesOf: (locale: ExtraLocale) => Map<string, number> | undefined): { [L in ExtraLocale]?: string } {
+  const out: { [L in ExtraLocale]?: string } = {};
+  for (const locale of OTHER_LOCALES) {
+    const value = mostCommon(votesOf(locale));
+    if (value) out[locale] = value;
+  }
+  return out;
 }
 
 /* -------------------------------------------- quali parole si aprono davvero -- */
@@ -618,13 +823,22 @@ for (const key of [...cited].sort()) {
     labelIt = word ? word.charAt(0).toUpperCase() + word.slice(1) : null;
     if (labelIt) italianFromWords++;
   }
-  const label: HeroLabel = { it: labelIt, en: src.etichetta.en };
+  // nelle altre lingue il nome della nota in quella lingua; senza, la pagina usa il dizionario
+  const label: HeroTermLabel = {
+    it: labelIt,
+    en: src.etichetta.en,
+    ...(src.etichetta.en ? inOtherLanguages((locale) => noteNameIn.get(locale)?.get(en)) : {}),
+  };
   // Gli «applicabili» una definizione generale non ce l'hanno: e' la regola
   // della nota di ogni eroe, e sta nel suo gruppo. Dalle note ne usciva una a
   // caso («Umani, Fate e [...]»).
-  const definition: HeroLabel = APPLICABLE.test(key)
+  const definition: HeroTermLabel = APPLICABLE.test(key)
     ? { it: null, en: null }
-    : { it: src.definizione.it ?? mostCommon(itNoteDefinition.get(en)), en: src.definizione.en };
+    : {
+        it: src.definizione.it ?? mostCommon(itNoteDefinition.get(en)),
+        en: src.definizione.en,
+        ...(src.definizione.en ? inOtherLanguages((locale) => noteDefinitionIn.get(locale)?.get(en)) : {}),
+      };
   concepts[key] = { label, definition, certainty: src.certezza };
 }
 
@@ -651,7 +865,10 @@ const lines = [
   `};`,
   ``,
   `const GROUPS: readonly HeroTermGroup[] = [`,
-  ...groups.map((group) => `  ${json(group)},`),
+  ...groups.map((group, n) => {
+    const translated = inOtherLanguages((locale) => groupDefinitionIn.get(locale)?.get(String(n)));
+    return `  ${json({ ...group, definition: { ...group.definition, ...translated } })},`;
+  }),
   `];`,
   ``,
   `const TEXTS: Readonly<Record<string, readonly (string | null)[]>> = {`,
@@ -665,11 +882,28 @@ const lines = [
   ...[...italian].sort((a, b) => a[0].localeCompare(b[0])).map(([key, link]) => `  ${json(key)}: ${json(link)},`),
   `};`,
   ``,
+  `// come il gioco chiama gli alleati e i nemici applicabili nelle altre lingue (07/12)`,
+  `const APPLICABLE_NAMES: HeroTermsIndex["applicable"] = ${json({
+    allies: inOtherLanguages((locale) => noteNameIn.get(locale)?.get("applicable allies")),
+    enemies: inOtherLanguages((locale) => noteNameIn.get(locale)?.get("applicable enemies")),
+  })};`,
+  ``,
+  `// le altre lingue (07/12): solo i testi in cui una parola legata si apre davvero`,
+  `const OTHERS: Readonly<Record<string, readonly number[]>> = {`,
+  ...[...others]
+    .filter(([key, link]) => {
+      const targets = clickable.get(key.slice(0, key.indexOf(":")));
+      return link.some((j) => j >= 0 && targets?.[j]);
+    })
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([key, link]) => `  ${json(key)}: ${json(link)},`),
+  `};`,
+  ``,
   `const PLACES: Readonly<Record<string, readonly HeroTermPlace[]>> = {`,
   ...Object.entries(places).map(([key, value]) => `  ${json(key)}: ${json(value)},`),
   `};`,
   ``,
-  `export const HERO_TERMS: HeroTermsIndex = { concepts: CONCEPTS, groups: GROUPS, texts: TEXTS, italian: ITALIAN, places: PLACES };`,
+  `export const HERO_TERMS: HeroTermsIndex = { concepts: CONCEPTS, groups: GROUPS, texts: TEXTS, italian: ITALIAN, others: OTHERS, applicable: APPLICABLE_NAMES, places: PLACES };`,
   ``,
 ];
 writeFileSync(DEST, lines.join("\n"), "utf8");
@@ -681,6 +915,7 @@ console.log(`    parole blu                 ${words}: accostate ${wordsMatched} 
 console.log(`    italiano                   ${italianAligned} testi su ${withItalian} con parole legate; parole ${italianWords}: con una prova ${italianByProof}, per posizione ${italianByPosition}, senza legame ${italianWords - italianByProof - italianByPosition}`);
 console.log(`                               testi in cui il legame per posizione di prima sbagliava almeno una parola: ${italianChanged}`);
 console.log(`    concetti                   ${Object.keys(concepts).length}; nome italiano dalle note ${italianFromNotes}, dalle parole ${italianFromWords}; senza ${Object.values(concepts).filter((c) => !c.label.it).length}`);
+for (const line of otherReport) console.log(`    ${line}`);
 console.log(`    gruppi «applicabili»       ${groups.length}; parole «applicabili» senza nota nel loro testo ${applicableWithoutNote}, prese dagli altri testi dell'eroe ${applicableFromHero}`);
 if (unmatched.size > 0) {
   console.log(`    parole non accostate, le piu' frequenti:`);
