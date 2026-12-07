@@ -35,6 +35,7 @@ import type {
   StoneKind,
 } from "../src/lib/games/account-buff-types";
 import type { HeroLabel } from "../src/lib/games/types";
+import { LOCALES, type ExtraLocale } from "../src/lib/i18n/locale";
 
 const SOURCE = process.env.GC_ASSETS ?? "C:/Users/franc/Desktop/All/Ougi/Video/GC/_7dsgc";
 const GAME = "grand-cross";
@@ -123,6 +124,22 @@ function labelOrNull(value: SrcLabel | null | undefined): HeroLabel | null {
 function required(value: unknown, what: string): HeroLabel {
   const out = labelOrNull(value as SrcLabel | null);
   if (!out) fail(`${what}: nessun testo in nessuna lingua`);
+  return out;
+}
+
+/**
+ * Come required, ma tiene anche le altre lingue del client che la fonte porta: il
+ * nome breve delle costellazioni (07/12). Da solo, «Pride» o «Death» e' anche
+ * un'altra riga del gioco, e il dizionario per testo inglese darebbe quella.
+ */
+function inAllLanguages(value: unknown, what: string): HeroLabel & { [L in ExtraLocale]?: string } {
+  const out: HeroLabel & { [L in ExtraLocale]?: string } = required(value, what);
+  const src = value as Record<string, string | null | undefined>;
+  for (const locale of LOCALES) {
+    if (locale === "it" || locale === "en") continue;
+    const text = clean(src[locale]);
+    if (text) out[locale] = text;
+  }
   return out;
 }
 
@@ -252,7 +269,7 @@ const constellations: Constellation[] = source.costellazioni.map((c) => {
     id: c.id,
     theme: c.tema,
     name: required(c.nome, `costellazione ${c.id}`),
-    shortName: required(c.nome_breve, `nome breve della costellazione ${c.id}`),
+    shortName: inAllLanguages(c.nome_breve, `nome breve della costellazione ${c.id}`),
     symbol: c.simbolo !== null && copied.has(`simboli/${c.simbolo}`),
     after: c.dopo,
     completion: { atk: c.completamento.attacco, def: c.completamento.difesa, hp: c.completamento.ps },

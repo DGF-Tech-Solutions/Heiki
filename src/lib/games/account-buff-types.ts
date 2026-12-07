@@ -17,6 +17,7 @@
  */
 
 import type { HeroLabel } from "./types";
+import type { ExtraLocale } from "@/lib/i18n/locale";
 
 /**
  * Le statistiche del client (StatusData.TYPE) con la chiave che usano gia' le
@@ -95,8 +96,12 @@ export interface Constellation {
   /** 1 i Sette Peccati, 2 i Quattro Cavalieri */
   readonly theme: 1 | 2;
   readonly name: HeroLabel;
-  /** «Lussuria», «Lust»: come la chiama il gioco nel titolo del suo Caos */
-  readonly shortName: HeroLabel;
+  /**
+   * «Lussuria», «Lust»: come la chiama il gioco nel titolo del suo Caos. Anche
+   * nelle altre lingue del client: da solo il nome inglese e' anche un'altra riga
+   * del gioco, e il dizionario per testo inglese darebbe quella («Death», 絶命).
+   */
+  readonly shortName: HeroLabel & { readonly [L in ExtraLocale]?: string };
   /** c'e' il simbolo in buff-account/simboli/<id>.png */
   readonly symbol: boolean;
   /** la costellazione da completare prima */

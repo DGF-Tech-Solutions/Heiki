@@ -83,7 +83,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
   ],
  },
  constellations: [
-  {"id":1,"theme":1,"name":{"it":"Costellazione della Lussuria","en":"Constellation of Lust"},"shortName":{"it":"Lussuria","en":"Lust"},"symbol":true,"after":null,"completion":{"atk":100,"def":60,"hp":0},"growthPoints":2230,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":1,"theme":1,"name":{"it":"Costellazione della Lussuria","en":"Constellation of Lust"},"shortName":{"it":"Lussuria","en":"Lust","fr":"Luxure","de":"Lust","es":"Lujuria","pt":"Luxúria","ru":"Похоть","id":"Lust","th":"ราคะ","ja":"色欲","ko":"색욕","zh-TW":"色慾"},"symbol":true,"after":null,"completion":{"atk":100,"def":60,"hp":0},"growthPoints":2230,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":10000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-163.5,"y":210},
    {"id":10001,"kind":"stone","mother":10000,"stat":"hpRegenPer","value":0.3,"mana":null,"growthPoints":10,"color":"green","x":-170.8,"y":170.1},
    {"id":10002,"kind":"stone","mother":10001,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":10,"color":"red","x":-204.4,"y":206.1},
@@ -173,7 +173,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":11503,"kind":"stone","mother":11502,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":10,"color":"blue","x":-103.4,"y":69.6},
    {"id":11504,"kind":"stone","mother":11503,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":10,"color":"blue","x":-152.5,"y":102.8},
   ]},
-  {"id":2,"theme":1,"name":{"it":"Costellazione dell'Avarizia","en":"Constellation of Greed"},"shortName":{"it":"Avarizia","en":"Greed"},"symbol":true,"after":1,"completion":{"atk":0,"def":120,"hp":700},"growthPoints":3495,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":2,"theme":1,"name":{"it":"Costellazione dell'Avarizia","en":"Constellation of Greed"},"shortName":{"it":"Avarizia","en":"Greed","fr":"Avarice","de":"Gier","es":"Codicia","pt":"Ganância","ru":"Жадность","id":"Greed","th":"ความโลภ","ja":"強欲","ko":"탐욕","zh-TW":"貪心"},"symbol":true,"after":1,"completion":{"atk":0,"def":120,"hp":700},"growthPoints":3495,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":20000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-87.6,"y":297.4},
    {"id":20001,"kind":"stone","mother":20000,"stat":"hpRegenPer","value":0.3,"mana":null,"growthPoints":15,"color":"green","x":-89.2,"y":257},
    {"id":20002,"kind":"stone","mother":20001,"stat":"critPer","value":0.1,"mana":null,"growthPoints":15,"color":"red","x":-47.2,"y":296.1},
@@ -272,7 +272,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":21502,"kind":"stone","mother":21501,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":15,"color":"blue","x":125.6,"y":-214.8},
    {"id":21503,"kind":"stone","mother":21502,"stat":"critDefPer","value":0.2,"mana":null,"growthPoints":15,"color":"blue","x":170.4,"y":-157.9},
   ]},
-  {"id":3,"theme":1,"name":{"it":"Costellazione dell'Invidia","en":"Constellation of Envy"},"shortName":{"it":"Invidia","en":"Envy"},"symbol":true,"after":2,"completion":{"atk":50,"def":0,"hp":1300},"growthPoints":4860,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":3,"theme":1,"name":{"it":"Costellazione dell'Invidia","en":"Constellation of Envy"},"shortName":{"it":"Invidia","en":"Envy","fr":"Envie","de":"Neid","es":"Envidia","pt":"Inveja","ru":"Зависть","id":"Envy","th":"ริษยา","ja":"嫉妬","ko":"질투","zh-TW":"嫉妒"},"symbol":true,"after":2,"completion":{"atk":50,"def":0,"hp":1300},"growthPoints":4860,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":30000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-74.6,"y":274.4},
    {"id":30001,"kind":"stone","mother":30000,"stat":"critDefPer","value":0.2,"mana":null,"growthPoints":20,"color":"blue","x":-101.2,"y":265.2},
    {"id":30002,"kind":"stone","mother":30001,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":20,"color":"blue","x":-65,"y":299.4},
@@ -380,7 +380,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":31509,"kind":"stone","mother":31508,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":20,"color":"blue","x":94.4,"y":-194},
    {"id":31510,"kind":"stone","mother":31509,"stat":"fixedDefPer","value":0.2,"mana":null,"growthPoints":20,"color":"blue","x":96.4,"y":-225.7},
   ]},
-  {"id":4,"theme":1,"name":{"it":"Costellazione dell'Accidia","en":"Constellation of Sloth"},"shortName":{"it":"Accidia","en":"Sloth"},"symbol":true,"after":3,"completion":{"atk":250,"def":300,"hp":4000},"growthPoints":6325,"opensChaosOf":[1],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":4,"theme":1,"name":{"it":"Costellazione dell'Accidia","en":"Constellation of Sloth"},"shortName":{"it":"Accidia","en":"Sloth","fr":"Paresse","de":"Faulheit","es":"Pereza","pt":"Preguiça","ru":"Лень","id":"Sloth","th":"ความเกียจคร้าน","ja":"怠惰","ko":"나태","zh-TW":"怠惰"},"symbol":true,"after":3,"completion":{"atk":250,"def":300,"hp":4000},"growthPoints":6325,"opensChaosOf":[1],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":40000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":199.2,"y":188.1},
    {"id":40001,"kind":"stone","mother":40000,"stat":"fixedDefPer","value":0.2,"mana":null,"growthPoints":25,"color":"blue","x":236.5,"y":179},
    {"id":40002,"kind":"stone","mother":40001,"stat":"hpRecoveryPer","value":0.1,"mana":null,"growthPoints":25,"color":"green","x":196.2,"y":147.2},
@@ -497,7 +497,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":41502,"kind":"stone","mother":41501,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":25,"color":"blue","x":303.7,"y":73.9},
    {"id":41503,"kind":"stone","mother":41502,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":25,"color":"blue","x":258.2,"y":88.6},
   ]},
-  {"id":5,"theme":1,"name":{"it":"Costellazione della Gola","en":"Constellation of Gluttony"},"shortName":{"it":"Gola","en":"Gluttony"},"symbol":true,"after":4,"completion":{"atk":400,"def":480,"hp":6000},"growthPoints":7890,"opensChaosOf":[2],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":5,"theme":1,"name":{"it":"Costellazione della Gola","en":"Constellation of Gluttony"},"shortName":{"it":"Gola","en":"Gluttony","fr":"Gourmandise","de":"Gefräßigkeit","es":"Gula","pt":"Gula","ru":"Обжорство","id":"Gluttony","th":"ความตะกละ","ja":"暴食","ko":"폭식","zh-TW":"暴食"},"symbol":true,"after":4,"completion":{"atk":400,"def":480,"hp":6000},"growthPoints":7890,"opensChaosOf":[2],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":50000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-227.6,"y":232.8},
    {"id":50001,"kind":"stone","mother":50000,"stat":"critAtkPer","value":0.1,"mana":null,"growthPoints":30,"color":"red","x":-258.3,"y":219.9},
    {"id":50002,"kind":"stone","mother":50001,"stat":"critDefPer","value":0.2,"mana":null,"growthPoints":30,"color":"blue","x":-227.3,"y":263.8},
@@ -623,7 +623,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":51509,"kind":"stone","mother":51508,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":30,"color":"blue","x":-234.6,"y":-70.9},
    {"id":51510,"kind":"stone","mother":51509,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":30,"color":"blue","x":-184.3,"y":-41.5},
   ]},
-  {"id":6,"theme":1,"name":{"it":"Costellazione della Superbia","en":"Constellation of Pride"},"shortName":{"it":"Superbia","en":"Pride"},"symbol":true,"after":5,"completion":{"atk":600,"def":650,"hp":8000},"growthPoints":9555,"opensChaosOf":[3],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":6,"theme":1,"name":{"it":"Costellazione della Superbia","en":"Constellation of Pride"},"shortName":{"it":"Superbia","en":"Pride","fr":"Orgueil","de":"Stolz","es":"Orgullo","pt":"Orgulho","ru":"Гордыня","id":"Pride","th":"อัตตา","ja":"傲慢","ko":"교만","zh-TW":"傲慢"},"symbol":true,"after":5,"completion":{"atk":600,"def":650,"hp":8000},"growthPoints":9555,"opensChaosOf":[3],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":60000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-13.9,"y":-78.3},
    {"id":60001,"kind":"stone","mother":60000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":35,"color":"red","x":-14,"y":-108.8},
    {"id":60002,"kind":"stone","mother":60001,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":35,"color":"red","x":16,"y":-68.9},
@@ -758,7 +758,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":61509,"kind":"stone","mother":61508,"stat":"critDefPer","value":0.3,"mana":null,"growthPoints":35,"color":"blue","x":275.7,"y":42.8},
    {"id":61510,"kind":"stone","mother":61509,"stat":"critDefPer","value":0.3,"mana":null,"growthPoints":35,"color":"blue","x":230.7,"y":6.6},
   ]},
-  {"id":7,"theme":1,"name":{"it":"Costellazione dell'Ira","en":"Constellation of Wrath"},"shortName":{"it":"Ira","en":"Wrath"},"symbol":true,"after":6,"completion":{"atk":1000,"def":1100,"hp":10000},"growthPoints":11320,"opensChaosOf":[4],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":7,"theme":1,"name":{"it":"Costellazione dell'Ira","en":"Constellation of Wrath"},"shortName":{"it":"Ira","en":"Wrath","fr":"Colère","de":"Zorn","es":"Ira","pt":"Ira","ru":"Гнев","id":"Wrath","th":"โทสะ","ja":"憤怒","ko":"분노","zh-TW":"憤怒"},"symbol":true,"after":6,"completion":{"atk":1000,"def":1100,"hp":10000},"growthPoints":11320,"opensChaosOf":[4],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":70000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":1,"y":231.3},
    {"id":70001,"kind":"stone","mother":70000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":40,"color":"red","x":35.8,"y":214.3},
    {"id":70002,"kind":"stone","mother":70001,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":40,"color":"red","x":34.9,"y":251.1},
@@ -902,7 +902,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":71508,"kind":"stone","mother":71507,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":40,"color":"blue","x":-120.2,"y":161.2},
    {"id":71509,"kind":"stone","mother":71508,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":40,"color":"blue","x":-95.6,"y":209.4},
   ]},
-  {"id":8,"theme":2,"name":{"it":"Costellazione della Carestia","en":"Constellation of Famine"},"shortName":{"it":"Carestia","en":"Famine"},"symbol":true,"after":7,"completion":{"atk":1200,"def":1300,"hp":12000},"growthPoints":13185,"opensChaosOf":[5],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":8,"theme":2,"name":{"it":"Costellazione della Carestia","en":"Constellation of Famine"},"shortName":{"it":"Carestia","en":"Famine","fr":"Famine","de":"Hunger","es":"Hambre","pt":"Fome","ru":"Голод","id":"Famine","th":"ความอดอยาก","ja":"飢餓","ko":"기아","zh-TW":"飢餓"},"symbol":true,"after":7,"completion":{"atk":1200,"def":1300,"hp":12000},"growthPoints":13185,"opensChaosOf":[5],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":80000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":0,"y":20},
    {"id":80001,"kind":"stone","mother":80000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":45,"color":"red","x":-23,"y":43},
    {"id":80002,"kind":"stone","mother":80001,"stat":"hpRecoveryPer","value":0.1,"mana":null,"growthPoints":45,"color":"green","x":0,"y":-10},
@@ -1055,7 +1055,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":81503,"kind":"stone","mother":80013,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":45,"color":"blue","x":-72.3,"y":148.7},
    {"id":81504,"kind":"stone","mother":81503,"stat":"hpStealPer","value":0.2,"mana":null,"growthPoints":90,"color":"green","x":-57.4,"y":201.4},
   ]},
-  {"id":9,"theme":2,"name":{"it":"Costellazione della Pestilenza","en":"Constellation of Pestilence"},"shortName":{"it":"Pestilenza","en":"Pestilence"},"symbol":true,"after":8,"completion":{"atk":1400,"def":1450,"hp":14000},"growthPoints":15150,"opensChaosOf":[6],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":9,"theme":2,"name":{"it":"Costellazione della Pestilenza","en":"Constellation of Pestilence"},"shortName":{"it":"Pestilenza","en":"Pestilence","fr":"Pestilence","de":"Pestilenz","es":"Pestilencia","pt":"Peste","ru":"Чума","id":"Pestilence","th":"โรคระบาด","ja":"疫病","ko":"역병","zh-TW":"疾病"},"symbol":true,"after":8,"completion":{"atk":1400,"def":1450,"hp":14000},"growthPoints":15150,"opensChaosOf":[6],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":90000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":0,"y":-119.8},
    {"id":90001,"kind":"stone","mother":90000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":50,"color":"red","x":-31.3,"y":-125.5},
    {"id":90002,"kind":"stone","mother":90001,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":50,"color":"blue","x":-8.8,"y":-151},
@@ -1217,7 +1217,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":91518,"kind":"stone","mother":91519,"stat":"critDefPer","value":0.3,"mana":null,"growthPoints":50,"color":"blue","x":-55.4,"y":197.6},
    {"id":91519,"kind":"stone","mother":91408,"stat":"critResPer","value":0.2,"mana":null,"growthPoints":50,"color":"blue","x":-65.6,"y":233.1},
   ]},
-  {"id":10,"theme":2,"name":{"it":"Costellazione della Guerra","en":"Constellation of War"},"shortName":{"it":"Guerra","en":"War"},"symbol":true,"after":9,"completion":{"atk":1600,"def":1550,"hp":16000},"growthPoints":17215,"opensChaosOf":[7],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":10,"theme":2,"name":{"it":"Costellazione della Guerra","en":"Constellation of War"},"shortName":{"it":"Guerra","en":"War","fr":"Guerre","de":"Krieg","es":"Guerra","pt":"Guerra","ru":"Война","id":"War","th":"สงคราม","ja":"戦争","ko":"전쟁","zh-TW":"戰爭"},"symbol":true,"after":9,"completion":{"atk":1600,"def":1550,"hp":16000},"growthPoints":17215,"opensChaosOf":[7],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":100000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":-79.4,"y":28.7},
    {"id":100001,"kind":"stone","mother":100000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":55,"color":"red","x":-107,"y":44.3},
    {"id":100002,"kind":"stone","mother":100001,"stat":"hpRecoveryPer","value":0.1,"mana":null,"growthPoints":55,"color":"green","x":-69,"y":-0.4},
@@ -1388,7 +1388,7 @@ export const ACCOUNT_BUFF: AccountBuffIndex = {
    {"id":101503,"kind":"stone","mother":101502,"stat":"fixedDefPer","value":0.2,"mana":null,"growthPoints":55,"color":"blue","x":-201.7,"y":-261.6},
    {"id":101504,"kind":"stone","mother":101503,"stat":"hpStealPer","value":0.2,"mana":null,"growthPoints":110,"color":"green","x":-240,"y":-309},
   ]},
-  {"id":11,"theme":2,"name":{"it":"Costellazione della Morte","en":"Constellation of Death"},"shortName":{"it":"Morte","en":"Death"},"symbol":true,"after":10,"completion":{"atk":1800,"def":1700,"hp":18000},"growthPoints":19380,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
+  {"id":11,"theme":2,"name":{"it":"Costellazione della Morte","en":"Constellation of Death"},"shortName":{"it":"Morte","en":"Death","fr":"Mort","de":"Tod","es":"Muerte","pt":"Morte","ru":"Смерть","id":"Death","th":"ความตาย","ja":"死","ko":"죽음","zh-TW":"死亡"},"symbol":true,"after":10,"completion":{"atk":1800,"def":1700,"hp":18000},"growthPoints":19380,"opensChaosOf":[],"lock":{"max":4,"cost":[10,30,60,100]},"stones":[
    {"id":110000,"kind":"start","mother":null,"stat":null,"value":null,"mana":null,"growthPoints":0,"color":null,"x":0,"y":234.6},
    {"id":110001,"kind":"stone","mother":110000,"stat":"fixedAtkPer","value":0.2,"mana":null,"growthPoints":60,"color":"red","x":31,"y":239.4},
    {"id":110002,"kind":"stone","mother":110001,"stat":"hpRegenPer","value":0.3,"mana":null,"growthPoints":60,"color":"green","x":6.7,"y":265.4},
