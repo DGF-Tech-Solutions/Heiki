@@ -122,6 +122,13 @@ describe("plainHeroText", () => {
     expect(plainHeroText("Prima\\nSeconda")).toBe("Prima Seconda");
   });
 
+  it("fra caratteri cinesi o giapponesi l'a capo sparisce, in coreano resta lo spazio", () => {
+    expect(plainHeroText("ゴールド\\nダンジョン")).toBe("ゴールドダンジョン");
+    expect(plainHeroText("金幣\\n副本")).toBe("金幣副本");
+    expect(plainHeroText("골드\\n던전")).toBe("골드 던전");
+    expect(plainHeroText("ゴールド\\nDungeon")).toBe("ゴールド Dungeon");
+  });
+
   it("non altera le quadre che fanno parte del nome", () => {
     expect(plainHeroText("[Boar Hat] Tavern")).toBe("[Boar Hat] Tavern");
   });

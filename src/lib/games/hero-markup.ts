@@ -178,12 +178,19 @@ function inParagraphs(lines: readonly TextLine[]): TextLine[][] {
  * Serve dove una struttura non entra: il titolo della pagina, la descrizione
  * nei metadati, l'attributo title di un collegamento.
  */
+/** i caratteri cinesi e giapponesi, kana e punteggiatura larga compresi */
+const CJK = /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]/u;
+
 export function plainHeroText(raw: string): string {
-  return parseHeroText(raw)
-    .map((line) => line.map((segment) => segment.text).join(""))
-    .join(" ")
-    .replace(/\s+/g, " ")
-    .trim();
+  const lines = parseHeroText(raw)
+    .map((line) => line.map((segment) => segment.text).join("").trim())
+    .filter((line) => line.length > 0);
+  // fra due caratteri cinesi o giapponesi l'a capo del gioco sparisce, come nella
+  // regola CSS degli a capo: «ゴールド\nダンジョン» e' «ゴールドダンジョン» (07/12);
+  // il coreano separa le parole con lo spazio, e lo tiene
+  let out = "";
+  for (const line of lines) out += out && CJK.test(out.slice(-1)) && CJK.test(line[0]!) ? line : out ? ` ${line}` : line;
+  return out.replace(/\s+/g, " ").trim();
 }
 
 /** Il carattere con cui il gioco apre una nota che spiega un termine. */
