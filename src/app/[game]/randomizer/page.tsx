@@ -8,7 +8,8 @@ import { heroEpithet, heroName } from "@/lib/games/heroes";
 import { isCollab, unicaLeaders } from "@/lib/games/randomizer";
 import { requireGameModule } from "@/lib/games/registry";
 import { inLingua, testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 
 /**
  * Randomizer: un pulsante, quattro eroi in campo e quattro nei loro Slot
@@ -279,7 +280,9 @@ export default async function RandomizerPage({ params }: Props) {
         <p>{t.introduzione}</p>
       </PageHeader>
 
-      <TeamRandomizer game={game} heroes={heroes} leaders={leaders} groups={groups} fates={heroFates} />
+      <TestiDelGioco voci={vociDelGioco({ heroes, leaders, groups, heroFates }, locale)}>
+        <TeamRandomizer game={game} heroes={heroes} leaders={leaders} groups={groups} fates={heroFates} />
+      </TestiDelGioco>
 
       <HowItWorks summary={t.comeFunziona} className="mt-12 max-w-[1100px]">
         <p>{t.sinergia(new Set(leaders.map((leader) => leader.hero)).size)}</p>

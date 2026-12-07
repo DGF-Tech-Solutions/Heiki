@@ -11,6 +11,7 @@
 
 import { affinityLabel } from "@/lib/games/grand-cross/roster";
 import { getGameModule } from "@/lib/games/registry";
+import type { VociDelGioco } from "@/lib/i18n/locale";
 
 /** [id, nome it, epiteto it, nome en, epiteto en, rarita' d'uscita, rarita', attributo, data globale, festival, evoluzione LR globale, razza] */
 export type PreviewHero = readonly [
@@ -36,6 +37,11 @@ export interface PreviewIndex {
   readonly rarityIcons: readonly string[];
   /** razza -> [nome it, nome en, l'icona c'e'] */
   readonly races: Readonly<Record<string, readonly [string, string, 0 | 1]>>;
+  /**
+   * Nelle altre lingue (07/12, `&lingua=` nell'indirizzo): le voci del dizionario del gioco
+   * per i nomi qui sopra, che l'anteprima aggiunge al registro appena arrivano.
+   */
+  readonly voci?: VociDelGioco | null;
 }
 
 interface Fatto {

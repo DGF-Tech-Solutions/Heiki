@@ -14,11 +14,13 @@ import {
   filterHeroes,
   heroCardSrc,
   heroEpithet,
+  heroGroup,
   heroName,
   rosterCardKey,
   sortHeroes,
   withLrEvolutions,
 } from "../heroes";
+import { aggiungiTestiDelGioco, chiaveEroe } from "@/lib/i18n/locale";
 import { grandCrossModule } from "../grand-cross";
 import type { HeroEntry } from "../types";
 
@@ -170,6 +172,21 @@ describe("heroName e heroEpithet", () => {
       "Escanor the One",
       "Sunshine",
     ]);
+  });
+
+  // 07/12: due eroi con lo stesso epiteto inglese e due traduzioni (il genere, in francese)
+  it("nelle altre lingue leggono prima la voce dell'eroe, poi quella del testo inglese", () => {
+    aggiungiTestiDelGioco("fr", {
+      "Holy Warrior": "Guerrier sacré",
+      [chiaveEroe("8", "epiteto")]: "Guerrière sacrée",
+      "Brawler Ban": "Ban le bagarreur",
+    });
+    const lui = hero({ id: "7", name: "Brawler Ban", epithet: "Holy Warrior" });
+    const lei = hero({ id: "8", name: "Brawler Ban", epithet: "Holy Warrior" });
+    expect([heroName(lui, "fr"), heroEpithet(lui, "fr")]).toEqual(["Ban le bagarreur", "Guerrier sacré"]);
+    expect(heroEpithet(lei, "fr")).toBe("Guerrière sacrée");
+    // senza voce resta l'inglese; in italiano e in inglese il personaggio e' quello del dato
+    expect([heroGroup(lei, "fr"), heroGroup(lei, "it"), heroGroup(lei, "en")]).toEqual(["Meliodas", "Meliodas", "Meliodas"]);
   });
 });
 

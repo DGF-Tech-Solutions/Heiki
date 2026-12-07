@@ -10,17 +10,39 @@
  * recente prima).
  */
 
-import type { Locale } from "@/lib/i18n/locale";
+import { testoDelGioco, type Locale, type VociDelGioco } from "@/lib/i18n/locale";
 
 export type QuickKind = "boss" | "bestia" | "caverna" | "set" | "carta";
 
 export interface QuickIndex {
   /** id, nome it, epiteto it, nome en, epiteto en, personaggio */
   readonly heroes: readonly (readonly [string, string, string, string, string, string])[];
-  /** nome it, nome en, percorso dentro il gioco */
-  readonly pages: readonly (readonly [string, string, string])[];
+  /** nome it, nome en, percorso dentro il gioco, e il nome nella lingua chiesta se non e' nessuna delle due */
+  readonly pages: readonly (readonly [string, string, string, string?])[];
   /** tipo, nome it, nome en, percorso dentro il gioco */
   readonly items: readonly (readonly [QuickKind, string, string, string])[];
+  /**
+   * Nelle altre lingue (07/12, `?lingua=`): le voci del dizionario del gioco per i
+   * nomi qui sopra, che il pannello aggiunge al registro appena arrivano.
+   */
+  readonly voci?: VociDelGioco | null;
+}
+
+/**
+ * Nome ed epiteto di un eroe dell'indice nella lingua di chi cerca: l'italiano in
+ * italiano, il client della lingua nelle altre (dalle voci arrivate con l'indice),
+ * se no l'inglese.
+ */
+export function heroTitle(hero: QuickIndex["heroes"][number], locale: Locale): { title: string; subtitle: string } {
+  const [, nameIt, epithetIt, nameEn, epithetEn] = hero;
+  if (locale === "it") return { title: nameIt, subtitle: epithetIt };
+  return { title: testoDelGioco(nameEn, locale) ?? nameEn, subtitle: testoDelGioco(epithetEn, locale) ?? epithetEn };
+}
+
+/** Il nome di una pagina nella lingua di chi cerca. */
+export function pageTitle(page: QuickIndex["pages"][number], locale: Locale): string {
+  const [labelIt, labelEn, , altra] = page;
+  return locale === "it" ? labelIt : (altra ?? labelEn);
 }
 
 export interface QuickResult {
@@ -81,29 +103,30 @@ export function quickSearch(
   const words = query.split(" ").filter(Boolean);
   if (words.length === 0) return { heroes: [], pages: [], items: [] };
   const it = locale === "it";
+  // l'altro nome che si cerca: in inglese l'italiano, in tutte le altre l'inglese
+  // (anche nelle lingue nuove, dove il nome mostrato e' quello del client)
+  const altro = (nameIt: string, nameEn: string) => (locale === "en" ? nameIt : nameEn);
+  const nella = (nameIt: string, nameEn: string) => (it ? nameIt : (testoDelGioco(nameEn, locale) ?? nameEn));
 
   const heroes = ranked(
     index.heroes,
-    ([, nameIt, epithetIt, nameEn, epithetEn, group]) =>
-      Math.max(
-        score(words, query, it ? nameIt : nameEn, `${it ? epithetIt : epithetEn} ${group} ${it ? nameEn : nameIt} ${it ? epithetEn : epithetIt}`),
-        score(words, query, it ? nameEn : nameIt, `${epithetIt} ${epithetEn} ${group}`) - 1,
-      ),
+    (hero) => {
+      const [, nameIt, epithetIt, nameEn, epithetEn, group] = hero;
+      const { title, subtitle } = heroTitle(hero, locale);
+      return Math.max(
+        score(words, query, title, `${subtitle} ${group} ${altro(nameIt, nameEn)} ${altro(epithetIt, epithetEn)}`),
+        score(words, query, altro(nameIt, nameEn), `${epithetIt} ${epithetEn} ${group}`) - 1,
+      );
+    },
     limits.heroes,
-  ).map(([id, nameIt, epithetIt, nameEn, epithetEn]) => ({
-    kind: "eroe" as const,
-    id,
-    title: it ? nameIt : nameEn,
-    subtitle: it ? epithetIt : epithetEn,
-    path: `/eroi/${id}`,
-  }));
+  ).map((hero) => ({ kind: "eroe" as const, id: hero[0], ...heroTitle(hero, locale), path: `/eroi/${hero[0]}` }));
 
-  const pages = ranked(index.pages, ([labelIt, labelEn]) => score(words, query, it ? labelIt : labelEn, it ? labelEn : labelIt), limits.pages).map(
-    ([labelIt, labelEn, path]) => ({ kind: "pagina" as const, id: path, title: it ? labelIt : labelEn, subtitle: "", path }),
+  const pages = ranked(index.pages, (page) => score(words, query, pageTitle(page, locale), `${page[0]} ${page[1]}`), limits.pages).map(
+    (page) => ({ kind: "pagina" as const, id: page[2], title: pageTitle(page, locale), subtitle: "", path: page[2] }),
   );
 
-  const items = ranked(index.items, ([, nameIt, nameEn]) => score(words, query, it ? nameIt : nameEn, it ? nameEn : nameIt), limits.items).map(
-    ([kind, nameIt, nameEn, path]) => ({ kind, id: path, title: it ? nameIt : nameEn, subtitle: "", path }),
+  const items = ranked(index.items, ([, nameIt, nameEn]) => score(words, query, nella(nameIt, nameEn), altro(nameIt, nameEn)), limits.items).map(
+    ([kind, nameIt, nameEn, path]) => ({ kind, id: path, title: nella(nameIt, nameEn), subtitle: "", path }),
   );
 
   return { heroes, pages, items };

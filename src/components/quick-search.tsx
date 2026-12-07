@@ -27,9 +27,9 @@ import { OPEN_SEARCH_EVENT } from "@/components/mobile-bar";
 import { cx, eyebrow, MoreArrow } from "@/components/ui";
 import { heroCardSrc } from "@/lib/games/heroes";
 import { useLocale } from "@/lib/i18n/client";
-import { testi } from "@/lib/i18n/locale";
+import { aggiungiTestiDelGioco, testi, type Locale } from "@/lib/i18n/locale";
 import { moveLegacyStorage } from "@/lib/legacy-storage";
-import { quickSearch, type QuickIndex, type QuickResult } from "@/lib/quick-search";
+import { heroTitle, pageTitle, quickSearch, type QuickIndex, type QuickResult } from "@/lib/quick-search";
 
 const TESTI = testi({
   it: {
@@ -245,15 +245,26 @@ const TESTI = testi({
 });
 
 const cache = new Map<string, Promise<QuickIndex>>();
-function loadIndex(game: string): Promise<QuickIndex> {
-  let promise = cache.get(game);
+/**
+ * L'indice di un gioco. Italiano e inglese ci sono sempre; per le altre lingue
+ * (07/12) l'indirizzo porta `lingua`, cosi' la cache del browser ne tiene uno per
+ * lingua, e la risposta porta le voci del dizionario: si registrano prima che il
+ * pannello disegni i risultati.
+ */
+function loadIndex(game: string, locale: Locale): Promise<QuickIndex> {
+  const extra = locale !== "it" && locale !== "en";
+  const key = extra ? `${game}|${locale}` : game;
+  let promise = cache.get(key);
   if (!promise) {
-    promise = fetch(`/api/cerca-rapida?gioco=${encodeURIComponent(game)}`).then((r) => {
+    const lingua = extra ? `&lingua=${encodeURIComponent(locale)}` : "";
+    promise = fetch(`/api/cerca-rapida?gioco=${encodeURIComponent(game)}${lingua}`).then(async (r) => {
       if (!r.ok) throw new Error(String(r.status));
-      return r.json() as Promise<QuickIndex>;
+      const index = (await r.json()) as QuickIndex;
+      if (index.voci) aggiungiTestiDelGioco(index.voci.locale, index.voci.voci);
+      return index;
     });
-    promise.catch(() => cache.delete(game));
-    cache.set(game, promise);
+    promise.catch(() => cache.delete(key));
+    cache.set(key, promise);
   }
   return promise;
 }
@@ -305,8 +316,8 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
     setActive(0);
     if (!dialog.current.open) dialog.current.showModal();
     input.current?.select();
-    loadIndex(game).then(setIndex, () => setIndex(null));
-  }, [game]);
+    loadIndex(game, locale).then(setIndex, () => setIndex(null));
+  }, [game, locale]);
 
   // «/» e Ctrl+K da qualunque pagina, se non si sta scrivendo altrove
   useEffect(() => {
@@ -337,7 +348,7 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
     const byId = new Map(index.heroes.map((h) => [h[0], h]));
     return recent.flatMap((id) => {
       const h = byId.get(id);
-      return h ? [{ kind: "eroe" as const, id, title: locale === "it" ? h[1] : h[3], subtitle: locale === "it" ? h[2] : h[4], path: `/eroi/${id}` }] : [];
+      return h ? [{ kind: "eroe" as const, id, ...heroTitle(h, locale), path: `/eroi/${id}` }] : [];
     });
   }, [index, query, recent, locale]);
 
@@ -351,7 +362,7 @@ export function QuickSearch({ games }: { games: readonly string[] }) {
         { title: t.recenti, list: recentResults },
         {
           title: t.pagine,
-          list: (index?.pages ?? []).slice(0, 6).map(([it, en, path]) => ({ kind: "pagina" as const, id: path, title: locale === "it" ? it : en, subtitle: "", path })),
+          list: (index?.pages ?? []).slice(0, 6).map((page) => ({ kind: "pagina" as const, id: page[2], title: pageTitle(page, locale), subtitle: "", path: page[2] })),
         },
       ].filter((s) => s.list.length > 0);
   const flat = sections.flatMap((s) => s.list);

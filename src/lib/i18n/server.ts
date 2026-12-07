@@ -1,7 +1,17 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { cookies } from "next/headers";
-import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE, registraTestiDelGioco, type ExtraLocale, type Locale } from "./locale";
+import {
+  DEFAULT_LOCALE,
+  isLocale,
+  LOCALE_COOKIE,
+  chiaveEroe,
+  registraTestiDelGioco,
+  testoDelGioco,
+  type ExtraLocale,
+  type Locale,
+  type VociDelGioco,
+} from "./locale";
 
 const caricate = new Set<Locale>();
 
@@ -43,4 +53,48 @@ export async function getLocale(): Promise<Locale> {
   const locale = isLocale(valore) ? valore : DEFAULT_LOCALE;
   caricaTestiDelGioco(locale);
   return locale;
+}
+
+/**
+ * Le voci del dizionario del gioco che servono ai dati passati a un componente
+ * del browser: ogni testo dentro `dati`, a qualunque profondita', che il
+ * dizionario della lingua traduce. Il componente si avvolge in `TestiDelGioco`
+ * con queste voci, e li' dentro `heroName`, `inLingua`, `textIn` e
+ * `testoDelGioco` trovano la traduzione anche nel browser. Pesa solo quello che
+ * la pagina mostra: per i nomi e gli epiteti di tutti gli eroi, circa mille voci.
+ *
+ * In italiano e in inglese non serve niente: null.
+ */
+export function vociDelGioco(dati: unknown, locale: Locale): VociDelGioco | null {
+  if (locale === "it" || locale === "en") return null;
+  // le API ricevono la lingua nell'indirizzo, senza passare da getLocale
+  caricaTestiDelGioco(locale);
+  const voci: Record<string, string> = {};
+  const viste = new Set<unknown>();
+  const visita = (valore: unknown): void => {
+    if (typeof valore === "string") {
+      if (!(valore in voci)) {
+        const tradotto = testoDelGioco(valore, locale);
+        if (tradotto) voci[valore] = tradotto;
+      }
+      return;
+    }
+    if (!valore || typeof valore !== "object" || viste.has(valore)) return;
+    viste.add(valore);
+    // un eroe (id e nome): anche le sue voci per nome, epiteto e personaggio, che
+    // heroName e heroEpithet leggono prima di quelle del testo inglese
+    const forse = valore as { id?: unknown; name?: unknown };
+    if (typeof forse.id === "string" && typeof forse.name === "string") {
+      for (const campo of ["nome", "epiteto", "personaggio"] as const) visita(chiaveEroe(forse.id, campo));
+    }
+    if (valore instanceof Map) {
+      for (const [chiave, v] of valore) {
+        visita(chiave);
+        visita(v);
+      }
+    } else if (Array.isArray(valore) || valore instanceof Set) for (const v of valore) visita(v);
+    else for (const v of Object.values(valore)) visita(v);
+  };
+  visita(dati);
+  return { locale, voci };
 }

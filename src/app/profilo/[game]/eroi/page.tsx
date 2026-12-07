@@ -8,7 +8,8 @@ import { boxLimitsFrom } from "@/lib/games/hero-box";
 import { gameIconSrc } from "@/lib/games/heroes";
 import { getGameModule } from "@/lib/games/registry";
 import { testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 import { profileGame } from "@/lib/profile/games";
 
 /**
@@ -158,7 +159,9 @@ export default async function ProfileBoxPage({ params }: Props) {
         <h2 className={cx(display, "text-[clamp(26px,3.4vw,38px)]")}>{t.titolo}</h2>
         <p className="m-0 mt-2 max-w-[56ch] text-[15px] leading-relaxed text-ink-2">{t.intro}</p>
       </header>
-      <BoxBrowser game={game} roster={localized} icons={icons} limits={boxLimitsFrom(heroStats)} art={art} />
+      <TestiDelGioco voci={vociDelGioco(localized, locale)}>
+        <BoxBrowser game={game} roster={localized} icons={icons} limits={boxLimitsFrom(heroStats)} art={art} />
+      </TestiDelGioco>
     </>
   );
 }

@@ -35,7 +35,7 @@ import { heroHistory } from "@/lib/games/changes";
 import type { EndgameHeroLink } from "@/lib/games/endgame-types";
 import { calculatorDataFor, type CalculatorData } from "@/lib/games/hero-build";
 import { plainHeroText } from "@/lib/games/hero-markup";
-import { gameIconSrc, heroCardSrc, heroCutInSrc, heroEpithet, heroName, heroSplashSrc, urArtId } from "@/lib/games/heroes";
+import { gameIconSrc, heroCardSrc, heroCutInSrc, heroEpithet, heroGroup, heroName, heroSplashSrc, urArtId } from "@/lib/games/heroes";
 import { requireGameModule } from "@/lib/games/registry";
 import type {
   HeroAffinity,
@@ -51,7 +51,8 @@ import type {
 } from "@/lib/games/types";
 import { affinityLabel } from "@/lib/games/grand-cross/roster";
 import { inLingua, intlLocale, type Locale, perLingua, testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 
 const TESTI = testi({
   it: {
@@ -1663,7 +1664,7 @@ function HeroInfo({
 
       {others.length > 0 ? (
         <section className="mt-7 border-t border-rule-2 pt-5">
-          <h3 className={cx(eyebrow, "mb-3")}>{t.altreVersioni(hero.group, others.length)}</h3>
+          <h3 className={cx(eyebrow, "mb-3")}>{t.altreVersioni(heroGroup(hero, locale), others.length)}</h3>
           <ul
             className="m-0 grid list-none gap-x-3 gap-y-4 p-0"
             style={{ gridTemplateColumns: "repeat(auto-fill, minmax(96px, 116px))" }}
@@ -1845,7 +1846,7 @@ function HeroFacts({
 
         {/* il personaggio porta alla griglia cercata per nome: tutte le sue versioni */}
         <Fact label={t.personaggio} wide>
-          <CharacterLink game={game} locale={locale} group={hero.group} />
+          <CharacterLink game={game} locale={locale} group={hero.group} label={heroGroup(hero, locale)} />
         </Fact>
 
         <Fact label={t.valutazione} wide>
@@ -1856,16 +1857,20 @@ function HeroFacts({
   );
 }
 
-/** Il personaggio porta alla griglia cercata per nome: tutte le sue versioni. */
-function CharacterLink({ game, locale, group }: { game: string; locale: Locale; group: string }) {
+/**
+ * Il personaggio porta alla griglia cercata per nome: tutte le sue versioni. La
+ * ricerca va col nome inglese, che la griglia trova in ogni lingua; si legge
+ * `label`, il nome nella lingua di chi legge (heroGroup).
+ */
+function CharacterLink({ game, locale, group, label }: { game: string; locale: Locale; group: string; label: string }) {
   const t = TESTI[locale];
   return (
     <Link
       href={`/${game}/eroi?cerca=${encodeURIComponent(group)}`}
-      title={t.versioniPersonaggio(group)}
+      title={t.versioniPersonaggio(label)}
       className={cx(factValue, tapArea, "p5-press group/more inline-flex items-center gap-1.5 text-brand-deep no-underline hover:text-ink")}
     >
-      {group}
+      {label}
       <MoreArrow />
     </Link>
   );
@@ -1925,7 +1930,7 @@ function HeroPhoneFacts({
       <div className="min-w-0">
         <dt className={eyebrow}>{t.personaggio}</dt>
         <dd className="m-0 mt-1.5">
-          <CharacterLink game={game} locale={locale} group={hero.group} />
+          <CharacterLink game={game} locale={locale} group={hero.group} label={heroGroup(hero, locale)} />
         </dd>
       </div>
       <div className="min-w-0">
@@ -2204,17 +2209,19 @@ function Stats({
       {/* il titolo del calcolatore, come quelli dei riquadri delle altre schede */}
       <h3 className={cx(boxTitle, "mb-3")}>{t.statisticheTitolo}</h3>
       {calculator ? (
-        <StatCalculatorLazy
-          game={game}
-          data={calculator}
-          starSrc={star}
-          superStarSrc={superStar}
-          trueAwakeningSrcs={exceed}
-          // i buff dell'account ridotti ai totali: poche centinaia di numeri invece delle 1.463 pietre
-          account={accountBuff ? sliderData(accountBuff, game, locale) : undefined}
-          accountHref={`/${game}/buff-account`}
-          gemSrcs={gems}
-        />
+        <TestiDelGioco voci={vociDelGioco(calculator, locale)}>
+          <StatCalculatorLazy
+            game={game}
+            data={calculator}
+            starSrc={star}
+            superStarSrc={superStar}
+            trueAwakeningSrcs={exceed}
+            // i buff dell'account ridotti ai totali: poche centinaia di numeri invece delle 1.463 pietre
+            account={accountBuff ? sliderData(accountBuff, game, locale) : undefined}
+            accountHref={`/${game}/buff-account`}
+            gemSrcs={gems}
+          />
+        </TestiDelGioco>
       ) : (
         <MaxTable max={stats.max} locale={locale} />
       )}

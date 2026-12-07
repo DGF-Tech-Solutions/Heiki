@@ -124,9 +124,14 @@ regole.
   - le etichette dei dati nascono `{it, en}`;
   - le altre 11 lingue del gioco prendono i dati da `src/lib/games/grand-cross/lingue/<lingua>.json`, un
     dizionario «testo inglese -> testo nella lingua» scritto da `scripts/import-game-languages.mts` (in fondo a
-    `npm run eroi:import`), che si legge con `inLingua()`, `textIn()` o `testoDelGioco()`, solo sul server;
+    `npm run eroi:import`), che si legge con `inLingua()`, `textIn()`, `testoDelGioco()`, `heroName()`;
     la chiave e' il testo inglese ESATTO dei dati generati: un import che lo ripulisce (virgolette, quadre)
-    deve farlo anche in `pulisci` di quello script, se no la traduzione non si trova e resta l'inglese.
+    deve farlo anche in `pulisci` di quello script, se no la traduzione non si trova e resta l'inglese;
+  - il dizionario intero sta solo sul server: un componente del browser che mostra dati del gioco si
+    avvolge nella pagina in `<TestiDelGioco voci={vociDelGioco(dati, locale)}>` (le voci dei soli dati che
+    riceve), e un'API che li manda al browser aggiunge `voci` alla risposta con la lingua nell'indirizzo
+    (/api/cerca-rapida, /api/anteprima-eroi); i nomi degli eroi hanno anche una voce per eroe
+    (`chiaveEroe`), per gli epiteti col genere.
 - **Accessibilità**:
   - si clicca solo su `<button>`, `<a>` o `<input>` veri, mai su un `div` con `onClick`;
   - le scelte sono radio veri, anche `sr-only` dentro una `label`, raggruppati in `fieldset` con `legend`;

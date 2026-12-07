@@ -14,7 +14,8 @@ import { requireGameModule } from "@/lib/games/registry";
 import { teamHeroesOf } from "@/lib/games/team";
 import type { TeamIndex } from "@/lib/games/team-types";
 import { inLingua, testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 
 /**
  * Squadra: si formano quattro eroi e i loro associati, e il sito dice come si
@@ -409,7 +410,9 @@ export default async function TeamPage({ params }: Props) {
         <p>{t.introduzione}</p>
       </PageHeader>
 
-      <TeamBuilder data={data} />
+      <TestiDelGioco voci={vociDelGioco(data, locale)}>
+        <TeamBuilder data={data} />
+      </TestiDelGioco>
 
       <HowItWorks summary={t.comeFunziona} className="mt-12 max-w-[1100px]">
         <p>{t.lettura}</p>

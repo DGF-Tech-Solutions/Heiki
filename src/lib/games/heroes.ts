@@ -9,7 +9,7 @@
  * Il Core non sa niente di Grand Cross: legge solo HeroEntry.
  */
 
-import { intlLocale, type Locale, testoDelGioco } from "@/lib/i18n/locale";
+import { chiaveEroe, intlLocale, type Locale, testoDelGioco } from "@/lib/i18n/locale";
 import type { HeroEntry } from "./types";
 
 export interface HeroFilter {
@@ -36,15 +36,30 @@ export type HeroFacet = "rarity" | "affinity" | "obtainedAs";
 export function heroName(hero: HeroEntry, locale: Locale): string {
   if (locale === "it") return hero.nameIt ?? hero.name;
   if (locale === "en") return hero.name;
-  // nelle altre lingue il nome del client (06/12): gia' messo dal server, o dal suo dizionario
-  return hero.nomeTradotto ?? testoDelGioco(hero.name, locale) ?? hero.name;
+  // nelle altre lingue il nome del client (06/12): gia' messo dal server, o dal suo
+  // dizionario, prima la voce dell'eroe (07/12, `chiaveEroe`) e poi quella del testo
+  return hero.nomeTradotto ?? nelDizionario(hero, "nome", hero.name, locale) ?? hero.name;
 }
 
 /** L'epiteto da mostrare, con la stessa regola del nome. */
 export function heroEpithet(hero: HeroEntry, locale: Locale): string {
   if (locale === "it") return hero.epithetIt ?? hero.epithet;
   if (locale === "en") return hero.epithet;
-  return hero.epitetoTradotto ?? testoDelGioco(hero.epithet, locale) ?? hero.epithet;
+  return hero.epitetoTradotto ?? nelDizionario(hero, "epiteto", hero.epithet, locale) ?? hero.epithet;
+}
+
+/**
+ * Il personaggio («Escanor») nella lingua di chi legge (07/12). In italiano e in
+ * inglese resta il nome inglese, come e' sempre stato sul sito: il dato non ha
+ * l'italiano. Nelle altre lingue quello del client, se c'e'.
+ */
+export function heroGroup(hero: HeroEntry, locale: Locale): string {
+  if (locale === "it" || locale === "en") return hero.group;
+  return nelDizionario(hero, "personaggio", hero.group, locale) ?? hero.group;
+}
+
+function nelDizionario(hero: HeroEntry, campo: "nome" | "epiteto" | "personaggio", inglese: string, locale: Locale): string | null {
+  return testoDelGioco(chiaveEroe(hero.id, campo), locale) ?? testoDelGioco(inglese, locale);
 }
 
 /**
@@ -53,8 +68,8 @@ export function heroEpithet(hero: HeroEntry, locale: Locale): string {
  * ci sono (pesano megabyte), quindi senza questo passaggio li leggerebbe in inglese.
  */
 export function eroePerIlBrowser<T extends HeroEntry>(hero: T, locale: Locale): T {
-  const nome = testoDelGioco(hero.name, locale);
-  const epiteto = testoDelGioco(hero.epithet, locale);
+  const nome = nelDizionario(hero, "nome", hero.name, locale);
+  const epiteto = nelDizionario(hero, "epiteto", hero.epithet, locale);
   if (!nome && !epiteto) return hero;
   return { ...hero, ...(nome ? { nomeTradotto: nome } : {}), ...(epiteto ? { epitetoTradotto: epiteto } : {}) };
 }

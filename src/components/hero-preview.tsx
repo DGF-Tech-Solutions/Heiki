@@ -27,7 +27,7 @@ import { useEffect, useRef, useState } from "react";
 import type { PreviewIndex } from "@/lib/hero-preview-index";
 import { gameIconSrc, heroCardSrc } from "@/lib/games/heroes";
 import { useLocale } from "@/lib/i18n/client";
-import { intlLocale, testi } from "@/lib/i18n/locale";
+import { aggiungiTestiDelGioco, intlLocale, testi, testoDelGioco, type Locale } from "@/lib/i18n/locale";
 
 const TESTI = testi({
   it: { uscita: "Uscita", festival: "Festival", arriva: (r: string) => `arriva a ${r}`, lr: "LR dal" },
@@ -50,16 +50,22 @@ const LARGHEZZA = 300;
 const MARGINE = 12;
 
 // `versione`: l'impronta dei dati (hero-preview-index.ts). Nell'indirizzo, cosi' una
-// risposta tenuta in cache dal browser non sopravvive a un cambio dei dati
+// risposta tenuta in cache dal browser non sopravvive a un cambio dei dati. Nelle lingue
+// oltre a italiano e inglese anche la lingua (07/12): la risposta porta le sue voci del
+// dizionario, che si registrano prima che l'anteprima si disegni
 const cache = new Map<string, Promise<PreviewIndex>>();
-function loadIndex(game: string, versione: string | null): Promise<PreviewIndex> {
-  const chiave = `${game}:${versione ?? ""}`;
+function loadIndex(game: string, versione: string | null, locale: Locale): Promise<PreviewIndex> {
+  const extra = locale !== "it" && locale !== "en";
+  const chiave = `${game}:${versione ?? ""}${extra ? `:${locale}` : ""}`;
   let promise = cache.get(chiave);
   if (!promise) {
     const v = versione ? `&v=${encodeURIComponent(versione)}` : "";
-    promise = fetch(`/api/anteprima-eroi?gioco=${encodeURIComponent(game)}${v}`).then((r) => {
+    const lingua = extra ? `&lingua=${encodeURIComponent(locale)}` : "";
+    promise = fetch(`/api/anteprima-eroi?gioco=${encodeURIComponent(game)}${v}${lingua}`).then(async (r) => {
       if (!r.ok) throw new Error(String(r.status));
-      return r.json() as Promise<PreviewIndex>;
+      const index = (await r.json()) as PreviewIndex;
+      if (index.voci) aggiungiTestiDelGioco(index.voci.locale, index.voci.voci);
+      return index;
     });
     promise.catch(() => cache.delete(chiave));
     cache.set(chiave, promise);
@@ -110,7 +116,7 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
         return;
       }
       sopra = link;
-      loadIndex(game, versione).then(setIndex, () => {});
+      loadIndex(game, versione, locale).then(setIndex, () => {});
       timer = window.setTimeout(() => {
         if (sopra !== link) return;
         const r = link.getBoundingClientRect();
@@ -131,7 +137,7 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
       window.removeEventListener("scroll", chiudi, true);
       window.removeEventListener("blur", chiudi);
     };
-  }, [game, versione]);
+  }, [game, versione, locale]);
 
   // dentro lo schermo anche in verticale: misurata dopo il disegno
   useEffect(() => {
@@ -146,6 +152,8 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
   if (!aperta || !hero || !index) return null;
 
   const [id, nameIt, epithetIt, nameEn, epithetEn, obtainedAs, rarity, affinityId, global, festival, lrGlobal, raceCode] = hero;
+  // l'italiano in italiano, nelle altre lingue il client (dalle voci arrivate con l'indice), se no l'inglese
+  const nella = (italiano: string, inglese: string) => (locale === "it" ? italiano : (testoDelGioco(inglese, locale) ?? inglese));
   const affinity = index.affinities[affinityId];
   const race = raceCode ? index.races[raceCode] : undefined;
   const rarityIcon = (r: string) =>
@@ -172,8 +180,8 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={heroCardSrc(game, id, 2)} alt="" width={64} height={64} className="anteprima-ritratto" />
         <div className="min-w-0">
-          <p className="anteprima-nome">{locale === "it" ? nameIt : nameEn}</p>
-          <p className="anteprima-epiteto">{locale === "it" ? epithetIt : epithetEn}</p>
+          <p className="anteprima-nome">{nella(nameIt, nameEn)}</p>
+          <p className="anteprima-epiteto">{nella(epithetIt, epithetEn)}</p>
         </div>
       </div>
       <div className="anteprima-dati">
@@ -185,7 +193,7 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
             ) : (
               <span className="h-3 w-3 rounded-[3px]" style={{ background: affinity[3] }} />
             )}
-            {locale === "it" ? affinity[0] : affinity[1]}
+            {nella(affinity[0], affinity[1])}
           </span>
         ) : null}
         {race && raceCode ? (
@@ -194,7 +202,7 @@ export function HeroPreview({ game, versione }: { game: string; versione: string
               /* eslint-disable-next-line @next/next/no-img-element */
               <img src={gameIconSrc(game, "razza", raceCode)} alt="" width={20} height={20} className="h-5 w-5" />
             ) : null}
-            {locale === "it" ? race[0] : race[1]}
+            {nella(race[0], race[1])}
           </span>
         ) : null}
         <span className="anteprima-dato">

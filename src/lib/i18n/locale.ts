@@ -123,16 +123,44 @@ export function inLingua(
 /**
  * I testi del client nelle altre lingue, «testo inglese -> testo nella lingua»
  * (scripts/import-game-languages.mts). Li registra il server quando legge la lingua
- * di chi visita (server.ts); nel browser il registro resta vuoto, apposta: i
- * dizionari pesano megabyte e i componenti del browser ricevono i dati gia' pronti,
- * o leggono l'inglese. Una variabile del modulo e non globalThis: il disegno sul
- * server dei componenti del browser deve vedere lo stesso inglese del browser,
- * altrimenti l'idratazione non torna.
+ * di chi visita (server.ts), il dizionario intero. Nel browser no, apposta: i
+ * dizionari pesano megabyte. Li' arrivano solo le voci dei dati della pagina
+ * (dal 07/12: `vociDelGioco` sul server, `TestiDelGioco` nel browser, che le
+ * aggiunge con `aggiungiTestiDelGioco` prima di disegnare i figli).
+ *
+ * Una variabile del modulo e non globalThis: il disegno sul server dei
+ * componenti del browser ha una copia sua di questo modulo, vuota come quella del
+ * browser, e riceve le stesse voci; cosi' i due disegni coincidono e
+ * l'idratazione torna.
  */
-const TESTI_DEL_GIOCO: Partial<Record<ExtraLocale, Readonly<Record<string, string>>>> = {};
+const TESTI_DEL_GIOCO: Partial<Record<ExtraLocale, Record<string, string>>> = {};
 
-export function registraTestiDelGioco(locale: ExtraLocale, dizionario: Readonly<Record<string, string>>): void {
+export function registraTestiDelGioco(locale: ExtraLocale, dizionario: Record<string, string>): void {
   TESTI_DEL_GIOCO[locale] = dizionario;
+}
+
+/** Le voci del dizionario che servono ai dati di una pagina, nella sua lingua: le sceglie `vociDelGioco`. */
+export interface VociDelGioco {
+  readonly locale: ExtraLocale;
+  readonly voci: Readonly<Record<string, string>>;
+}
+
+/** Nel browser: le voci che il server ha scelto per i dati della pagina, accanto a quelle gia' arrivate. */
+export function aggiungiTestiDelGioco(locale: ExtraLocale, voci: Readonly<Record<string, string>>): void {
+  const registro = (TESTI_DEL_GIOCO[locale] ??= {});
+  Object.assign(registro, voci);
+}
+
+/**
+ * La voce del dizionario per un eroe preciso (07/12): il suo nome, epiteto o
+ * personaggio quando la sua traduzione non e' quella che ha preso il testo
+ * inglese. Il dizionario va per testo inglese, e due eroi con lo stesso epiteto
+ * inglese possono averne due nella lingua: in francese «[Adventurer]» e'
+ * «Aventurier» per lui e «Aventurière» per lei. Le scrive
+ * scripts/import-game-languages.mts, le leggono heroName e heroEpithet.
+ */
+export function chiaveEroe(id: string, campo: "nome" | "epiteto" | "personaggio"): string {
+  return `eroe:${id}:${campo}`;
 }
 
 /** Un testo del gioco (dato in inglese) nella lingua chiesta, se il client ce l'ha. */

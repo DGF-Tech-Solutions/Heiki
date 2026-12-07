@@ -24,10 +24,20 @@
  * client, che vincono: una coppia entra solo per un testo che la riga non copre.
  * Quello che non torna resta in inglese.
  *
+ * I nomi degli eroi vengono prima di tutto (07/12, sera). Il nome, l'epiteto e il
+ * personaggio sono righe del client, ma la prima riga con lo stesso inglese puo'
+ * essere di un'altra cosa: in tedesco «Queen» prendeva «Schachfigur», il pezzo
+ * degli scacchi. scheda_client.py scrive per ogni eroe i tre nomi presi dalle sue
+ * chiavi (eroi/lingue/nomi_<lingua>.json), e qui fanno la voce del testo inglese.
+ * Se due eroi hanno lo stesso inglese e due traduzioni (gli epiteti col genere:
+ * «[Adventurer]», in francese «Aventurier» e «Aventurière») il secondo ha anche la
+ * sua voce, `chiaveEroe(id, campo)`, che heroName e heroEpithet leggono per prima.
+ *
  * Gira in fondo a `npm run eroi:import`: legge i dati generati dagli altri import.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { chiaveEroe } from "../src/lib/i18n/locale";
 
 const SOURCE = process.env.GC_ASSETS ?? "C:/Users/franc/Desktop/All/Ougi/Video/GC/_7dsgc";
 const TABELLE = path.join(SOURCE, "tabelle");
@@ -108,6 +118,10 @@ function furigana(testo: string, lingua: string, nome = false): string {
   });
 }
 
+/** I nomi di ogni eroe nella lingua, [inglese, lingua], da scheda_client.py. */
+type NomiEroi = Record<string, Partial<Record<"groupName" | "name" | "nickname", [string, string]>>>;
+const CAMPI_NOMI = [["groupName", "personaggio"], ["name", "nome"], ["nickname", "epiteto"]] as const;
+
 /** Due segni di percento di fila, anche con la chiusura del colore in mezzo: «40%%», «40%[-]%». */
 const PERCENTO_DOPPIO = /%(\[-\])?%/;
 
@@ -132,6 +146,35 @@ for (const lingua of LINGUE) {
     continue;
   }
   const dizionario: Record<string, string> = {};
+  // i nomi degli eroi, eroe per eroe (vedi in cima)
+  const fileNomi = path.join(COPPIE, `nomi_${lingua}.json`);
+  const nomiEroi = existsSync(fileNomi) ? (JSON.parse(readFileSync(fileNomi, "utf8")) as NomiEroi) : {};
+  let nomi = 0;
+  const perEroe: [string, string][] = [];
+  for (const id of Object.keys(nomiEroi).sort()) {
+    for (const [campo, chiave] of CAMPI_NOMI) {
+      const coppia = nomiEroi[id]?.[campo];
+      if (!coppia) continue;
+      const [inglese, tradotto] = coppia;
+      const pulito = pulisci(inglese);
+      const tradottoPulito = pulisciTradotto(tradotto, lingua);
+      if (!tradottoPulito) continue;
+      // la voce si prende anche quando la lingua scrive il nome come l'inglese
+      // («Queen» in tedesco e in francese): cosi' una riga del client con lo stesso
+      // inglese non gli da' un altro senso. Le voci uguali all'inglese si tolgono
+      // prima di scrivere: il sito, senza voce, mostra l'inglese
+      if (usati.has(inglese) && !(inglese in dizionario) && inglese !== pulito) {
+        dizionario[inglese] = furigana(tradotto, lingua);
+        nomi++;
+      }
+      if (usati.has(pulito) && !(pulito in dizionario)) {
+        dizionario[pulito] = tradottoPulito;
+        nomi++;
+      }
+      if (dizionario[pulito] !== undefined && dizionario[pulito] !== tradottoPulito) perEroe.push([chiaveEroe(id, chiave), tradottoPulito]);
+    }
+  }
+  for (const [chiave, valore] of perEroe) dizionario[chiave] = valore;
   let trovati = 0;
   for (const [si, [, testo]] of Object.entries(inglese)) {
     if (!testo || !usati.has(testo) || testo in dizionario) continue;
@@ -159,7 +202,7 @@ for (const lingua of LINGUE) {
   // i testi coi numeri, dalle coppie della pipeline (in ordine di file e di chiave)
   let coiNumeri = 0;
   const fileCoppie = existsSync(COPPIE)
-    ? readdirSync(COPPIE).filter((f) => f.endsWith(`_${lingua}.json`)).sort()
+    ? readdirSync(COPPIE).filter((f) => f.endsWith(`_${lingua}.json`) && !f.startsWith("nomi_")).sort()
     : [];
   for (const f of fileCoppie) {
     const coppie = JSON.parse(readFileSync(path.join(COPPIE, f), "utf8")) as Record<string, string>;
@@ -169,6 +212,7 @@ for (const lingua of LINGUE) {
       coiNumeri++;
     }
   }
+  for (const [testo, tradotto] of Object.entries(dizionario)) if (testo === tradotto) delete dizionario[testo];
   const restati = Object.values(dizionario).filter((v) => /\[\/?(RB|rb)\]/.test(v)).length;
   if (restati) console.log(`  ${lingua}: ${restati} testi con un furigana di forma sconosciuta, scritti com'erano`);
   // il segno di percento doppio che l'inglese non ha: un refuso della traduzione,
@@ -187,7 +231,8 @@ for (const lingua of LINGUE) {
   const voci = Object.entries(dizionario).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);
   writeFileSync(path.join(USCITA, `${lingua}.json`), `{\n${voci.join(",\n")}\n}\n`);
   console.log(
-    `${lingua}: ${trovati} righe del client, ${puliti} nomi puliti, ${coiNumeri} testi coi numeri ` +
+    `${lingua}: ${nomi} nomi di eroi (${perEroe.length} per un eroe solo), ${trovati} righe del client, ` +
+      `${puliti} nomi puliti, ${coiNumeri} testi coi numeri ` +
       `(${fileCoppie.length} file di coppie), su ${usati.size} candidati`,
   );
   fatte++;

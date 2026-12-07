@@ -12,7 +12,8 @@ import { getTierListById, getUserTierLists } from "@/lib/tier-list/server";
 import type { TierHeroItem } from "@/lib/tier-list/types";
 import { parseTierListId } from "@/lib/tier-list/validation";
 import { testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 import { SITE_NAME } from "@/lib/site";
 
 /*
@@ -271,17 +272,19 @@ export default async function TierListPage({ params, searchParams }: Props) {
         <p className="max-w-[50ch]">{t.introduzione}</p>
       </PageHeader>
 
-      <TierListMaker
-        game={game}
-        gameName={entry.shortName}
-        locale={locale}
-        heroes={heroes}
-        rarities={allRarities}
-        affinities={affinities}
-        viewer={viewer ? { id: viewer.id, username: viewer.username, displayName: viewer.displayName } : null}
-        initialTierList={initialTierList}
-        initialSavedLists={userSavedLists}
-      />
+      <TestiDelGioco voci={vociDelGioco({ heroes, allRarities, affinities }, locale)}>
+        <TierListMaker
+          game={game}
+          gameName={entry.shortName}
+          locale={locale}
+          heroes={heroes}
+          rarities={allRarities}
+          affinities={affinities}
+          viewer={viewer ? { id: viewer.id, username: viewer.username, displayName: viewer.displayName } : null}
+          initialTierList={initialTierList}
+          initialSavedLists={userSavedLists}
+        />
+      </TestiDelGioco>
     </main>
   );
 }

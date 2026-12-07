@@ -17,7 +17,8 @@ import { sliderData } from "@/lib/games/account-buff";
 import { heroCardSrc, heroEpithet, heroName } from "@/lib/games/heroes";
 import { getGameModule } from "@/lib/games/registry";
 import { testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 import { profileGame } from "@/lib/profile/games";
 import { rem } from "@/lib/rem";
 
@@ -287,17 +288,19 @@ export default async function ProfileGameAccountPage({ params }: Props) {
         </Link>
       ) : null}
 
-      <GameAccountEditor
-        gameSlug={game}
-        locale={locale}
-        signedIn={userId !== null}
-        databaseReady={databaseReady}
-        summary={summary}
-        heroes={heroes}
-        slider={sliderData(accountBuff, game, locale)}
-        buffHref={`/${game}/buff-account`}
-        loginHref="/entra"
-      />
+      <TestiDelGioco voci={vociDelGioco({ summary, heroes }, locale)}>
+        <GameAccountEditor
+          gameSlug={game}
+          locale={locale}
+          signedIn={userId !== null}
+          databaseReady={databaseReady}
+          summary={summary}
+          heroes={heroes}
+          slider={sliderData(accountBuff, game, locale)}
+          buffHref={`/${game}/buff-account`}
+          loginHref="/entra"
+        />
+      </TestiDelGioco>
     </div>
   );
 }

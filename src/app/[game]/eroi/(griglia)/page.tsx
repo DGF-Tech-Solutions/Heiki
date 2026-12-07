@@ -10,7 +10,8 @@ import { eroePerIlBrowser } from "@/lib/games/heroes";
 import { requireGameModule } from "@/lib/games/registry";
 import type { HeroLabel } from "@/lib/games/types";
 import { inLingua, testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 
 /**
  * Eroi.
@@ -343,7 +344,9 @@ export default async function HeroesPage({ params }: Props) {
         </p>
       </PageHeader>
 
-      <RosterBrowser game={game} roster={localized} icons={icons} traits={traits} effects={effects} lrSlots={lrSlots} />
+      <TestiDelGioco voci={vociDelGioco({ localized, traits, effects, lrSlots }, locale)}>
+        <RosterBrowser game={game} roster={localized} icons={icons} traits={traits} effects={effects} lrSlots={lrSlots} />
+      </TestiDelGioco>
 
       <p className="mt-8 border-t border-rule-2 pt-4 text-[13px] text-ink-3">
         {t.card} {t.diritti(entry.publisher)}

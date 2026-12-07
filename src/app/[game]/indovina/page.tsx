@@ -7,7 +7,8 @@ import { findGame } from "@/lib/games/catalog";
 import { guessHeroes, HINTS } from "@/lib/games/hero-guess";
 import { requireGameModule } from "@/lib/games/registry";
 import { inLingua, testi } from "@/lib/i18n/locale";
-import { getLocale } from "@/lib/i18n/server";
+import { TestiDelGioco } from "@/lib/i18n/client";
+import { getLocale, vociDelGioco } from "@/lib/i18n/server";
 
 /**
  * «Indovina l'eroe»: il gioco degli indizi sul modello di Loldle e Genshindle.
@@ -332,7 +333,9 @@ export default async function HeroGuessPage({ params }: Props) {
     <main className="pt-6 pb-20">
       <GuessHeader game={game} shortName={entry.shortName} variant="classico" intro={t.introduzione} locale={locale} />
 
-      <HeroGuess game={game} heroes={heroes} labels={labels} icons={icons} />
+      <TestiDelGioco voci={vociDelGioco({ heroes, labels }, locale)}>
+        <HeroGuess game={game} heroes={heroes} labels={labels} icons={icons} />
+      </TestiDelGioco>
 
       {/* gli indizi in fondo, chiusi: prima si gioca (10/10) */}
       <HowItWorks summary={t.comeSiGioca} className="mt-12 max-w-[860px]">

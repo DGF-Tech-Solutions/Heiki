@@ -1,7 +1,24 @@
 import { describe, expect, it } from "vitest";
+import { aggiungiTestiDelGioco } from "@/lib/i18n/locale";
 import { normalizeQuery, quickSearch, type QuickIndex } from "../quick-search";
 
 describe("la ricerca rapida", () => {
+  // 07/12: nelle lingue nuove il nome del client, dalle voci arrivate con l'indice
+  it("nelle altre lingue mostra e trova il nome nella lingua, e trova ancora l'inglese", () => {
+    aggiungiTestiDelGioco("ko", { "Brawler Ban": "싸움꾼 반", Snatch: "강탈" });
+    const index: QuickIndex = {
+      heroes: [["5", "Ban attaccabrighe", "Furto", "Brawler Ban", "Snatch", "Ban"]],
+      pages: [["Eroi", "Heroes", "/eroi", "영웅"]],
+      items: [],
+    };
+    expect(quickSearch(index, "싸움꾼", "ko").heroes.map((h) => [h.title, h.subtitle])).toEqual([["싸움꾼 반", "강탈"]]);
+    expect(quickSearch(index, "brawler", "ko").heroes).toHaveLength(1);
+    expect(quickSearch(index, "영웅", "ko").pages.map((p) => p.title)).toEqual(["영웅"]);
+    // in italiano e in inglese come prima
+    expect(quickSearch(index, "brawler", "it").heroes[0]?.title).toBe("Ban attaccabrighe");
+    expect(quickSearch(index, "attaccabrighe", "en").heroes[0]?.title).toBe("Brawler Ban");
+  });
+
   it("il testo latino si confronta come prima: senza accenti, maiuscole e punteggiatura", () => {
     expect(normalizeQuery("Élisabeth")).toBe("elisabeth");
     expect(normalizeQuery("  [Il Peccato dell'Ira] Meliodas!  ")).toBe("il peccato dell ira meliodas");
