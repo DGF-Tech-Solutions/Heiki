@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { cx, display } from "@/components/ui";
 import { gameIconSrc, type IconFamily } from "@/lib/games/heroes";
 import type { HeroLabel } from "@/lib/games/types";
-import { inLingua, type Locale } from "@/lib/i18n/locale";
+import { inLingua, testoDelGioco, type Locale } from "@/lib/i18n/locale";
 import { rem } from "@/lib/rem";
 
 /**
@@ -33,9 +33,16 @@ export function localized(
  * Il testo di un rango, di una passiva o di un'abilita' speciale nella lingua
  * della pagina. `text` e' l'inglese del client e c'e' sempre; `textIt` l'italiano,
  * che manca solo dove il client non ha il testo italiano.
+ *
+ * Le altre lingue (dal 07/12) passano dal dizionario del gioco: la pipeline
+ * costruisce lo stesso testo, coi numeri, nella lingua del client, e l'import lo
+ * lega al testo inglese (scripts/import-game-languages.mts). Dove il dizionario
+ * non ce l'ha resta l'inglese. Solo sul server: nel browser il dizionario non
+ * c'e', e chi chiama questa funzione sono componenti del server.
  */
 export function textIn(item: { text: string; textIt?: string }, locale: Locale): string {
-  return locale === "it" ? (item.textIt ?? item.text) : item.text;
+  if (locale === "it") return item.textIt ?? item.text;
+  return testoDelGioco(item.text, locale) ?? item.text;
 }
 
 /**

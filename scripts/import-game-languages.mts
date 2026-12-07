@@ -16,15 +16,22 @@
  * scrive tabelle/testi_<lingua>.json per ogni lingua scaricata dal gioco: il gioco
  * scarica i testi di una lingua quando gliela si sceglie nelle impostazioni.
  *
- * Quello che non torna resta in inglese: i testi in cui la pipeline mette i numeri
- * delle carte (le descrizioni delle abilita') non sono uguali a una riga del client,
- * e per quelli serve la pipeline nella lingua (scheda_client.py).
+ * I testi in cui la pipeline mette i numeri delle carte (le descrizioni delle
+ * abilita', delle Uniche, delle reliquie) non sono uguali a una riga del client:
+ * dal 07/12 la pipeline li scrive a coppie, lo stesso testo costruito in inglese
+ * e nella lingua, in eroi/lingue/<script>_<lingua>.json (script\lingue.py, usato
+ * da scheda_client.py e versione_ur.py). Si aggiungono qui sotto le righe del
+ * client, che vincono: una coppia entra solo per un testo che la riga non copre.
+ * Quello che non torna resta in inglese.
+ *
+ * Gira in fondo a `npm run eroi:import`: legge i dati generati dagli altri import.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const SOURCE = process.env.GC_ASSETS ?? "C:/Users/franc/Desktop/All/Ougi/Video/GC/_7dsgc";
 const TABELLE = path.join(SOURCE, "tabelle");
+const COPPIE = path.join(SOURCE, "eroi", "lingue");
 const DATI = path.resolve("src/lib/games/grand-cross");
 const USCITA = path.join(DATI, "lingue");
 
@@ -52,6 +59,64 @@ for (const f of readdirSync(DATI)) {
   }
 }
 
+/**
+ * Il nome come lo scrive il sito: la stessa pulizia di `clean` in
+ * scripts/import-heroes.mts (i tag [b] [i] [u], le quadre e le virgolette che
+ * avvolgono tutto). I nomi delle carte arrivano nei dati senza le virgolette del
+ * client («"Dark Barrage"» diventa «Dark Barrage»), e il dizionario, che aveva
+ * solo la riga con le virgolette, non li trovava: fino al 07/12 i nomi delle
+ * carte restavano in inglese in ogni lingua.
+ */
+function pulisci(testo: string): string {
+  let out = testo.replace(/\[\/?[biu]\]/gi, "").trim();
+  if (out.startsWith("[") && out.indexOf("]") === out.length - 1) out = out.slice(1, -1).trim();
+  if (out.length > 1 && out.startsWith('"') && out.endsWith('"')) out = out.slice(1, -1).trim();
+  return out;
+}
+
+/** Le virgolette con cui le altre lingue avvolgono lo stesso nome. */
+const VIRGOLETTE: readonly (readonly [string, string])[] = [
+  ['"', '"'], ["“", "”"], ["「", "」"], ["『", "』"], ["«", "»"], ["„", "“"], ["《", "》"],
+];
+
+function senzaVirgolette(testo: string): string {
+  const t = testo.trim();
+  for (const [apre, chiude] of VIRGOLETTE) {
+    const dentro = t.slice(apre.length, t.length - chiude.length);
+    // «“A” e “B”» non e' un nome avvolto: le virgolette restano
+    if (t.length > apre.length + chiude.length && t.startsWith(apre) && t.endsWith(chiude) && !dentro.includes(apre)) {
+      return dentro.trim();
+    }
+  }
+  return t;
+}
+
+/**
+ * La lettura sopra le parole (furigana): il client giapponese e quello coreano
+ * scrivono certi nomi «[RB]“威圧”[/RB][rb]オーバーパワー[/rb]», la parola e sopra,
+ * piccola, come si legge. Il sito non disegna il testo sopra (i nomi sono testo
+ * semplice in griglie, tendine, titoli): la lettura va fra parentesi dopo la
+ * parola, «威圧（オーバーパワー）», come si scrive il furigana in un testo
+ * semplice. Il 07/12: 88 nomi in giapponese, 65 in coreano, nessuna descrizione.
+ */
+const FURIGANA = /\[RB\]([\s\S]*?)\[\/RB\]\[rb\]([\s\S]*?)\[\/rb\]/g;
+
+function furigana(testo: string, lingua: string, nome = false): string {
+  return testo.replace(FURIGANA, (_, parola: string, lettura: string) => {
+    const p = nome ? senzaVirgolette(parola) : parola;
+    return lingua === "ja" ? `${p}（${lettura}）` : `${p}(${lettura})`;
+  });
+}
+
+/** La traduzione di un nome pulito: la stessa pulizia, con le quadre e le virgolette di ogni lingua. */
+function pulisciTradotto(testo: string, lingua: string): string {
+  let out = testo.replace(/\[\/?[biu]\]/gi, "").trim();
+  for (const [apre, chiude] of [["[", "]"], ["【", "】"]] as const) {
+    if (out.startsWith(apre) && out.indexOf(chiude) === out.length - chiude.length) out = out.slice(1, -1).trim();
+  }
+  return furigana(senzaVirgolette(out), lingua, true);
+}
+
 const inglese = leggi("en");
 if (!inglese) throw new Error(`manca ${path.join(TABELLE, "testi_en.json")}: python script\\testi_client.py, dentro _7dsgc`);
 
@@ -69,12 +134,48 @@ for (const lingua of LINGUE) {
     if (!testo || !usati.has(testo) || testo in dizionario) continue;
     const tradotto = altra[si]?.[1];
     if (tradotto && tradotto !== testo) {
-      dizionario[testo] = tradotto;
+      dizionario[testo] = furigana(tradotto, lingua);
       trovati++;
     }
   }
-  writeFileSync(path.join(USCITA, `${lingua}.json`), JSON.stringify(dizionario));
-  console.log(`${lingua}: ${trovati} testi del sito su ${usati.size} candidati`);
+  // i nomi che il sito scrive puliti (senza virgolette o quadre): dopo le righe
+  // intere, che vincono sempre
+  let puliti = 0;
+  for (const [si, [, testo]] of Object.entries(inglese)) {
+    if (!testo) continue;
+    const pulito = pulisci(testo);
+    if (pulito === testo || !usati.has(pulito) || pulito in dizionario) continue;
+    const tradotto = altra[si]?.[1];
+    if (!tradotto) continue;
+    const tradottoPulito = pulisciTradotto(tradotto, lingua);
+    if (tradottoPulito && tradottoPulito !== pulito) {
+      dizionario[pulito] = tradottoPulito;
+      puliti++;
+    }
+  }
+  // i testi coi numeri, dalle coppie della pipeline (in ordine di file e di chiave)
+  let coiNumeri = 0;
+  const fileCoppie = existsSync(COPPIE)
+    ? readdirSync(COPPIE).filter((f) => f.endsWith(`_${lingua}.json`)).sort()
+    : [];
+  for (const f of fileCoppie) {
+    const coppie = JSON.parse(readFileSync(path.join(COPPIE, f), "utf8")) as Record<string, string>;
+    for (const [testo, tradotto] of Object.entries(coppie)) {
+      if (!usati.has(testo) || testo in dizionario || !tradotto || tradotto === testo) continue;
+      dizionario[testo] = furigana(tradotto, lingua);
+      coiNumeri++;
+    }
+  }
+  const restati = Object.values(dizionario).filter((v) => /\[\/?(RB|rb)\]/.test(v)).length;
+  if (restati) console.log(`  ${lingua}: ${restati} testi con un furigana di forma sconosciuta, scritti com'erano`);
+  // una voce per riga: a ogni patch git mostra le voci cambiate, non un file intero
+  // di tre megabyte su una riga sola
+  const voci = Object.entries(dizionario).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);
+  writeFileSync(path.join(USCITA, `${lingua}.json`), `{\n${voci.join(",\n")}\n}\n`);
+  console.log(
+    `${lingua}: ${trovati} righe del client, ${puliti} nomi puliti, ${coiNumeri} testi coi numeri ` +
+      `(${fileCoppie.length} file di coppie), su ${usati.size} candidati`,
+  );
   fatte++;
 }
 console.log(fatte ? `scritte ${fatte} lingue in ${USCITA}` : "nessuna lingua nuova da scrivere");

@@ -292,12 +292,20 @@ function dropChars(line: TextLine, count: number): TextLine {
   return out;
 }
 
+/**
+ * I due punti dopo il nome di una nota: «:», e «：» a larghezza piena, quello del
+ * giapponese e del cinese («※切削：...», 2.124 note su 2.132 in giapponese il
+ * 07/12). Il francese mette lo spazio prima («※Nom : ...»): il nome si pulisce
+ * con `noteKey`, che toglie gli spazi in coda.
+ */
+const NOTE_COLON = /[:：]/;
+
 /** Le note di un testo, una voce per termine: «※Nome: ...» e le righe che la seguono. */
 export function heroNotes(raw: string): HeroNote[] {
   const notes: { name: string; lines: TextLine[] }[] = [];
   for (const line of splitHeroNotes(raw).notes) {
     const plain = line.map((segment) => segment.text).join("");
-    const colon = opensHeroNote(line) ? plain.indexOf(":") : -1;
+    const colon = opensHeroNote(line) ? plain.search(NOTE_COLON) : -1;
     if (colon === -1) {
       notes.at(-1)?.lines.push(line);
       continue;

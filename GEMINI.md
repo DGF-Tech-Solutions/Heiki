@@ -121,7 +121,12 @@ regole.
   - si usa `const TESTI = testi({ it: {...}, en: {...} })` da `src/lib/i18n/locale.ts`;
   - la lingua si prende con `getLocale()` nel server e `useLocale()` nel client;
   - vale per ogni testo visibile: aria-label, metadati, messaggi delle azioni, testo dentro le immagini generate;
-  - le etichette dei dati nascono `{it, en}`.
+  - le etichette dei dati nascono `{it, en}`;
+  - le altre 11 lingue del gioco prendono i dati da `src/lib/games/grand-cross/lingue/<lingua>.json`, un
+    dizionario «testo inglese -> testo nella lingua» scritto da `scripts/import-game-languages.mts` (in fondo a
+    `npm run eroi:import`), che si legge con `inLingua()`, `textIn()` o `testoDelGioco()`, solo sul server;
+    la chiave e' il testo inglese ESATTO dei dati generati: un import che lo ripulisce (virgolette, quadre)
+    deve farlo anche in `pulisci` di quello script, se no la traduzione non si trova e resta l'inglese.
 - **Accessibilità**:
   - si clicca solo su `<button>`, `<a>` o `<input>` veri, mai su un `div` con `onClick`;
   - le scelte sono radio veri, anche `sr-only` dentro una `label`, raggruppati in `fieldset` con `legend`;

@@ -159,6 +159,15 @@ describe("heroNotes", () => {
     expect(piano(notes[1]!.lines)).toEqual(["infligge."]);
     expect(notes[0]!.lines[0]![0]).toMatchObject({ color: "#FF8000" });
   });
+
+  it("riconosce i due punti a larghezza piena del giapponese e lo spazio del francese", () => {
+    // il testo del client giapponese per la nota di «切削» (Cleave), 07/12
+    const giapponese = heroNotes("ダメージを与える。\\n\\n[00D5FF]※切削：[FFAE00]50%[-]の追加ダメージ[-]");
+    expect(giapponese.map((n) => n.name)).toEqual(["切削"]);
+    expect(giapponese[0]!.lines.map((l) => l.map((s) => s.text).join(""))).toEqual(["50%の追加ダメージ"]);
+    const francese = heroNotes("Inflige des dégâts.\\n※Fendre : dégâts accrus.");
+    expect(francese.map((n) => noteKey(n.name))).toEqual(["fendre"]);
+  });
 });
 
 describe("splitHeroNotes", () => {

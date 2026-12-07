@@ -648,7 +648,7 @@ function ownNotes(
     ultimateSteps?: readonly { text: string; textIt?: string }[];
   }) => {
     for (const step of [...(item.ultimateSteps ?? [])].reverse()) texts.push(textIn(step, locale));
-    if (item.text) texts.push(locale === "it" ? (item.textIt ?? item.text) : item.text);
+    if (item.text) texts.push(textIn({ text: item.text, textIt: item.textIt }, locale));
   };
 
   addCard(own?.ultimate);
