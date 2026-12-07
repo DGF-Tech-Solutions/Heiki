@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linguaDaAcceptLanguage, linguaDaEtichetta } from "@/lib/i18n/locale";
+import { inLingua, linguaDaAcceptLanguage, linguaDaEtichetta } from "@/lib/i18n/locale";
 
 describe("linguaDaEtichetta", () => {
   it("conta la lingua e non il paese", () => {
@@ -44,5 +44,18 @@ describe("linguaDaAcceptLanguage", () => {
     expect(linguaDaAcceptLanguage("*")).toBe("en");
     expect(linguaDaAcceptLanguage(null)).toBe("it");
     expect(linguaDaAcceptLanguage("  ")).toBe("it");
+  });
+});
+
+describe("inLingua e il cinese semplificato (07/12)", () => {
+  // il client globale non ha zh-CN: i dati del gioco si leggono in tradizionale
+  const evasione = { it: "Evasione", en: "Evasion", "zh-TW": "迴避" };
+  it("senza la voce zh-CN prende quella zh-TW, non l'inglese", () => {
+    expect(inLingua(evasione, "zh-CN")).toBe("迴避");
+    expect(inLingua(evasione, "zh-TW")).toBe("迴避");
+  });
+  it("una voce zh-CN scritta vince, e le altre lingue non prendono lo zh-TW", () => {
+    expect(inLingua({ ...evasione, "zh-CN": "回避" }, "zh-CN")).toBe("回避");
+    expect(inLingua(evasione, "ja")).toBe("Evasion");
   });
 });

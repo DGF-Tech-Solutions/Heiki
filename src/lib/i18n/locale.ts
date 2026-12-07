@@ -145,6 +145,16 @@ export function testi<T>(valori: { it: T; en: NoInfer<T> } & { [L in ExtraLocale
 }
 
 /**
+ * La lingua in cui leggere i dati del gioco, quando il client non ha la propria.
+ * Il client globale non ha il cinese semplificato (06/12: nessuna cartella `zhsl`
+ * fra le lingue scaricate): chi legge in semplificato vede i dati del gioco in
+ * tradizionale, che legge molto meglio dell'inglese; i testi del sito restano suoi.
+ * Vale per i dizionari (`caricaTestiDelGioco`) e per le etichette gia' scritte
+ * nella lingua (`inLingua`, i titoli delle tendine delle parole blu).
+ */
+export const LINGUA_DEI_DATI: Partial<Record<ExtraLocale, ExtraLocale>> = { "zh-CN": "zh-TW" };
+
+/**
  * Un'etichetta dei dati del gioco, `{it, en}` con null dove la fonte non ce
  * l'ha (e, piu' avanti, le altre lingue del client): nella lingua chiesta, se
  * manca in inglese, e per ultimo in italiano. La decifratura dei testi del
@@ -158,7 +168,8 @@ export function inLingua(
   if (!valore) return null;
   if (locale === "it") return valore.it ?? valore.en;
   if (locale === "en") return valore.en ?? valore.it;
-  return valore[locale] ?? testoDelGioco(valore.en, locale) ?? valore.en ?? valore.it;
+  const sostituta = LINGUA_DEI_DATI[locale];
+  return valore[locale] ?? (sostituta ? valore[sostituta] : null) ?? testoDelGioco(valore.en, locale) ?? valore.en ?? valore.it;
 }
 
 /**

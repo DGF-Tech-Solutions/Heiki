@@ -3,6 +3,7 @@ import path from "node:path";
 import { cookies, headers } from "next/headers";
 import {
   isLocale,
+  LINGUA_DEI_DATI,
   LOCALE_COOKIE,
   linguaDaAcceptLanguage,
   chiaveEroe,
@@ -16,13 +17,6 @@ import {
 const caricate = new Set<Locale>();
 
 /**
- * Il client globale non ha il cinese semplificato (06/12: nessuna cartella `zhsl`
- * fra le lingue scaricate). Per i dati del gioco chi legge in semplificato vede il
- * tradizionale, che legge molto meglio dell'inglese; i testi del sito restano suoi.
- */
-const SOSTITUTI: Partial<Record<Locale, Locale>> = { "zh-CN": "zh-TW" };
-
-/**
  * I testi del client nella lingua scelta (nomi, carte, passive...), letti una volta
  * sola per processo da src/lib/games/grand-cross/lingue/<lingua>.json, che scrive
  * scripts/import-game-languages.mts. Se il file non c'e' si resta sull'inglese.
@@ -31,7 +25,7 @@ function caricaTestiDelGioco(locale: Locale): void {
   if (locale === "it" || locale === "en" || caricate.has(locale)) return;
   caricate.add(locale);
   const cartella = path.join(process.cwd(), "src/lib/games/grand-cross/lingue");
-  const sostituto = SOSTITUTI[locale];
+  const sostituto = LINGUA_DEI_DATI[locale];
   const file = [locale, ...(sostituto ? [sostituto] : [])].map((l) => path.join(cartella, `${l}.json`)).find((f) => existsSync(f));
   if (!file) return;
   try {

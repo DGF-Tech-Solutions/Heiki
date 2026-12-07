@@ -41,7 +41,7 @@ import type {
   HeroRelicsIndex,
   HeroSpecialsIndex,
 } from "@/lib/games/types";
-import { inLingua, testi, type Locale } from "@/lib/i18n/locale";
+import { inLingua, LINGUA_DEI_DATI, testi, type Locale } from "@/lib/i18n/locale";
 
 const TESTI = testi({
   it: {
@@ -831,11 +831,12 @@ export function HeroTermPopovers({
       const group = index.groups[n];
       if (!group) continue;
       const rule = label(group.definition);
+      // la parola del gioco nella lingua (in zh-CN quella del tradizionale, come il
+      // testo dove l'hanno cliccata), se l'import l'ha trovata; se no il testo del sito
+      const names = index.applicable[group.enemies ? "enemies" : "allies"];
+      const gameName = locale === "it" || locale === "en" ? null : (names[locale] ?? names[LINGUA_DEI_DATI[locale] ?? locale]);
       out.push({
-        // la parola del gioco nella lingua, se l'import l'ha trovata; se no il testo del sito
-        title:
-          (locale === "it" || locale === "en" ? null : index.applicable[group.enemies ? "enemies" : "allies"][locale]) ??
-          (group.enemies ? t.nemici : t.alleati),
+        title: gameName ?? (group.enemies ? t.nemici : t.alleati),
         note: null,
         subtitle: rule ? t.valePer(rule) : null,
         inferred: false,
