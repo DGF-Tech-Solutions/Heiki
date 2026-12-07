@@ -655,7 +655,9 @@ export function AccountEditor({ game, data }: { game: string; data: EditorData }
             return (
               // La scheda scelta e' bianca come le scelte «quiet» del sito (una
               // costellazione c'e' sempre): il simbolo del gioco e' bianco, e li'
-              // si inverte in nero per restare visibile.
+              // si inverte in nero per restare visibile. h-auto! contro l'altezza fissa
+              // dei bottoni piccoli di pulito.css (32 px): qui sono tre righe, simbolo,
+              // nome e percentuale, e il nome restava alto zero sotto la mappa.
               <button
                 key={c.id}
                 type="button"
@@ -664,7 +666,7 @@ export function AccountEditor({ game, data }: { game: string; data: EditorData }
                 onClick={() => setSelected(index)}
                 title={c.label}
                 className={cx(
-                  "p5-cut-sm p5-btn group grid w-[78px] cursor-pointer justify-items-center gap-0.5 px-1.5 py-2 text-[12px] leading-tight",
+                  "p5-cut-sm p5-btn group grid h-auto! w-[78px] cursor-pointer justify-items-center gap-0.5 px-1.5 py-2 text-[12px] leading-tight",
                   chipColors(index === selected, true),
                 )}
               >
