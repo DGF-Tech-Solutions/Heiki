@@ -1,0 +1,128 @@
+/*
+ * Il menu delle lingue (language-switch.tsx), dal 07/12 sera: chiesto dall'utente,
+ * «metti le animazioni nel menu a tendina». Movimento «misurato» di DESIGN.md: una
+ * volta per gesto, la curva del sito, niente che rimbalzi o giri in tondo.
+ *
+ * - Il pannello entra scendendo di 6 px e crescendo dal 97% verso l'angolo del
+ *   pulsante (220 ms), ed esce sfumando piu' in fretta (120 ms). Al posto
+ *   dell'entrata comune dei popover (direzione-nuova.css), che non ha l'uscita.
+ * - Le righe entrano in cascata, 24 ms l'una, come le voci della barra laterale.
+ * - «Altre lingue» si apre nel pannello: l'altezza cresce (240 ms), la freccia
+ *   gira verso il basso, le righe nuove entrano in cascata.
+ * - Scegliendo una lingua la spunta compare sulla riga nuova (180 ms).
+ */
+
+:root[data-direzione="nuova"] #menu-lingua {
+  transform-origin: top right;
+  transition:
+    opacity 160ms ease-out,
+    translate 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    scale 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
+}
+:root[data-direzione="nuova"] #menu-lingua:popover-open {
+  animation: none;
+}
+:root[data-direzione="nuova"] #menu-lingua:not(:popover-open) {
+  opacity: 0;
+  translate: 0 -4px;
+  transition-duration: 120ms;
+}
+@starting-style {
+  :root[data-direzione="nuova"] #menu-lingua:popover-open {
+    opacity: 0;
+    translate: 0 -6px;
+    scale: 0.97;
+  }
+}
+
+/* le righe in cascata, all'apertura del pannello */
+@keyframes lingua-voce-entra {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+/* lo stesso movimento con un altro nome: cambiando nome l'animazione riparte
+   quando si aprono le altre lingue */
+@keyframes lingua-voce-apre {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+:root[data-direzione="nuova"] #menu-lingua:popover-open .lingua-voce {
+  animation: lingua-voce-entra 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms + 40ms);
+}
+:root[data-direzione="nuova"] #menu-lingua:popover-open .lingua-altre .lingua-voce {
+  animation: none;
+}
+:root[data-direzione="nuova"] #menu-lingua:popover-open .lingua-altre[data-aperte] .lingua-voce {
+  animation: lingua-voce-apre 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 24ms + 30ms);
+}
+
+/* le altre lingue: chiuse alte zero, aperte alte quanto le loro righe */
+.lingua-altre {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lingua-altre[data-aperte] {
+  grid-template-rows: 1fr;
+}
+.lingua-altre > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* nel riquadro che taglia, il contorno del fuoco sta dentro la riga */
+#menu-lingua .lingua-voce:focus-visible {
+  outline-offset: -2px;
+}
+
+.lingua-freccia {
+  rotate: -90deg;
+  transition: rotate 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lingua-piu[aria-expanded="true"] .lingua-freccia {
+  rotate: 0deg;
+}
+
+@keyframes lingua-spunta {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+.lingua-voce[aria-busy="true"] .lingua-spunta {
+  animation: lingua-spunta 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-direzione="nuova"] #menu-lingua,
+  :root[data-direzione="nuova"] #menu-lingua:not(:popover-open) {
+    translate: none;
+    scale: none;
+    transition:
+      opacity 120ms ease-out,
+      display 120ms allow-discrete,
+      overlay 120ms allow-discrete;
+  }
+  @starting-style {
+    :root[data-direzione="nuova"] #menu-lingua:popover-open {
+      translate: none;
+      scale: none;
+    }
+  }
+  :root[data-direzione="nuova"] #menu-lingua:popover-open .lingua-voce,
+  :root[data-direzione="nuova"] #menu-lingua:popover-open .lingua-altre[data-aperte] .lingua-voce,
+  .lingua-voce[aria-busy="true"] .lingua-spunta {
+    animation: none;
+  }
+  .lingua-altre,
+  .lingua-freccia {
+    transition: none;
+  }
+}

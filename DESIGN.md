@@ -321,6 +321,7 @@ Fuoco, solo da tastiera: contorno di 2 px `ink-3` a 2 px di distanza; dove le ri
 - Il filo sotto le schede dell'eroe corre alla scheda scelta: 240 ms.
 - Il contenuto di una pagina nuova entra da opacità 0,4: 220 ms. Cambiando solo eroe la `<main>` resta la stessa e non lampeggia.
 - Pannelli `popover` (menu del profilo, temi, parole blu): scendono di 4 px in 180 ms. Ricerca rapida: da 0,98 a 1 e sfuma in 180 ms.
+- Menu delle lingue (07/12, `direzione-lingua.css`): entra scendendo di 6 px e crescendo dal 97% verso il pulsante (220 ms), esce sfumando in 120 ms (Firefox non ha `overlay` e lo chiude di colpo); le righe entrano in cascata, 24 ms l'una; «Altre lingue» si apre nel pannello in 240 ms con la freccia che gira; la spunta compare sulla lingua scelta in 180 ms.
 - Anteprima dell'eroe: dopo una sosta di 280 ms scivola di 6 px dalla card in 200 ms.
 - Palco: la figura entra in 380 ms, la targa in 240 ms dopo 70.
 - Marchio: il melonpan ruota di 18° in 400 ms al passaggio o col fuoco.

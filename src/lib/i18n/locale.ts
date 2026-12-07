@@ -65,6 +65,21 @@ export function isLocale(value: unknown): value is Locale {
   return typeof value === "string" && Object.hasOwn(LINGUE, value);
 }
 
+/**
+ * La lingua del sito per un'etichetta di lingua del browser («de-AT», «pt-PT»,
+ * «zh-Hant-HK»), o null se il sito non ce l'ha. Conta la lingua e non il paese,
+ * tranne per il cinese: la scrittura tradizionale, o se non e' detta Taiwan,
+ * Hong Kong e Macao, vanno al tradizionale, il resto al semplificato. La usa il menu delle lingue
+ * (07/12) per mettere in vista quella del browser.
+ */
+export function linguaDaEtichetta(etichetta: string): Locale | null {
+  const tag = etichetta.trim().toLowerCase();
+  const base = tag.split("-")[0];
+  // la scrittura, se c'e', conta piu' del paese: «zh-Hans-HK» e' semplificato
+  if (base === "zh") return /-hant(-|$)/.test(tag) || (!/-hans(-|$)/.test(tag) && /-(tw|hk|mo)(-|$)/.test(tag)) ? "zh-TW" : "zh-CN";
+  return isLocale(base) ? base : null;
+}
+
 /** Il nome di una lingua scritto in quella lingua: «Deutsch», «日本語». */
 export function nomeLingua(locale: Locale): string {
   return LINGUE[locale].nome;

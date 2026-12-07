@@ -23,6 +23,7 @@ import "./direzione-ricerca.css";
 import "./direzione-squadra.css";
 import "./direzione-attese.css";
 import "./direzione-barra.css";
+import "./direzione-lingua.css";
 
 /**
  * Due ruoli tipografici.
