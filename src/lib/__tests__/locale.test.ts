@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linguaDaEtichetta } from "@/lib/i18n/locale";
+import { linguaDaAcceptLanguage, linguaDaEtichetta } from "@/lib/i18n/locale";
 
 describe("linguaDaEtichetta", () => {
   it("conta la lingua e non il paese", () => {
@@ -22,5 +22,27 @@ describe("linguaDaEtichetta", () => {
   it("null per le lingue che il sito non ha", () => {
     expect(linguaDaEtichetta("nl-NL")).toBeNull();
     expect(linguaDaEtichetta("")).toBeNull();
+  });
+});
+
+describe("linguaDaAcceptLanguage", () => {
+  it("la prima lingua del sito, in ordine di peso", () => {
+    expect(linguaDaAcceptLanguage("ja,en-US;q=0.9,en;q=0.8")).toBe("ja");
+    expect(linguaDaAcceptLanguage("nl-NL, nl;q=0.9, de;q=0.8, en;q=0.7")).toBe("de");
+    expect(linguaDaAcceptLanguage("en;q=0.5, fr;q=0.9")).toBe("fr");
+    expect(linguaDaAcceptLanguage("zh-TW,zh;q=0.9")).toBe("zh-TW");
+  });
+
+  it("a parita' di peso conta l'ordine scritto; q=0 e * non contano", () => {
+    expect(linguaDaAcceptLanguage("ko;q=0.8, th;q=0.8")).toBe("ko");
+    expect(linguaDaAcceptLanguage("fr;q=0, it;q=0.3")).toBe("it");
+    expect(linguaDaAcceptLanguage("*, es;q=0.1")).toBe("es");
+  });
+
+  it("inglese se il browser non chiede nessuna delle nostre, italiano senza intestazione", () => {
+    expect(linguaDaAcceptLanguage("nl-NL, pl;q=0.5")).toBe("en");
+    expect(linguaDaAcceptLanguage("*")).toBe("en");
+    expect(linguaDaAcceptLanguage(null)).toBe("it");
+    expect(linguaDaAcceptLanguage("  ")).toBe("it");
   });
 });

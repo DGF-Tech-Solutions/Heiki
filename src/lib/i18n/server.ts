@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import {
-  DEFAULT_LOCALE,
   isLocale,
   LOCALE_COOKIE,
+  linguaDaAcceptLanguage,
   chiaveEroe,
   registraTestiDelGioco,
   testoDelGioco,
@@ -42,7 +42,8 @@ function caricaTestiDelGioco(locale: Locale): void {
 }
 
 /**
- * La lingua di chi legge, dal cookie: per pagine, layout, metadati e azioni.
+ * La lingua di chi legge, dal cookie o, senza, dal browser: per pagine, layout,
+ * metadati e azioni.
  *
  * Nessun try/catch attorno a cookies(): durante il rendering Next usa proprio
  * quell'eccezione per sapere che la pagina dipende dalla richiesta, e
@@ -50,7 +51,8 @@ function caricaTestiDelGioco(locale: Locale): void {
  */
 export async function getLocale(): Promise<Locale> {
   const valore = (await cookies()).get(LOCALE_COOKIE)?.value;
-  const locale = isLocale(valore) ? valore : DEFAULT_LOCALE;
+  // senza la scelta, la lingua del browser; il cookie lo scrive solo chi sceglie
+  const locale = isLocale(valore) ? valore : linguaDaAcceptLanguage((await headers()).get("accept-language"));
   caricaTestiDelGioco(locale);
   return locale;
 }

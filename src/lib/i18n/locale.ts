@@ -14,8 +14,8 @@
  * gia' a ogni richiesta, perche' l'intestazione legge la sessione, quindi il
  * cookie non toglie niente. Un segmento /en invece avrebbe spostato tutto
  * l'albero delle pagine sotto `[lang]` e riscritto piu' di cento collegamenti,
- * e i percorsi resterebbero comunque in italiano. Senza cookie il sito e' in
- * italiano, come prima.
+ * e i percorsi resterebbero comunque in italiano. Senza cookie il sito era in
+ * italiano; dal 07/12 e' nella lingua del browser (`linguaDaAcceptLanguage`).
  *
  * Italiano e inglese restano le due lingue «piene»: ogni testo le ha tutte e
  * due, e il typecheck lo controlla. Le altre si aggiungono testo per testo; dove
@@ -78,6 +78,32 @@ export function linguaDaEtichetta(etichetta: string): Locale | null {
   // la scrittura, se c'e', conta piu' del paese: «zh-Hans-HK» e' semplificato
   if (base === "zh") return /-hant(-|$)/.test(tag) || (!/-hans(-|$)/.test(tag) && /-(tw|hk|mo)(-|$)/.test(tag)) ? "zh-TW" : "zh-CN";
   return isLocale(base) ? base : null;
+}
+
+/**
+ * La lingua del sito per chi arriva senza il cookie (07/12, notte, il punto D):
+ * dall'intestazione Accept-Language del browser, «fr-CH, fr;q=0.9, en;q=0.8»,
+ * la prima lingua che il sito ha, in ordine di peso (a parita' di peso conta
+ * l'ordine scritto). Un browser che non ne chiede nessuna delle nostre legge
+ * l'inglese; senza intestazione (i motori di ricerca non la mandano) resta
+ * l'italiano, come prima.
+ */
+export function linguaDaAcceptLanguage(intestazione: string | null | undefined): Locale {
+  if (!intestazione?.trim()) return DEFAULT_LOCALE;
+  const voci = intestazione
+    .split(",")
+    .map((voce, ordine) => {
+      const [etichetta = "", ...parametri] = voce.split(";");
+      const q = parametri.map((p) => /^\s*q\s*=\s*([\d.]+)\s*$/i.exec(p)?.[1]).find(Boolean);
+      return { etichetta: etichetta.trim(), peso: q === undefined ? 1 : Number(q), ordine };
+    })
+    .filter((v) => v.etichetta && v.etichetta !== "*" && v.peso > 0)
+    .sort((a, b) => b.peso - a.peso || a.ordine - b.ordine);
+  for (const { etichetta } of voci) {
+    const locale = linguaDaEtichetta(etichetta);
+    if (locale) return locale;
+  }
+  return FALLBACK_LOCALE;
 }
 
 /** Il nome di una lingua scritto in quella lingua: «Deutsch», «日本語». */

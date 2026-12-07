@@ -258,8 +258,11 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
               <td>
                 <code>{LOCALE_COOKIE}</code>
               </td>
-              <td>Quando premi IT o EN</td>
-              <td>Ricordare la lingua che hai scelto. Contiene «it» o «en»</td>
+              <td>Quando scegli una lingua dal menu delle lingue</td>
+              <td>
+                Ricordare la lingua che hai scelto. Contiene il suo codice, come «it», «en» o «ja». Senza, il sito
+                usa la lingua del tuo browser
+              </td>
               <td>1 anno dall&apos;ultima scelta</td>
             </tr>
             <tr>
@@ -608,8 +611,8 @@ function CookieIt({ cookies, providers, host, games }: Facts) {
       <p>Cosa succede dopo:</p>
       <ul>
         <li>
-          senza i cookie esci dal tuo account in quel browser, e il sito torna in italiano e con i colori di
-          partenza;
+          senza i cookie esci dal tuo account in quel browser, e il sito torna nella lingua del browser e
+          con i colori di partenza;
         </li>
         <li>
           senza i dati del sito, dal browser spariscono account di gioco, box, bozze e partite di «Indovina
@@ -792,8 +795,11 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
               <td>
                 <code>{LOCALE_COOKIE}</code>
               </td>
-              <td>When you press IT or EN</td>
-              <td>Remembering the language you chose. It holds “it” or “en”</td>
+              <td>When you pick a language from the language menu</td>
+              <td>
+                Remembering the language you chose. It holds its code, such as “it”, “en” or “ja”. Without it, the
+                site uses your browser&apos;s language
+              </td>
               <td>1 year from your last choice</td>
             </tr>
             <tr>
@@ -1148,7 +1154,7 @@ function CookieEn({ cookies, providers, host, games }: Facts) {
       <ul>
         <li>
           without the cookies you are logged out of your account in that browser, and the site goes back to
-          Italian and to the starting colors;
+          your browser&apos;s language and to the starting colors;
         </li>
         <li>
           without the site&apos;s data, your game account, box, drafts and “Guess the Hero” games disappear from
