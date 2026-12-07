@@ -11,8 +11,7 @@ import Link from "next/link";
 import { cx, eyebrow, MoreLink } from "@/components/ui";
 import { testi, type Locale } from "@/lib/i18n/locale";
 import type { GameModule } from "@/lib/games/types";
-import { inLingua } from "@/lib/i18n/locale";
-import { modeName, selectionPageHref, strategyKind } from "@/lib/strategies/rules";
+import { modePrefix, selectionPageHref, strategyKind } from "@/lib/strategies/rules";
 import { phasesView, selectionLabel, setView, teamView } from "@/lib/strategies/view";
 import type { StrategyRecord } from "@/lib/strategies/types";
 import { KindTag, SetLine, TeamBoard } from "./strategy-parts";
@@ -187,15 +186,16 @@ export function StrategyView({
   const written = phases.filter((phase) => phase.note.trim());
   const empty = phases.filter((phase) => !phase.note.trim());
   const set = setView(module, strategy.artifactSet, locale);
-  const mode = inLingua(modeName(module, strategy.mode), locale) ?? "";
+  const mode = modePrefix(module, strategy, locale);
 
   return (
     <div>
       <div className="p5-corner flex flex-wrap items-center gap-x-4 gap-y-2 border border-rule border-l-4 border-l-mark bg-paper-2 px-3.5 py-2.5">
         <KindTag kind={kind} phases={written.length} locale={locale} />
         <span className="min-w-0">
-          {/* Re Demone e Divinita' hanno un bersaglio solo: il nome della modalita' e' gia' nell'etichetta */}
-          {strategy.target ? <span className={cx(eyebrow, "block text-[11px]")}>{mode}</span> : null}
+          {/* Re Demone, Divinita' e Fasi libere hanno un bersaglio solo, e il Forte Solgres porta il
+              suo nome nell'etichetta: per loro il nome della modalita' e' gia' scritto sotto */}
+          {mode ? <span className={cx(eyebrow, "block text-[11px]")}>{mode}</span> : null}
           <span className="block font-display text-[16px] leading-tight font-extrabold uppercase [font-variation-settings:'wdth'_85]">
             {selectionLabel(module, strategy, locale)}
           </span>
@@ -249,7 +249,7 @@ export function StrategyView({
           href={selectionPageHref(strategy.game, strategy, module)}
           className="text-ink-2 underline decoration-rule underline-offset-2 hover:text-brand-deep"
         >
-          {strategy.target ? `${mode} · ` : ""}
+          {mode ? `${mode} · ` : ""}
           {selectionLabel(module, strategy, locale)}
         </Link>
       </p>

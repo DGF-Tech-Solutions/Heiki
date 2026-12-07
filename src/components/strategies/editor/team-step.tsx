@@ -13,6 +13,10 @@
  * Se la difficolta' cambia sotto una squadra gia' fatta, l'eroe che non puo'
  * piu' entrare resta nel suo posto, segnato: toglierlo in silenzio farebbe
  * perdere una scelta senza dire perche'.
+ *
+ * Dove la panchina e' facoltativa (Forte Solgres, Fasi libere) il quarto posto
+ * si chiama «Panchina» e dice sotto il «+» che si puo' lasciare vuoto: non e' il
+ * posto da cui cominciare, e la squadra di tre e' gia' completa.
  */
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -62,6 +66,7 @@ export function TeamSlots({
   picking,
   placed,
   marks,
+  bench,
   onPick,
   onRemove,
 }: {
@@ -75,11 +80,14 @@ export function TeamSlots({
   placed: (Picking & { readonly hero: string }) | null;
   /** il messaggio da mostrare sotto un posto (un problema dopo l'invio, o dal server) */
   marks: ReadonlyMap<number, string>;
+  /** il quarto posto e' una panchina facoltativa */
+  bench: boolean;
   onPick: (picking: Picking) => void;
   onRemove: (picking: Picking) => void;
 }) {
-  // il primo posto ancora vuoto: e' quello che il posto invita a scegliere
-  const next = picking ? -1 : state.team.findIndex((slot) => !slot.hero);
+  const benchSlot = bench ? TEAM_SIZE - 1 : -1;
+  // il primo posto ancora vuoto, panchina facoltativa esclusa: e' quello che il posto invita a scegliere
+  const next = picking ? -1 : state.team.findIndex((slot, i) => !slot.hero && i !== benchSlot);
   const isPlaced = (kind: PickKind, slot: number, hero: string | undefined) =>
     !!hero && placed?.kind === kind && placed.slot === slot && placed.hero === hero;
 
@@ -97,6 +105,7 @@ export function TeamSlots({
         const heroProblem = issue?.hero ? t.problemaPosto[issue.hero] : null;
         const message = heroProblem ?? (issue?.associate ? t.problemaAssociato : null) ?? marks.get(slot) ?? null;
         const messageId = `strategia-posto-${slot}-problema`;
+        const isBench = slot === benchSlot;
         return (
           <li key={slot} className="row-span-3 grid min-w-0 grid-rows-subgrid content-start gap-y-2">
             <Slot
@@ -108,12 +117,14 @@ export function TeamSlots({
               describedBy={message ? messageId : undefined}
               onPick={() => onPick({ kind: "hero", slot })}
               onRemove={() => onRemove({ kind: "hero", slot })}
-              label={t.scegliPosto(slot + 1)}
+              label={isBench ? t.scegliPanchina : t.scegliPosto(slot + 1)}
             >
               <PartyPanel
                 game={game}
                 number={slot + 1}
-                label={t.posto(slot + 1)}
+                label={isBench ? t.panchina : t.posto(slot + 1)}
+                bench={isBench}
+                benchNote={isBench ? t.panchinaNota : undefined}
                 hero={main}
                 state={mainActive ? "active" : slot === next ? "next" : undefined}
                 enter={isPlaced("hero", slot, main?.id)}
@@ -235,6 +246,7 @@ export function HeroPicker({
   attributes,
   box,
   filters,
+  bench,
   onFilters,
   onPlace,
   onClose,
@@ -251,6 +263,8 @@ export function HeroPicker({
   attributes: readonly EditorAttribute[];
   box: HeroBox;
   filters: PickerFilters;
+  /** il quarto posto e' una panchina facoltativa: il titolo lo dice */
+  bench: boolean;
   onFilters: (filters: PickerFilters) => void;
   onPlace: (hero: string) => void;
   onClose: () => void;
@@ -297,7 +311,9 @@ export function HeroPicker({
   const main = picking.kind === "associate" && state.team[picking.slot]?.hero ? heroes.get(state.team[picking.slot]!.hero!) : undefined;
   const title =
     picking.kind === "hero"
-      ? t.scegliPosto(picking.slot + 1)
+      ? bench && picking.slot === TEAM_SIZE - 1
+        ? t.scegliPanchina
+        : t.scegliPosto(picking.slot + 1)
       : main
         ? t.scegliAssociato(main.name)
         : t.scegliAssociatoVuoto(picking.slot + 1);

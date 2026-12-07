@@ -4,7 +4,8 @@
  * Il passo della guida: titolo, note generali e una casella per ogni fase della
  * difficolta' scelta, nell'ordine della battaglia, con accanto chi c'e' o cosa
  * succede (il nemico, la descrizione del gioco). Tutto facoltativo: vuoto, la
- * strategia e' un consiglio di squadra e si pubblica subito.
+ * strategia e' un consiglio di squadra e si pubblica subito. Dove le fasi non ci
+ * sono (Forte Solgres, Fasi libere) restano titolo e note, senza la parte vuota.
  *
  * I contatori contano come il server (`cleanText`): spazi in testa e in coda
  * non pesano. Niente `maxLength` sui campi: un testo incollato troppo lungo
@@ -29,6 +30,7 @@ export function GuideStep({
   t,
   state,
   level,
+  phases,
   problems,
   attempted,
   mark,
@@ -40,6 +42,8 @@ export function GuideStep({
   t: Texts;
   state: EditorState;
   level: TemplateLevel | null;
+  /** se la scelta ha fasi su cui scrivere: senza, la parte «Fase per fase» non c'e' */
+  phases: boolean;
   problems: readonly EditorProblem[];
   /** si e' gia' provato a inviare: i problemi del testo diventano errori */
   attempted: boolean;
@@ -100,51 +104,53 @@ export function GuideStep({
         ) : null}
       </div>
 
-      <div>
-        <h3 className={cx(eyebrow, "m-0 text-[13px] text-ink-2")}>{t.fasiTitolo}</h3>
-        {level ? (
-          <>
-            <p className="mt-1 mb-3 max-w-[68ch] text-[12px] text-ink-3">{t.fasiSpiega}</p>
-            {phasesMark ? <p className="mt-0 mb-3 text-[12px] text-hot">{phasesMark}</p> : null}
-            <ol className="m-0 grid list-none gap-4 p-0 lg:grid-cols-2">
-              {level.phases.map((phase, index) => {
-                const id = `strategia-fase-${index}`;
-                const value = state.phases[index] ?? "";
-                const long = problems.some((problem) => problem.code === "phase-long" && problem.phase === index);
-                const phaseMark = mark?.field === "phases" && mark.phase === index ? mark.message : null;
-                return (
-                  <li key={index} className="min-w-0">
-                    <FieldHead htmlFor={id} label={phase.label} count={cleanText(value).length} max={STRATEGY_LIMITS.phaseMax} t={t} />
-                    {phase.detail ? (
-                      <p id={`${id}-dettaglio`} className="mt-1 mb-0 text-[12px] leading-snug text-ink-3">
-                        {phase.detail}
-                      </p>
-                    ) : null}
-                    <Textarea
-                      id={id}
-                      value={value}
-                      rows={3}
-                      onChange={(event) => onPhase(index, event.target.value)}
-                      aria-invalid={long || !!phaseMark || undefined}
-                      aria-describedby={
-                        cx(`${id}-conta`, phase.detail && `${id}-dettaglio`, (long || phaseMark) && `${id}-errore`) || undefined
-                      }
-                      className="mt-1.5 scroll-mt-28 scroll-mb-48"
-                    />
-                    {long || phaseMark ? (
-                      <p id={`${id}-errore`} className="mt-1.5 mb-0 text-[12px] text-hot">
-                        {phaseMark ?? t.problema.phaseLong(phase.label)}
-                      </p>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ol>
-          </>
-        ) : (
-          <p className="mt-1 mb-0 text-[13px] text-ink-3">{t.fasiPrimaDifficolta}</p>
-        )}
-      </div>
+      {phases ? (
+        <div>
+          <h3 className={cx(eyebrow, "m-0 text-[13px] text-ink-2")}>{t.fasiTitolo}</h3>
+          {level ? (
+            <>
+              <p className="mt-1 mb-3 max-w-[68ch] text-[12px] text-ink-3">{t.fasiSpiega}</p>
+              {phasesMark ? <p className="mt-0 mb-3 text-[12px] text-hot">{phasesMark}</p> : null}
+              <ol className="m-0 grid list-none gap-4 p-0 lg:grid-cols-2">
+                {level.phases.map((phase, index) => {
+                  const id = `strategia-fase-${index}`;
+                  const value = state.phases[index] ?? "";
+                  const long = problems.some((problem) => problem.code === "phase-long" && problem.phase === index);
+                  const phaseMark = mark?.field === "phases" && mark.phase === index ? mark.message : null;
+                  return (
+                    <li key={index} className="min-w-0">
+                      <FieldHead htmlFor={id} label={phase.label} count={cleanText(value).length} max={STRATEGY_LIMITS.phaseMax} t={t} />
+                      {phase.detail ? (
+                        <p id={`${id}-dettaglio`} className="mt-1 mb-0 text-[12px] leading-snug text-ink-3">
+                          {phase.detail}
+                        </p>
+                      ) : null}
+                      <Textarea
+                        id={id}
+                        value={value}
+                        rows={3}
+                        onChange={(event) => onPhase(index, event.target.value)}
+                        aria-invalid={long || !!phaseMark || undefined}
+                        aria-describedby={
+                          cx(`${id}-conta`, phase.detail && `${id}-dettaglio`, (long || phaseMark) && `${id}-errore`) || undefined
+                        }
+                        className="mt-1.5 scroll-mt-28 scroll-mb-48"
+                      />
+                      {long || phaseMark ? (
+                        <p id={`${id}-errore`} className="mt-1.5 mb-0 text-[12px] text-hot">
+                          {phaseMark ?? t.problema.phaseLong(phase.label)}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          ) : (
+            <p className="mt-1 mb-0 text-[13px] text-ink-3">{t.fasiPrimaDifficolta}</p>
+          )}
+        </div>
+      ) : null}
 
       {extra.length > 0 ? (
         level ? (

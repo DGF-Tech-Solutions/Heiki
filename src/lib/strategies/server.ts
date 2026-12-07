@@ -1,5 +1,5 @@
 /**
- * Le strategie dell'Endgame sul database.
+ * Le strategie (Endgame e contenuti di tutti i giorni) sul database.
  *
  * Solo col database: senza, non si scrivono e le pagine non ne mostrano. La
  * community ha un archivio in memoria per provarla senza Postgres; le strategie
@@ -16,12 +16,12 @@ import { games, modActions, notifications, postStrategies, posts, users, votes }
 import { ensureHub } from "@/lib/community/hubs";
 import { normalizeCustomization } from "@/lib/profile/customization";
 import type {
-  EndgameMode,
   StrategyAuthor,
   StrategyBrief,
   StrategyCardData,
   StrategyDraft,
   StrategyKind,
+  StrategyMode,
   StrategyRecord,
   StrategySelection,
   StrategySlot,
@@ -103,7 +103,10 @@ async function gameIdOf(slug: string): Promise<string | null> {
   return row?.id ?? null;
 }
 
-/** Il filtro di una scelta: per Re Demone e Divinita' il bersaglio e' "", per le bestie il livello null. */
+/**
+ * Il filtro di una scelta: per Re Demone, Divinita' e Fasi libere il bersaglio
+ * e' "", per le bestie e i contenuti di tutti i giorni il livello null.
+ */
 function selectionWhere(selection: StrategySelection) {
   return and(
     eq(postStrategies.mode, selection.mode),
@@ -167,7 +170,7 @@ export async function listStrategies(game: string, selection: StrategySelection,
 /** Quante strategie pubblicate per ogni difficolta' di un bersaglio: i collegamenti «altre difficolta'». */
 export async function strategyCounts(
   game: string,
-  mode: EndgameMode,
+  mode: StrategyMode,
   target: string | null,
 ): Promise<{ level: number | null; transcendent: boolean; count: number }[]> {
   if (!(await databaseReachable())) return [];

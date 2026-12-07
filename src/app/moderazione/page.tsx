@@ -14,13 +14,13 @@ import { heroCardSrc, heroEpithet, heroName } from "@/lib/games/heroes";
 import { getGameModule } from "@/lib/games/registry";
 import { reportReasonLabel } from "@/lib/moderation/reasons";
 import { relativeTime } from "@/lib/community/ranking";
-import { inLingua, intlLocale, perLingua, testi } from "@/lib/i18n/locale";
+import { intlLocale, perLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { Empty, PageHeader, SectionHead, Tag } from "@/components/ui";
 import { strategyQueue } from "@/lib/strategies/server";
 import { canLiftSuspension, suspensionFor } from "@/lib/moderation/suspension";
 import { selectionLabel, strategyTitle } from "@/lib/strategies/view";
-import { modeName } from "@/lib/strategies/rules";
+import { modePrefix } from "@/lib/strategies/rules";
 import { StrategyView } from "@/components/strategies/strategy-view";
 import { StrategyReview } from "@/components/strategies/strategy-review";
 
@@ -302,8 +302,7 @@ export default async function ModerationPage() {
                   </p>
                   {gameModule ? (
                     <p className="m-0 -mt-1.5 text-sm text-ink-2">
-                      {item.target ? `${inLingua(modeName(gameModule, item.mode), locale) ?? ""} · ` : ""}
-                      {selectionLabel(gameModule, item, locale)}
+                      {[modePrefix(gameModule, item, locale), selectionLabel(gameModule, item, locale)].filter(Boolean).join(" · ")}
                     </p>
                   ) : null}
                   {gameModule ? (

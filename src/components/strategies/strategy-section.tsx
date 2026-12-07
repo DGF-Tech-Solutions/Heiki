@@ -22,7 +22,7 @@ import { inLingua, testi } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { findTarget, newStrategyHref, selectionLabel, selectionPageHref } from "@/lib/strategies/rules";
 import { listStrategies, myVotes, strategyCounts } from "@/lib/strategies/server";
-import type { EndgameMode, StrategySelection } from "@/lib/strategies/types";
+import type { StrategyMode, StrategySelection } from "@/lib/strategies/types";
 import { StrategyCard } from "./strategy-card";
 
 const TESTI = testi({
@@ -205,8 +205,8 @@ const TITLE = "m-0 text-[clamp(24px,3vw,32px)]";
 
 export interface StrategySectionProps {
   game: string;
-  mode: EndgameMode;
-  /** il boss o la bestia (chiave); null per Re Demone e Divinita' Suprema */
+  mode: StrategyMode;
+  /** il boss, la bestia o la segreta (chiave); null per Re Demone, Divinita' Suprema e Fasi libere */
   target?: string | null;
   /** il `level` della difficolta' mostrata; null per le bestie */
   level?: number | null;

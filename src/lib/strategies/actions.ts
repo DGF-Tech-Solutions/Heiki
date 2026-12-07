@@ -26,7 +26,7 @@ import { testi, type Locale } from "@/lib/i18n/locale";
 import { getLocale } from "@/lib/i18n/server";
 import { suspensionFor, suspensionMessage } from "@/lib/moderation/suspension";
 import { rateLimit, retryMessage } from "@/lib/rate-limit";
-import { MODE_SLUGS, autoTitle, checkStrategy, selectionLabel, strategyKind, type StrategyProblem } from "./rules";
+import { autoTitle, checkStrategy, isDailyMode, modePageHref, selectionLabel, strategyKind, type StrategyProblem } from "./rules";
 import { createStrategy, decideStrategy, getStrategy, strategyOwner, updateStrategy } from "./server";
 import { STRATEGY_LIMITS, type StrategyDraft, type StrategySelection, type StrategyStatus } from "./types";
 
@@ -53,6 +53,7 @@ const TESTI = testi({
       target: "Scegli il boss o la bestia.",
       level: "Scegli la difficoltà.",
       "team-size": "Servono quattro eroi.",
+      "team-size-bench": "Servono tre eroi, più il quarto in panchina se vuoi.",
       hero: (n: number) => `Il posto ${n} ha un eroe che non esiste.`,
       duplicate: (n: number) =>
         `Al posto ${n} c'è un personaggio già in squadra: eroi e associati devono essere otto personaggi diversi.`,
@@ -84,6 +85,7 @@ const TESTI = testi({
       target: "Pick the boss or the beast.",
       level: "Pick the difficulty.",
       "team-size": "Four heroes are needed.",
+      "team-size-bench": "Three heroes are needed, plus a fourth on the bench if you want.",
       hero: (n: number) => `Slot ${n} has a hero that doesn't exist.`,
       duplicate: (n: number) =>
         `Slot ${n} has a character already in the team: heroes and associates must be eight different characters.`,
@@ -115,6 +117,7 @@ const TESTI = testi({
       target: "Choisis le boss ou la bête.",
       level: "Choisis la difficulté.",
       "team-size": "Il faut quatre héros.",
+      "team-size-bench": "Il faut trois héros, plus un quatrième en réserve si tu veux.",
       hero: (n: number) => `L'emplacement ${n} contient un héros qui n'existe pas.`,
       duplicate: (n: number) =>
         `L'emplacement ${n} contient un personnage déjà dans l'équipe : héros et associés doivent être huit personnages différents.`,
@@ -146,6 +149,7 @@ const TESTI = testi({
       target: "Wähle den Boss oder die Bestie.",
       level: "Wähle die Schwierigkeit.",
       "team-size": "Es werden vier Helden benötigt.",
+      "team-size-bench": "Es werden drei Helden benötigt, dazu ein vierter auf der Bank, wenn du willst.",
       hero: (n: number) => `Platz ${n} hat einen Helden, den es nicht gibt.`,
       duplicate: (n: number) =>
         `Auf Platz ${n} steht ein Charakter, der schon im Team ist: Helden und Partner müssen acht verschiedene Charaktere sein.`,
@@ -177,6 +181,7 @@ const TESTI = testi({
       target: "ボスまたは魔獣を選んでください。",
       level: "難易度を選んでください。",
       "team-size": "英雄が4体必要です。",
+      "team-size-bench": "英雄が3体必要です。控えの4体目は任意です。",
       hero: (n: number) => `${n}番目の枠に存在しない英雄がいます。`,
       duplicate: (n: number) =>
         `${n}番目の枠に、すでに編成にいるキャラクターがいます。英雄とアソシエイトは8体すべて別のキャラクターにしてください。`,
@@ -208,6 +213,7 @@ const TESTI = testi({
       target: "보스 또는 마수를 선택하세요.",
       level: "난이도를 선택하세요.",
       "team-size": "영웅 4명이 필요합니다.",
+      "team-size-bench": "영웅 3명이 필요합니다. 대기석의 4번째 영웅은 선택입니다.",
       hero: (n: number) => `${n}번 자리에 존재하지 않는 영웅이 있습니다.`,
       duplicate: (n: number) =>
         `${n}번 자리에 이미 팀에 있는 캐릭터가 있습니다. 영웅과 어소시에이트는 서로 다른 캐릭터 8명이어야 합니다.`,
@@ -239,6 +245,7 @@ const TESTI = testi({
       target: "請選擇 BOSS 或魔獸。",
       level: "請選擇難度。",
       "team-size": "需要四名英雄。",
+      "team-size-bench": "需要三名英雄，第四名替補可選。",
       hero: (n: number) => `第 ${n} 格的英雄不存在。`,
       duplicate: (n: number) =>
         `第 ${n} 格的角色已在隊伍中：英雄與協同英雄必須是八個不同的角色。`,
@@ -270,6 +277,7 @@ const TESTI = testi({
       target: "Elige el jefe o la bestia.",
       level: "Elige la dificultad.",
       "team-size": "Se necesitan cuatro héroes.",
+      "team-size-bench": "Se necesitan tres héroes, más un cuarto en el banquillo si quieres.",
       hero: (n: number) => `El puesto ${n} tiene un héroe que no existe.`,
       duplicate: (n: number) =>
         `El puesto ${n} tiene un personaje que ya está en el equipo: héroes y asociados deben ser ocho personajes distintos.`,
@@ -301,6 +309,7 @@ const TESTI = testi({
       target: "Escolha o chefe ou a besta.",
       level: "Escolha a dificuldade.",
       "team-size": "São necessários quatro heróis.",
+      "team-size-bench": "São necessários três heróis, mais um quarto no banco se você quiser.",
       hero: (n: number) => `A posição ${n} tem um herói que não existe.`,
       duplicate: (n: number) =>
         `A posição ${n} tem um personagem que já está na equipe: heróis e associados devem ser oito personagens diferentes.`,
@@ -332,6 +341,7 @@ const TESTI = testi({
       target: "Выбери босса или зверя.",
       level: "Выбери сложность.",
       "team-size": "Нужно четыре героя.",
+      "team-size-bench": "Нужно три героя и, если хочешь, четвёртый в запасе.",
       hero: (n: number) => `В ячейке ${n} герой, которого не существует.`,
       duplicate: (n: number) =>
         `В ячейке ${n} персонаж, который уже есть в команде: герои и компаньоны должны быть восемью разными персонажами.`,
@@ -363,6 +373,7 @@ const TESTI = testi({
       target: "Pilih boss atau beast.",
       level: "Pilih tingkat kesulitan.",
       "team-size": "Dibutuhkan empat hero.",
+      "team-size-bench": "Dibutuhkan tiga hero, ditambah hero keempat di cadangan jika mau.",
       hero: (n: number) => `Slot ${n} berisi hero yang tidak ada.`,
       duplicate: (n: number) =>
         `Slot ${n} berisi karakter yang sudah ada di tim: hero dan associate harus delapan karakter yang berbeda.`,
@@ -394,6 +405,7 @@ const TESTI = testi({
       target: "เลือกบอสหรือสัตว์อสูร",
       level: "เลือกระดับความยาก",
       "team-size": "ต้องมีฮีโร่ 4 ตัว",
+      "team-size-bench": "ต้องมีฮีโร่ 3 ตัว และจะมีตัวที่ 4 เป็นตัวสำรองก็ได้",
       hero: (n: number) => `ช่องที่ ${n} มีฮีโร่ที่ไม่มีอยู่จริง`,
       duplicate: (n: number) =>
         `ช่องที่ ${n} มีตัวละครที่อยู่ในทีมแล้ว ฮีโร่และผู้ร่วมทางต้องเป็นตัวละครต่างกันทั้ง 8 ตัว`,
@@ -425,6 +437,7 @@ const TESTI = testi({
       target: "请选择首领或魔兽。",
       level: "请选择难度。",
       "team-size": "需要四名英雄。",
+      "team-size-bench": "需要三名英雄，第四名替补可选。",
       hero: (n: number) => `第 ${n} 格的英雄不存在。`,
       duplicate: (n: number) =>
         `第 ${n} 格的角色已在队伍中：英雄与同伴必须是八个不同的角色。`,
@@ -457,7 +470,8 @@ function explain(problem: StrategyProblem, locale: Locale): StrategyActionState 
     case "level":
       return { error: p[problem.code], field: problem.code };
     case "team-size":
-      return { error: p["team-size"], field: "team" };
+    case "team-size-bench":
+      return { error: p[problem.code], field: "team" };
     case "hero":
     case "duplicate":
     case "banned":
@@ -479,11 +493,18 @@ function explain(problem: StrategyProblem, locale: Locale): StrategyActionState 
   }
 }
 
-/** Le pagine in cui la strategia compare: il feed, la pagina della modalita' (e del boss). */
+/**
+ * Le pagine in cui la strategia compare: il feed, la pagina della modalita' (e
+ * del boss) e la pagina Team, che mostra le squadre piu' votate di ogni
+ * contenuto. I contenuti di tutti i giorni hanno solo quella: la loro «pagina
+ * della modalita'» e' la pagina Team, senza pagine per bersaglio.
+ */
 function revalidateStrategy(game: string, selection: StrategySelection, postId: string) {
   revalidatePath(`/${game}/discussioni`);
   revalidatePath(`/${game}/post/${postId}`);
-  const base = `/${game}/${MODE_SLUGS[selection.mode]}`;
+  revalidatePath(`/${game}/team`);
+  if (isDailyMode(selection.mode)) return;
+  const base = modePageHref(game, selection.mode);
   revalidatePath(base);
   if (selection.target) revalidatePath(`${base}/${selection.target}`);
 }

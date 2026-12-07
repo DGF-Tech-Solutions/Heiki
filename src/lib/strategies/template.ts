@@ -7,13 +7,12 @@
  * ordine (uscita globale, dal piu' recente).
  */
 
-import { endgameImageSrc } from "@/lib/games/endgame";
 import { cardImageSrc, setCode } from "@/lib/games/artifacts";
 import { plainHeroText } from "@/lib/games/hero-markup";
 import { heroCardSrc, heroEpithet, heroName } from "@/lib/games/heroes";
 import { inLingua, type Locale } from "@/lib/i18n/locale";
 import type { GameModule } from "@/lib/games/types";
-import { MODE_SLUGS, availableModes, heroAttributes, modeName, setModes, targetsFor } from "./rules";
+import { availableModes, heroAttributes, modeName, modePageHref, setModes, targetImageSrc, targetsFor } from "./rules";
 import type { StrategyTemplate, TemplateHero, TemplateMode, TemplateSet } from "./types";
 
 export function strategyTemplate(module: GameModule, locale: Locale): StrategyTemplate {
@@ -24,11 +23,11 @@ export function strategyTemplate(module: GameModule, locale: Locale): StrategyTe
   const modes: TemplateMode[] = availableModes(module).map((mode) => ({
     mode,
     name: text(modeName(module, mode)),
-    href: `/${game}/${MODE_SLUGS[mode]}`,
+    href: modePageHref(game, mode),
     targets: targetsFor(module, mode).map((target) => ({
       key: target.key,
       name: text(target.name),
-      image: target.image ? endgameImageSrc(game, target.image) : null,
+      image: target.image ? targetImageSrc(game, target.image) : null,
       levels: target.levels.map((level) => ({
         level: level.level,
         transcendent: level.transcendent,

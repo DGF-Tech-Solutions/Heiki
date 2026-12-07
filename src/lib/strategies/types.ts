@@ -9,6 +9,11 @@
  * modalita' dev'essere possibile impostare un team, un set di artefatti e
  * scrivere a riguardo di ogni fase».
  *
+ * Dal 07/12 anche due contenuti di tutti i giorni, per la pagina Team: il Forte
+ * Solgres (una segreta per bersaglio) e le Fasi libere (un bersaglio solo). Non
+ * hanno difficolta' ne' fasi, e la panchina e' facoltativa: nelle segrete si
+ * gioca spesso in tre (`benchOptional` in rules.ts).
+ *
  * Perche' un post e non una tabella a se': voti, commenti, segnalazioni,
  * moderazione e feed ci sono gia', e una squadra consigliata e' proprio una cosa
  * da votare e discutere. La scheda sta accanto al post (`post_strategies`), uno a
@@ -21,18 +26,26 @@
  * sarebbe la via piu' corta per scriverci qualunque cosa.
  */
 
-import type { EndgameMode } from "@/lib/games/endgame-types";
+import type { DailyMode, EndgameMode } from "@/lib/games/endgame-types";
 
-export type { EndgameMode };
+export type { DailyMode, EndgameMode };
+
+/** Dove puo' valere una strategia: le modalita' dell'Endgame e i contenuti di tutti i giorni. */
+export type StrategyMode = EndgameMode | DailyMode;
 
 export const STRATEGY_MODES = [
   "death-match",
   "creature-nest",
   "demon-king",
   "supreme-deity",
-] as const satisfies readonly EndgameMode[];
+  "fort-solgres",
+  "free-stage",
+] as const satisfies readonly StrategyMode[];
 
-/** quattro eroi in squadra, come nel gioco; il quarto e' il primo a entrare dalla panchina */
+/**
+ * Quattro eroi in squadra, come nel gioco; il quarto e' il primo a entrare dalla
+ * panchina. Nei contenuti con la panchina facoltativa la squadra puo' essere di tre.
+ */
 export const TEAM_SIZE = 4;
 
 /** Le misure del testo: abbastanza per una guida vera, non per un romanzo. */
@@ -52,15 +65,16 @@ export interface StrategySlot {
 /**
  * Dove vale la strategia.
  *
- *  - `target`: la chiave del boss (Scontri finali) o della bestia; null per Re
- *    Demone e Divinita' Suprema, che hanno un bersaglio solo
+ *  - `target`: la chiave del boss (Scontri finali), della bestia o della segreta
+ *    del Forte Solgres; null per Re Demone, Divinita' Suprema e Fasi libere, che
+ *    hanno un bersaglio solo
  *  - `level`: il `level` della difficolta'; null per le bestie
  *  - `transcendent`: solo per le bestie, se punta al piano trascendente. Per le
  *    bestie la difficolta' e' solo questo (scelta dell'utente): «non
  *    trascendente» vuol dire i tre piani normali, e le fasi sono quelle del terzo
  */
 export interface StrategySelection {
-  readonly mode: EndgameMode;
+  readonly mode: StrategyMode;
   readonly target: string | null;
   readonly level: number | null;
   readonly transcendent: boolean;
@@ -68,7 +82,7 @@ export interface StrategySelection {
 
 /** Quello che il modulo manda all'azione (in JSON, campo `strategy`). */
 export interface StrategyDraft extends StrategySelection {
-  /** sempre TEAM_SIZE posti, nell'ordine della squadra */
+  /** TEAM_SIZE posti nell'ordine della squadra; TEAM_SIZE - 1 dove la panchina e' facoltativa e resta vuota */
   readonly team: readonly StrategySlot[];
   /** ArtifactSet.id; null = nessun set indicato */
   readonly artifactSet: string | null;
@@ -172,15 +186,15 @@ export interface TemplateLevel {
 export interface TemplateTarget {
   readonly key: string | null;
   readonly name: string;
-  /** un'immagine del boss o della bestia, se c'e' */
+  /** un'immagine del boss, della bestia o della segreta, se c'e' */
   readonly image: string | null;
   readonly levels: readonly TemplateLevel[];
 }
 
 export interface TemplateMode {
-  readonly mode: EndgameMode;
+  readonly mode: StrategyMode;
   readonly name: string;
-  /** la pagina della modalita' nel sito */
+  /** la pagina della modalita' nel sito (per i contenuti di tutti i giorni, la pagina Team) */
   readonly href: string;
   readonly targets: readonly TemplateTarget[];
 }
@@ -198,7 +212,7 @@ export interface TemplateSet {
   /** la passiva al livello massimo, in testo semplice */
   readonly bonus: string | null;
   /** le modalita' in cui il set vale (dai filtri «Contenuto» del gioco) */
-  readonly modes: readonly EndgameMode[];
+  readonly modes: readonly StrategyMode[];
 }
 
 export interface StrategyTemplate {

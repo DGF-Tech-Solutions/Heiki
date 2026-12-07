@@ -12,15 +12,19 @@
  * fasi restano tutte, anche quelle in piu' quando si passa a una difficolta' con
  * meno fasi. Si buttano solo se lo dice chi scrive; all'invio va solo quello che
  * la difficolta' scelta prevede (`toDraft`).
+ *
+ * La squadra ha sempre TEAM_SIZE posti anche dove la panchina e' facoltativa
+ * (Forte Solgres, Fasi libere): il quarto resta vuoto, e all'invio la bozza ne
+ * manda tre. Cosi' cambiare modalita' non sposta ne' perde nessun eroe.
  */
 
-import { cleanText, heroBlock, strategyKind } from "@/lib/strategies/rules";
+import { benchOptional, cleanText, heroBlock, strategyKind, type TeamParam } from "@/lib/strategies/rules";
 import {
   STRATEGY_LIMITS,
   TEAM_SIZE,
-  type EndgameMode,
   type StrategyDraft,
   type StrategyKind,
+  type StrategyMode,
   type StrategySelection,
   type StrategyTemplate,
   type TemplateHero,
@@ -42,7 +46,7 @@ export interface LevelRef {
 }
 
 export interface EditorState {
-  readonly mode: EndgameMode | null;
+  readonly mode: StrategyMode | null;
   /** la chiave del bersaglio scelto; per le modalita' con un bersaglio solo e' la sua (null) */
   readonly target: string | null;
   /** null = non ancora scelta */
@@ -95,6 +99,28 @@ export function levelRef(level: TemplateLevel): LevelRef {
   return { level: level.level, transcendent: level.transcendent };
 }
 
+/**
+ * Se la modalita' ha una difficolta' da scegliere. I contenuti di tutti i giorni
+ * hanno per ogni bersaglio una «difficolta'» sola e senza fasi: la sceglie
+ * `settle`, e il passo non si mostra. Si guarda il modello e non il nome della
+ * modalita': una patch che desse delle fasi al Forte rimetterebbe il passo.
+ */
+export function hasLevelChoice(mode: TemplateMode | null): boolean {
+  if (!mode) return true;
+  return !mode.targets.every((target) => target.levels.length === 1 && target.levels[0]!.phases.length === 0);
+}
+
+/** Se la modalita' ha fasi su cui scrivere (in almeno una difficolta'); senza modalita' si', finche' non si sa. */
+export function hasPhases(mode: TemplateMode | null): boolean {
+  if (!mode) return true;
+  return mode.targets.some((target) => target.levels.some((level) => level.phases.length > 0));
+}
+
+/** Quanti eroi servono: tutti i posti, o tutti tranne la panchina dove e' facoltativa. */
+export function requiredHeroes(mode: StrategyMode | null): number {
+  return mode && benchOptional(mode) ? TEAM_SIZE - 1 : TEAM_SIZE;
+}
+
 /** Modalita', bersaglio e difficolta' dello stato, cercati nel modello. */
 export function resolve(template: StrategyTemplate, state: EditorState): Resolved {
   const mode = template.modes.find((item) => item.mode === state.mode) ?? null;
@@ -125,7 +151,7 @@ export function settle(template: StrategyTemplate, state: EditorState): EditorSt
   return { ...state, target: target.key, level: level ? levelRef(level) : null };
 }
 
-export function chooseMode(template: StrategyTemplate, state: EditorState, mode: EndgameMode): EditorState {
+export function chooseMode(template: StrategyTemplate, state: EditorState, mode: StrategyMode): EditorState {
   if (state.mode === mode) return state;
   return settle(template, { ...state, mode, target: null, level: null });
 }
@@ -138,13 +164,49 @@ export function chooseTarget(template: StrategyTemplate, state: EditorState, key
   return settle(template, { ...state, target: key });
 }
 
-/** Lo stato di partenza dall'indirizzo (`selectionFromParams`): quello che non torna col modello si lascia vuoto. */
-export function stateFromSelection(template: StrategyTemplate, selection: Partial<StrategySelection> | null | undefined): EditorState {
+/**
+ * Lo stato di partenza dall'indirizzo (`selectionFromParams`, e `teamFromParams`
+ * quando si parte da una squadra della pagina Team): quello che non torna col
+ * modello si lascia vuoto.
+ */
+export function stateFromSelection(
+  template: StrategyTemplate,
+  selection: Partial<StrategySelection> | null | undefined,
+  team?: readonly TeamParam[] | null,
+): EditorState {
   const base = emptyState();
-  if (!selection?.mode) return base;
-  // per le bestie l'indirizzo non porta `difficolta`: senza `trascendente=1` sono i piani normali
-  const level: LevelRef = { level: selection.level ?? null, transcendent: selection.transcendent ?? false };
-  return settle(template, { ...base, mode: selection.mode, target: selection.target ?? null, level });
+  let state = base;
+  if (selection?.mode) {
+    // per le bestie l'indirizzo non porta `difficolta`: senza `trascendente=1` sono i piani normali
+    const level: LevelRef = { level: selection.level ?? null, transcendent: selection.transcendent ?? false };
+    state = settle(template, { ...base, mode: selection.mode, target: selection.target ?? null, level });
+  }
+  return team ? { ...state, team: teamFromAddress(template, state, team) } : state;
+}
+
+/**
+ * La squadra dell'indirizzo, tenuta per quanto si puo': restano fuori gli id che
+ * il modello non conosce, gli eroi che la difficolta' non ammette e i personaggi
+ * gia' in squadra, e il resto resta al suo posto. Prima gli eroi, poi gli
+ * associati, come il controllo del server. E' un punto di partenza: chi scrive
+ * puo' cambiare tutto.
+ */
+function teamFromAddress(template: StrategyTemplate, state: EditorState, team: readonly TeamParam[]): EditorSlot[] {
+  const heroes = new Map(template.heroes.map((hero) => [hero.id, hero]));
+  const { level } = resolve(template, state);
+  const groups = new Set<string>();
+  const slots: EditorSlot[] = Array.from({ length: TEAM_SIZE }, (_, i) => {
+    const hero = team[i]?.hero ? heroes.get(team[i]!.hero!) : undefined;
+    if (!hero || (level && heroBlock(hero, level)) || groups.has(hero.group)) return EMPTY_SLOT;
+    groups.add(hero.group);
+    return { hero: hero.id, associate: null };
+  });
+  return slots.map((slot, i) => {
+    const associate = team[i]?.associate ? heroes.get(team[i]!.associate!) : undefined;
+    if (!associate || groups.has(associate.group)) return slot;
+    groups.add(associate.group);
+    return { ...slot, associate: associate.id };
+  });
 }
 
 /** Lo stato di partenza da una strategia salvata (la modifica). */
@@ -331,8 +393,12 @@ export function editorProblems(
   else if (!level) problems.push({ code: "level" });
 
   const issues = teamIssues(state, heroes, level);
+  const required = requiredHeroes(mode?.mode ?? null);
   state.team.forEach((slot, i) => {
     const issue = issues[i];
+    // la panchina facoltativa vuota va bene; con un associato no: senza il suo eroe non entra in squadra
+    const optional = i >= required && !slot.hero && !slot.associate;
+    if (optional) return;
     if (!slot.hero || !heroes.has(slot.hero)) problems.push({ code: "hero", slot: i });
     else if (issue?.hero === "group") problems.push({ code: "duplicate", slot: i, associate: false });
     else if (issue?.hero) problems.push({ code: issue.hero, slot: i });
@@ -364,17 +430,23 @@ export function isMissing(problem: EditorProblem): boolean {
   return problem.code === "mode" || problem.code === "target" || problem.code === "level" || problem.code === "hero";
 }
 
-/** La bozza da mandare all'azione; null finche' la scelta non e' completa. */
+/**
+ * La bozza da mandare all'azione; null finche' la scelta non e' completa. Dove
+ * la panchina e' facoltativa e resta vuota parte una squadra di tre.
+ */
 export function toDraft(template: StrategyTemplate, state: EditorState): StrategyDraft | null {
   const { mode, target, level } = resolve(template, state);
   if (!mode || !target || !level) return null;
-  if (state.team.some((slot) => !slot.hero)) return null;
+  const required = requiredHeroes(mode.mode);
+  const bench = state.team[TEAM_SIZE - 1];
+  const team = required < TEAM_SIZE && !bench?.hero && !bench?.associate ? state.team.slice(0, required) : state.team;
+  if (team.some((slot) => !slot.hero)) return null;
   return {
     mode: mode.mode,
     target: target.key,
     level: level.level,
     transcendent: level.transcendent,
-    team: state.team.map((slot) => ({ hero: slot.hero ?? "", associate: slot.associate })),
+    team: team.map((slot) => ({ hero: slot.hero ?? "", associate: slot.associate })),
     artifactSet: state.artifactSet,
     title: state.title,
     notes: state.notes,

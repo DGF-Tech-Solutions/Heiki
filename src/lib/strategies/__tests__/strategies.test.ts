@@ -1,7 +1,8 @@
 /**
- * Test delle strategie dell'Endgame: il modello di ogni modalita' letto dai dati
- * veri di Grand Cross, e il controllo di una bozza (`checkStrategy`), che e' il
- * confine fra quello che scrive il browser e quello che finisce nel database.
+ * Test delle strategie (Endgame, Forte Solgres e Fasi libere): il modello di ogni
+ * modalita' letto dai dati veri di Grand Cross, e il controllo di una bozza
+ * (`checkStrategy`), che e' il confine fra quello che scrive il browser e quello
+ * che finisce nel database.
  *
  * Le squadre si scelgono dai dati (eroi con l'attributo giusto, personaggi
  * diversi) e non per id scritti a mano: una patch che aggiunge eroi non deve
@@ -11,14 +12,21 @@
 import { describe, expect, it } from "vitest";
 import { grandCrossModule as gc } from "@/lib/games/grand-cross";
 import type { HeroEntry } from "@/lib/games/types";
+import { inLingua } from "@/lib/i18n/locale";
 import {
   autoTitle,
+  availableModes,
+  benchOptional,
   checkStrategy,
   findLevel,
   findTarget,
   heroAttributes,
   heroBlock,
+  isDailyMode,
+  modePageHref,
+  modePrefix,
   newStrategyHref,
+  selectionAnchor,
   selectionFromParams,
   selectionLabel,
   selectionPageHref,
@@ -26,6 +34,7 @@ import {
   setModes,
   strategyKind,
   targetsFor,
+  teamFromParams,
   type LevelSpec,
 } from "../rules";
 import { strategyTemplate } from "../template";
@@ -63,16 +72,39 @@ function draftFor(selection: StrategySelection, extra: Partial<StrategyDraft> = 
 }
 
 const RED_INFERNO: StrategySelection = { mode: "death-match", target: "red-demon", level: 4, transcendent: false };
+const GOLD: StrategySelection = { mode: "fort-solgres", target: "gold", level: null, transcendent: false };
+const FREE: StrategySelection = { mode: "free-stage", target: null, level: null, transcendent: false };
 
 describe("il modello delle modalita'", () => {
-  it("ha tutte e quattro le modalita', con bersagli, difficolta' e fasi", () => {
-    for (const mode of STRATEGY_MODES) {
+  it("ha le quattro modalita' dell'Endgame e i due contenuti di tutti i giorni", () => {
+    expect([...STRATEGY_MODES]).toEqual(["death-match", "creature-nest", "demon-king", "supreme-deity", "fort-solgres", "free-stage"]);
+    expect(availableModes(gc)).toEqual([...STRATEGY_MODES]);
+    expect(STRATEGY_MODES.filter(isDailyMode)).toEqual(["fort-solgres", "free-stage"]);
+    expect(STRATEGY_MODES.filter(benchOptional)).toEqual(["fort-solgres", "free-stage"]);
+  });
+
+  it("l'Endgame ha bersagli, difficolta' e fasi", () => {
+    for (const mode of STRATEGY_MODES.filter((item) => !isDailyMode(item))) {
       const targets = targetsFor(gc, mode);
       expect(targets.length, mode).toBeGreaterThan(0);
       for (const target of targets) {
         expect(target.levels.length, `${mode} ${target.key}`).toBeGreaterThan(0);
         for (const level of target.levels) expect(level.phases.length, `${mode} ${target.key}`).toBeGreaterThan(0);
       }
+    }
+  });
+
+  it("Forte Solgres: una segreta per bersaglio; Fasi libere: un bersaglio solo; una difficolta' sola, senza fasi", () => {
+    const fort = targetsFor(gc, "fort-solgres");
+    expect(fort.map((target) => target.key)).toEqual(gc.dailyContents!.fortSolgres.dungeons.map((dungeon) => dungeon.key));
+    expect(fort.map((target) => target.key)).toContain("gold");
+    const free = targetsFor(gc, "free-stage");
+    expect(free.map((target) => target.key)).toEqual([null]);
+    for (const target of [...fort, ...free]) {
+      expect(target.levels).toHaveLength(1);
+      expect(target.levels[0]).toMatchObject({ level: null, transcendent: false, color: null, phases: [], allowedAttributes: null, banned: [] });
+      // le immagini sono gia' indirizzi del sito, non percorsi sotto endgame/
+      expect(target.image).toMatch(/^\/eroi\/grand-cross\//);
     }
   });
 
@@ -119,6 +151,16 @@ describe("i set di artefatti per modalita'", () => {
     expect(setModes({ filters: { contents: [4], races: [], factions: [], misc: [] } })).toEqual(["death-match"]);
     expect(setModes({ filters: { contents: [5], races: [], factions: [], misc: [] } })).not.toContain("death-match");
     expect(setModes({ filters: { contents: [8], races: [], factions: [], misc: [] } })).toEqual(["creature-nest"]);
+  });
+
+  it("il Forte ha il suo filtro (6); tutti i contenuti, esclusi i PvP ed escluso lo Scontro finale valgono anche per i giornalieri", () => {
+    const modes = (code: number) => setModes({ filters: { contents: [code], races: [], factions: [], misc: [] } });
+    expect(modes(6)).toEqual(["fort-solgres"]);
+    expect(modes(1)).toEqual([...STRATEGY_MODES]);
+    expect(modes(3)).toEqual([...STRATEGY_MODES]);
+    expect(modes(5)).toEqual(STRATEGY_MODES.filter((mode) => mode !== "death-match"));
+    expect(modes(7)).toEqual([]);
+    expect(modes(9)).toEqual([]);
   });
 });
 
@@ -212,6 +254,29 @@ describe("checkStrategy", () => {
     expect(checkStrategy({ ...base, artifactSet: "nessuno" }, gc).problem).toEqual({ code: "set" });
   });
 
+  it("dove la panchina e' facoltativa basta una squadra di tre; nell'Endgame no", () => {
+    for (const selection of [GOLD, FREE]) {
+      const base = draftFor(selection);
+      expect(base.phases).toEqual([]);
+      const three = checkStrategy({ ...base, team: base.team.slice(0, 3) }, gc);
+      expect(three.problem, selection.mode).toBeNull();
+      expect(three.draft?.team).toHaveLength(3);
+      expect(checkStrategy(base, gc).draft?.team).toHaveLength(4);
+      expect(checkStrategy({ ...base, team: base.team.slice(0, 2) }, gc).problem).toEqual({ code: "team-size-bench" });
+      expect(checkStrategy({ ...base, team: [...base.team, base.team[0]!] }, gc).problem).toEqual({ code: "team-size-bench" });
+      // niente fasi da scrivere: una nota di fase non ha dove andare
+      expect(checkStrategy({ ...base, phases: ["x"] }, gc).problem).toEqual({ code: "phases" });
+    }
+    const red = draftFor(RED_INFERNO);
+    expect(checkStrategy({ ...red, team: red.team.slice(0, 3) }, gc).problem).toEqual({ code: "team-size" });
+  });
+
+  it("i contenuti di tutti i giorni: segreta che non esiste, difficolta' che non c'e'", () => {
+    expect(checkStrategy({ ...draftFor(GOLD), target: "red-demon" }, gc).problem).toEqual({ code: "target" });
+    expect(checkStrategy({ ...draftFor(GOLD), level: 1 }, gc).problem).toEqual({ code: "level" });
+    expect(checkStrategy({ ...draftFor(FREE), target: "gold" }, gc).problem).toEqual({ code: "target" });
+  });
+
   it("ripulisce il testo: a capo uniformi, spazi in testa e in coda", () => {
     const base = draftFor(RED_INFERNO);
     const result = checkStrategy({ ...base, title: "  Una guida  con spazi  ", notes: "riga\r\nseconda  " }, gc);
@@ -251,6 +316,57 @@ describe("nomi e indirizzi", () => {
     expect(autoTitle(gc, RED_INFERNO, "it")).toBe("Squadra: Demone rosso · Inferno");
     expect(autoTitle(gc, RED_INFERNO, "en")).toMatch(/^Team: .+ · .+$/);
   });
+
+  it("Forte Solgres col nome della segreta, Fasi libere col nome e basta", () => {
+    expect(selectionLabel(gc, GOLD, "it")).toBe("Forte Solgres · Segreta d'oro");
+    expect(selectionLabel(gc, GOLD, "en")).toBe("Fort Solgres · Gold Dungeon");
+    expect(selectionLabel(gc, FREE, "it")).toBe("Fase libera");
+    expect(autoTitle(gc, GOLD, "it")).toBe("Squadra: Forte Solgres · Segreta d'oro");
+    // il nome della modalita' davanti all'etichetta solo dove l'etichetta non lo dice
+    expect(modePrefix(gc, RED_INFERNO, "it")).toBe(inLingua(gc.deathMatch!.name, "it"));
+    expect(modePrefix(gc, GOLD, "it")).toBeNull();
+    expect(modePrefix(gc, FREE, "it")).toBeNull();
+    expect(modePrefix(gc, { mode: "demon-king", target: null, level: 2, transcendent: false }, "it")).toBeNull();
+  });
+
+  it("i contenuti di tutti i giorni stanno nella pagina Team, alla sezione della scelta", () => {
+    expect(modePageHref("grand-cross", "fort-solgres")).toBe("/grand-cross/team");
+    expect(modePageHref("grand-cross", "free-stage")).toBe("/grand-cross/team");
+    expect(modePageHref("grand-cross", "demon-king")).toBe("/grand-cross/re-demone");
+    expect(selectionAnchor(GOLD)).toBe("forte-solgres-gold");
+    expect(selectionAnchor(FREE)).toBe("fase-libera");
+    expect(selectionAnchor(RED_INFERNO)).toBe("scontri-finali-red-demon-4");
+    expect(selectionAnchor({ mode: "creature-nest", target: "hraesvelgr", level: null, transcendent: true })).toBe(
+      "bestie-demoniache-hraesvelgr-t",
+    );
+    expect(selectionAnchor({ mode: "supreme-deity", target: null, level: 3, transcendent: false })).toBe("divinita-suprema-3");
+    expect(selectionPageHref("grand-cross", GOLD, gc)).toBe("/grand-cross/team#forte-solgres-gold");
+    expect(selectionPageHref("grand-cross", FREE)).toBe("/grand-cross/team#fase-libera");
+  });
+
+  it("la squadra va e torna dall'indirizzo, coi posti vuoti al loro posto", () => {
+    const team = [
+      { hero: "2018501", associate: null },
+      { hero: "1912502", associate: "2011501" },
+      { hero: "2013501", associate: null },
+    ];
+    const href = newStrategyHref("grand-cross", GOLD, team);
+    expect(href).toBe(
+      "/grand-cross/strategie/nuova?modalita=forte-solgres&bersaglio=gold&squadra=2018501.1912502.2013501&associati=.2011501.",
+    );
+    const params = Object.fromEntries(new URL(href, "https://panori.test").searchParams);
+    expect(selectionFromParams(params)).toEqual({ mode: "fort-solgres", target: "gold" });
+    expect(teamFromParams(params)).toEqual(team);
+    // senza associati il parametro non c'e'; un eroe mancante resta un posto vuoto
+    const holes = [{ hero: "1", associate: null }, { hero: null, associate: null }, { hero: "3", associate: null }];
+    const query = selectionQuery(FREE, holes);
+    expect(query).toBe("?modalita=fase-libera&squadra=1..3");
+    expect(teamFromParams(Object.fromEntries(new URLSearchParams(query)))).toEqual(holes);
+    expect(teamFromParams({})).toBeNull();
+    expect(teamFromParams({ squadra: ".." })).toBeNull();
+    expect(teamFromParams({ squadra: "1.2.3.4.5.6" })).toHaveLength(4);
+    expect(newStrategyHref("grand-cross", FREE, [])).toBe("/grand-cross/strategie/nuova?modalita=fase-libera");
+  });
 });
 
 describe("il modello per il modulo", () => {
@@ -260,6 +376,12 @@ describe("il modello per il modulo", () => {
     expect(template.sets.length).toBeGreaterThan(0);
     expect(template.sets.every((set) => set.modes.length > 0)).toBe(true);
     expect(template.modes.map((mode) => mode.mode)).toEqual([...STRATEGY_MODES]);
+    // le immagini dell'Endgame si prendono sotto endgame/, quelle dei giornalieri sono gia' pronte
+    const fort = template.modes.find((mode) => mode.mode === "fort-solgres")!;
+    expect(fort.href).toBe("/grand-cross/team");
+    expect(fort.targets.find((target) => target.key === "gold")?.image).toBe("/eroi/grand-cross/giornalieri/gold.png");
+    const red = template.modes.find((mode) => mode.mode === "death-match")!.targets.find((target) => target.key === "red-demon");
+    expect(red?.image ?? "/eroi/grand-cross/endgame/").toMatch(/^\/eroi\/grand-cross\/endgame\//);
     // niente markup del gioco nei testi che arrivano al browser
     const texts = template.modes.flatMap((mode) =>
       mode.targets.flatMap((target) => [target.name, ...target.levels.flatMap((level) => level.phases.map((phase) => phase.detail ?? ""))]),

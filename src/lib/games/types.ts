@@ -27,12 +27,14 @@ import type {
 } from "@/lib/engine";
 import type {
   CreatureNestIndex,
+  DailyContentsIndex,
   DeathMatchIndex,
   DemonKingIndex,
   EndgameHeroLink,
   SupremeDeityIndex,
   TrainingGrottoIndex,
 } from "./endgame-types";
+import type { EditorialContent } from "@/lib/team/types";
 import type { AccountBuffIndex } from "./account-buff-types";
 import type { ArtifactIndex } from "./artifact-types";
 import type { CostumeIndex, GearIndex } from "./gear-types";
@@ -926,6 +928,10 @@ export interface GameModule<TBuild extends GameBuildPayload = GameBuildPayload> 
   readonly supremeDeity?: SupremeDeityIndex;
   /** la Caverna di addestramento: grotte, boss, livelli e sfide */
   readonly trainingGrotto?: TrainingGrottoIndex;
+  /** il Forte Solgres e le Fasi libere: i contenuti di tutti i giorni, per la pagina Team */
+  readonly dailyContents?: DailyContentsIndex;
+  /** i team consigliati dalla redazione, contenuto per contenuto (pagina Team) */
+  readonly editorialTeams?: readonly EditorialContent[];
   /** heroId -> i suoi legami con le quattro modalita', per la scheda */
   readonly endgameHeroes?: Readonly<Record<string, readonly EndgameHeroLink[]>>;
 

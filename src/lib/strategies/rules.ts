@@ -1,13 +1,18 @@
 /**
- * Le regole delle strategie dell'Endgame, senza React e senza database.
+ * Le regole delle strategie, senza React e senza database.
  *
  * Il modello di ogni modalita' (bersagli, difficolta', fasi, chi non puo'
  * entrare) si legge dagli indici dell'Endgame del modulo del gioco: e' lo stesso
  * dato delle pagine, quindi una fase in piu' dopo una patch compare nel modulo
  * di scrittura senza toccare niente. Il controllo di una bozza (`checkStrategy`)
  * gira sul server col modulo, mai col modello mandato al browser.
+ *
+ * Dal 07/12 anche i contenuti di tutti i giorni (`module.dailyContents`): Forte
+ * Solgres e Fasi libere. Hanno una «difficolta'» sola e senza fasi, la panchina
+ * facoltativa, e non una pagina loro: le loro squadre stanno nella pagina Team.
  */
 
+import { endgameImageSrc } from "@/lib/games/endgame";
 import { plainHeroText } from "@/lib/games/hero-markup";
 import { inLingua, type Locale } from "@/lib/i18n/locale";
 import type { ArtifactSet } from "@/lib/games/artifact-types";
@@ -16,34 +21,55 @@ import {
   STRATEGY_LIMITS,
   STRATEGY_MODES,
   TEAM_SIZE,
-  type EndgameMode,
+  type DailyMode,
   type StrategyDraft,
   type StrategyKind,
+  type StrategyMode,
   type StrategySelection,
   type StrategySlot,
 } from "./types";
 
 /* ------------------------------------------------------- le modalita' -- */
 
-/** Il percorso della pagina di ogni modalita': anche il valore di `?modalita=`. */
-export const MODE_SLUGS: Readonly<Record<EndgameMode, string>> = {
+/**
+ * Il percorso della pagina di ogni modalita': anche il valore di `?modalita=`.
+ * I contenuti di tutti i giorni non hanno una pagina loro (stanno nella pagina
+ * Team, `modePageHref`): il loro nome qui vale per l'indirizzo e per le ancore.
+ */
+export const MODE_SLUGS: Readonly<Record<StrategyMode, string>> = {
   "death-match": "scontri-finali",
   "creature-nest": "bestie-demoniache",
   "demon-king": "re-demone",
   "supreme-deity": "divinita-suprema",
+  "fort-solgres": "forte-solgres",
+  "free-stage": "fase-libera",
 };
 
-export function isStrategyMode(value: unknown): value is EndgameMode {
+export function isStrategyMode(value: unknown): value is StrategyMode {
   return typeof value === "string" && (STRATEGY_MODES as readonly string[]).includes(value);
 }
 
-export function modeFromSlug(slug: string | null | undefined): EndgameMode | null {
+/** Un contenuto di tutti i giorni (Forte Solgres, Fasi libere) e non una modalita' dell'Endgame. */
+export function isDailyMode(mode: StrategyMode): mode is DailyMode {
+  return mode === "fort-solgres" || mode === "free-stage";
+}
+
+/**
+ * Se la squadra puo' essere di tre, con la panchina vuota. Nei contenuti di
+ * tutti i giorni si gioca spesso senza il quarto (nel Forte Solgres e' la
+ * regola): chiederlo vorrebbe dire inventarsi un eroe che nessuno usa.
+ */
+export function benchOptional(mode: StrategyMode): boolean {
+  return isDailyMode(mode);
+}
+
+export function modeFromSlug(slug: string | null | undefined): StrategyMode | null {
   const found = STRATEGY_MODES.find((mode) => MODE_SLUGS[mode] === slug);
   return found ?? null;
 }
 
 /** Il nome della modalita' come lo scrive il gioco; null se il modulo non ce l'ha. */
-export function modeName(module: GameModule, mode: EndgameMode): HeroLabel | null {
+export function modeName(module: GameModule, mode: StrategyMode): HeroLabel | null {
   switch (mode) {
     case "death-match":
       return module.deathMatch?.name ?? null;
@@ -53,11 +79,18 @@ export function modeName(module: GameModule, mode: EndgameMode): HeroLabel | nul
       return module.demonKing?.name ?? null;
     case "supreme-deity":
       return module.supremeDeity?.name ?? null;
+    case "fort-solgres": {
+      // un Forte senza segrete non ha niente su cui scrivere una squadra
+      const fort = module.dailyContents?.fortSolgres;
+      return fort && fort.dungeons.length > 0 ? fort.name : null;
+    }
+    case "free-stage":
+      return module.dailyContents?.freeStage.name ?? null;
   }
 }
 
 /** Le modalita' che il modulo ha davvero. */
-export function availableModes(module: GameModule): EndgameMode[] {
+export function availableModes(module: GameModule): StrategyMode[] {
   return STRATEGY_MODES.filter((mode) => modeName(module, mode) !== null);
 }
 
@@ -106,9 +139,27 @@ export interface LevelSpec {
 export interface TargetSpec {
   readonly key: string | null;
   readonly name: HeroLabel;
-  /** il percorso dell'immagine sotto endgame/, se c'e' */
+  /**
+   * L'immagine, se c'e': il percorso sotto endgame/ per l'Endgame, o gia'
+   * l'indirizzo del sito (comincia con «/») per i contenuti di tutti i giorni.
+   * Per mostrarla: `targetImageSrc`.
+   */
   readonly image: string | null;
   readonly levels: readonly LevelSpec[];
+}
+
+/** L'indirizzo dell'immagine di un bersaglio: quelle dell'Endgame stanno sotto endgame/, le altre sono gia' pronte. */
+export function targetImageSrc(game: string, image: string): string {
+  return image.startsWith("/") ? image : endgameImageSrc(game, image);
+}
+
+/**
+ * La «difficolta'» dei contenuti di tutti i giorni: una sola, senza fasi e senza
+ * limiti, col nome della modalita'. Esiste perche' il resto (controllo, modulo,
+ * database) ragiona per difficolta': cosi' non serve un caso a parte ovunque.
+ */
+function dailyLevel(name: HeroLabel): LevelSpec {
+  return { level: null, transcendent: false, name, color: null, phases: [], allowedAttributes: null, banned: [] };
 }
 
 /** Il testo nudo di un'etichetta del gioco, nelle due lingue (i nomi hanno `[b]`). */
@@ -137,8 +188,9 @@ function joined(labels: readonly (HeroLabel | null)[]): HeroLabel | null {
  * Bestie: due «difficolta'», i piani normali (le fasi del terzo, il piu' duro) e
  * il trascendente, solo per le bestie che ce l'hanno. Divinita' Suprema: le fasi
  * sono i quattro Giudizi, il Giudizio finale e, dove c'e', quello nascosto.
+ * Forte Solgres: un bersaglio per segreta; Fasi libere: uno solo, qualsiasi fase.
  */
-export function targetsFor(module: GameModule, mode: EndgameMode): TargetSpec[] {
+export function targetsFor(module: GameModule, mode: StrategyMode): TargetSpec[] {
   switch (mode) {
     case "death-match": {
       const index = module.deathMatch;
@@ -254,10 +306,25 @@ export function targetsFor(module: GameModule, mode: EndgameMode): TargetSpec[] 
         },
       ];
     }
+    case "fort-solgres": {
+      const fort = module.dailyContents?.fortSolgres;
+      if (!fort) return [];
+      return fort.dungeons.map((dungeon) => ({
+        key: dungeon.key,
+        name: dungeon.name,
+        image: dungeon.image,
+        levels: [dailyLevel(fort.name)],
+      }));
+    }
+    case "free-stage": {
+      const free = module.dailyContents?.freeStage;
+      if (!free) return [];
+      return [{ key: null, name: free.name, image: free.image, levels: [dailyLevel(free.name)] }];
+    }
   }
 }
 
-export function findTarget(module: GameModule, mode: EndgameMode, target: string | null): TargetSpec | null {
+export function findTarget(module: GameModule, mode: StrategyMode, target: string | null): TargetSpec | null {
   return targetsFor(module, mode).find((item) => item.key === target) ?? null;
 }
 
@@ -299,18 +366,22 @@ export function heroBlock(
 /**
  * In quali modalita' vale un set, dal filtro «Contenuto» del gioco
  * (`DB_artifact_card_union_filter_group`, la stessa icona delle passive):
- * 1 tutti i contenuti, 3 esclusi i PvP, 4 solo lo Scontro finale, 5 escluso lo
- * Scontro finale, 8 solo la Bestia demoniaca; 2 PvP, 6 Forte, 7 Zuffa, 9 Boss
- * dell'Ordine non sono modalita' dell'Endgame. Un set senza filtro vale ovunque.
+ * 1 tutti i contenuti e 3 esclusi i PvP valgono dappertutto; 4 solo lo Scontro
+ * finale; 5 escluso lo Scontro finale vale anche nei contenuti di tutti i giorni;
+ * 6 il Forte (Forte Solgres); 8 solo la Bestia demoniaca. 2 PvP, 7 Zuffa e 9 Boss
+ * dell'Ordine non sono modalita' delle strategie. Un set senza filtro vale ovunque.
+ * Le Fasi libere non hanno un filtro loro: ci arrivano solo i set che valgono
+ * ovunque (1, 3, 5 o nessun filtro).
  */
-export function setModes(set: Pick<ArtifactSet, "filters">): EndgameMode[] {
+export function setModes(set: Pick<ArtifactSet, "filters">): StrategyMode[] {
   const codes = set.filters.contents;
   if (codes.length === 0) return [...STRATEGY_MODES];
-  const modes = new Set<EndgameMode>();
+  const modes = new Set<StrategyMode>();
   for (const code of codes) {
     if (code === 1 || code === 3) STRATEGY_MODES.forEach((mode) => modes.add(mode));
     if (code === 4) modes.add("death-match");
-    if (code === 5) (["creature-nest", "demon-king", "supreme-deity"] as const).forEach((mode) => modes.add(mode));
+    if (code === 5) STRATEGY_MODES.filter((mode) => mode !== "death-match").forEach((mode) => modes.add(mode));
+    if (code === 6) modes.add("fort-solgres");
     if (code === 8) modes.add("creature-nest");
   }
   return STRATEGY_MODES.filter((mode) => modes.has(mode));
@@ -336,6 +407,8 @@ export type StrategyProblem =
   | { readonly code: "target" }
   | { readonly code: "level" }
   | { readonly code: "team-size" }
+  /** dove la panchina e' facoltativa: tre o quattro eroi */
+  | { readonly code: "team-size-bench" }
   | { readonly code: "hero"; readonly slot: number }
   | { readonly code: "duplicate"; readonly slot: number }
   | { readonly code: "banned"; readonly slot: number }
@@ -362,7 +435,8 @@ const fail = (problem: StrategyProblem): StrategyCheck => ({ draft: null, proble
  * si legge col suo tipo, e il modello della modalita' si prende dal modulo:
  * bersaglio, difficolta', numero di fasi, eroi esclusi e attributi ammessi. Gli
  * Eroi associati non combattono: per loro vale solo il personaggio diverso
- * (otto personaggi diversi, come il gioco).
+ * (otto personaggi diversi, come il gioco). Dove la panchina e' facoltativa
+ * (`benchOptional`) la squadra puo' essere di tre posti.
  */
 export function checkStrategy(raw: unknown, module: GameModule): StrategyCheck {
   if (typeof raw !== "object" || raw === null) return fail({ code: "mode" });
@@ -385,7 +459,9 @@ export function checkStrategy(raw: unknown, module: GameModule): StrategyCheck {
   const byId = new Map(heroes.map((hero) => [hero.id, hero]));
 
   const rawTeam = value["team"];
-  if (!Array.isArray(rawTeam) || rawTeam.length !== TEAM_SIZE) return fail({ code: "team-size" });
+  const bench = benchOptional(mode);
+  const sizeOk = Array.isArray(rawTeam) && (rawTeam.length === TEAM_SIZE || (bench && rawTeam.length === TEAM_SIZE - 1));
+  if (!sizeOk) return fail({ code: bench ? "team-size-bench" : "team-size" });
   const team: StrategySlot[] = [];
   const groups = new Set<string>();
   for (const [slot, item] of rawTeam.entries()) {
@@ -459,13 +535,30 @@ export function checkStrategy(raw: unknown, module: GameModule): StrategyCheck {
 
 /* ------------------------------------------------- nomi e indirizzi -- */
 
-/** «Demone rosso · Inferno», «Hraesvelgr · Trascendente», «La Battaglia del Re Demone · Caos». */
+/**
+ * «Demone rosso · Inferno», «Hraesvelgr · Trascendente», «La Battaglia del Re
+ * Demone · Caos». I contenuti di tutti i giorni non hanno difficolta': «Forte
+ * Solgres · Segreta d'oro» (la modalita' davanti, perche' «Segreta d'oro» da
+ * sola non dice dove), e per le Fasi libere il nome e basta.
+ */
 export function selectionLabel(module: GameModule, selection: StrategySelection, locale: Locale): string {
+  const mode = plainHeroText(inLingua(modeName(module, selection.mode), locale) ?? "") || selection.mode;
   const target = findTarget(module, selection.mode, selection.target);
-  if (!target) return inLingua(modeName(module, selection.mode), locale) ?? selection.mode;
-  const level = findLevel(target, selection);
+  if (!target) return mode;
   const name = plainHeroText(inLingua(target.name, locale) ?? "");
+  if (isDailyMode(selection.mode)) return target.key === null ? mode : `${mode} · ${name}`;
+  const level = findLevel(target, selection);
   return level ? `${name} · ${inLingua(level.name, locale) ?? ""}` : name;
+}
+
+/**
+ * Il nome della modalita' da mettere sopra o davanti a `selectionLabel`, o null
+ * quando l'etichetta lo dice gia': i bersagli unici (Re Demone, Divinita',
+ * Fasi libere) hanno il nome della modalita', e il Forte Solgres lo porta davanti.
+ */
+export function modePrefix(module: GameModule, selection: StrategySelection, locale: Locale): string | null {
+  if (!selection.target || isDailyMode(selection.mode)) return null;
+  return inLingua(modeName(module, selection.mode), locale) ?? null;
 }
 
 /** Il titolo di un consiglio di squadra: lo scrive il sito, nella lingua di chi legge. */
@@ -474,9 +567,39 @@ export function autoTitle(module: GameModule, selection: StrategySelection, loca
   return locale !== "it" ? `Team: ${label}` : `Squadra: ${label}`;
 }
 
-/** La pagina dell'Endgame dove sta la strategia, con la difficolta' giusta e l'ancora delle squadre. */
+/**
+ * La pagina di una modalita'. I contenuti di tutti i giorni non ne hanno una
+ * loro: le loro squadre stanno nella pagina Team.
+ */
+export function modePageHref(game: string, mode: StrategyMode): string {
+  return isDailyMode(mode) ? `/${game}/team` : `/${game}/${MODE_SLUGS[mode]}`;
+}
+
+/**
+ * L'id della sezione di una scelta nella pagina Team: «forte-solgres-gold»,
+ * «fase-libera», «scontri-finali-red-demon-4», «bestie-demoniache-hraesvelgr-t».
+ * Solo lettere, cifre e trattini: va bene come ancora senza codificarla.
+ */
+export function selectionAnchor(selection: StrategySelection): string {
+  const slug = MODE_SLUGS[selection.mode];
+  switch (selection.mode) {
+    case "fort-solgres":
+      return `${slug}-${selection.target ?? ""}`;
+    case "free-stage":
+      return slug;
+    default:
+      return `${slug}${selection.target ? `-${selection.target}` : ""}${selection.level !== null ? `-${selection.level}` : ""}${selection.transcendent ? "-t" : ""}`;
+  }
+}
+
+/**
+ * La pagina dove sta la strategia: per l'Endgame quella della modalita', con la
+ * difficolta' giusta e l'ancora delle squadre; per i contenuti di tutti i giorni
+ * la pagina Team, alla sezione del bersaglio.
+ */
 export function selectionPageHref(game: string, selection: StrategySelection, module?: GameModule): string {
-  const base = `/${game}/${MODE_SLUGS[selection.mode]}`;
+  if (isDailyMode(selection.mode)) return `${modePageHref(game, selection.mode)}#${selectionAnchor(selection)}`;
+  const base = modePageHref(game, selection.mode);
   switch (selection.mode) {
     case "death-match":
       return `${base}/${selection.target ?? ""}?difficolta=${selection.level ?? ""}#squadre`;
@@ -492,33 +615,61 @@ export function selectionPageHref(game: string, selection: StrategySelection, mo
   }
 }
 
+/** Un posto della squadra portata dall'indirizzo: l'eroe puo' mancare (un posto lasciato vuoto). */
+export interface TeamParam {
+  readonly hero: string | null;
+  readonly associate: string | null;
+}
+
 /**
  * La scelta nell'indirizzo del modulo di scrittura:
  * `?modalita=scontri-finali&bersaglio=red-demon&difficolta=4`, `&trascendente=1`.
- * Le pagine dell'Endgame ci portano coi campi gia' scelti.
+ * Le pagine dell'Endgame ci portano coi campi gia' scelti; la pagina Team
+ * («Parti da questo team») anche con la squadra: `&squadra=1.2.3.4`, e
+ * `&associati=5..6.` se c'e' almeno un associato (un posto vuoto resta vuoto
+ * fra i punti, cosi' ogni associato resta col suo eroe). Gli id degli eroi sono
+ * numeri: il punto non li spezza e non va codificato.
  */
-export function selectionQuery(selection: Partial<StrategySelection>): string {
+export function selectionQuery(selection: Partial<StrategySelection>, team?: readonly TeamParam[]): string {
   const query = new URLSearchParams();
   if (selection.mode) query.set("modalita", MODE_SLUGS[selection.mode]);
   if (selection.target) query.set("bersaglio", selection.target);
   if (selection.level !== null && selection.level !== undefined) query.set("difficolta", String(selection.level));
   if (selection.transcendent) query.set("trascendente", "1");
+  if (team && team.some((slot) => slot.hero)) {
+    query.set("squadra", team.map((slot) => slot.hero ?? "").join("."));
+    if (team.some((slot) => slot.associate)) query.set("associati", team.map((slot) => slot.associate ?? "").join("."));
+  }
   const text = query.toString();
   return text ? `?${text}` : "";
 }
 
-export function newStrategyHref(game: string, selection: Partial<StrategySelection> = {}): string {
-  return `/${game}/strategie/nuova${selectionQuery(selection)}`;
+export function newStrategyHref(game: string, selection: Partial<StrategySelection> = {}, team?: readonly TeamParam[]): string {
+  return `/${game}/strategie/nuova${selectionQuery(selection, team)}`;
 }
 
 type Params = Readonly<Record<string, string | string[] | undefined>>;
 
+const firstParam = (params: Params, key: string) => {
+  const raw = params[key];
+  return Array.isArray(raw) ? raw[0] : raw;
+};
+
+/**
+ * La squadra che porta l'indirizzo (`squadra`, `associati`), o null se non ce
+ * n'e'. Non la controlla contro i dati: lo fa il modulo, che toglie gli id che
+ * non conosce e gli eroi che la difficolta' non ammette. Al massimo TEAM_SIZE posti.
+ */
+export function teamFromParams(params: Params): TeamParam[] | null {
+  const heroes = (firstParam(params, "squadra") ?? "").split(".").slice(0, TEAM_SIZE);
+  if (!heroes.some((id) => id.trim())) return null;
+  const associates = (firstParam(params, "associati") ?? "").split(".");
+  return heroes.map((id, i) => ({ hero: id.trim() || null, associate: associates[i]?.trim() || null }));
+}
+
 /** Il contrario di `selectionQuery`: quello che l'indirizzo porta, senza controllarlo contro i dati. */
 export function selectionFromParams(params: Params): Partial<StrategySelection> {
-  const first = (key: string) => {
-    const raw = params[key];
-    return Array.isArray(raw) ? raw[0] : raw;
-  };
+  const first = (key: string) => firstParam(params, key);
   const mode = modeFromSlug(first("modalita"));
   const level = Number(first("difficolta"));
   return {

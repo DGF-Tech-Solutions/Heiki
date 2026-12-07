@@ -677,6 +677,10 @@ header.sticky .p5-btn[class~="[--btn-bg:var(--color-brand)]"] {
 .p5-menu-item[href$="/buff-account"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/buff-account.png");
 }
+/* i team consigliati (07/12): l'icona del gioco per il «team consigliato», senza la medaglia */
+.p5-menu-item[href$="/team"] {
+  --icona-voce: url("/eroi/grand-cross/icone/menu/voci/team.png");
+}
 .p5-menu-item[href$="/discussioni"] {
   --icona-voce: url("/eroi/grand-cross/icone/menu/voci/discussioni.png");
 }

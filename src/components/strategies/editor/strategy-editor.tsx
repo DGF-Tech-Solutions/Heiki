@@ -3,7 +3,9 @@
 /**
  * Il modulo per scrivere una strategia dell'Endgame (richiesta dell'utente,
  * 11/10): si sceglie dove vale (modalita', bersaglio, difficolta'), la squadra,
- * il set artefatto e, se si vuole, si scrive una guida fase per fase.
+ * il set artefatto e, se si vuole, si scrive una guida fase per fase. Dal 07/12
+ * anche per Forte Solgres e Fasi libere: li' la difficolta' e' una sola e la
+ * sceglie il modulo, le fasi non ci sono e la panchina e' facoltativa.
  *
  * Un passo sotto l'altro e non una procedura a pagine: chi scrive una guida
  * torna su e giu' (cambia la difficolta' e guarda cosa succede alle fasi), e
@@ -29,7 +31,7 @@ import { startTransition, useActionState, useEffect, useMemo, useRef, useState }
 import { useHeroBox } from "@/components/game-account/use-hero-box";
 import { buttonClass, cx, Notice, Tag } from "@/components/ui";
 import { searchText } from "@/lib/games/hero-terms";
-import { cleanText } from "@/lib/strategies/rules";
+import { benchOptional, cleanText, type TeamParam } from "@/lib/strategies/rules";
 import { useLocale } from "@/lib/i18n/client";
 import { saveStrategyAction, type StrategyActionState } from "@/lib/strategies/actions";
 import type { StrategyDraft, StrategySelection, StrategyStatus, StrategyTemplate, TemplateLevel } from "@/lib/strategies/types";
@@ -39,6 +41,8 @@ import {
   draftStorageKey,
   dropExtraPhases,
   editorProblems,
+  hasLevelChoice,
+  hasPhases,
   isEmptyState,
   isMissing,
   kindOf,
@@ -72,6 +76,8 @@ export interface StrategyEditorProps {
   postId?: string | null;
   /** la scelta che arriva dall'indirizzo (`selectionFromParams`) */
   selection?: Partial<StrategySelection>;
+  /** la squadra che arriva dall'indirizzo (`teamFromParams`): «Parti da questo team» della pagina Team */
+  team?: readonly TeamParam[] | null;
   /** gli attributi con l'icona del gioco (`strategyAttributes`), per il filtro e i limiti */
   attributes?: readonly EditorAttribute[];
   /** nella modifica, lo stato della strategia salvata: una guida pubblicata resta tale se il testo non cambia */
@@ -168,6 +174,7 @@ export function StrategyEditor({
   initial = null,
   postId = null,
   selection,
+  team = null,
   attributes = [],
   status = null,
 }: StrategyEditorProps) {
@@ -176,10 +183,10 @@ export function StrategyEditor({
   const editing = !!postId;
   const storageKey = editing ? null : draftStorageKey(game);
 
-  // il punto di partenza: la strategia salvata, o la scelta dell'indirizzo; «Ricomincia» ci torna
+  // il punto di partenza: la strategia salvata, o la scelta (e la squadra) dell'indirizzo; «Ricomincia» ci torna
   const startState = useMemo(
-    () => (initial ? stateFromDraft(template, initial) : stateFromSelection(template, selection)),
-    [initial, template, selection],
+    () => (initial ? stateFromDraft(template, initial) : stateFromSelection(template, selection, team)),
+    [initial, template, selection, team],
   );
   const [state, setState] = useState<EditorState>(startState);
   const [picking, setPicking] = useState<Picking | null>(null);
@@ -205,6 +212,10 @@ export function StrategyEditor({
   const kind = kindOf(state, level);
   const draft = toDraft(template, state);
   const phaseLabel = (index: number) => level?.phases[index]?.label ?? t.faseN(index + 1);
+  // Forte Solgres e Fasi libere: niente difficolta' da scegliere, niente fasi, panchina facoltativa
+  const levelChoice = hasLevelChoice(mode);
+  const bench = !!mode && benchOptional(mode.mode);
+  const heroesMissing = problems.filter((problem) => problem.code === "hero").length;
 
   /* ---- l'invio ---- */
 
@@ -256,15 +267,17 @@ export function StrategyEditor({
     }
     if (!saved || isEmptyState(saved)) return;
     // l'indirizzo vince: chi arriva dalla pagina del Demone rosso vuole il Demone
-    // rosso; la bozza di un'altra scelta resta, e si puo' riprendere
-    const fromAddress = stateFromSelection(template, selection);
-    if (fromAddress.mode === null || sameSelection(saved, fromAddress)) {
+    // rosso, e chi parte da una squadra della pagina Team vuole quella squadra; la
+    // bozza di un'altra scelta resta, e si puo' riprendere
+    const fromAddress = stateFromSelection(template, selection, team);
+    const addressTeam = fromAddress.team.some((slot) => slot.hero || slot.associate);
+    if (!addressTeam && (fromAddress.mode === null || sameSelection(saved, fromAddress))) {
       setState(saved);
       setRestoredDraft(true);
     } else {
       setOtherDraft(saved);
     }
-  }, [storageKey, template, selection]);
+  }, [storageKey, template, selection, team]);
 
   useEffect(() => {
     if (!storageKey || !touched.current) return;
@@ -367,6 +380,9 @@ export function StrategyEditor({
     fresh?.field === field && fresh.error ? <p className="mt-3 mb-0 text-[12px] text-hot">{fresh.error}</p> : null;
   const shownProblems = attempted ? problems.filter((problem) => !isMissing(problem)) : [];
   const heroCount = state.team.filter((slot) => slot.hero).length;
+  // i passi si numerano in fila: senza il passo della difficolta' la squadra e' il 3
+  const steps = ["mode", "target", ...(levelChoice ? ["level"] : []), "team", "set", "guide"];
+  const stepNumber = (step: string) => steps.indexOf(step) + 1;
 
   return (
     <form id="strategia-modulo" onSubmit={submit} onKeyDown={blockEnter} noValidate aria-busy={pending} className="max-w-[1100px]">
@@ -451,40 +467,47 @@ export function StrategyEditor({
           title={t.bersaglio}
           t={t}
           done={!!target}
-          hint={mode && mode.targets.length > 1 ? <p>{mode.mode === "creature-nest" ? t.bersaglioBestia : t.bersaglioBoss}</p> : undefined}
+          hint={
+            mode && mode.targets.length > 1 ? (
+              <p>{mode.mode === "creature-nest" ? t.bersaglioBestia : mode.mode === "fort-solgres" ? t.bersaglioSegreta : t.bersaglioBoss}</p>
+            ) : undefined
+          }
         >
           <TargetChoice t={t} mode={mode} value={target} onChange={(key) => update((before) => chooseTarget(template, before, key))} />
           {stepMark("target")}
         </Step>
 
-        <Step
-          id="passo-difficolta"
-          number={3}
-          title={t.difficolta}
-          t={t}
-          done={!!level}
-          hint={target ? <p>{mode?.mode === "creature-nest" ? t.difficoltaBestie : t.difficoltaSpiega}</p> : undefined}
-        >
-          <LevelChoice
+        {/* nei contenuti con una difficolta' sola e senza fasi la sceglie il modulo: il passo non serve */}
+        {levelChoice ? (
+          <Step
+            id="passo-difficolta"
+            number={stepNumber("level")}
+            title={t.difficolta}
             t={t}
-            target={target}
-            value={level}
-            beasts={mode?.mode === "creature-nest"}
-            onChange={(ref: LevelRef) => update((before) => ({ ...before, level: ref }))}
-          />
-          {level ? <LevelLimits t={t} level={level} attributes={attributes} heroes={heroes} /> : null}
-          {stepMark("level")}
-        </Step>
+            done={!!level}
+            hint={target ? <p>{mode?.mode === "creature-nest" ? t.difficoltaBestie : t.difficoltaSpiega}</p> : undefined}
+          >
+            <LevelChoice
+              t={t}
+              target={target}
+              value={level}
+              beasts={mode?.mode === "creature-nest"}
+              onChange={(ref: LevelRef) => update((before) => ({ ...before, level: ref }))}
+            />
+            {level ? <LevelLimits t={t} level={level} attributes={attributes} heroes={heroes} /> : null}
+            {stepMark("level")}
+          </Step>
+        ) : null}
 
         <Step
           id="passo-squadra"
-          number={4}
+          number={stepNumber("team")}
           title={t.squadra}
           t={t}
-          done={heroCount === state.team.length && issues.every((issue) => !issue.hero && !issue.associate)}
+          done={heroesMissing === 0 && issues.every((issue) => !issue.hero && !issue.associate)}
           hint={
             <p>
-              {t.squadraSpiega} <span className="text-ink-3">· {t.eroiScelti(heroCount)}</span>
+              {bench ? t.squadraSpiegaPanchina : t.squadraSpiega} <span className="text-ink-3">· {t.eroiScelti(heroCount)}</span>
             </p>
           }
         >
@@ -497,6 +520,7 @@ export function StrategyEditor({
             picking={picking}
             placed={placed}
             marks={slotMarks}
+            bench={bench}
             onPick={pick}
             onRemove={remove}
           />
@@ -514,6 +538,7 @@ export function StrategyEditor({
               attributes={attributes}
               box={box}
               filters={filters}
+              bench={bench}
               onFilters={setFilters}
               onPlace={place}
               onClose={closePicker}
@@ -521,7 +546,7 @@ export function StrategyEditor({
           ) : null}
         </Step>
 
-        <Step id="passo-set" number={5} title={t.set} t={t} optional hint={mode ? <p>{t.setSpiega(mode.name)}</p> : undefined}>
+        <Step id="passo-set" number={stepNumber("set")} title={t.set} t={t} optional hint={mode ? <p>{t.setSpiega(mode.name)}</p> : undefined}>
           <SetStep
             t={t}
             sets={template.sets}
@@ -533,11 +558,12 @@ export function StrategyEditor({
           {stepMark("set")}
         </Step>
 
-        <Step id="passo-guida" number={6} title={t.guida} t={t} optional hint={<p>{t.guidaSpiega}</p>}>
+        <Step id="passo-guida" number={stepNumber("guide")} title={t.guida} t={t} optional hint={<p>{t.guidaSpiega}</p>}>
           <GuideStep
             t={t}
             state={state}
             level={level}
+            phases={level ? level.phases.length > 0 : hasPhases(mode)}
             problems={problems}
             attempted={attempted}
             mark={guideMark}
@@ -562,7 +588,7 @@ export function StrategyEditor({
         editing={editing}
         pending={pending}
         missing={missing}
-        heroesMissing={state.team.length - heroCount}
+        heroesMissing={heroesMissing}
         toFix={attempted ? shownProblems.length : 0}
         staysPublished={staysPublished}
       />
@@ -581,11 +607,16 @@ function sameText(initial: StrategyDraft, state: EditorState, level: TemplateLev
   );
 }
 
-/** «Demone rosso · Inferno», per dire di quale scelta e' una bozza. */
+/**
+ * «Demone rosso · Inferno», per dire di quale scelta e' una bozza. Senza
+ * difficolta' da scegliere (Forte Solgres, Fasi libere) come `selectionLabel`
+ * delle regole: «Forte Solgres · Segreta d'oro», «Fase libera».
+ */
 function selectionLabel(template: StrategyTemplate, state: EditorState, t: Texts): string {
   const { mode, target, level } = resolve(template, state);
   if (!mode) return t.bozzaSenzaScelta;
   if (!target) return mode.name;
+  if (!hasLevelChoice(mode)) return target.key === null ? mode.name : `${mode.name} · ${target.name}`;
   return level ? `${target.name} · ${level.name}` : target.name;
 }
 

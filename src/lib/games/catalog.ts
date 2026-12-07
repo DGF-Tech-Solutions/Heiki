@@ -135,7 +135,8 @@ export interface GameSection {
     | "creatureNest"
     | "demonKing"
     | "supremeDeity"
-    | "trainingGrotto";
+    | "trainingGrotto"
+    | "editorialTeams";
 }
 
 export interface GameSectionGroup {
@@ -499,6 +500,16 @@ const GROUPS: readonly { id: string; label: Bilingual; items: readonly SectionNa
     id: "community",
     label: { it: "Community", en: "Community", fr: "Communauté", de: "Community", ja: "コミュニティ", ko: "커뮤니티", "zh-TW": "社群", es: "Comunidad", pt: "Comunidade", ru: "Сообщество", id: "Komunitas", th: "คอมมูนิตี้", "zh-CN": "社区" },
     items: [
+      {
+        // 07/12: i team consigliati da noi e, accanto, quelli votati dalla community. In
+        // italiano «Team», come l'ha chiamata l'utente; nelle lingue in cui la Squadra si
+        // chiama gia' «Team» (de, ko, id, th...) la voce dice «consigliati», per non avere
+        // due voci uguali nel menu.
+        path: "/team",
+        label: { it: "Team", en: "Teams", fr: "Équipes conseillées", de: "Empfohlene Teams", ja: "おすすめ編成", ko: "추천 팀", "zh-TW": "推薦隊伍", es: "Equipos recomendados", pt: "Equipes recomendadas", ru: "Готовые команды", id: "Tim Rekomendasi", th: "ทีมแนะนำ", "zh-CN": "推荐队伍" },
+        hint: { it: "I team consigliati per ogni contenuto, e quelli della community", en: "Recommended teams for each piece of content, and the community's", fr: "Les équipes conseillées pour chaque contenu, et celles de la communauté", de: "Empfohlene Teams für jeden Inhalt, und die der Community", ja: "コンテンツごとのおすすめ編成とコミュニティの編成", ko: "콘텐츠별 추천 팀과 커뮤니티의 팀", "zh-TW": "各項內容的推薦隊伍，以及社群的隊伍", es: "Los equipos recomendados para cada contenido, y los de la comunidad", pt: "As equipes recomendadas para cada conteúdo, e as da comunidade", ru: "Рекомендуемые команды для каждого контента и команды сообщества", id: "Tim rekomendasi untuk setiap konten, dan tim komunitas", th: "ทีมแนะนำสำหรับทุกคอนเทนต์ และทีมจากคอมมูนิตี้", "zh-CN": "各项内容的推荐队伍，以及社区的队伍" },
+        needs: "editorialTeams",
+      },
       {
         // dal 10/10 il feed ha un indirizzo suo: /<gioco> e' l'ingresso del gioco
         path: "/discussioni",

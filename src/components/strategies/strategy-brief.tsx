@@ -1,13 +1,13 @@
 /**
  * Una strategia in una riga, per il feed: il tipo, dove vale (collegamento alla
- * pagina dell'Endgame) e la squadra in piccolo. Il resto e' nella pagina del post.
+ * pagina dell'Endgame o, per i contenuti di tutti i giorni, alla pagina Team) e
+ * la squadra in piccolo, tre o quattro card. Il resto e' nella pagina del post.
  */
 
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/locale";
-import { inLingua } from "@/lib/i18n/locale";
 import type { GameModule } from "@/lib/games/types";
-import { modeName, selectionLabel, selectionPageHref } from "@/lib/strategies/rules";
+import { modePrefix, selectionLabel, selectionPageHref } from "@/lib/strategies/rules";
 import { heroView } from "@/lib/strategies/view";
 import type { StrategyBrief } from "@/lib/strategies/types";
 import { KindTag } from "./strategy-parts";
@@ -24,7 +24,7 @@ export function StrategyBriefLine({
   locale: Locale;
 }) {
   const label = selectionLabel(module, brief, locale);
-  const mode = brief.target ? inLingua(modeName(module, brief.mode), locale) : null;
+  const mode = modePrefix(module, brief, locale);
   return (
     <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-2">
       <KindTag kind={brief.kind} locale={locale} />

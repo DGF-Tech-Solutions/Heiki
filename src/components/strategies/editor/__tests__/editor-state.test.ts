@@ -7,6 +7,8 @@ import {
   editorProblems,
   emptyState,
   extraPhases,
+  hasLevelChoice,
+  hasPhases,
   isMissing,
   kindOf,
   parseStoredState,
@@ -19,7 +21,8 @@ import {
 } from "../editor-state";
 
 /* Un modello piccolo, fatto a mano: due boss (uno con Inferno ad attributi
-   limitati), una bestia col trascendente e una senza, il Re Demone con due esclusi. */
+   limitati), una bestia col trascendente e una senza, il Re Demone con due esclusi,
+   il Forte Solgres con due segrete e le Fasi libere (una difficolta' sola, senza fasi). */
 
 const phase = (n: number) => ({ label: `Fase ${n}`, detail: null });
 const level = (value: number | null, extra: Partial<TemplateLevel> = {}): TemplateLevel => ({
@@ -80,6 +83,21 @@ const TEMPLATE: StrategyTemplate = {
       name: "Re Demone",
       href: "/prova/re-demone",
       targets: [{ key: null, name: "Re Demone", image: null, levels: [level(1, { banned: ["b"] }), level(2, { banned: ["b"] })] }],
+    },
+    {
+      mode: "fort-solgres",
+      name: "Forte Solgres",
+      href: "/prova/team",
+      targets: [
+        { key: "gold", name: "Segreta d'oro", image: "/gold.png", levels: [level(null, { name: "Forte Solgres", phases: [] })] },
+        { key: "evolution", name: "Segreta evoluzione", image: null, levels: [level(null, { name: "Forte Solgres", phases: [] })] },
+      ],
+    },
+    {
+      mode: "free-stage",
+      name: "Fase libera",
+      href: "/prova/team",
+      targets: [{ key: null, name: "Fase libera", image: null, levels: [level(null, { name: "Fase libera", phases: [] })] }],
     },
   ],
   heroes: [
@@ -178,6 +196,64 @@ describe("squadra", () => {
     const state = withTeam(inferno, ["a", null, "d", "b"]);
     expect(editorProblems(TEMPLATE, state, HEROES).filter(isMissing)).toEqual([{ code: "hero", slot: 1 }]);
     expect(toDraft(TEMPLATE, state)).toBeNull();
+  });
+});
+
+describe("Forte Solgres e Fasi libere", () => {
+  const mode = (name: string) => TEMPLATE.modes.find((item) => item.mode === name)!;
+
+  it("niente difficolta' da scegliere: la sceglie il modulo col bersaglio", () => {
+    expect(hasLevelChoice(mode("fort-solgres"))).toBe(false);
+    expect(hasLevelChoice(mode("free-stage"))).toBe(false);
+    expect(hasLevelChoice(mode("creature-nest"))).toBe(true);
+    expect(hasPhases(mode("fort-solgres"))).toBe(false);
+    expect(hasPhases(mode("death-match"))).toBe(true);
+    const fort = chooseMode(TEMPLATE, emptyState(), "fort-solgres");
+    expect(fort.level).toBeNull();
+    expect(chooseTarget(TEMPLATE, fort, "gold").level).toEqual({ level: null, transcendent: false });
+    // le Fasi libere hanno un bersaglio solo: tutto scelto insieme alla modalita'
+    const free = chooseMode(TEMPLATE, emptyState(), "free-stage");
+    expect(resolve(TEMPLATE, free).level?.name).toBe("Fase libera");
+  });
+
+  it("la panchina e' facoltativa: tre eroi bastano e partono in tre", () => {
+    const gold = stateFromSelection(TEMPLATE, { mode: "fort-solgres", target: "gold" });
+    const three = withTeam(gold, ["a", "b", "c", null]);
+    expect(editorProblems(TEMPLATE, three, HEROES)).toEqual([]);
+    expect(toDraft(TEMPLATE, three)?.team).toEqual([
+      { hero: "a", associate: null },
+      { hero: "b", associate: null },
+      { hero: "c", associate: null },
+    ]);
+    expect(toDraft(TEMPLATE, withTeam(gold, ["a", "b", "c", "d"]))?.team).toHaveLength(4);
+    // un associato in panchina senza il suo eroe non basta
+    const lonely = withTeam(gold, ["a", "b", "c", null], [null, null, null, "d"]);
+    expect(editorProblems(TEMPLATE, lonely, HEROES)).toEqual([{ code: "hero", slot: 3 }]);
+    expect(toDraft(TEMPLATE, lonely)).toBeNull();
+    // i primi tre restano obbligatori
+    expect(editorProblems(TEMPLATE, withTeam(gold, ["a", null, "c", "d"]), HEROES)).toEqual([{ code: "hero", slot: 1 }]);
+    // nell'Endgame il quarto serve
+    const red = withTeam(stateFromSelection(TEMPLATE, { mode: "death-match", target: "red", level: 4 }), ["a", "b", "d", null]);
+    expect(editorProblems(TEMPLATE, red, HEROES)).toEqual([{ code: "hero", slot: 3 }]);
+    expect(toDraft(TEMPLATE, red)).toBeNull();
+  });
+
+  it("la squadra dall'indirizzo: restano gli eroi che possono entrare, gli altri posti si svuotano", () => {
+    const state = stateFromSelection(TEMPLATE, { mode: "death-match", target: "red", level: 4 }, [
+      { hero: "a", associate: "e" },
+      { hero: "c", associate: null }, // attributo 3: a Inferno non entra
+      { hero: "sparito", associate: "a2" }, // id sconosciuto; l'associato e' dello stesso personaggio di «a»
+      { hero: "b", associate: "f" },
+    ]);
+    expect(state.team).toEqual([
+      { hero: "a", associate: "e" },
+      { hero: null, associate: null },
+      { hero: null, associate: null },
+      { hero: "b", associate: "f" },
+    ]);
+    const free = stateFromSelection(TEMPLATE, { mode: "free-stage" }, [{ hero: "c", associate: null }]);
+    expect(free.team.map((slot) => slot.hero)).toEqual(["c", null, null, null]);
+    expect(stateFromSelection(TEMPLATE, { mode: "free-stage" }, null).team.every((slot) => !slot.hero)).toBe(true);
   });
 });
 

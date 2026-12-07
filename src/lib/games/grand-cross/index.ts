@@ -73,6 +73,8 @@ import { COSTUMES } from "./costumes.generated";
 import { GEAR } from "./gear.generated";
 import { SUPREME_DEITY } from "./supreme-deity.generated";
 import { TRAINING_GROTTO } from "./training-grotto.generated";
+import { DAILY_CONTENTS } from "./daily-contents.generated";
+import { TEAM_REDAZIONE } from "./team-redazione";
 import { GAME_ICONS, ICON_FRAMES } from "./game-icons.generated";
 import { HERO_STATS } from "./hero-stats.generated";
 import { HERO_TEXTS } from "./hero-texts.generated";
@@ -515,6 +517,8 @@ export const grandCrossModule: GameModule<GrandCrossBuild> = {
   demonKing: DEMON_KING,
   supremeDeity: SUPREME_DEITY,
   trainingGrotto: TRAINING_GROTTO,
+  dailyContents: DAILY_CONTENTS,
+  editorialTeams: TEAM_REDAZIONE,
   endgameHeroes: ENDGAME_HEROES,
   artifacts: ARTIFACTS,
   accountBuff: ACCOUNT_BUFF,

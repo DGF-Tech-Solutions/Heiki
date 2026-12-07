@@ -102,12 +102,19 @@ export const guideStatusEnum = pgEnum("guide_status", [
  */
 export const strategyStatusEnum = pgEnum("strategy_status", ["PUBLISHED", "IN_REVIEW", "REJECTED"]);
 
-/** Le quattro modalita' dell'Endgame, coi nomi di `EndgameMode`. */
+/**
+ * Dove vale una strategia, coi nomi di `StrategyMode`: le quattro modalita'
+ * dell'Endgame e, dal 07/12, due contenuti di tutti i giorni (Forte Solgres e
+ * Fasi libere, `DailyMode`). Il nome del tipo resta `endgame_mode`: rinominarlo
+ * vorrebbe dire rifare la colonna per niente.
+ */
 export const endgameModeEnum = pgEnum("endgame_mode", [
   "death-match",
   "creature-nest",
   "demon-king",
   "supreme-deity",
+  "fort-solgres",
+  "free-stage",
 ]);
 
 export const voteTargetEnum = pgEnum("vote_target", ["POST", "COMMENT", "GUIDE", "BUILD"]);

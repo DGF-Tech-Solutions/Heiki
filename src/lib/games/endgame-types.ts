@@ -179,9 +179,11 @@ export interface DeathMatchDifficulty extends EndgameDifficultyName {
   /** la quest che la apre, se c'e' */
   readonly unlock: HeroLabel | null;
   /**
-   * Gli attributi AMMESSI, se la difficolta' li limita (hero_attribute_check):
-   * dedotto dal testo «Solo eroi con attributo {0}» e dal fatto che in 7 casi su
-   * 8 manchi proprio l'attributo che batte il boss.
+   * Gli attributi AMMESSI, se la difficolta' li limita: tutti tranne quelli
+   * dell'elenco hero_attribute_check, Luce e Oscurita' comprese. Fino al 07/12 la
+   * pipeline leggeva l'elenco come gli ammessi (dal testo «Solo eroi con attributo
+   * {0}»); i team d'Inferno dell'utente, giocati, usano proprio gli attributi
+   * dell'elenco tolti, 4 boss su 4. Nei boss fissi resta l'attributo che batte il boss.
    */
   readonly allowedAttributes: readonly number[] | null;
   /** eroi esclusi (hero_group_check): solo il Demone originale, che vieta Chandler e Cusack */
@@ -554,4 +556,30 @@ export interface TrainingGrottoIndex extends EndgameDictionary {
   readonly femaleHeroes: readonly string[];
   /** quante sfide completate aprono ogni livello della fase speciale */
   readonly grades: readonly { readonly min: number; readonly max: number; readonly level: number; readonly tickets: number }[];
+}
+
+/* -------------------------------------------- i contenuti di tutti i giorni -- */
+
+/**
+ * Il Forte Solgres e le Fasi libere (07/12): non sono Endgame, ma la pagina Team ci
+ * consiglia le squadre e la community ci propone le sue (sono modalita' delle strategie).
+ * Qui solo quello che serve a riconoscerli: il nome come lo scrive il gioco e
+ * un'immagine. FONTE: il client, via python script/contenuti_giornalieri.py (eroi/
+ * contenuti_giornalieri.json); nomi presi per chiave, immagini dal menu Battaglia.
+ */
+export type DailyMode = "fort-solgres" | "free-stage";
+
+/** Una Segreta del Forte Solgres. */
+export interface DailyDungeon {
+  /** chiave fissa, anche il bersaglio delle strategie: gold, evolution, enhancement, time-limit */
+  readonly key: string;
+  readonly name: HeroLabel;
+  /** l'indirizzo dell'immagine, /eroi/<gioco>/giornalieri/... (il disegno della sua voce nel menu Battaglia) */
+  readonly image: string;
+}
+
+export interface DailyContentsIndex {
+  readonly fortSolgres: { readonly name: HeroLabel; readonly dungeons: readonly DailyDungeon[] };
+  /** le Fasi libere della mappa: un bersaglio solo, «qualsiasi»; l'immagine e' l'icona della sua scorciatoia */
+  readonly freeStage: { readonly name: HeroLabel; readonly image: string };
 }

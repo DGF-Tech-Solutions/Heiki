@@ -15,8 +15,8 @@ import type { ReactNode } from "react";
 import { IconCheck } from "@/components/icons";
 import { readableColor } from "@/components/heroes/game-color";
 import { cx, display, eyebrow, rankChipColors, Tag } from "@/components/ui";
-import type { EndgameMode, StrategyTemplate, TemplateHero, TemplateLevel, TemplateMode, TemplateTarget } from "@/lib/strategies/types";
-import { levelRef, type EditorAttribute, type LevelRef } from "./editor-state";
+import type { StrategyMode, StrategyTemplate, TemplateHero, TemplateLevel, TemplateMode, TemplateTarget } from "@/lib/strategies/types";
+import { hasLevelChoice, levelRef, type EditorAttribute, type LevelRef } from "./editor-state";
 import type { Texts } from "./editor-texts";
 
 /* -------------------------------------------------------------- il passo -- */
@@ -85,14 +85,17 @@ export function ModeChoice({
 }: {
   t: Texts;
   template: StrategyTemplate;
-  value: EndgameMode | null;
-  onChange: (mode: EndgameMode) => void;
+  value: StrategyMode | null;
+  onChange: (mode: StrategyMode) => void;
 }) {
   return (
-    <div role="radiogroup" aria-labelledby="passo-modalita-titolo" className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+    // sei modalita' (le quattro dell'Endgame, Forte Solgres e Fasi libere): tre per riga, due sul telefono
+    <div role="radiogroup" aria-labelledby="passo-modalita-titolo" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
       {template.modes.map((mode) => {
         const checked = value === mode.mode;
-        const single = mode.targets.length === 1 ? mode.targets[0] : undefined;
+        // un bersaglio solo con delle difficolta' (Re Demone, Divinita'): si contano quelle;
+        // senza difficolta' da scegliere (Fasi libere) si contano i bersagli
+        const single = mode.targets.length === 1 && hasLevelChoice(mode) ? mode.targets[0] : undefined;
         return (
           <label key={mode.mode} className="group block min-w-0 cursor-pointer">
             <input
