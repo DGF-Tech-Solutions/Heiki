@@ -20,9 +20,17 @@
  * abilita', delle Uniche, delle reliquie) non sono uguali a una riga del client:
  * dal 07/12 la pipeline li scrive a coppie, lo stesso testo costruito in inglese
  * e nella lingua, in eroi/lingue/<script>_<lingua>.json (script\lingue.py, usato
- * da scheda_client.py e versione_ur.py). Si aggiungono qui sotto le righe del
+ * da scheda_client.py e versione_ur.py; per le altre pagine, Endgame, artefatti,
+ * Caverna, equipaggiamento e buff dell'account, da script\lingue_altri.py, che fa
+ * girare quegli script con la lingua al posto dell'inglese). Si aggiungono qui sotto le righe del
  * client, che vincono: una coppia entra solo per un testo che la riga non copre.
  * Quello che non torna resta in inglese.
+ *
+ * Dove il client stesso ha il testo sbagliato, eroi/lingue/a_mano_<lingua>.json
+ * ha la traduzione fatta a mano, con le frasi che il gioco usa nelle altre
+ * passive in quella lingua (07/12, chiesto dall'utente: l'Unica di Priscilla
+ * 1999501 in giapponese, che nel client e' il testo di una carta di Emilia).
+ * Entra per ultima: se una patch corregge il client, vale la riga del client.
  *
  * I nomi degli eroi vengono prima di tutto (07/12, sera). Il nome, l'epiteto e il
  * personaggio sono righe del client, ma la prima riga con lo stesso inglese puo'
@@ -199,10 +207,14 @@ for (const lingua of LINGUE) {
       puliti++;
     }
   }
-  // i testi coi numeri, dalle coppie della pipeline (in ordine di file e di chiave)
+  // i testi coi numeri, dalle coppie della pipeline (in ordine di file e di chiave);
+  // quelle tradotte a mano per ultime, cosi' il testo del client vince appena c'e'
   let coiNumeri = 0;
+  const aMano = (f: string) => Number(f.startsWith("a_mano_"));
   const fileCoppie = existsSync(COPPIE)
-    ? readdirSync(COPPIE).filter((f) => f.endsWith(`_${lingua}.json`) && !f.startsWith("nomi_")).sort()
+    ? readdirSync(COPPIE)
+        .filter((f) => f.endsWith(`_${lingua}.json`) && !f.startsWith("nomi_"))
+        .sort((a, b) => aMano(a) - aMano(b) || a.localeCompare(b))
     : [];
   for (const f of fileCoppie) {
     const coppie = JSON.parse(readFileSync(path.join(COPPIE, f), "utf8")) as Record<string, string>;
