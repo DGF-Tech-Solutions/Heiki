@@ -6,6 +6,7 @@ import { setLocale } from "@/lib/i18n/actions";
 import { useLocale } from "@/lib/i18n/client";
 import { LOCALES, nomeLingua, testi, type Locale } from "@/lib/i18n/locale";
 import { rem, remPx } from "@/lib/rem";
+import { BANDIERE } from "./bandiere";
 import { IconCheck } from "./icons";
 import { cx, eyebrow } from "./ui";
 
@@ -26,7 +27,10 @@ const TESTI = testi({
 });
 
 // larga fissa, come il menu del tema: il pannello si mette a posto prima di aprirsi
-const LARGHEZZA = 200;
+// (era 200 e «Bahasa Indonesia» andava a capo; dal 07/12, con le bandiere, 272:
+// misurati il nome piu' lungo, 113, e il codice piu' lungo, «ZH-TW», 37, ci
+// stanno su una riga anche nella riga scelta, quella con la spunta)
+const LARGHEZZA = 272;
 const MARGINE = 12;
 
 /**
@@ -37,7 +41,9 @@ const MARGINE = 12;
  * codice della lingua scelta e un pannello, lo stesso del tema. Ogni lingua e'
  * scritta nella sua lingua («Deutsch», «日本語»), perche' chi la cerca la
  * riconosce cosi' anche se non legge quella di adesso, e lo dichiara (`lang`),
- * cosi' un lettore di schermo la pronuncia bene. La scelta riscrive la pagina
+ * cosi' un lettore di schermo la pronuncia bene. Dal 07/12 ogni riga ha anche
+ * la bandiera (bandiere.ts), che resta un ornamento: il nome dice gia' tutto,
+ * quindi l'immagine non ha testo alternativo. La scelta riscrive la pagina
  * dal server, nella lingua nuova, senza perdere il posto.
  */
 export function LanguageSwitch() {
@@ -111,7 +117,18 @@ export function LanguageSwitch() {
                 lingua === locale ? "text-ink" : "text-ink-2",
               )}
             >
-              <span className="w-11 shrink-0 font-display text-[11px] font-bold uppercase tracking-[0.06em] text-ink-3 [font-variation-settings:'wdth'_82]">{lingua}</span>
+              <span className="flex shrink-0 items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element -- un'immagine in linea di pochi byte: niente da ottimizzare */}
+                <img
+                  src={BANDIERE[lingua]}
+                  alt=""
+                  // il bordo scuro appena accennato tiene staccate dal fondo chiaro le bandiere bianche (Giappone, Indonesia)
+                  className="h-[14px] w-[21px] rounded-[2px] outline-1 -outline-offset-1 outline-black/15"
+                />
+                <span className="w-10 whitespace-nowrap font-display text-[11px] font-bold uppercase tracking-[0.06em] text-ink-3 [font-variation-settings:'wdth'_82]">
+                  {lingua}
+                </span>
+              </span>
               <span className="min-w-0 flex-1">{nomeLingua(lingua)}</span>
               {lingua === locale ? <IconCheck className="shrink-0" /> : null}
             </button>

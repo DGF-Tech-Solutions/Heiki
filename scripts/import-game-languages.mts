@@ -108,6 +108,9 @@ function furigana(testo: string, lingua: string, nome = false): string {
   });
 }
 
+/** Due segni di percento di fila, anche con la chiusura del colore in mezzo: «40%%», «40%[-]%». */
+const PERCENTO_DOPPIO = /%(\[-\])?%/;
+
 /** La traduzione di un nome pulito: la stessa pulizia, con le quadre e le virgolette di ogni lingua. */
 function pulisciTradotto(testo: string, lingua: string): string {
   let out = testo.replace(/\[\/?[biu]\]/gi, "").trim();
@@ -168,6 +171,17 @@ for (const lingua of LINGUE) {
   }
   const restati = Object.values(dizionario).filter((v) => /\[\/?(RB|rb)\]/.test(v)).length;
   if (restati) console.log(`  ${lingua}: ${restati} testi con un furigana di forma sconosciuta, scritti com'erano`);
+  // il segno di percento doppio che l'inglese non ha: un refuso della traduzione,
+  // che il gioco mostra cosi' com'e'. In indonesiano il modello ha «{valore}%» e il
+  // valore porta gia' il suo, quindi «40%[-]%»; in spagnolo e portoghese «30 %%».
+  // Il 07/12: 7 testi in indonesiano (Escanor Cavaliere Sacro), uno in es e uno in pt.
+  let percenti = 0;
+  for (const [testo, tradotto] of Object.entries(dizionario)) {
+    if (PERCENTO_DOPPIO.test(testo) || !PERCENTO_DOPPIO.test(tradotto)) continue;
+    dizionario[testo] = tradotto.replace(new RegExp(PERCENTO_DOPPIO.source, "g"), "%$1");
+    percenti++;
+  }
+  if (percenti) console.log(`  ${lingua}: ${percenti} testi col segno di percento doppio, ridotto a uno`);
   // una voce per riga: a ogni patch git mostra le voci cambiate, non un file intero
   // di tre megabyte su una riga sola
   const voci = Object.entries(dizionario).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`);

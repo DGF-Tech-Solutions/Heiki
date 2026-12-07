@@ -112,6 +112,11 @@ const SOFTWARE: readonly { name: string; use: Bilingual; license: string }[] = [
   },
   { name: "Phosphor Icons", use: { it: "le icone", en: "the icons" }, license: "MIT" },
   {
+    name: "country-flag-icons",
+    use: { it: "le bandiere del menu delle lingue", en: "the flags in the language menu" },
+    license: "MIT",
+  },
+  {
     name: "Mona Sans",
     use: { it: "il carattere dei titoli", en: "the typeface for headings" },
     license: "SIL Open Font License 1.1",
