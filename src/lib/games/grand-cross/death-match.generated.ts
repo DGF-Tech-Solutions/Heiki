@@ -629,8 +629,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "Near Ordan Village"
      },
      "allowedAttributes": [
-      1,
-      2
+      3,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
@@ -1248,8 +1249,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "Near Ordan Village"
      },
      "allowedAttributes": [
-      1,
-      3
+      2,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
@@ -1899,8 +1901,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "Near Ordan Village"
      },
      "allowedAttributes": [
-      2,
-      3
+      1,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
@@ -2485,8 +2488,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "Near Ordan Village"
      },
      "allowedAttributes": [
-      1,
-      3
+      2,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
@@ -3100,8 +3104,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "Near Ordan Village"
      },
      "allowedAttributes": [
-      2,
-      3
+      1,
+      4,
+      5
      ],
      "bannedHeroes": [
       "1898501",
@@ -3445,8 +3450,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "[Episode 222] Survivors"
      },
      "allowedAttributes": [
-      1,
-      2
+      3,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
@@ -3562,8 +3568,9 @@ export const DEATH_MATCH: DeathMatchIndex = {
       "en": "[Episode 222] Survivors"
      },
      "allowedAttributes": [
-      1,
-      2
+      3,
+      4,
+      5
      ],
      "bannedHeroes": [],
      "phases": [
