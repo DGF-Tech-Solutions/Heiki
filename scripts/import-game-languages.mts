@@ -142,6 +142,22 @@ function pulisciTradotto(testo: string, lingua: string): string {
   return furigana(senzaVirgolette(out), lingua, true);
 }
 
+/**
+ * I nomi senza il livello (07/12, notte): import-hero-fates.mts toglie «Lv. {0}» ai
+ * bonus dei legami («Superior Crit Chance Lv. {0}» -> «Superior Crit Chance»), e il
+ * dizionario aveva solo la riga intera: nel calcolatore della scheda il bonus restava
+ * in inglese in ogni lingua. Il livello nelle traduzioni ha forme diverse: «Lv.{0}»
+ * (ja, ko, zh, th), «niv. {0}» (fr), «Nv. {0}» (es), «, ур. {0}» (ru), e in mezzo
+ * «Chance de Crítico de Nv. {0} Superior» (pt).
+ */
+const LIVELLO_INGLESE = /\s+(?:Lv|Liv)\.\s*\{0\}$/;
+const LIVELLO_TRADOTTO = /[,\s]*(?:\bde\s+)?(?:Lv|Liv|Nv|niv|ур)\.?\s*\{0\}/i;
+
+function senzaLivello(testo: string): string | null {
+  const out = testo.replace(LIVELLO_TRADOTTO, "").replace(/\s+/g, " ").trim();
+  return out && !out.includes("{0}") && out !== testo ? out : null;
+}
+
 const inglese = leggi("en");
 if (!inglese) throw new Error(`manca ${path.join(TABELLE, "testi_en.json")}: python script\\testi_client.py, dentro _7dsgc`);
 
@@ -207,6 +223,19 @@ for (const lingua of LINGUE) {
       puliti++;
     }
   }
+  // i nomi senza il livello, come li scrive import-hero-fates.mts (vedi senzaLivello)
+  let senzaLv = 0;
+  for (const [si, [, testo]] of Object.entries(inglese)) {
+    if (!testo || !LIVELLO_INGLESE.test(testo)) continue;
+    const corto = testo.replace(LIVELLO_INGLESE, "");
+    if (!usati.has(corto) || corto in dizionario) continue;
+    const tradotto = altra[si]?.[1];
+    const tradottoCorto = tradotto ? senzaLivello(tradotto) : null;
+    if (tradottoCorto && tradottoCorto !== corto) {
+      dizionario[corto] = furigana(tradottoCorto, lingua);
+      senzaLv++;
+    }
+  }
   // i testi coi numeri, dalle coppie della pipeline (in ordine di file e di chiave);
   // quelle tradotte a mano per ultime, cosi' il testo del client vince appena c'e'
   let coiNumeri = 0;
@@ -244,7 +273,7 @@ for (const lingua of LINGUE) {
   writeFileSync(path.join(USCITA, `${lingua}.json`), `{\n${voci.join(",\n")}\n}\n`);
   console.log(
     `${lingua}: ${nomi} nomi di eroi (${perEroe.length} per un eroe solo), ${trovati} righe del client, ` +
-      `${puliti} nomi puliti, ${coiNumeri} testi coi numeri ` +
+      `${puliti} nomi puliti, ${senzaLv} senza il livello, ${coiNumeri} testi coi numeri ` +
       `(${fileCoppie.length} file di coppie), su ${usati.size} candidati`,
   );
   fatte++;
