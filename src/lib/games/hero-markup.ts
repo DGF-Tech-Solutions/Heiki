@@ -149,6 +149,30 @@ export function parseHeroText(raw: string): TextLine[] {
 }
 
 /**
+ * Le stesse righe divise in capoversi: la riga vuota del gioco (due a capo di
+ * fila) chiude un capoverso, l'a capo semplice resta dentro.
+ *
+ * Fino al 07/12 ogni a capo era un capoverso staccato. Il gioco pero' va a capo
+ * anche per stare nella sua finestra, e in giapponese e thailandese lo fa ogni
+ * venti caratteri: le descrizioni sembravano elenchi. Chiesto dall'utente il
+ * 07/12: gli a capo semplici sono a capo normali, lo stacco resta ai capoversi.
+ */
+export function parseHeroParagraphs(raw: string): TextLine[][] {
+  return inParagraphs(parseLines(raw));
+}
+
+/** Raggruppa le righe fra una riga vuota e l'altra; nessun capoverso vuoto. */
+function inParagraphs(lines: readonly TextLine[]): TextLine[][] {
+  const paragraphs: TextLine[][] = [[]];
+  for (const line of lines) {
+    const empty = line.every((segment) => segment.text.trim() === "");
+    if (empty) paragraphs.push([]);
+    else paragraphs[paragraphs.length - 1]!.push(line);
+  }
+  return paragraphs.filter((paragraph) => paragraph.length > 0);
+}
+
+/**
  * Il testo nudo, senza markup.
  *
  * Serve dove una struttura non entra: il titolo della pagina, la descrizione
@@ -220,6 +244,8 @@ function noteOnItsLine(line: TextLine): TextLine[] {
 export interface SplitHeroText {
   /** l'effetto vero e proprio */
   body: TextLine[];
+  /** le stesse righe dell'effetto, divise in capoversi come in `parseHeroParagraphs` */
+  paragraphs: TextLine[][];
   /** le note che spiegano i termini usati sopra */
   notes: TextLine[];
 }
@@ -247,6 +273,8 @@ export interface SplitHeroText {
 export function splitHeroNotes(raw: string): SplitHeroText {
   const body: TextLine[] = [];
   const notes: TextLine[] = [];
+  // le righe dell'effetto con le vuote al loro posto, per i capoversi
+  const conLeVuote: TextLine[] = [];
   let dentroLaNota = false;
 
   for (const line of parseLines(raw).flatMap(noteOnItsLine)) {
@@ -257,18 +285,20 @@ export function splitHeroNotes(raw: string): SplitHeroText {
 
     if (plain === "") {
       dentroLaNota = false;
+      conLeVuote.push([]);
       continue;
     }
     if (plain.startsWith(NOTE_MARK) || ASTERISK_NOTE.test(plain)) {
       dentroLaNota = true;
     } else if (!dentroLaNota) {
       body.push(line);
+      conLeVuote.push(line);
       continue;
     }
     notes.push(line);
   }
 
-  return { body, notes };
+  return { body, paragraphs: inParagraphs(conLeVuote), notes };
 }
 
 /** Una nota che spiega un termine: il suo nome, e le sue righe senza il nome davanti. */

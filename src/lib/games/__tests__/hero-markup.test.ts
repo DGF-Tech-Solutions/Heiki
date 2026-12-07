@@ -15,6 +15,7 @@ import {
   heroNotes,
   noteKey,
   opensHeroNote,
+  parseHeroParagraphs,
   splitHeroNotes,
 } from "../hero-markup";
 
@@ -289,5 +290,28 @@ describe("collectHeroNotes", () => {
 
   it("senza note non restituisce niente", () => {
     expect(collectHeroNotes(["Infligge danni."])).toEqual([]);
+  });
+});
+
+const testi = (paragraphs: ReturnType<typeof parseHeroParagraphs>) =>
+  paragraphs.map((paragraph) => paragraph.map((line) => line.map((s) => s.text).join("")));
+
+describe("capoversi (07/12: gli a capo semplici restano dentro)", () => {
+  it("la riga vuota chiude il capoverso, l'a capo semplice no", () => {
+    expect(testi(parseHeroParagraphs("戦闘開始時に\n味方に付与する。\n\nまた、\n自分の"))).toEqual([
+      ["戦闘開始時に", "味方に付与する。"],
+      ["また、", "自分の"],
+    ]);
+  });
+
+  it("piu' righe vuote di fila e quelle in testa e in coda non fanno capoversi vuoti", () => {
+    expect(testi(parseHeroParagraphs("\nA\n\n\n\nB\n"))).toEqual([["A"], ["B"]]);
+  });
+
+  it("splitHeroNotes: i capoversi dell'effetto senza le note, con le stesse righe di body", () => {
+    const raw = "Effetto uno\nsegue\n[i]※Nota: spiega\nancora[/i]\n\nEffetto due";
+    const { body, paragraphs } = splitHeroNotes(raw);
+    expect(testi(paragraphs)).toEqual([["Effetto uno", "segue"], ["Effetto due"]]);
+    expect(paragraphs.flat()).toEqual(body);
   });
 });
